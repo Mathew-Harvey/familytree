@@ -14,9 +14,9 @@ function assert(condition, message) {
   }
 }
 
-assert(archive.people.length === 121, `people ${archive.people.length}`);
-assert(archive.families.length === 43, `families ${archive.families.length}`);
-assert(archive.sources.length === 48, `sources ${archive.sources.length}`);
+assert(archive.people.length === 125, `people ${archive.people.length}`);
+assert(archive.families.length === 45, `families ${archive.families.length}`);
+assert(archive.sources.length === 50, `sources ${archive.sources.length}`);
 assert(!archive.warnings.length, archive.warnings.join("; "));
 
 const elodie = archive.byId.get(archive.rootId);
@@ -43,7 +43,18 @@ for (const person of archive.people) {
   assert(!person.surn, `${person.givn} kept a surname`);
   assert(person.publicFacts.length === 0, `${person.givn} has public facts`);
   assert(!/\d{4}/.test(person.years), `${person.givn} years ${person.years}`);
+  if (person.sharedBirthplace) {
+    assert(person.notes.some((note) => /birthplace shared by the family/i.test(note)), `${person.givn} birthplace without consent note`);
+    assert(!/\d{4}/.test(person.sharedBirthplace), `${person.givn} birthplace holds a year`);
+  }
 }
+for (const name of ["Mathew", "Skye", "Elodie", "Henry", "Charlie", "Jemima"]) {
+  const person = archive.people.find((item) => item.givn === name && item.living);
+  assert(person?.sharedBirthplace, `${name} shared birthplace`);
+}
+const carolSister = archive.people.find((person) => person.givn === "Daphne Jean");
+assert(carolSister && !carolSister.living && carolSister.parents.length === 1, "daphne");
+assert(archive.byId.get(carolSister.parents[0].id).children.some((child) => archive.byId.get(child.id).givn === "Carol"), "carol and daphne share a family");
 
 const wallace = archive.people.find((person) => person.givn === "Wallace" && person.surn === "Harvey");
 assert(wallace.displayName === "Wallace Harvey", wallace.displayName);
@@ -90,7 +101,7 @@ const matthew = archive.people.find((person) => person.givn === "Matthew");
 assert(mathew.displayName === "Mathew" && matthew.displayName === "Matthew", "spelling");
 
 const full = layoutTree(archive, "full");
-assert(full.nodes.length === 121, `nodes ${full.nodes.length}`);
+assert(full.nodes.length === 125, `nodes ${full.nodes.length}`);
 const elodieNode = full.nodes.find((node) => node.id === elodie.id);
 const mathewNode = full.nodes.find((node) => node.id === mathew.id);
 assert(elodieNode.y > mathewNode.y, "Elodie is below her father");

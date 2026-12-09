@@ -1594,7 +1594,9 @@ body.in-wall main { width: min(1800px, calc(100% - 3vw)); }
 .fan-app[data-mode="region"] [data-region="devon"] .fan-slice { fill: #c2603f; }
 .fan-app[data-mode="region"] [data-region="canada"] .fan-slice { fill: #5f8a3c; }
 .fan-app[data-mode="region"] [data-region="nz"] .fan-slice { fill: #7a5aa6; }
-.fan-app[data-mode="region"] [data-region="ireland"] .fan-slice { fill: #c99a2e; }
+.fan-app[data-mode="region"] [data-region="ireland"] .fan-slice { fill: #4f9e8a; }
+.fan-app[data-mode="region"] [data-region="australia"] .fan-slice { fill: #d9a441; }
+.fan-app[data-mode="region"] [data-region="australia"] .fan-label, .fan-app[data-mode="region"] [data-region="australia"] text { fill: #1d1510; stroke: rgba(255, 255, 255, 0.3); }
 .fan-app[data-mode="region"] [data-region="england"] .fan-slice { fill: #8a6232; }
 .fan-app[data-mode="region"] [data-region="other"] .fan-slice { fill: #6d6258; }
 .fan-app[data-mode="region"] [data-region="none"] .fan-slice { fill: #3a3028; }

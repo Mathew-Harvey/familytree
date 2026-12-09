@@ -216,7 +216,7 @@ function personArticle(person, { compact = false } = {}) {
     ? `<p class="aka">Also recorded as ${person.aka.map(esc).join("; ")}.</p>`
     : "";
   const status = person.living
-    ? `<p class="person-status">Living. Shown by given name only. Dates, places, and surnames are not in the public file, and none are added here.</p>`
+    ? `<p class="person-status">Living. Shown by given name only. Dates and surnames are not in the public file, and none are added here.${person.sharedBirthplace ? ` Born in ${esc(person.sharedBirthplace)}, a place the family chose to share.` : ""}</p>`
     : `<p class="person-status">${esc(person.years)}</p>`;
   const caption = person.narrative?.caption
     ? `<p class="caption-line">The written record heads this entry: ${esc(person.narrative.caption)}.</p>`
@@ -494,9 +494,9 @@ function wallCard(person) {
   const kin = isRoot ? "The record starts here" : kinship.get(person.id) || "";
   const trades = tradesFor(content, person.id);
   const life = content.lives.get(person.id);
-  const detail = person.living ? "" : nodeDetail(person);
+  const detail = person.living ? (person.sharedBirthplace ? `b. ${shortPlace(person.sharedBirthplace)}` : "") : nodeDetail(person);
   const depth = recordDepth(person);
-  const region = person.living ? null : regionOf(birthPlaceOf(person));
+  const region = regionOf(birthPlaceOf(person));
   const chips = [];
   for (const trade of trades.recorded.slice(0, 2)) chips.push(`<i class="wall-chip">${esc(trade.title)}</i>`);
   if (!trades.recorded.length) for (const trade of trades.inferred.slice(0, 1)) chips.push(`<i class="wall-chip wall-chip-inferred" title="An inference, not a record">${esc(trade.title)}?</i>`);
@@ -552,7 +552,7 @@ function renderPeople() {
     return [...map.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
   };
   const lines = count((person) => (person.living ? "" : person.surn || "")).filter(([, n]) => n >= 2);
-  const regions = count((person) => (person.living ? "" : regionOf(birthPlaceOf(person))?.id || ""));
+  const regions = count((person) => regionOf(birthPlaceOf(person))?.id || "");
   const regionLabel = (id) => REGIONS.find((region) => region.id === id)?.label || "Elsewhere";
   const eras = content.eras.map((era) => [era, people.filter((person) => {
     const year = birthFact(person)?.date?.year;
@@ -677,7 +677,7 @@ function drawerHtml(person) {
     ${person.qualifier ? `<p class="fine">${esc(person.qualifier)}</p>` : ""}
     ${head}
     ${chips.length ? `<p class="chip-row">${chips.join("")}</p>` : ""}
-    ${person.living ? `<p class="person-status">Shown by given name only. Dates, places and surname are kept out of the public file.</p>` : ""}
+    ${person.living ? `<p class="person-status">Shown by given name only. Dates and surname are kept out of the public file.</p>${person.sharedBirthplace ? `<ul class="drawer-facts"><li><span class="drawer-fact-label">Born in</span><span>${esc(person.sharedBirthplace)}</span><span class="fine">shared by the family</span></li></ul>` : ""}` : ""}
     ${facts ? `<ul class="drawer-facts">${facts}</ul>` : ""}
     <div class="drawer-kin">
       ${parents ? `<div><h3>Parents</h3><ul>${parents}</ul></div>` : ""}
@@ -831,7 +831,7 @@ function renderAbout() {
     <h1>How the record works</h1>
     <p>The browser reads <code>data/tree-public.ged</code> when the page loads. People, links, dates, and places come from that file. The written entries come from <code>data/people-public.md</code>. Nothing is typed in by hand as a relative.</p>
     <h2>Living people</h2>
-    <p>Anyone whose note says Living is shown by given name only. Dates, places, and a surname on that record are not displayed, even if a future file still holds them. A surname the public file kept is shown. So is a death, including <code>DEAT Y</code>, a note that says deceased, or a birth or baptism before 1900.</p>
+    <p>Anyone whose note says Living is shown by given name only. Dates and a surname on that record are not displayed, even if a future file still holds them. A place is shown for a living person only where the note says the family chose to share a birthplace, and then only the birthplace. A surname the public file kept is shown. So is a death, including <code>DEAT Y</code>, a note that says deceased, or a birth or baptism before 1900.</p>
     <h2>Confidence</h2>
     <p>Confirmed, probable, and guess are read from the wording already in the file. “Confirmed” in a note, or a source cited on the line, is confirmed. “Per family”, or a line with no source, is probable. A note that says the story is not verified is a guess.</p>
     <h2>Adopted, birth, and step</h2>
@@ -1035,7 +1035,7 @@ function renderFan(focusArg, selectedArg) {
       <button type="button" class="hud-btn hud-btn-text" id="gens-more" title="One more generation">+ ring</button>
       <button type="button" class="hud-btn hud-btn-text" id="gens-less" title="One fewer generation">− ring</button>
     </div>
-    <details class="tree-hud tree-legend fan-legend" id="fan-legend-box"${typeof window !== "undefined" && window.innerWidth > 900 ? " open" : ""}>
+    <details class="tree-hud tree-legend fan-legend" id="fan-legend-box"${sessionStorage.getItem("fan-key") === "open" ? " open" : ""}>
       <summary>Key</summary>
       <div id="fan-legend"></div>
     </details>
@@ -1055,7 +1055,7 @@ function fanLegend(mode, counts) {
     return `<p class="kicker">Era of birth</p><ul class="legend">${content.eras.map((era) => row(colours[era.palette] || "#3a3028", `${era.years} ${era.title}`, counts.get(era.palette) || undefined)).join("")}${row("#3a3028", "No year in the file")}${row("#4a4036", "Living: no dates shown")}</ul>`;
   }
   if (mode === "region") {
-    const colours = { kent: "#2a7f9b", devon: "#c2603f", canada: "#5f8a3c", nz: "#7a5aa6", ireland: "#c99a2e", england: "#8a6232", other: "#6d6258" };
+    const colours = { kent: "#2a7f9b", devon: "#c2603f", canada: "#5f8a3c", nz: "#7a5aa6", australia: "#d9a441", ireland: "#4f9e8a", england: "#8a6232", other: "#6d6258" };
     return `<p class="kicker">Where they were born</p><ul class="legend">${REGIONS.map((region) => row(colours[region.id], region.label, counts.get(region.id) || 0)).join("")}${row("#3a3028", "No place in the file", counts.get("none") || 0)}</ul>`;
   }
   const colours = ["#3a3028", "#6a4b2e", "#a9742f", "#e0a24a"];
@@ -1078,6 +1078,8 @@ function wireFan(focusArg, selectedArg) {
   const svg = world.querySelector("svg");
 
   const legend = document.querySelector("#fan-legend");
+  const legendBox = document.querySelector("#fan-legend-box");
+  legendBox.addEventListener("toggle", () => sessionStorage.setItem("fan-key", legendBox.open ? "open" : "closed"));
   const drawLegend = () => {
     const mode = app.dataset.mode;
     const attr = mode === "era" ? "palette" : mode === "region" ? "region" : "depth";

@@ -36,15 +36,16 @@ export function visibleIds(archive, mode) {
   for (const id of [...show]) {
     for (const step of person(archive, id).steps) show.add(step.id);
   }
-  // Close family: the children of Elodie's parents and grandparents (aunts, uncles,
-  // siblings), the people they married, and their children (cousins).
+  // Close family: the children of Elodie's parents, grandparents and great-grandparents
+  // (siblings, aunts and uncles, great-aunts and great-uncles), the people they married,
+  // and the children of aunts and uncles (cousins).
   for (const id of [...show]) {
     const item = person(archive, id);
-    if (item.gen < 0 || item.gen > 2) continue;
+    if (item.gen === null || item.gen === undefined || item.gen < 0 || item.gen > 3) continue;
     for (const child of item.children) {
       show.add(child.id);
       for (const spouse of person(archive, child.id).spouses) show.add(spouse.id);
-      for (const grandchild of person(archive, child.id).children) show.add(grandchild.id);
+      if (item.gen <= 2) for (const grandchild of person(archive, child.id).children) show.add(grandchild.id);
     }
   }
   return show;
@@ -437,7 +438,7 @@ export function mountTree(container, archive, mode, onSelect, options = {}) {
     const born = birth ? ` data-born="${birth.date.year}"` : "";
     const mono = monogram(item);
     const kin = item.id === archive.rootId ? "" : options.kinship?.get(item.id) || "";
-    const detail = item.living ? kin : nodeDetail(item);
+    const detail = item.living ? [kin, item.sharedBirthplace ? `b. ${shortPlace(item.sharedBirthplace)}` : ""].filter(Boolean).join(" · ") : nodeDetail(item);
     foreign.innerHTML = `<a xmlns="http://www.w3.org/1999/xhtml" class="${classes.join(" ")}" href="#/person/${encodeURIComponent(item.id)}" data-id="${escapeHtml(item.id)}" data-gen="${item.gen}"${born} title="${escapeHtml(item.displayName)}, ${escapeHtml(item.years)}">
       <span class="tree-node-mono" aria-hidden="true">${escapeHtml(mono)}</span>
       <span class="tree-node-text">

@@ -10,9 +10,11 @@
 1 NAME Mathew //
 2 GIVN Mathew
 1 SEX M
+1 BIRT
+2 PLAC Vancouver, British Columbia, Canada
 1 FAMC @F1@
 1 FAMS @F8@
-1 NOTE Living
+1 NOTE Living. Birthplace shared by the family (Mat, 9 Dec 2026); no date is published.
 0 @I2@ INDI
 1 NAME Emma //
 2 GIVN Emma
@@ -304,17 +306,20 @@
 1 NAME Skye //
 2 GIVN Skye
 1 SEX F
+1 BIRT
+2 PLAC Kitchener, Ontario, Canada
 1 FAMS @F8@
 1 FAMC @F9@
 2 PEDI adopted
 1 FAMC @F10@
 2 PEDI birth
-1 NOTE Living
+1 NOTE Living. Birthplace shared by the family (Mat, 9 Dec 2026); no date is published.
 0 @I20@ INDI
 1 NAME Carol //
 2 GIVN Carol
 1 SEX F
 1 FAMS @F9@
+1 FAMC @F46@
 1 NOTE Living
 0 @I21@ INDI
 1 NAME Glenn Robert /Stevens/
@@ -373,8 +378,10 @@
 1 NAME Elodie //
 2 GIVN Elodie
 1 SEX F
+1 BIRT
+2 PLAC Subiaco, Perth, Western Australia, Australia
 1 FAMC @F8@
-1 NOTE Living
+1 NOTE Living. Birthplace shared by the family (Mat, 9 Dec 2026); no date is published.
 0 @I26@ INDI
 1 NAME Peigi //
 2 GIVN Peigi
@@ -404,20 +411,26 @@
 1 NAME Henry //
 2 GIVN Henry
 1 SEX M
+1 BIRT
+2 PLAC Brisbane, Queensland, Australia
 1 FAMC @F14@
-1 NOTE Living
+1 NOTE Living. Birthplace shared by the family (Mat, 9 Dec 2026); no date is published.
 0 @I30@ INDI
 1 NAME Charlie //
 2 GIVN Charlie
 1 SEX M
+1 BIRT
+2 PLAC Brisbane, Queensland, Australia
 1 FAMC @F14@
-1 NOTE Living
+1 NOTE Living. Birthplace shared by the family (Mat, 9 Dec 2026); no date is published.
 0 @I31@ INDI
 1 NAME Jemima //
 2 GIVN Jemima
 1 SEX F
+1 BIRT
+2 PLAC Brisbane, Queensland, Australia
 1 FAMC @F14@
-1 NOTE Living
+1 NOTE Living. Birthplace shared by the family (Mat, 9 Dec 2026); no date is published.
 0 @F14@ FAM
 1 HUSB @I28@
 1 WIFE @I2@
@@ -2225,6 +2238,52 @@
 0 @S7@ SOUR
 1 TITL Times Higher Education, Honorary degrees, 4 Aug 1995
 1 PUBL https://www.timeshighereducation.com/features/honorary-degrees/94846.article
+0 @I124@ INDI
+1 NAME /Hodges/
+2 SURN Hodges
+1 SEX M
+1 FAMS @F46@
+1 NOTE Father of Carol and Daphne: not yet identified (guess). Hodges is Carol's maiden name, given in Glenn Stevens's obituary (2022), and is taken here as her father's surname. His given name, dates and places are not found.
+1 SOUR @S66@
+0 @I125@ INDI
+1 NAME Daphne Jean /Kingsbury/
+2 GIVN Daphne Jean
+2 SURN Kingsbury
+1 SEX F
+1 BIRT
+2 DATE 5 FEB 1939
+2 SOUR @S65@
+1 DEAT
+2 DATE 11 JAN 2023
+2 PLAC Kingston, Ontario, Canada
+2 SOUR @S65@
+1 FAMC @F46@
+1 FAMS @F47@
+1 NOTE Sister of Carol: CONFIRMED. Her obituary (2023) names her sister Carol Stevens, her niece Skye and her great-niece Elodie, and Glenn Stevens's obituary (2022) names his sister-in-law Daphne Kingsbury. She moved to Kingston at 82 to be near her children. Kingsbury is her married name; her husband is not named in the text found. Born a Hodges: probable, from her sister's maiden name.
+1 SOUR @S65@
+1 SOUR @S66@
+0 @I126@ INDI
+1 NAME Roy //
+2 GIVN Roy
+1 SEX M
+1 FAMC @F47@
+1 NOTE Living
+0 @I127@ INDI
+1 NAME Julie //
+2 GIVN Julie
+1 SEX F
+1 FAMC @F47@
+1 NOTE Living
+0 @F46@ FAM
+1 HUSB @I124@
+1 CHIL @I20@
+1 CHIL @I125@
+1 NOTE The Hodges sisters, Carol and Daphne (obituaries of Glenn Stevens, 2022, and Daphne Kingsbury, 2023). Their parents are not yet identified.
+0 @F47@ FAM
+1 WIFE @I125@
+1 CHIL @I126@
+1 CHIL @I127@
+1 NOTE Daphne's son and daughter, named in her obituary (2023) and in Glenn Stevens's (2022).
 0 @S1@ SOUR
 1 TITL Mat Harvey, family recollection
 1 TEXT Told to Grok Bot on 9 Dec 2026. Mat described the grandparent dates as guesses.
@@ -2266,4 +2325,11 @@
 2 CONC ther Kemp, 5a/63; death Marjorie T Millington, age 49, Sep quarter 1964, Hay, 8a/47
 1 PUBL https://www.freebmd.org.uk/
 1 NOTE Index entries only; searched 9 Dec 2026.
+0 @S65@ SOUR
+1 TITL Obituary: Daphne Jean Kingsbury (5 Feb 1939 - 11 Jan 2023), Kingston, Ontario, Tribute Archive
+1 PUBL https://www.tributearchive.com/obituaries/27082055/daphne-jean-kingsbury
+1 NOTE Read through search-result extracts on 9 Dec 2026; the page refuses automated reading. Names her sister Carol, her son and daughter, a granddaughter, her niece Skye and her great-niece Elodie.
+0 @S66@ SOUR
+1 TITL Obituary: Glenn Robert Stevens (2022), family copy of the published notice: wife Carol (nee Hodges), sister-in-law Daphne Kingsbury
+1 NOTE The same notice as @S36@. The published page could not be opened from here, so the family copy was read on 9 Dec 2026.
 0 TRLR

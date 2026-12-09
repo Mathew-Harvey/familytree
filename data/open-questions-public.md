@@ -314,3 +314,8 @@ https://heritage.christchurchcitylibraries.com/Cemeteries/interment.asp?id=14338
 ## Leads noted while building the site (9 Dec 2026)
 - **Camburn before 1778**: a researcher's compilation of Lawson descendants (Kit Withers, "LAWSON clues for Kent (1838–1899)", kitwithers.substack.com) names Michael Camburn, who married Elizabeth Lawson at Herne Hill in 1780, and George Camburn (1769–1845), who married Mary Lawson in 1801, and notes the spelling Canburn. Could either household hold James Camburn, born 1778? Unverified: a compilation, not a register.
 - **Camburns at sea, 1915**: Royal Museums Greenwich crew list RSS/CL/1915/3392/16 for the Estafette (official number 80516) names Edward Camburn, master, 44, born Whitstable, previous ship Sunshine of Faversham, and W. Camburn, boy, 14, born Whitstable. Relationship to Wallace Camburn's line not established.
+
+## Carol's family (Hodges), 9 Dec 2026
+- **Added:** Carol's sister Daphne Jean Kingsbury (5 Feb 1939 – 11 Jan 2023, Kingston, Ontario), from her obituary on Tribute Archive and from Glenn Stevens's obituary, which gives Carol's maiden name as Hodges. Daphne's son and daughter are living and shown by given name only.
+- **Open, for Carol or Skye:** the names of Carol's and Daphne's parents, where and when they were born, where the family lived when the girls were young, and whether the Hodges family came to Canada from England or elsewhere. Daphne's obituary may name her parents: the page could not be read in full from here.
+- **Open:** Daphne's husband's name (Kingsbury), and when and where they married.

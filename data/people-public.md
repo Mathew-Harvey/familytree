@@ -222,7 +222,17 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 - His mother is Ferne Rita Stevens, nee Glenn (@I79@), a registered nurse, who died on 28 May 2005; his father is George Stevens (@I80@, probable). His sister is Cheryl (@I87@).
 - Place of death not stated. Sources: @S36@ (obituary, 2022) and @S37@ (his mother's obituary, 2005, which names him and his wife Carol).
 
-## Alison
+## @I125@ Daphne Jean Kingsbury (Carol's sister)
+- **Deceased.** Born 5 February 1939; died 11 January 2023, Kingston, Ontario, Canada. **Confirmed** by her obituary on Tribute Archive (https://www.tributearchive.com/obituaries/27082055/daphne-jean-kingsbury), which names her sister Carol Stevens, her niece Skye and her great-niece Elodie, and by Glenn Stevens's obituary (2022), which names his sister-in-law Daphne Kingsbury.
+- She moved to Kingston at 82 to be near her son and daughter, who are living and shown by given name only.
+- Kingsbury is her married name. Her husband is not named in the text found. Born a Hodges: probable, because Glenn's obituary gives Carol's maiden name as Hodges.
+- Sources: @S65@ (her obituary, 2023) and @S66@ (Glenn Stevens's obituary, 2022).
+
+## @I124@ Hodges (Carol's and Daphne's father)
+- Not yet identified. Glenn Stevens's obituary (2022) calls his wife "Carol (nee Hodges)", so Carol and her sister Daphne were born Hodges. **Guess** for the father's surname, by the usual custom; his given name, dates and places are not in any source found.
+- Daphne was born in 1939, so their parents were probably born between about 1895 and 1920. Daphne's obituary page could not be read in full from here and may name them.
+- Source: @S66@.
+
 - Living (given name only; details withheld).
 
 ## Richard

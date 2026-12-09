@@ -99,7 +99,27 @@ export function buildKinship(archive) {
       const other = archive.byId.get(partner.id);
       const rel = blood.get(partner.id);
       if (rel && rel.down === 0 && rel.up === 1) labels.set(person.id, capitalise(`step${parentWord(person.sex)}`));
+      else if (rel && rel.down === 0 && rel.up >= 2) labels.set(person.id, capitalise(`step-${greats(rel.up - 2)}grand${parentWord(person.sex)}`));
       else labels.set(person.id, `${other.givn || other.displayName}’s ${spouseWord(person.sex)}`);
+    }
+  }
+  // Everyone else reached through a labelled person: a step-parent's child, that child's
+  // spouse, and so on. Named through the person the file joins them to, until nothing changes.
+  const childWord = (sex) => (sex === "M" ? "son" : sex === "F" ? "daughter" : "child");
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const person of archive.people) {
+      if (labels.has(person.id)) continue;
+      const parent = person.parents.find((link) => labels.has(link.id));
+      const spouse = parent ? null : person.spouses.find((link) => labels.has(link.id));
+      const child = parent || spouse ? null : person.children.find((link) => labels.has(link.id));
+      const via = parent || spouse || child;
+      if (!via) continue;
+      const other = archive.byId.get(via.id);
+      const name = other.givn || other.displayName;
+      labels.set(person.id, parent ? `${name}’s ${childWord(person.sex)}` : spouse ? `${name}’s ${spouseWord(person.sex)}` : `${name}’s ${parentWord(person.sex)}`);
+      changed = true;
     }
   }
   return labels;

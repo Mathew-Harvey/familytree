@@ -611,6 +611,12 @@ export function buildArchive(gedcomText) {
     else if (calledDeceased || hasDeath || longDead || person.surn) person.living = false;
     else person.living = true;
 
+    // A living person's birthplace is shown only where the record says the family chose
+    // to share it. The date is never kept.
+    person.sharedBirthplace = "";
+    if (person.living && person.notes.some((note) => /birthplace shared by the family/i.test(note))) {
+      person.sharedBirthplace = person.facts.find((fact) => fact.tag === "BIRT" && fact.place)?.place || "";
+    }
     if (person.living) {
       person.displayName = person.givn || "Unnamed";
       person.aka = [];

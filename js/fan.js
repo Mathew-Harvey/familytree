@@ -8,8 +8,9 @@ import { eraForYear } from "./content.js";
 export const REGIONS = [
   { id: "kent", label: "Kent", test: /kent|whitstable|canterbury|blean|seasalter|harbledown|womenswold|barham|bridge registration|eastry|woodnesborough|lyminge|herne|faversham/i },
   { id: "devon", label: "Devon", test: /devon|teignmouth|sidmouth|newton abbot|totnes|salcombe|exeter/i },
-  { id: "canada", label: "New Brunswick and Canada", test: /new brunswick|nova scotia|ontario|british columbia|canada|chipman|fredericton|saint john|queens county|kings county|york county/i },
+  { id: "canada", label: "Canada", test: /new brunswick|nova scotia|ontario|british columbia|canada|chipman|fredericton|saint john|queens county|kings county|york county|kitchener|vancouver|kingston/i },
   { id: "nz", label: "New Zealand", test: /new zealand|christchurch|oeo|dunedin/i },
+  { id: "australia", label: "Australia", test: /australia|perth|subiaco|brisbane|queensland|sydney|melbourne/i },
   { id: "ireland", label: "Ireland", test: /ireland/i },
   { id: "england", label: "Elsewhere in Britain", test: /england|wales|scotland|dorset|surrey|swanage|beaumaris|epsom|london|greenwich/i },
 ];
@@ -27,7 +28,8 @@ export function birthFact(person) {
 }
 
 export function birthPlaceOf(person) {
-  if (!person || person.living) return "";
+  if (!person) return "";
+  if (person.living) return person.sharedBirthplace || "";
   const birth = birthFact(person);
   if (birth?.place) return birth.place;
   const other = person.publicFacts.find((fact) => fact.place);
@@ -114,7 +116,10 @@ function fitName(name, maxChars) {
 
 function sectorData(person, content) {
   if (!person) return "";
-  if (person.living) return ' data-palette="living" data-region="living" data-depth="living"';
+  if (person.living) {
+    const shared = regionOf(person.sharedBirthplace);
+    return ` data-palette="living" data-region="${shared ? esc(shared.id) : "living"}" data-depth="living"`;
+  }
   const birth = birthFact(person);
   const era = birth?.date?.year ? eraForYear(content, birth.date.year) : null;
   const region = regionOf(birthPlaceOf(person));
@@ -178,17 +183,21 @@ export function mountFan(container, archive, content, focusId, generations, { se
       const [tx, ty] = polar(cx, cy, (r1 + r2) / 2, mid);
       const maxChars = Math.floor((slot.ring === 1 ? 150 : 110) / (fs * 0.52));
       const name = fitName(person.displayName, maxChars);
-      const detail = person.living ? kin : (shortPlace(birthPlaceOf(person)) || kin);
+      // Three short lines at most: name; years (or kinship for the living); the town of birth.
+      const town = (birthPlaceOf(person) || "").split(",")[0].trim();
+      const second = person.living ? kin : years;
+      const third = town || (person.living ? "" : kin);
+      const lineChars = Math.floor((slot.ring === 1 ? 150 : 110) / (fs * 0.8 * 0.52));
+      const lines = [second, third].filter(Boolean).map((line) => fitName(line, lineChars));
       out.push(`<text class="fan-label fan-label-flat" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${fs}" text-anchor="middle">`);
-      out.push(`<tspan x="${tx.toFixed(1)}" dy="${years ? -fs * 0.9 : -fs * 0.2}">${esc(name)}</tspan>`);
-      if (years) out.push(`<tspan class="fan-years" x="${tx.toFixed(1)}" dy="${fs * 1.25}" font-size="${(fs * 0.82).toFixed(1)}">${esc(years)}</tspan>`);
-      if (detail) out.push(`<tspan class="fan-detail" x="${tx.toFixed(1)}" dy="${fs * 1.2}" font-size="${(fs * 0.78).toFixed(1)}">${esc(detail)}</tspan>`);
+      out.push(`<tspan x="${tx.toFixed(1)}" dy="${-fs * 0.45 * lines.length}">${esc(name)}</tspan>`);
+      lines.forEach((line, i) => out.push(`<tspan class="${i === 0 && !person.living ? "fan-years" : "fan-detail"}" x="${tx.toFixed(1)}" dy="${fs * 1.2}" font-size="${(fs * 0.8).toFixed(1)}">${esc(line)}</tspan>`));
       out.push(`</text>`);
     } else if (arcAtInner >= fs * 1.15) {
       const maxChars = Math.floor(radial / (fs * 0.52));
       const name = fitName(person.displayName, maxChars);
       const left = mid > Math.PI / 2;
-      const [tx, ty] = left ? polar(cx, cy, r2 - 7, mid) : polar(cx, cy, r1 + 7, mid);
+      const [tx, ty] = polar(cx, cy, r1 + 7, mid);
       const rotate = left ? 180 - (mid * 180) / Math.PI : -(mid * 180) / Math.PI;
       const twoLines = years && arcAtInner >= fs * 2.6;
       out.push(`<text class="fan-label fan-label-radial" font-size="${fs}" text-anchor="${left ? "end" : "start"}" transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) rotate(${rotate.toFixed(2)})">`);
@@ -206,7 +215,8 @@ export function mountFan(container, archive, content, focusId, generations, { se
     out.push(`<text class="fan-centre-mono" x="${cx}" y="${cy - 26}" text-anchor="middle" font-size="22">${esc(monogram(focus))}</text>`);
     out.push(`<text class="fan-centre-name" x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="13">${esc(fitName(focus.displayName, 20))}</text>`);
     out.push(`<text class="fan-centre-meta" x="${cx}" y="${cy + 20}" text-anchor="middle" font-size="10.5">${esc(focus.living ? kin || "Living" : focus.years)}</text>`);
-    if (!focus.living && kin) out.push(`<text class="fan-centre-meta" x="${cx}" y="${cy + 34}" text-anchor="middle" font-size="9.5">${esc(kin)}</text>`);
+    const second = focus.living ? (focus.sharedBirthplace || "").split(",").slice(0, 2).join(",").trim() : kin;
+    if (second) out.push(`<text class="fan-centre-meta" x="${cx}" y="${cy + 34}" text-anchor="middle" font-size="9.5">${esc(second)}</text>`);
     out.push(`</a>`);
   }
   // Generation labels under the left edge, one per ring, short enough not to collide.
