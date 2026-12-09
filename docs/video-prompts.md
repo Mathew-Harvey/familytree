@@ -4,10 +4,11 @@ One prompt for each of the 100 people in the file who have died and whom the rec
 
 How to use them:
 
-1. Paste a prompt into an AI video tool (Google Flow, Grok Imagine, or similar). Where the tool takes a starting picture, give it the start frame named under the prompt: a credited picture of the person's time and place from `assets/images`, never of the person.
-2. Keep a clip only if it fits the record: the right century, place and kind of clothes. Nothing in a clip is evidence.
-3. Compress it with the `ffmpeg` line, save it under `assets/films/`, and add the `data/imagined.json` entry. Run `node scripts/validate.mjs`.
-4. The site then plays the clip in place of the person's own film, labelled **Imagined · AI · not a likeness**, with a button back to the film. A clip keeps its sound: the film's **Voice** button turns it on or off.
+1. In Google Flow choose **Text to Video**, **Veo 3 (Quality)**, **landscape 16:9**, and paste a prompt. The person is kept in the centre because the site crops each clip to its circle. All the prompts, ready to paste one after another, are in `docs/flow-prompts.txt`.
+2. Keep a clip only if it fits the record: the right century, place and kind of clothes, and the right name spoken. Nothing in a clip is evidence.
+3. Download it and rename it to the record id shown with its prompt, such as `I39.mp4`.
+4. Compress it with the `ffmpeg` line, save it under `assets/films/`, and add the `data/imagined.json` entry. Run `node scripts/validate.mjs`. Or send the renamed clips to Claude in zips of 30 MB or less (see the top of `docs/flow-prompts.txt`).
+5. The site then plays the clip in place of the person's own film, labelled **Imagined · AI · not a likeness**, with a button back to the film. **Voice** turns its sound on.
 
 No clip is ever made for a living person. For someone within living memory, ask the family first.
 
@@ -28,20 +29,32 @@ Start frame (optional, for image-to-video): `assets/images/christchurch-high-str
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street in Christchurch, New Zealand, the Port Hills behind, around 1966. An ordinary man, about 35 years old, in everyday clothes of the time, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1960s waves and introduces himself in Christchurch, in about 1966.
+>
+> Subject: an ordinary man, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street in Christchurch, New Zealand, the Port Hills behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a New Zealand accent, he says: "Hello. I'm Brian Bishop, a chef and a lecturer, here in Christchurch." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1960s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I5.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I5.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I5.mp4
+ffmpeg -i I5.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I5.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I5": { "video": "assets/films/I5.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I5": { "video": "assets/films/I5.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -63,20 +76,32 @@ Start frame (optional, for image-to-video): `assets/images/totnes-ashburton-bran
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Fore Street in Totnes, Devon, running down to the River Dart, around 1967. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1960s waves and introduces herself in Devon, in about 1967.
+>
+> Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: Fore Street in Totnes, Devon, running down to the River Dart.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Mary Regan, from Devon." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1960s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I6.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I6.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I6.mp4
+ffmpeg -i I6.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I6.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I6": { "video": "assets/films/I6.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I6": { "video": "assets/films/I6.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -96,20 +121,32 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1906. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1900s waves and introduces himself, in about 1906.
+>
+> Subject: an ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Phil Harvey." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1900s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I7.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I7.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I7.mp4
+ffmpeg -i I7.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I7.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I7": { "video": "assets/films/I7.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I7": { "video": "assets/films/I7.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -131,20 +168,32 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1936. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He wears a carpenter's apron, sawdust on his sleeves. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1930s waves and introduces himself in Whitstable, in about 1936.
+>
+> Subject: an ordinary man, about 35 years old, in a flat cap, jacket and waistcoat. He wears a carpenter's apron, sawdust on his sleeves. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Wallace Harvey, a carpenter, then a builder and undertaker, here in Whitstable." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1930s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I14.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I14.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I14.mp4
+ffmpeg -i I14.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I14.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I14": { "video": "assets/films/I14.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I14": { "video": "assets/films/I14.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -166,20 +215,32 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1940. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1940s waves and introduces herself in Kent, in about 1940.
+>
+> Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Florence Josephine Harvey, from Kent." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1940s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I15.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I15.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I15.mp4
+ffmpeg -i I15.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I15.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I15": { "video": "assets/films/I15.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I15": { "video": "assets/films/I15.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -199,20 +260,32 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1912. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1910s waves and introduces himself in east of Canterbury, in about 1912.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Thomas Philip Harvey, from east of Canterbury." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I17.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I17.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I17.mp4
+ffmpeg -i I17.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I17.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I17": { "video": "assets/films/I17.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I17": { "video": "assets/films/I17.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -232,20 +305,32 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1906. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1900s waves and introduces herself in Whitstable, in about 1906.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Julia Camburn, from Whitstable." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1900s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I18.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I18.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I18.mp4
+ffmpeg -i I18.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I18.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I18": { "video": "assets/films/I18.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I18": { "video": "assets/films/I18.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -267,20 +352,32 @@ Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-s
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. A street in Windsor, Ontario, around 1975. An ordinary man, about 35 years old, in everyday clothes of the time, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1970s waves and introduces himself in Windsor, in about 1975.
+>
+> Subject: an ordinary man, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street in Windsor, Ontario.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, he says: "Hello. I'm Glenn Robert Stevens, from Windsor." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. Clothes, buildings and objects true to the 1970s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I21.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I21.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I21.mp4
+ffmpeg -i I21.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I21.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I21": { "video": "assets/films/I21.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I21": { "video": "assets/films/I21.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -300,20 +397,32 @@ Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A market-town street in Newton Abbot, Devon, around 1924. An ordinary man, an adult, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1920s waves and introduces himself in Newton Abbot, in about 1924.
+>
+> Subject: an ordinary man, an adult, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a market-town street in Newton Abbot, Devon.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Ernest Holmes, from Newton Abbot." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1920s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I32.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I32.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I32.mp4
+ffmpeg -i I32.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I32.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I32": { "video": "assets/films/I32.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I32": { "video": "assets/films/I32.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -333,20 +442,32 @@ Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A market-town street in Newton Abbot, Devon, around 1924. An ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1920s waves and introduces herself in Newton Abbot, in about 1924.
+>
+> Subject: an ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a market-town street in Newton Abbot, Devon.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Charlotte Nathan, from Newton Abbot." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1920s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I33.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I33.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I33.mp4
+ffmpeg -i I33.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I33.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I33": { "video": "assets/films/I33.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I33": { "video": "assets/films/I33.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -366,20 +487,32 @@ No credited picture of this place and time is in the archive yet: make the clip 
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street or field of the time and region, around 1936. An ordinary man, an adult, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1930s waves and introduces himself, in about 1936.
+>
+> Subject: an ordinary man, an adult, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street or field of the time and region.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave, then lowers it and stands at ease. He does not speak.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1930s.
+>
+> Audio: the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I37.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I37.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I37.mp4
+ffmpeg -i I37.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I37.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I37": { "video": "assets/films/I37.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I37": { "video": "assets/films/I37.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -399,20 +532,32 @@ No credited picture of this place and time is in the archive yet: make the clip 
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street or field of the time and region, around 1936. An ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1930s waves and introduces herself, in about 1936.
+>
+> Subject: an ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street or field of the time and region.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave, then lowers it and stands at ease. She does not speak.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1930s.
+>
+> Audio: the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I38.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I38.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I38.mp4
+ffmpeg -i I38.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I38.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I38": { "video": "assets/films/I38.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I38": { "video": "assets/films/I38.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -432,20 +577,32 @@ Start frame (optional, for image-to-video): `assets/images/lifeboat-launch.jpg`:
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1882. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He wears a carpenter's apron, sawdust on his sleeves. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1880s waves and introduces himself in Whitstable, in about 1882.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. He wears a carpenter's apron, sawdust on his sleeves. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Wallace Camburn, a carpenter, then a builder and undertaker, here in Whitstable." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I39.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I39.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I39.mp4
+ffmpeg -i I39.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I39.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I39": { "video": "assets/films/I39.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I39": { "video": "assets/films/I39.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -465,20 +622,32 @@ Start frame (optional, for image-to-video): `assets/images/blean-church.jpg`: St
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1884. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1880s waves and introduces herself in Whitstable, in about 1884.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Fanny Kemp, from Whitstable." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I40.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I40.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I40.mp4
+ffmpeg -i I40.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I40.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I40": { "video": "assets/films/I40.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I40": { "video": "assets/films/I40.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -498,20 +667,32 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1837. An ordinary man, about 35 years old, in a seaman's cap, thick jersey and heavy jacket, stands in the middle distance. He has the weathered look of a working sailor. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1830s waves and introduces himself in Whitstable, in about 1837.
+>
+> Subject: an ordinary man, about 35 years old, in a seaman's cap, thick jersey and heavy jacket. He has the weathered look of a working sailor. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm William Camburn, a mariner, here in Whitstable." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I41.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I41.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I41.mp4
+ffmpeg -i I41.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I41.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I41": { "video": "assets/films/I41.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I41": { "video": "assets/films/I41.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -531,20 +712,32 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1838. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1830s waves and introduces herself in Whitstable, in about 1838.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Elizabeth Carr, from Whitstable." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I42.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I42.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I42.mp4
+ffmpeg -i I42.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I42.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I42": { "video": "assets/films/I42.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I42": { "video": "assets/films/I42.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -564,20 +757,32 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1808. An ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1800s waves and introduces himself in Whitstable, in about 1808.
+>
+> Subject: an ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm James Camburn, from Whitstable." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1800s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I43.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I43.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I43.mp4
+ffmpeg -i I43.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I43.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I43": { "video": "assets/films/I43.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I43": { "video": "assets/films/I43.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -597,20 +802,32 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1811. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1810s waves and introduces herself in Whitstable, in about 1811.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Elizabeth Kemp, from Whitstable." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1810s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I44.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I44.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I44.mp4
+ffmpeg -i I44.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I44.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I44": { "video": "assets/films/I44.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I44": { "video": "assets/films/I44.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -630,20 +847,32 @@ Start frame (optional, for image-to-video): `assets/images/blean-church.jpg`: St
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A flint parish church in woodland and orchards at Blean, near Canterbury, Kent, around 1775. An ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1770s waves and introduces himself in Blean, in about 1775.
+>
+> Subject: an ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a flint parish church in woodland and orchards at Blean, near Canterbury, Kent.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm James Camburn, from Blean." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1770s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I45.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I45.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I45.mp4
+ffmpeg -i I45.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I45.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I45": { "video": "assets/films/I45.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I45": { "video": "assets/films/I45.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -663,20 +892,32 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1777. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1770s waves and introduces herself in Whitstable, in about 1777.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Elizabeth Kemp, from Whitstable." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1770s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I46.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I46.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I46.mp4
+ffmpeg -i I46.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I46.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I46": { "video": "assets/films/I46.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I46": { "video": "assets/films/I46.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -696,20 +937,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-william-iii-fis
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1722. An ordinary man, about 35 years old, in a broad-brimmed felt hat, a long plain coat, breeches and stockings, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1720s waves and introduces himself in Whitstable, in about 1722.
+>
+> Subject: an ordinary man, about 35 years old, in a broad-brimmed felt hat, a long plain coat, breeches and stockings. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Robert Camburn, from Whitstable." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1720s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I47.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I47.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I47.mp4
+ffmpeg -i I47.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I47.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I47": { "video": "assets/films/I47.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I47": { "video": "assets/films/I47.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -729,20 +982,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-william-iii-fis
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1730. An ordinary woman, about 35 years old, in a white linen cap, laced bodice, apron and long full skirt, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1730s waves and introduces herself in Whitstable, in about 1730.
+>
+> Subject: an ordinary woman, about 35 years old, in a white linen cap, laced bodice, apron and long full skirt. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ann Baker, from Whitstable." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1730s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I48.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I48.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I48.mp4
+ffmpeg -i I48.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I48.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I48": { "video": "assets/films/I48.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I48": { "video": "assets/films/I48.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -762,20 +1027,32 @@ Start frame (optional, for image-to-video): `assets/images/harbledown-church.jpg
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A hillside village church at Harbledown, above Canterbury, Kent, around 1703. An ordinary man, about 35 years old, in a broad-brimmed felt hat, a long plain coat, breeches and stockings, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1700s waves and introduces himself in Harbledown, in about 1703.
+>
+> Subject: an ordinary man, about 35 years old, in a broad-brimmed felt hat, a long plain coat, breeches and stockings. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a hillside village church at Harbledown, above Canterbury, Kent.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Robert Camburn, from Harbledown." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1700s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I49.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I49.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I49.mp4
+ffmpeg -i I49.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I49.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I49": { "video": "assets/films/I49.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I49": { "video": "assets/films/I49.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -795,20 +1072,32 @@ Start frame (optional, for image-to-video): `assets/images/harbledown-church.jpg
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A hillside village church at Harbledown, above Canterbury, Kent, around 1707. An ordinary woman, about 28 years old, in a white linen coif and a plain full-skirted gown, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1700s waves and introduces herself in Harbledown, in about 1707.
+>
+> Subject: an ordinary woman, about 28 years old, in a white linen coif and a plain full-skirted gown. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a hillside village church at Harbledown, above Canterbury, Kent.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Mary Davy, from Harbledown." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1700s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I50.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I50.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I50.mp4
+ffmpeg -i I50.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I50.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I50": { "video": "assets/films/I50.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I50": { "video": "assets/films/I50.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -828,20 +1117,32 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1873. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. A field and a hay-rick behind. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1870s waves and introduces himself in Womenswold, in about 1873.
+>
+> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. A field and a hay-rick behind. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Charles Harvey, a farm labourer, here in Womenswold." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I51.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I51.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I51.mp4
+ffmpeg -i I51.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I51.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I51": { "video": "assets/films/I51.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I51": { "video": "assets/films/I51.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -861,20 +1162,32 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1876. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1870s waves and introduces herself in Tunstall, in about 1876.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Fanny Jenner, from Tunstall." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I52.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I52.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I52.mp4
+ffmpeg -i I52.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I52.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I52": { "video": "assets/films/I52.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I52": { "video": "assets/films/I52.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -894,20 +1207,32 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1908. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1900s waves and introduces himself in Kent, in about 1908.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Charles Albert Harvey, from Kent." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1900s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I53.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I53.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I53.mp4
+ffmpeg -i I53.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I53.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I53": { "video": "assets/films/I53.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I53": { "video": "assets/films/I53.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -927,20 +1252,32 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1910. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1910s waves and introduces herself in Kent, in about 1910.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Grace Alice Harvey, from Kent." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I54.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I54.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I54.mp4
+ffmpeg -i I54.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I54.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I54": { "video": "assets/films/I54.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I54": { "video": "assets/films/I54.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -960,20 +1297,32 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1911. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1910s waves and introduces himself in Kent, in about 1911.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Frank Richard Harvey, from Kent." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I55.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I55.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I55.mp4
+ffmpeg -i I55.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I55.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I55": { "video": "assets/films/I55.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I55": { "video": "assets/films/I55.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -993,20 +1342,32 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1911. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1910s waves and introduces herself in Kent, in about 1911.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ruth Rebecca Harvey, from Kent." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I56.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I56.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I56.mp4
+ffmpeg -i I56.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I56.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I56": { "video": "assets/films/I56.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I56": { "video": "assets/films/I56.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1026,20 +1387,32 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1913. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1910s waves and introduces himself in Kent, in about 1913.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Israel Harvey, from Kent." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I57.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I57.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I57.mp4
+ffmpeg -i I57.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I57.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I57": { "video": "assets/films/I57.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I57": { "video": "assets/films/I57.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1059,20 +1432,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Sidmouth, Devon, red cliffs behind, around 1891. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. A half-built brick wall behind. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1890s waves and introduces himself in Sidmouth, in about 1891.
+>
+> Subject: an ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. A half-built brick wall behind. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Henry Holmes, a bricklayer and house painter, here in Sidmouth." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1890s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I58.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I58.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I58.mp4
+ffmpeg -i I58.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I58.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I58": { "video": "assets/films/I58.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I58": { "video": "assets/films/I58.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1092,20 +1477,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Sidmouth, Devon, red cliffs behind, around 1868. An ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1860s waves and introduces herself in Sidmouth, in about 1868.
+>
+> Subject: an ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Eliza Radford, from Sidmouth." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I59.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I59.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I59.mp4
+ffmpeg -i I59.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I59.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I59": { "video": "assets/films/I59.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I59": { "video": "assets/films/I59.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1125,20 +1522,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-ligh
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind, around 1895. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. Nets and a small boat beside him. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1890s waves and introduces himself in East Teignmouth, in about 1895.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. Nets and a small boat beside him. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Charles Nathan, a fisherman, here in East Teignmouth." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1890s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I60.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I60.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I60.mp4
+ffmpeg -i I60.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I60.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I60": { "video": "assets/films/I60.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I60": { "video": "assets/films/I60.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1158,20 +1567,32 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1896. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1890s waves and introduces herself in Beaumaris, in about 1896.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Beaumaris, Anglesey.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Hello. I'm Annie Hope, from Beaumaris." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1890s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I61.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I61.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I61.mp4
+ffmpeg -i I61.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I61.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I61": { "video": "assets/films/I61.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I61": { "video": "assets/films/I61.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1191,20 +1612,32 @@ Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-ro
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind, around 1862. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. Nets and a small boat beside him. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1860s waves and introduces himself in Teignmouth, in about 1862.
+>
+> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. Nets and a small boat beside him. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Philip Nathan, a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1860s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I62.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I62.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I62.mp4
+ffmpeg -i I62.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I62.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I62": { "video": "assets/films/I62.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I62": { "video": "assets/films/I62.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1224,20 +1657,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-ness
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The bay at Swanage, Dorset, around 1864. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. A basket of fish beside her. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1860s waves and introduces herself in Swanage, in about 1864.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. A basket of fish beside her. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the bay at Swanage, Dorset.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Ellen Nathan, a fish dealer, here in Swanage." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1860s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I63.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I63.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I63.mp4
+ffmpeg -i I63.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I63.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I63": { "video": "assets/films/I63.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I63": { "video": "assets/films/I63.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1257,20 +1702,32 @@ Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-ro
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind, around 1836. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. A basket of fish beside her. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1830s waves and introduces herself, in about 1836.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. A basket of fish beside her. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Rebecca Nathan, a fish dealer." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I64.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I64.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I64.mp4
+ffmpeg -i I64.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I64.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I64": { "video": "assets/films/I64.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I64": { "video": "assets/films/I64.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1290,20 +1747,32 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-amyatt-place
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1859. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. A half-built brick wall behind. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1850s waves and introduces himself in Sidmouth, in about 1859.
+>
+> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. A half-built brick wall behind. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Radford, a bricklayer and house painter, here in Sidmouth." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1850s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I65.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I65.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I65.mp4
+ffmpeg -i I65.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I65.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I65": { "video": "assets/films/I65.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I65": { "video": "assets/films/I65.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1323,20 +1792,32 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-18
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1859. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1850s waves and introduces herself in Salcombe Regis, in about 1859.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Elizabeth Denner, from Salcombe Regis." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1850s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I66.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I66.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I66.mp4
+ffmpeg -i I66.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I66.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I66": { "video": "assets/films/I66.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I66": { "video": "assets/films/I66.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1356,20 +1837,32 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1837. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. A field and a hay-rick behind. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1830s waves and introduces himself in Lyminge or Womenswold, in about 1837.
+>
+> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. A field and a hay-rick behind. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Isaac Harvey, a farm labourer, here in Lyminge or Womenswold." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I67.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I67.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I67.mp4
+ffmpeg -i I67.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I67.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I67": { "video": "assets/films/I67.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I67": { "video": "assets/films/I67.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1389,20 +1882,32 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1843. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1840s waves and introduces herself in Lyminge, in about 1843.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Rebecca Drayson, from Lyminge." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1840s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I68.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I68.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I68.mp4
+ffmpeg -i I68.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I68.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I68": { "video": "assets/films/I68.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I68": { "video": "assets/films/I68.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1422,20 +1927,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1867. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1860s waves and introduces herself in Womenswold and Barham area, in about 1867.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Eliza Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I69.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I69.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I69.mp4
+ffmpeg -i I69.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I69.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I69": { "video": "assets/films/I69.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I69": { "video": "assets/films/I69.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1455,20 +1972,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1869. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1860s waves and introduces herself in Womenswold and Barham area, in about 1869.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Mercy Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I70.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I70.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I70.mp4
+ffmpeg -i I70.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I70.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I70": { "video": "assets/films/I70.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I70": { "video": "assets/films/I70.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1488,20 +2017,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1870. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1870s waves and introduces himself in Womenswold and Barham area, in about 1870.
+>
+> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Thomas Harvey, from Womenswold and Barham area." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I71.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I71.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I71.mp4
+ffmpeg -i I71.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I71.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I71": { "video": "assets/films/I71.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I71": { "video": "assets/films/I71.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1521,20 +2062,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1872. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1870s waves and introduces himself in Womenswold and Barham area, in about 1872.
+>
+> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm John Harvey, from Womenswold and Barham area." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I72.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I72.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I72.mp4
+ffmpeg -i I72.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I72.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I72": { "video": "assets/films/I72.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I72": { "video": "assets/films/I72.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1554,20 +2107,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1875. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1870s waves and introduces himself in Womenswold and Barham area, in about 1875.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm James Head Harvey, from Womenswold and Barham area." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I73.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I73.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I73.mp4
+ffmpeg -i I73.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I73.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I73": { "video": "assets/films/I73.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I73": { "video": "assets/films/I73.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1587,20 +2152,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1876. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1870s waves and introduces herself in Womenswold and Barham area, in about 1876.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Sarah Ann Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I74.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I74.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I74.mp4
+ffmpeg -i I74.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I74.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I74": { "video": "assets/films/I74.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I74": { "video": "assets/films/I74.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1620,20 +2197,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1879. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1870s waves and introduces herself in Womenswold and Barham area, in about 1879.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Rebecca Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I75.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I75.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I75.mp4
+ffmpeg -i I75.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I75.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I75": { "video": "assets/films/I75.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I75": { "video": "assets/films/I75.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1653,20 +2242,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1881. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1880s waves and introduces herself in Womenswold and Barham area, in about 1881.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ruth Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I76.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I76.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I76.mp4
+ffmpeg -i I76.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I76.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I76": { "video": "assets/films/I76.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I76": { "video": "assets/films/I76.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1686,20 +2287,32 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1885. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1880s waves and introduces himself in Womenswold and Barham area, in about 1885.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Israel Harvey, from Womenswold and Barham area." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I77.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I77.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I77.mp4
+ffmpeg -i I77.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I77.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I77": { "video": "assets/films/I77.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I77": { "video": "assets/films/I77.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1719,20 +2332,32 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1918. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1910s waves and introduces herself in Kent, in about 1918.
+>
+> Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Olive Weston Harvey, from Kent." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I78.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I78.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I78.mp4
+ffmpeg -i I78.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I78.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I78": { "video": "assets/films/I78.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I78": { "video": "assets/films/I78.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1754,20 +2379,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1950. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She wears a nurse's uniform. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1950s waves and introduces herself in Chipman, in about 1950.
+>
+> Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. She wears a nurse's uniform. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Ferne Rita Glenn, a nurse, here in Chipman." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1950s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I79.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I79.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I79.mp4
+ffmpeg -i I79.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I79.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I79": { "video": "assets/films/I79.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I79": { "video": "assets/films/I79.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1787,20 +2424,32 @@ Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-s
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street in Windsor, Ontario, around 1950. An ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1950s waves and introduces himself, in about 1950.
+>
+> Subject: an ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street in Windsor, Ontario.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, he says: "Hello. I'm George Colman Stevens." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1950s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I80.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I80.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I80.mp4
+ffmpeg -i I80.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I80.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I80": { "video": "assets/films/I80.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I80": { "video": "assets/films/I80.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1820,20 +2469,32 @@ Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1913. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1910s waves and introduces himself in Chipman, in about 1913.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Leslie David Glenn, from Chipman." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I81.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I81.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I81.mp4
+ffmpeg -i I81.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I81.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I81": { "video": "assets/films/I81.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I81": { "video": "assets/films/I81.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1853,20 +2514,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-struan.jpg`: 
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The harbour of Saint John, New Brunswick, wooden ships at the wharves, around 1919. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1910s waves and introduces herself in Saint John, in about 1919.
+>
+> Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the harbour of Saint John, New Brunswick, wooden ships at the wharves.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Isobel Carlin, from Saint John." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I82.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I82.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I82.mp4
+ffmpeg -i I82.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I82.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I82": { "video": "assets/films/I82.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I82": { "video": "assets/films/I82.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1886,20 +2559,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1879. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1870s waves and introduces himself in Chipman, in about 1879.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Joseph John Josiah Glenn, from Chipman." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I83.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I83.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I83.mp4
+ffmpeg -i I83.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I83.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I83": { "video": "assets/films/I83.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I83": { "video": "assets/films/I83.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1919,20 +2604,32 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1880. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1880s waves and introduces herself in Canada, in about 1880.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a small-town street in Ontario, Canada.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Jennie Fulton, from Canada." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I84.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I84.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I84.mp4
+ffmpeg -i I84.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I84.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I84": { "video": "assets/films/I84.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I84": { "video": "assets/films/I84.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1952,20 +2649,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1846. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1840s waves and introduces himself in Ireland, in about 1846.
+>
+> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm by a river in New Brunswick, Canada, spruce woods behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an Irish accent, he says: "Hello. I'm Matthew Glenn, from Ireland." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1840s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I85.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I85.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I85.mp4
+ffmpeg -i I85.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I85.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I85": { "video": "assets/films/I85.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I85": { "video": "assets/films/I85.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -1985,20 +2694,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A small-town street in Ontario, Canada, around 1846. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1840s waves and introduces herself in Nova Scotia, in about 1846.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a small-town street in Ontario, Canada.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Isabella Whitney, from Nova Scotia." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1840s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I86.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I86.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I86.mp4
+ffmpeg -i I86.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I86.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I86": { "video": "assets/films/I86.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I86": { "video": "assets/films/I86.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2020,20 +2741,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1938. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1930s waves and introduces herself in Chipman, in about 1938.
+>
+> Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Bernice Rena Glenn, from Chipman." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1930s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I89.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I89.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I89.mp4
+ffmpeg -i I89.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I89.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I89": { "video": "assets/films/I89.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I89": { "video": "assets/films/I89.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2055,20 +2788,32 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1940. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1940s waves and introduces himself in New Brunswick, in about 1940.
+>
+> Subject: an ordinary man, about 35 years old, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm by a river in New Brunswick, Canada, spruce woods behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Hollie Josiah Glenn, from New Brunswick." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1940s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I90.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I90.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I90.mp4
+ffmpeg -i I90.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I90.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I90": { "video": "assets/films/I90.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I90": { "video": "assets/films/I90.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2090,20 +2835,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-jemseg-river-steam
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1941. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1940s waves and introduces herself in New Brunswick, in about 1941.
+>
+> Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm by a river in New Brunswick, Canada, spruce woods behind.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Matilda Jane Glenn, from New Brunswick." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1940s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I91.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I91.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I91.mp4
+ffmpeg -i I91.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I91.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I91": { "video": "assets/films/I91.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I91": { "video": "assets/films/I91.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2125,20 +2882,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1943. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1940s waves and introduces herself in Chipman, in about 1943.
+>
+> Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Muriel Annie Glenn, from Chipman." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1940s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I92.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I92.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I92.mp4
+ffmpeg -i I92.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I92.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I92": { "video": "assets/films/I92.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I92": { "video": "assets/films/I92.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2158,20 +2927,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1946. An ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1940s waves and introduces himself in Chipman, in about 1946.
+>
+> Subject: an ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Everett Leslie Glenn, from Chipman." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1940s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I93.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I93.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I93.mp4
+ffmpeg -i I93.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I93.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I93": { "video": "assets/films/I93.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I93": { "video": "assets/films/I93.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2193,20 +2974,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1953. An ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1950s waves and introduces himself in Chipman, in about 1953.
+>
+> Subject: an ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Otty Edwin Glenn, from Chipman." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1950s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I94.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I94.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I94.mp4
+ffmpeg -i I94.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I94.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I94": { "video": "assets/films/I94.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I94": { "video": "assets/films/I94.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2228,20 +3021,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-jemseg-river-steam
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1959. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1950s waves and introduces herself in Queens County, in about 1959.
+>
+> Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm by a river in New Brunswick, Canada, spruce woods behind.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Juanita Constance Glenn, from Queens County." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1950s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I95.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I95.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I95.mp4
+ffmpeg -i I95.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I95.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I95": { "video": "assets/films/I95.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I95": { "video": "assets/films/I95.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2261,20 +3066,32 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1883. An ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1880s waves and introduces herself, in about 1883.
+>
+> Subject: an ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Helen Glenn." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I96.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I96.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I96.mp4
+ffmpeg -i I96.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I96.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I96": { "video": "assets/films/I96.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I96": { "video": "assets/films/I96.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2294,20 +3111,32 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1883. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1880s waves and introduces himself, in about 1883.
+>
+> Subject: an ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Vernon Glenn." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I97.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I97.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I97.mp4
+ffmpeg -i I97.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I97.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I97": { "video": "assets/films/I97.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I97": { "video": "assets/films/I97.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2327,20 +3156,32 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1862. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1860s waves and introduces himself in Woodnesborough, in about 1862.
+>
+> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm William Quested Harvey, from Woodnesborough." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1860s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I98.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I98.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I98.mp4
+ffmpeg -i I98.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I98.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I98": { "video": "assets/films/I98.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I98": { "video": "assets/films/I98.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2360,20 +3201,32 @@ No credited picture of this place and time is in the archive yet: make the clip 
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A street or field of the time and region, around 1864. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1860s waves and introduces herself in Kent, in about 1864.
+>
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street or field of the time and region.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Mary Harvey, from Kent." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1860s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I99.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I99.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I99.mp4
+ffmpeg -i I99.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I99.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I99": { "video": "assets/films/I99.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I99": { "video": "assets/films/I99.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2393,20 +3246,32 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1807. An ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1800s waves and introduces himself, in about 1807.
+>
+> Subject: an ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm William Harvey." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1800s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I100.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I100.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I100.mp4
+ffmpeg -i I100.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I100.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I100": { "video": "assets/films/I100.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I100": { "video": "assets/films/I100.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2426,20 +3291,32 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A street or field of the time and region, around 1807. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1800s waves and introduces herself, in about 1807.
+>
+> Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street or field of the time and region.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent of the time, she says: "Hello. I'm Sarah Beer." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1800s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I101.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I101.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I101.mp4
+ffmpeg -i I101.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I101.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I101": { "video": "assets/films/I101.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I101": { "video": "assets/films/I101.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2459,20 +3336,32 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1833. An ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1830s waves and introduces himself in Womenswold, in about 1833.
+>
+> Subject: an ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Isaac Harvey, from Womenswold." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I102.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I102.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I102.mp4
+ffmpeg -i I102.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I102.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I102": { "video": "assets/films/I102.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I102": { "video": "assets/films/I102.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2494,20 +3383,32 @@ Start frame (optional, for image-to-video): `assets/images/stayner-ontario-2012.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. A village in the hills of mid Wales, around 1975. An ordinary man, about 35 years old, in everyday clothes of the time, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1970s waves and introduces himself in Wales, in about 1975.
+>
+> Subject: an ordinary man, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a village in the hills of mid Wales.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm Ernest Millington, from Wales." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. Clothes, buildings and objects true to the 1970s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I103.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I103.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I103.mp4
+ffmpeg -i I103.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I103.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I103": { "video": "assets/films/I103.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I103": { "video": "assets/films/I103.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2542,20 +3443,32 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The small border town of Hay, in the Welsh hills, around 1846. An ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1840s waves and introduces himself, in about 1846.
+>
+> Subject: an ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the small border town of Hay, in the Welsh hills.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent of the time, he says: "Hello. I'm Samuel Jenner." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1840s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I107.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I107.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I107.mp4
+ffmpeg -i I107.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I107.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I107": { "video": "assets/films/I107.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I107": { "video": "assets/films/I107.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2575,20 +3488,32 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1849. An ordinary woman, about 28 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1840s waves and introduces herself in Bekesbourne, in about 1849.
+>
+> Subject: an ordinary woman, about 28 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Eliza Jenner, from Bekesbourne." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1840s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I108.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I108.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I108.mp4
+ffmpeg -i I108.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I108.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I108": { "video": "assets/films/I108.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I108": { "video": "assets/films/I108.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2608,20 +3533,32 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1831. An ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1830s waves and introduces himself in Sidmouth, in about 1831.
+>
+> Subject: an ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Radford, from Sidmouth." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I109.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I109.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I109.mp4
+ffmpeg -i I109.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I109.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I109": { "video": "assets/films/I109.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I109": { "video": "assets/films/I109.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2641,20 +3578,32 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1829. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1820s waves and introduces herself, in about 1829.
+>
+> Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Harriet Radford." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1820s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I110.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I110.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I110.mp4
+ffmpeg -i I110.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I110.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I110": { "video": "assets/films/I110.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I110": { "video": "assets/films/I110.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2674,20 +3623,32 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1825. An ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1820s waves and introduces himself in Salcombe Regis, in about 1825.
+>
+> Subject: an ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Denner, from Salcombe Regis." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1820s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I111.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I111.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I111.mp4
+ffmpeg -i I111.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I111.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I111": { "video": "assets/films/I111.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I111": { "video": "assets/films/I111.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2707,20 +3668,32 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-18
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1825. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1820s waves and introduces herself in Salcombe Regis, in about 1825.
+>
+> Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Mary Denner, from Salcombe Regis." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1820s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I112.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I112.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I112.mp4
+ffmpeg -i I112.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I112.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I112": { "video": "assets/films/I112.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I112": { "video": "assets/films/I112.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2740,20 +3713,32 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1802. An ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1800s waves and introduces himself in Sidmouth, in about 1802.
+>
+> Subject: an ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Radford, from Sidmouth." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1800s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I113.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I113.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I113.mp4
+ffmpeg -i I113.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I113.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I113": { "video": "assets/films/I113.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I113": { "video": "assets/films/I113.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2773,20 +3758,32 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1797. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1790s waves and introduces herself in Sidmouth, in about 1797.
+>
+> Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Susan Webber, from Sidmouth." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1790s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I114.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I114.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I114.mp4
+ffmpeg -i I114.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I114.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I114": { "video": "assets/films/I114.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I114": { "video": "assets/films/I114.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2806,20 +3803,32 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1864. An ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1860s waves and introduces himself in Beaumaris, in about 1864.
+>
+> Subject: an ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Beaumaris, Anglesey.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm Robert Hope, from Beaumaris." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I115.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I115.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I115.mp4
+ffmpeg -i I115.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I115.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I115": { "video": "assets/films/I115.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I115": { "video": "assets/films/I115.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2839,20 +3848,32 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1864. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1860s waves and introduces herself in Beaumaris, in about 1864.
+>
+> Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the seafront at Beaumaris, Anglesey.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Hello. I'm Elizabeth Davey, from Beaumaris." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
+>
+> Audio: her voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I116.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I116.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I116.mp4
+ffmpeg -i I116.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I116.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I116": { "video": "assets/films/I116.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I116": { "video": "assets/films/I116.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2872,20 +3893,32 @@ Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-ch
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The market place at Cirencester, Gloucestershire, around 1909. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1900s waves and introduces himself in Cirencester, in about 1909.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the market place at Cirencester, Gloucestershire.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm Cyril Frederick Millington, from Cirencester." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1900s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I120.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I120.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I120.mp4
+ffmpeg -i I120.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I120.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I120": { "video": "assets/films/I120.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I120": { "video": "assets/films/I120.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2905,20 +3938,32 @@ Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-ch
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old houses in Shrewsbury, Shropshire, around 1919. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1910s waves and introduces herself in Shrewsbury, in about 1919.
+>
+> Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of old houses in Shrewsbury, Shropshire.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Shropshire accent, she says: "Hello. I'm Rhoda Winifred Owen, from Shrewsbury." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I121.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I121.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I121.mp4
+ffmpeg -i I121.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I121.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I121": { "video": "assets/films/I121.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I121": { "video": "assets/films/I121.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2938,20 +3983,32 @@ Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-ch
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A village in the hills of mid Wales, around 1943. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1940s waves and introduces himself in Forden, in about 1943.
+>
+> Subject: an ordinary man, about 35 years old, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a village in the hills of mid Wales.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm John Millington, from Forden." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1940s.
+>
+> Audio: his voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I122.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I122.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I122.mp4
+ffmpeg -i I122.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I122.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I122": { "video": "assets/films/I122.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I122": { "video": "assets/films/I122.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2971,20 +4028,32 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A terraced street in Swindon, Wiltshire, near the railway works, around 1945. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1940s waves and introduces herself in Swindon, in about 1945.
+>
+> Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Marjorie Griffiths, from Swindon." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1940s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I123.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I123.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I123.mp4
+ffmpeg -i I123.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I123.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I123": { "video": "assets/films/I123.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I123": { "video": "assets/films/I123.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3004,20 +4073,32 @@ No credited picture of this place and time is in the archive yet: make the clip 
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street or field of the time and region, around 1939. An ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1930s waves and introduces herself, in about 1939.
+>
+> Subject: an ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street or field of the time and region.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent of the time, she says: "Hello. I'm Evaline Hodges." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1930s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I124.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I124.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I124.mp4
+ffmpeg -i I124.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I124.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I124": { "video": "assets/films/I124.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I124": { "video": "assets/films/I124.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3037,20 +4118,32 @@ No credited picture of this place and time is in the archive yet: make the clip 
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street or field of the time and region, around 1939. An ordinary man, an adult, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1930s waves and introduces himself, in about 1939.
+>
+> Subject: an ordinary man, an adult, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street or field of the time and region.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent of the time, he says: "Hello. I'm Edward Hodges." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1930s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I125.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I125.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I125.mp4
+ffmpeg -i I125.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I125.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I125": { "video": "assets/films/I125.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I125": { "video": "assets/films/I125.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3070,20 +4163,32 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A terraced street in Swindon, Wiltshire, near the railway works, around 1916. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1910s waves and introduces himself in Wincanton, in about 1916.
+>
+> Subject: an ordinary man, about 35 years old, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm Albert William Griffiths, from Wincanton." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I126.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I126.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I126.mp4
+ffmpeg -i I126.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I126.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I126": { "video": "assets/films/I126.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I126": { "video": "assets/films/I126.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3103,20 +4208,32 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A terraced street in Swindon, Wiltshire, near the railway works, around 1916. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1910s waves and introduces herself in Waltham Cross, in about 1916.
+>
+> Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a London accent, she says: "Hello. I'm Ellen Selina Kemp, from Waltham Cross." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I127.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I127.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I127.mp4
+ffmpeg -i I127.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I127.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I127": { "video": "assets/films/I127.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I127": { "video": "assets/films/I127.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3136,20 +4253,32 @@ Start frame (optional, for image-to-video): `assets/images/bristol-clifton-suspe
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The quays of Bristol harbour, around 1891. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1890s waves and introduces himself in Bristol, in about 1891.
+>
+> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the quays of Bristol harbour.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm John Griffiths, from Bristol." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1890s.
+>
+> Audio: his voice, gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I128.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I128.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I128.mp4
+ffmpeg -i I128.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I128.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I128": { "video": "assets/films/I128.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I128": { "video": "assets/films/I128.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3169,20 +4298,32 @@ Start frame (optional, for image-to-video): `assets/images/bristol-clifton-suspe
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The quays of Bristol harbour, around 1890. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1890s waves and introduces herself in Bristol, in about 1890.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the quays of Bristol harbour.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave, then lowers it and stands at ease. She does not speak.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1890s.
+>
+> Audio: gulls and small waves. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I129.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I129.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I129.mp4
+ffmpeg -i I129.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I129.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I129": { "video": "assets/films/I129.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I129": { "video": "assets/films/I129.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3202,20 +4343,32 @@ Start frame (optional, for image-to-video): `assets/images/swindon-new-swindon-i
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A terraced street in Swindon, Wiltshire, near the railway works, around 1877. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1870s waves and introduces herself in Swindon, in about 1877.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave, then lowers it and stands at ease. She does not speak.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I130.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I130.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I130.mp4
+ffmpeg -i I130.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I130.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I130": { "video": "assets/films/I130.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I130": { "video": "assets/films/I130.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3235,20 +4388,32 @@ No credited picture of this place and time is in the archive yet: make the clip 
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A village in the hills of mid Wales, around 1877. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1870s waves and introduces herself in Llandyssil, in about 1877.
+>
+> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a village in the hills of mid Wales.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Hello. I'm Mary Owen, from Llandyssil." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+>
+> Audio: her voice, birdsong and a little wind. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I131.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I131.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I131.mp4
+ffmpeg -i I131.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I131.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I131": { "video": "assets/films/I131.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I131": { "video": "assets/films/I131.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3268,20 +4433,32 @@ No credited picture of this place and time is in the archive yet: make the clip 
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street or field of the time and region, around 1889. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary man of the 1880s waves and introduces himself, in about 1889.
+>
+> Subject: an ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street or field of the time and region.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent of the time, he says: "Hello. I'm Maurice Owen." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+>
+> Audio: his voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I132.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I132.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I132.mp4
+ffmpeg -i I132.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I132.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I132": { "video": "assets/films/I132.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I132": { "video": "assets/films/I132.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -3303,19 +4480,31 @@ Start frame (optional, for image-to-video): `assets/images/kingston-ontario-prin
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A limestone street in Kingston, Ontario, around 1969. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> An ordinary woman of the 1960s waves and introduces herself in Kingston, in about 1969.
+>
+> Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a limestone street in Kingston, Ontario.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Daphne Jean Kingsbury, from Kingston." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1960s.
+>
+> Audio: her voice, the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as `assets/films/I133.mp4` (ten seconds, square, under 1.5 MB):
+Save as `assets/films/I133.mp4` (cropped square, under 1.5 MB, with its sound):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I133.mp4
+ffmpeg -i I133.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I133.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I133": { "video": "assets/films/I133.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"I133": { "video": "assets/films/I133.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 

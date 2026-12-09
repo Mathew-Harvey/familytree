@@ -116,6 +116,39 @@ const TRADE_DETAIL = {
   "nb-settler": "Woodland and a log pile behind.",
 };
 
+// What they say they did, where the record (not a guess) gives a trade.
+const TRADE_SAY = {
+  mariner: "a mariner",
+  carpenter: "a carpenter",
+  "builder-undertaker": "a carpenter, then a builder and undertaker",
+  farmer: "a farmer",
+  "service-cook": "a cook in the air force",
+  "chef-lecturer": "a chef and a lecturer",
+  historian: "a local historian",
+  fisherman: "a fisherman",
+  "fish-dealer": "a fish dealer",
+  "farm-labourer": "a farm labourer",
+  bricklayer: "a bricklayer and house painter",
+  nurse: "a nurse",
+  "nb-settler": "a farmer",
+};
+const ACCENTS = [
+  [/new zealand|christchurch|dunedin|lyttelton|auckland|taranaki/i, "a New Zealand accent"],
+  [/new brunswick|nova scotia|chipman|saint john|fredericton|quispamsis/i, "a Maritime Canadian accent"],
+  [/ontario|canada|vancouver|british columbia/i, "a Canadian accent"],
+  [/wales|montgomery|brecknock|forden|llan|anglesey|beaumaris/i, "a Welsh accent"],
+  [/shrewsbury|shropshire/i, "a Shropshire accent"],
+  [/devon|sidmouth|teignmouth|totnes|newton abbot|torquay|exeter|salcombe/i, "a soft Devon accent"],
+  [/kent|whitstable|canterbury|blean|seasalter|harbledown|dover|margate|faversham|womenswold|barham|sandwich/i, "a Kentish accent"],
+  [/swindon|wiltshire|bristol|gloucester|cirencester|somerset|dorset|swanage/i, "a West Country accent"],
+  [/london|middlesex|surrey|hertford|greenwich|epsom/i, "a London accent"],
+  [/singapore/i, "an English accent"],
+  [/edinburgh|scotland/i, "a Scottish accent"],
+  [/ireland|cork|dublin/i, "an Irish accent"],
+];
+const accentFor = (place) => ACCENTS.find(([test]) => test.test(place || ""))?.[1] || "";
+
+const flow = [];
 const out = [];
 let count = 0;
 let living = 0;
@@ -144,14 +177,45 @@ for (const person of archive.people) {
   const young = span?.from && span?.to && span.to - span.from < 18;
   count += 1;
   const look = LOOK[first.palette] || LOOK.sepia;
+  const he = sex === "F" ? "she" : "he";
+  const his = sex === "F" ? "her" : "his";
+  const him = sex === "F" ? "her" : "him";
+  const He = he[0].toUpperCase() + he.slice(1);
+  // A registration district is no one's home town: say the county instead ("from Kent").
+  const town = (cleanPlace(birthPlace || "").split(",").map((part) => part.trim()).find((part) => part && !/district|registration/i.test(part)) || "").replace(/^the /i, "");
+  // What they say: their name, their trade where the record gives one, and their town.
+  const named = script.name && !/\[|unknown/i.test(script.name);
+  const recordedIds = tradesFor(content, person.id).recorded.map((trade) => trade.id);
+  // The fullest phrase the record allows: "a carpenter, then a builder and undertaker" covers the carpenter.
+  const tradeSay = recordedIds.includes("builder-undertaker") ? TRADE_SAY["builder-undertaker"]
+    : recordedIds.includes("service-cook") && recordedIds.includes("chef-lecturer") ? "a cook in the air force, then a chef lecturer"
+    : TRADE_SAY[recordedIds.find((id) => TRADE_SAY[id])] || "";
+  // Spoken without middle initials: "Marjorie T V Griffiths" says "Marjorie Griffiths".
+  const spokenName = String(script.name || "").split(/\s+/).filter((word, i, all) => i === 0 || i === all.length - 1 || !/^[A-Z]\.?$/.test(word)).join(" ");
+  const line = !named ? "" : tradeSay ? `Hello. I'm ${spokenName}, ${tradeSay}${town ? `, here in ${town}` : ""}.` : `Hello. I'm ${spokenName}${town ? `, from ${town}` : ""}.`;
+  const accent = accentFor(birthPlace) || accentFor(setting) || "an English accent of the time";
+  const sounds = /shore|beach|harbour|sea\b|coast|bay|quays|seafront|mudflats/i.test(setting) ? "gulls and small waves" : /street|market|town/i.test(setting) ? "the quiet sounds of a street of the time" : "birdsong and a little wind";
+  const decade = `${Math.floor(year / 10) * 10}s`;
   const prompt = [
-    `A ten-second, square (1:1) video in ${look}.`,
-    `${setting[0].toUpperCase()}${setting.slice(1)}, around ${year}.`,
-    `An ordinary ${who}, ${adult}, in ${dress}, stands in the middle distance. ${detail}`.trim(),
-    `${sex === "F" ? "She" : "He"} turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce ${sex === "F" ? "herself" : "himself"}.`,
-    "The camera moves slowly in. Period-accurate clothes, buildings and objects only.",
-    "An anonymous face of the time: not a likeness of any real person.",
-  ].join(" ");
+    `An ordinary ${who} of the ${decade} waves and introduces ${sex === "F" ? "herself" : "himself"}${town ? ` in ${town}` : ""}, in about ${year}.`,
+    "",
+    `Subject: an ordinary ${who}, ${adult}, in ${dress}. ${detail} An anonymous face of the time, not a likeness of any real person.`.replace(/\s+/g, " "),
+    "",
+    `Setting: ${setting}.`,
+    "",
+    line
+      ? `Action: ${he} turns to the camera, smiles a little and raises one hand in a friendly wave. In ${accent}, ${he} says: "${line}" ${He} lowers ${his} hand and stands at ease.`
+      : `Action: ${he} turns to the camera, smiles a little and raises one hand in a friendly wave, then lowers it and stands at ease. ${He} does not speak.`,
+    "",
+    `Camera: medium-wide shot at eye level, a slow steady push-in, with ${him} kept in the centre of the frame.`,
+    "",
+    `Style: ${look}. Clothes, buildings and objects true to the ${decade}.`,
+    "",
+    `Audio: ${line ? `${his} voice, ` : ""}${sounds}. No music.`,
+    "",
+    "No on-screen text, captions, subtitles or watermarks. Nothing modern.",
+  ].join("\n").replace(/^Action: (\w)/m, (m, c) => `Action: ${c.toUpperCase()}`);
+  if (!young) flow.push({ id: person.id.replace(/@/g, ""), title: `${script.name} (${script.years})`, recent, prompt });
   out.push(`## ${script.name} (${script.years})
 
 ${script.kin ? `${script.kin}. ` : ""}Record id \`${person.id}\`.${young ? "\n\n**No prompt: died young. Left to the family.**" : ""}${recent ? "\n\n> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share." : ""}
@@ -163,20 +227,18 @@ ${startFrame ? `Start frame (optional, for image-to-video): \`assets/images/${st
 
 **Prompt**
 
-> ${prompt}
+${prompt.split("\n").map((row) => `> ${row}`.trimEnd()).join("\n")}
 
-**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
-
-Save as \`assets/films/${person.id.replace(/@/g, "")}.mp4\` (ten seconds, square, under 1.5 MB):
+Save as \`assets/films/${person.id.replace(/@/g, "")}.mp4\` (cropped square, under 1.5 MB, with its sound):
 
 \`\`\`bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/${person.id.replace(/@/g, "")}.mp4
+ffmpeg -i ${person.id.replace(/@/g, "")}.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/${person.id.replace(/@/g, "")}.mp4
 \`\`\`
 
 Then add to \`data/imagined.json\` under \`people\`:
 
 \`\`\`json
-"${person.id.replace(/@/g, "")}": { "video": "assets/films/${person.id.replace(/@/g, "")}.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary ${who} of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+"${person.id.replace(/@/g, "")}": { "video": "assets/films/${person.id.replace(/@/g, "")}.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary ${who} of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 \`\`\`
 `}`);
 }
@@ -187,14 +249,37 @@ One prompt for each of the ${count} people in the file who have died and whom th
 
 How to use them:
 
-1. Paste a prompt into an AI video tool (Google Flow, Grok Imagine, or similar). Where the tool takes a starting picture, give it the start frame named under the prompt: a credited picture of the person's time and place from \`assets/images\`, never of the person.
-2. Keep a clip only if it fits the record: the right century, place and kind of clothes. Nothing in a clip is evidence.
-3. Compress it with the \`ffmpeg\` line, save it under \`assets/films/\`, and add the \`data/imagined.json\` entry. Run \`node scripts/validate.mjs\`.
-4. The site then plays the clip in place of the person's own film, labelled **Imagined · AI · not a likeness**, with a button back to the film. A clip keeps its sound: the film's **Voice** button turns it on or off.
+1. In Google Flow choose **Text to Video**, **Veo 3 (Quality)**, **landscape 16:9**, and paste a prompt. The person is kept in the centre because the site crops each clip to its circle. All the prompts, ready to paste one after another, are in \`docs/flow-prompts.txt\`.
+2. Keep a clip only if it fits the record: the right century, place and kind of clothes, and the right name spoken. Nothing in a clip is evidence.
+3. Download it and rename it to the record id shown with its prompt, such as \`I39.mp4\`.
+4. Compress it with the \`ffmpeg\` line, save it under \`assets/films/\`, and add the \`data/imagined.json\` entry. Run \`node scripts/validate.mjs\`. Or send the renamed clips to Claude in zips of 30 MB or less (see the top of \`docs/flow-prompts.txt\`).
+5. The site then plays the clip in place of the person's own film, labelled **Imagined · AI · not a likeness**, with a button back to the film. **Voice** turns its sound on.
 
 No clip is ever made for a living person. For someone within living memory, ask the family first.
 
 `;
 mkdirSync(new URL("docs/", root), { recursive: true });
 writeFileSync(new URL("docs/video-prompts.md", root), `${head}${out.join("\n---\n\n")}\n`);
+const block = (item, i) => `==== ${String(i + 1).padStart(3, "0")} · ${item.id} · ${item.title} · save as ${item.id}.mp4\n\n${item.prompt}\n`;
+const now = flow.filter((item) => !item.recent);
+const later = flow.filter((item) => item.recent);
+const flowHead = `GOOGLE FLOW PROMPTS: one clip per person in the family file who has died (${flow.length}).
+Made by node scripts/video-prompts.mjs from the same facts as the site's films. None for the living.
+
+Flow makes one clip per prompt; it cannot batch them or zip them. For each block below:
+  1. Flow: Text to Video, Veo 3 (Quality), landscape 16:9. Paste everything under the ==== line.
+  2. Keep the clip only if the name is spoken right and the time and place look right.
+  3. Download it and rename it to the "save as" name, such as I39.mp4.
+
+To send them back in zips of 30 MB or less (macOS or Linux), in the folder of renamed clips:
+
+  n=1; size=0; for f in I*.mp4; do s=$(wc -c < "$f"); if [ $((size + s)) -gt 30000000 ] && [ $size -gt 0 ]; then n=$((n + 1)); size=0; fi; zip -q -0 "flow-clips-$n.zip" "$f"; size=$((size + s)); done; ls -lh flow-clips-*.zip
+
+Each clip from Flow is about 6 MB, so each zip holds four or five.
+
+The last ${later.length} people died within living memory: the family will have real photographs. Ask them first.
+
+`;
+writeFileSync(new URL("docs/flow-prompts.txt", root), `${flowHead}${now.map(block).join("\n")}\n==== WITHIN LIVING MEMORY: ASK THE FAMILY FIRST ====\n\n${later.map((item, i) => block(item, now.length + i)).join("\n")}`);
 console.log(`Wrote docs/video-prompts.md: ${count} prompts; ${living} living people left out.`);
+console.log(`Wrote docs/flow-prompts.txt: ${now.length} prompts, then ${later.length} within living memory.`);
