@@ -2109,12 +2109,16 @@ function claimLinks(app) {
   });
 }
 
+/** Phones held upright and small tablets show the drawer as a bottom sheet; a phone on its side keeps the side drawer. */
+const sidewaysPhone = window.matchMedia("(max-height: 500px) and (orientation: landscape)");
+const sheetDrawer = () => window.innerWidth <= 900 && !sidewaysPhone.matches;
+
 /** Mobile bottom sheet: a handle to drag up for more, or down to close. */
 function wireSheet(app, drawer, onClose) {
   const bar = drawer.querySelector(".drawer-bar");
   let start = null;
   bar.addEventListener("pointerdown", (event) => {
-    if (window.innerWidth > 900 || event.target.closest("a, button")) return;
+    if (!sheetDrawer() || event.target.closest("a, button")) return;
     start = { y: event.clientY, sheet: app.dataset.sheet };
     bar.setPointerCapture(event.pointerId);
   });
@@ -2142,7 +2146,7 @@ function wireSheet(app, drawer, onClose) {
 function freeAreaFor(app, viewport, { left = 0 } = {}) {
   return () => {
     const box = viewport.getBoundingClientRect();
-    const narrow = window.innerWidth <= 900;
+    const narrow = sheetDrawer();
     const open = app.dataset.drawer === "open";
     const hud = app.querySelector(".tree-hud-top");
     const drawer = app.querySelector(".tree-drawer");
@@ -2158,10 +2162,12 @@ function freeAreaFor(app, viewport, { left = 0 } = {}) {
     }
     // The zoom column on the right, and the fan's key strip along the foot.
     const side = app.querySelector(".tree-hud-side");
-    if (side?.offsetParent && !narrow) right = Math.min(right, side.getBoundingClientRect().left - box.left - 8);
-    if (side?.offsetParent && narrow && !open) bottom = Math.min(bottom, side.getBoundingClientRect().top - box.top - 6);
+    // A column of buttons takes the right edge; a row along the foot takes the bottom.
+    const sideBox = side?.offsetParent ? side.getBoundingClientRect() : null;
+    if (sideBox && (window.innerWidth > 900 || sideBox.height > sideBox.width)) right = Math.min(right, sideBox.left - box.left - 8);
+    else if (sideBox && !(narrow && open)) bottom = Math.min(bottom, sideBox.top - box.top - 6);
     if (keyStrip?.offsetParent) bottom = Math.min(bottom, keyStrip.getBoundingClientRect().top - box.top - 6);
-    return { left: narrow ? 6 : left, top, right, bottom: Math.max(top + 80, bottom) };
+    return { left: window.innerWidth <= 900 ? 6 : left, top, right, bottom: Math.max(top + 80, bottom) };
   };
 }
 
