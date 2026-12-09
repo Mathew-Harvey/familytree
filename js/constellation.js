@@ -10,6 +10,7 @@
 import { eraForYear, tradesFor } from "./content.js";
 import { birthFact, birthPlaceOf, regionOf } from "./fan.js";
 import { creditFor, esc, filmBlock } from "./media.js";
+import { mountFilm } from "./lifefilm.js";
 import { prefersReducedMotion } from "./panzoom.js";
 import { monogram, shortPlace } from "./tree.js";
 
@@ -85,7 +86,7 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
       <div class="hud-card hud-title">
         <h1>Deep time</h1>
         <p class="hud-count" id="sky-era">Every generation at once</p>
-        ${hudHelp ? hudHelp("Each light is a person in the file, set at the year they were born, so ten generations recede into the dark. Fly closer and a light opens into a window onto their world: a picture of their time and place, not of them. The living share the near plane and keep their given names only. Drag to turn, scroll or pinch to move through the years, choose anyone to light their line to Elodie, or press Walk back for a tour.") : ""}
+        ${hudHelp ? hudHelp("Each light is a person in the file, set at the year they were born, so ten generations recede into the dark. Fly closer and a light opens into a window onto their world: a picture of their time and place, not of them. Choose someone who has died and their light grows into a ten-second film: a silhouette of their era stands in their world and says, from the record, who they were. The living share the near plane and keep their given names only. Drag to turn, scroll or pinch to move through the years, choose anyone to light their line to Elodie, or press Walk back for a tour.") : ""}
       </div>
       ${familySwitch ? familySwitch(selectedId) : ""}
       <div class="hud-card segmented hud-modes" role="group" aria-label="Move through time">
@@ -95,6 +96,7 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
       </div>
     </div>
     <div class="sky-ports" id="sky-ports" aria-hidden="true"></div>
+    <div class="sky-screen" id="sky-screen" hidden></div>
     <p class="sky-hint" id="sky-hint">Each light is someone in the file, set at the year they were born: the nearer, the more recent. Fly in and they open into their world, or press <b>Walk back</b> for a tour.</p>
     <div class="tree-hud sky-card" id="sky-card" hidden></div>
     <p class="sky-status" id="sky-status" role="status">Opening deep time…</p>
@@ -109,7 +111,7 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
  * Mount the view. Returns { show(id), resize(), destroy() } for the router.
  * `cardHtml(person)` draws the small card for the chosen person.
  */
-export function wireConstellation(selectedId, { archive, content, kinship, cardHtml, onLeave, setView }) {
+export function wireConstellation(selectedId, { archive, content, kinship, filmFor = () => null, cardHtml, onLeave, setView }) {
   const app = document.querySelector("#sky-app");
   const stage = document.querySelector("#sky-stage");
   const marks = document.querySelector("#sky-marks");
@@ -228,6 +230,16 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
     });
     card.hidden = false;
     app.dataset.drawer = "open";
+    if (filmFor(id)) {
+      const actions = card.querySelector(".drawer-actions");
+      const play = Object.assign(document.createElement("button"), { type: "button", className: "button sky-play", textContent: "Play their film" });
+      play.addEventListener("click", () => {
+        stopWalk();
+        openScreen(id);
+      });
+      actions?.prepend(play);
+      actions?.querySelector('a.button:not(.button-quiet)')?.classList.add("button-quiet");
+    }
     // The card's window turns slowly through two or three pictures of the time.
     const layers = [...card.querySelectorAll(".sky-scene-disc img")];
     if (layers.length > 1 && !prefersReducedMotion()) {
@@ -242,6 +254,91 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
         if (credit) credit.textContent = layers[index].dataset.credit;
       }, 5200);
     }
+  };
+
+  // The screen: the chosen light grows into a round film of their life.
+  const screen = document.querySelector("#sky-screen");
+  let film = null;
+  let filmId = "";
+  let screenTimer = 0;
+  const freeArea = () => {
+    const box = app.getBoundingClientRect();
+    const top = (app.querySelector(".tree-hud-top")?.getBoundingClientRect().bottom ?? box.top) - box.top + 10;
+    let right = box.width - 12;
+    let bottom = box.height - 12;
+    if (!card.hidden) {
+      const rect = card.getBoundingClientRect();
+      if (rect.width > box.width * 0.8) bottom = Math.min(bottom, rect.top - box.top - 10);
+      else right = Math.min(right, rect.left - box.left - 16);
+    }
+    return { left: 12, top, right, bottom };
+  };
+  const placeScreen = () => {
+    if (!film) return null;
+    const area = freeArea();
+    const tools = screen.querySelector(".film-bar")?.offsetHeight || 52;
+    const d = Math.max(150, Math.floor(Math.min(area.right - area.left - 8, area.bottom - area.top - tools - 12, 600)));
+    screen.style.setProperty("--film-d", `${d}px`);
+    const x = area.left + (area.right - area.left - d) / 2;
+    const y = area.top + Math.max(0, (area.bottom - area.top - d - tools) / 2);
+    screen.style.transform = `translate(${x.toFixed(0)}px, ${y.toFixed(0)}px)`;
+    return { x, y, d };
+  };
+  const closeScreen = ({ animate = true } = {}) => {
+    clearTimeout(screenTimer);
+    if (!film) return Promise.resolve();
+    const old = film;
+    const oldId = filmId;
+    film = null;
+    filmId = "";
+    app.dataset.screen = "closed";
+    const disc = old.el.querySelector(".film-disc");
+    const port = portEls.get(oldId);
+    const done = () => {
+      old.destroy();
+      if (!film) screen.hidden = true;
+    };
+    if (!animate || prefersReducedMotion() || !disc?.animate) {
+      done();
+      return Promise.resolve();
+    }
+    old.pause();
+    const from = disc.getBoundingClientRect();
+    const to = port && !port.hidden ? port.querySelector(".sky-port-disc").getBoundingClientRect() : null;
+    const move = to
+      ? `translate(${(to.left + to.width / 2 - (from.left + from.width / 2)).toFixed(1)}px, ${(to.top + to.height / 2 - (from.top + from.height / 2)).toFixed(1)}px) scale(${(to.width / from.width).toFixed(3)})`
+      : "scale(0.2)";
+    old.el.querySelector(".film-bar").style.opacity = "0";
+    const anim = disc.animate([{ transform: "none", opacity: 1 }, { transform: move, opacity: to ? 1 : 0 }], { duration: 480, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+    return anim.finished.then(done, done);
+  };
+  const openScreen = (id, { autoplay = true } = {}) => {
+    const script = filmFor(id);
+    if (!script || !alive) return null;
+    if (film && filmId === id) {
+      if (autoplay) film.restart();
+      return film;
+    }
+    if (film) closeScreen({ animate: false });
+    screen.hidden = false;
+    filmId = id;
+    film = mountFilm(screen, script, { esc, compact: true, onClose: () => { stopWalk(); closeScreen(); } });
+    app.dataset.screen = "open";
+    const placed = placeScreen();
+    const disc = film.el.querySelector(".film-disc");
+    const port = portEls.get(id);
+    if (placed && disc?.animate && !prefersReducedMotion()) {
+      // Grow from the light itself, so the film is plainly that person.
+      const from = port && !port.hidden ? port.querySelector(".sky-port-disc").getBoundingClientRect() : null;
+      const to = disc.getBoundingClientRect();
+      const start = from
+        ? `translate(${(from.left + from.width / 2 - (to.left + to.width / 2)).toFixed(1)}px, ${(from.top + from.height / 2 - (to.top + to.height / 2)).toFixed(1)}px) scale(${Math.max(0.05, from.width / to.width).toFixed(3)})`
+        : "scale(0.3)";
+      disc.animate([{ transform: start, opacity: from ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
+      film.el.querySelector(".film-bar").animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], { duration: 900 });
+    }
+    if (autoplay && !prefersReducedMotion()) film.ready.then(() => film && filmId === id && film.play());
+    return film;
   };
 
   const focus = (id, { fly = true } = {}) => {
@@ -269,6 +366,11 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
       }
     }
     showCard(current);
+    if (filmId && filmId !== current) closeScreen({ animate: false });
+    clearTimeout(screenTimer);
+    if (current && fly && !walking && filmFor(current)) {
+      screenTimer = setTimeout(() => current === id && openScreen(id), graph && !prefersReducedMotion() ? 1500 : 0);
+    }
     if (!graph) return;
     graph.linkColor(graph.linkColor()).linkWidth(graph.linkWidth()).linkDirectionalParticles(graph.linkDirectionalParticles()).nodeColor(graph.nodeColor());
     if (node && fly) graph.cameraPosition({ x: node.x + 70, y: node.y + 30, z: node.fz + 150 }, node, prefersReducedMotion() ? 0 : 1600);
@@ -280,6 +382,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
     resize: () => {
       app.style.setProperty("--header-h", `${header ? header.offsetHeight : 64}px`);
       if (graph) graph.width(stage.clientWidth).height(stage.clientHeight);
+      placeScreen();
     },
   };
   setView(view);
@@ -288,6 +391,10 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
     alive = false;
     walking = 0;
     clearInterval(cardReel);
+    clearTimeout(screenTimer);
+    if (film) film.destroy();
+    film = null;
+    document.removeEventListener("keydown", onKey);
     cancelAnimationFrame(frame);
     if (graph) {
       graph.pauseAnimation();
@@ -301,6 +408,13 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
     if (document.hidden) graph.pauseAnimation();
     else graph.resumeAnimation();
   };
+  const onKey = (event) => {
+    if (event.key === "Escape" && film) {
+      stopWalk();
+      closeScreen();
+    }
+  };
+  document.addEventListener("keydown", onKey);
   onLeave(stop);
 
   if (!webglAvailable()) {
@@ -520,6 +634,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
       })
       .onBackgroundClick(() => {
         stopWalk();
+        closeScreen();
         if (!current) return;
         history.replaceState(history.state, "", "#/constellation");
         focus("", { fly: false });
@@ -565,9 +680,20 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
       if (!alive || walking !== token) return;
       walkButton.textContent = `Stop · ${i + 1} of ${steps.length}`;
       history.replaceState(history.state, "", `#/constellation/${encodeURIComponent(node.id)}`);
+      await closeScreen();
+      if (!alive || walking !== token) return;
       focus(node.id, { fly: false });
       graph.cameraPosition({ x: node.x + 60, y: node.y + 24, z: node.fz + 120 }, node, 1600);
-      await new Promise((resolve) => setTimeout(resolve, 5200));
+      await new Promise((resolve) => setTimeout(resolve, 1700));
+      if (!alive || walking !== token) return;
+      // Each stop's light opens into their film; the tour moves on when it ends.
+      const playing = filmFor(node.id) ? openScreen(node.id) : null;
+      if (playing) {
+        await Promise.race([playing.ready.then(() => playing.ended), new Promise((resolve) => setTimeout(resolve, 14000))]);
+        await new Promise((resolve) => setTimeout(resolve, 900));
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 4200));
+      }
     }
     if (walking === token) stopWalk();
   };

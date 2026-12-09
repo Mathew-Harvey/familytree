@@ -1,0 +1,4 @@
+{
+  "about": "Imagined clips: short videos made with an AI video tool from the prompts in docs/video-prompts.md, one per person who has died. Each is labelled on the site as imagined, AI, not a likeness. Never add one for a living person. Each entry needs video (a file under assets/films/ or an https URL), note (what it is and how it was made) and credit (tool and date). Optional: poster (an image shown before it plays). See GROK.md.",
+  "people": {}
+}

@@ -14,10 +14,11 @@ async function getJson(url) {
 }
 
 export async function loadContent() {
-  const [erasFile, tradesFile, index] = await Promise.all([
+  const [erasFile, tradesFile, index, imaginedFile] = await Promise.all([
     getJson("data/eras.json"),
     getJson("data/trades.json"),
     getJson("data/lives/index.json"),
+    getJson("data/imagined.json"),
   ]);
   const lives = new Map();
   const ids = Array.isArray(index?.ids) ? index.ids : [];
@@ -27,7 +28,11 @@ export async function loadContent() {
   });
   const eras = Array.isArray(erasFile?.eras) ? erasFile.eras : [];
   const trades = Array.isArray(tradesFile?.trades) ? tradesFile.trades : [];
-  return { eras, trades, lives, erasById: new Map(eras.map((era) => [era.id, era])), tradesById: new Map(trades.map((trade) => [trade.id, trade])) };
+  // Clips made elsewhere with an AI video tool, one per person, always labelled as imagined.
+  const imagined = new Map(Object.entries(imaginedFile?.people || {})
+    .filter(([, entry]) => entry && entry.video && entry.note && entry.credit)
+    .map(([key, entry]) => [key.startsWith("@") ? key : `@${key}@`, entry]));
+  return { eras, trades, lives, imagined, erasById: new Map(eras.map((era) => [era.id, era])), tradesById: new Map(trades.map((trade) => [trade.id, trade])) };
 }
 
 /** The longest life the site assumes when a birth or a death is missing. An assumption, never shown as a fact. */

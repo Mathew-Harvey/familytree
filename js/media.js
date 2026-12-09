@@ -7,12 +7,19 @@
  * - focus: a CSS object-position ("50% 20%") so a cropped thumbnail or backdrop keeps the subject.
  * - crop: "left-half" for a stereograph card, so only one of its two photographs is shown.
  * - thumb: false when the picture makes no sense as a small cropped thumbnail (a sheet of frames).
+ * - year: the picture's own year, best estimate, where its date field gives none. The films
+ *   use it so a picture is only shown beside a moment of its own time.
  */
 
 let credits = null;
 
 export function setCredits(file) {
   credits = file;
+}
+
+/** Every credited picture, for the films that choose among them. */
+export function creditList() {
+  return credits?.images || [];
 }
 
 export function creditFor(file) {

@@ -5,7 +5,8 @@ import { buildKinship } from "./kinship.js";
 import { DEPTH_LABELS, REGIONS, ancestorDepth, birthFact, birthPlaceOf, depthOf, fanHasAdoption, mountFan, regionOf, sectorPath } from "./fan.js";
 import { mapAreas, mountMap, peopleAt, unmountMap } from "./map.js";
 import { eraForYear, loadContent, lifespan, tradesFor } from "./content.js";
-import { esc, figure, filmBlock, reel, setCredits, setSwitch, switchButton, trackHeaderHeight, wireFilmPlayer, wireReels } from "./media.js";
+import { filmScript, mountFilm, withImagined } from "./lifefilm.js";
+import { creditList, esc, figure, filmBlock, reel, setCredits, setSwitch, switchButton, trackHeaderHeight, wireFilmPlayer, wireReels } from "./media.js";
 import { renderJourney, unwireJourney, wireJourney } from "./journey.js";
 import { renderTrade, renderTrades } from "./trades.js";
 import { renderLifelines } from "./lifelines.js";
@@ -328,6 +329,33 @@ function researchNotesHtml(person) {
   </section>`;
 }
 
+/** The person's ten-second film, or null for the living and for anyone the file cannot date. */
+const filmCache = new Map();
+function filmFor(person) {
+  if (!person || person.living) return null;
+  if (!filmCache.has(person.id)) {
+    filmCache.set(person.id, withImagined(filmScript(person, { archive, content, kinship, pictures: creditList() }), content.imagined));
+  }
+  return filmCache.get(person.id);
+}
+
+function wirePersonFilm(id) {
+  const host = document.querySelector("#person-film");
+  const script = filmFor(p(id));
+  if (!host || !script) return;
+  const film = mountFilm(host, script, { esc });
+  teardown.push(() => film.destroy());
+  // It plays once, by itself, when it comes into view; after that only when asked.
+  if (typeof IntersectionObserver !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const watch = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio > 0.6)) return;
+    watch.disconnect();
+    film.ready.then(() => film.play());
+  }, { threshold: [0, 0.6, 1] });
+  watch.observe(host);
+  teardown.push(() => watch.disconnect());
+}
+
 function personArticle(person, { compact = false } = {}) {
   const isRoot = person.id === archive.rootId;
   const birth = person.living ? null : birthFact(person);
@@ -355,8 +383,10 @@ function personArticle(person, { compact = false } = {}) {
       ${relationsHtml(person)}
       ${worldLinks(person)}
     </aside>`;
+  const film = compact ? null : filmFor(person);
   return `<article class="person"${era ? ` data-palette="${esc(era.palette)}"` : ""}>
-    <header class="person-hero">
+    <header class="person-hero${film ? " has-film" : ""}">
+      ${film ? `<div class="person-film" id="person-film" data-palette="${esc(film.shots[0].palette)}"></div>` : ""}
       <p class="kicker">${esc(kicker)}</p>
       <h1>${esc(person.displayName)}</h1>
       ${kinLine(person, "kin-line")}
@@ -1529,7 +1559,7 @@ function wire(name, arg, rest) {
   if (name === "fan") wireFan(arg, rest);
   if (name === "tree") wireTree(arg);
   if (name === "constellation") {
-    wireConstellation(arg, { archive, content, kinship, cardHtml: skyCardHtml, onLeave: (fn) => teardown.push(fn), setView: (view) => { activeView = view; } });
+    wireConstellation(arg, { archive, content, kinship, filmFor: (id) => filmFor(p(id)), cardHtml: skyCardHtml, onLeave: (fn) => teardown.push(fn), setView: (view) => { activeView = view; } });
     claimLinks(document.querySelector("#sky-app"));
   }
   if (name === "timeline") wireTimeline();
@@ -1537,6 +1567,7 @@ function wire(name, arg, rest) {
   if (name === "world") wireChapter();
   if (name === "journey") wireJourney(arg);
   if (name === "trade" || name === "person" || name === "story") stopReels = wireReels(main);
+  if (name === "person") wirePersonFilm(arg);
 }
 
 function wirePeople() {

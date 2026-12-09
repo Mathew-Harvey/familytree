@@ -476,7 +476,9 @@
       "commons": "https://wellcomecollection.org/works/a26dxq5n/images?id=L0007221",
       "sourceCredit": "",
       "width": 1600,
-      "height": 928
+      "height": 928,
+      "year": 1810,
+      "caption": "The Kent and Canterbury Hospital, Canterbury, engraved in 1810"
     },
     {
       "file": "kent-canterbury-hospital-road.jpg",
@@ -490,7 +492,9 @@
       "commons": "https://wellcomecollection.org/works/pw926ywk/images?id=L0006873",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1111
+      "height": 1111,
+      "year": 1815,
+      "caption": "The road outside the Kent and Canterbury Hospital. Engraving by G. Dawe after C. Dillon"
     },
     {
       "file": "undertaker-etching-1.jpg",
@@ -505,7 +509,9 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 1185,
-      "focus": "45% 45%"
+      "focus": "45% 45%",
+      "year": 1795,
+      "caption": "An undertaker's visit. Etching by Richard Newton, 18th century"
     },
     {
       "file": "undertaker-etching-2.jpg",
@@ -519,7 +525,9 @@
       "commons": "https://wellcomecollection.org/works/xzuvuqj2/images?id=V0011180",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1203
+      "height": 1203,
+      "year": 1795,
+      "caption": "An undertaker calls on a sick man, hoping for business. Etching after Richard Newton"
     },
     {
       "file": "muybridge-carpenter-planing.jpg",
@@ -534,7 +542,9 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 1083,
-      "thumb": false
+      "thumb": false,
+      "year": 1887,
+      "caption": "A carpenter planing, after Eadweard Muybridge, 1887"
     },
     {
       "file": "muybridge-carpenter-sawing.jpg",
@@ -549,7 +559,9 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 1106,
-      "thumb": false
+      "thumb": false,
+      "year": 1887,
+      "caption": "A carpenter sawing, after Eadweard Muybridge, 1887"
     },
     {
       "file": "sailor-woodcut.jpg",
@@ -564,7 +576,9 @@
       "sourceCredit": "",
       "width": 1300,
       "height": 1600,
-      "focus": "50% 12%"
+      "focus": "50% 12%",
+      "year": 1815,
+      "caption": "A sailor smoking on a barrel. Woodcut, early 19th century"
     },
     {
       "file": "trades-etching-1.jpg",
@@ -578,7 +592,8 @@
       "commons": "https://wellcomecollection.org/works/khhspev2/images?id=V0039768",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1232
+      "height": 1232,
+      "caption": "Men of many trades and professions. Coloured etching"
     },
     {
       "file": "trades-etching-2.jpg",
@@ -592,7 +607,8 @@
       "commons": "https://wellcomecollection.org/works/khhspev2/images?id=V0039770",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1176
+      "height": 1176,
+      "caption": "Men of many trades and professions. Coloured etching"
     },
     {
       "file": "oyster-saloon.jpg",
@@ -607,7 +623,9 @@
       "sourceCredit": "",
       "width": 1249,
       "height": 1600,
-      "focus": "50% 45%"
+      "focus": "50% 45%",
+      "year": 1839,
+      "caption": "A London oyster saloon. Etching by George Cruikshank, 1839"
     },
     {
       "file": "margate-pier.jpg",
@@ -621,7 +639,9 @@
       "commons": "https://wellcomecollection.org/works/fmns9wqq/images?id=V0013934",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1068
+      "height": 1068,
+      "year": 1845,
+      "caption": "Margate Pier and harbour, Kent. Steel engraving by J. Newman"
     },
     {
       "file": "singapore-c1880-1.jpg",
@@ -679,7 +699,9 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 1094,
-      "focus": "55% 55%"
+      "focus": "55% 55%",
+      "year": 1875,
+      "caption": "Lyttelton, New Zealand, the port and town from Sumner Road. Albumen print"
     },
     {
       "file": "hop-picking-1.jpg",
@@ -693,7 +715,9 @@
       "commons": "https://wellcomecollection.org/works/crffa8cp/images?id=V0019377",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1269
+      "height": 1269,
+      "year": 1804,
+      "caption": "Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804"
     },
     {
       "file": "hop-picking-2.jpg",
@@ -707,7 +731,9 @@
       "commons": "https://wellcomecollection.org/works/j99kj5pn/images?id=L0051312",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1250
+      "height": 1250,
+      "year": 1855,
+      "caption": "Hop pickers at work. Colour print after A. Hunt, 1850s"
     },
     {
       "file": "wheelwrights.jpg",
@@ -721,7 +747,9 @@
       "commons": "https://wellcomecollection.org/works/rrcm7kw7/images?id=V0040994",
       "sourceCredit": "",
       "width": 1600,
-      "height": 884
+      "height": 884,
+      "year": 1765,
+      "caption": "Wheelwrights at work. Engraving by Bénard after L. J. Goussier, 18th century"
     },
     {
       "file": "smugglers.jpg",
@@ -735,7 +763,8 @@
       "commons": "https://wellcomecollection.org/works/fnpdpvzy/images?id=V0039480",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1221
+      "height": 1221,
+      "caption": "A smuggler at each stage of his trade. Coloured etching"
     },
     {
       "file": "greenwich-pensioners.jpg",
@@ -750,7 +779,9 @@
       "sourceCredit": "",
       "width": 1328,
       "height": 1600,
-      "focus": "50% 35%"
+      "focus": "50% 35%",
+      "year": 1813,
+      "caption": "A Greenwich pensioner with a wooden leg. Coloured aquatint, 1813"
     },
     {
       "file": "village-wedding.jpg",
@@ -764,7 +795,9 @@
       "commons": "https://wellcomecollection.org/works/z968z3sn/images?id=V0040984",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1231
+      "height": 1231,
+      "year": 1825,
+      "caption": "A wedding party leaves a town church. Lithograph by C. Motte after V. Adam"
     },
     {
       "file": "influenza-1918.jpg",
@@ -779,7 +812,9 @@
       "sourceCredit": "",
       "width": 1062,
       "height": 1600,
-      "focus": "50% 30%"
+      "focus": "50% 30%",
+      "year": 1918,
+      "caption": "Drawings about the 1918 influenza pandemic"
     },
     {
       "file": "threshing-flails.jpg",
@@ -793,7 +828,8 @@
       "commons": "https://wellcomecollection.org/works/zycxhphx/images?id=V0039595",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1356
+      "height": 1356,
+      "caption": "Two men threshing with flails. Woodcut"
     },
     {
       "file": "chatham-dreadnought-breaking.jpg",
@@ -808,7 +844,9 @@
       "sourceCredit": "",
       "width": 1473,
       "height": 1600,
-      "focus": "50% 45%"
+      "focus": "50% 45%",
+      "year": 1875,
+      "caption": "HMS Dreadnought broken up at Chatham Dockyard, Kent. Wood engraving, 1875"
     },
     {
       "file": "greenwich-thames-sunset.jpg",
@@ -822,7 +860,9 @@
       "commons": "https://wellcomecollection.org/works/gvxjaneh/images?id=V0013311",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1187
+      "height": 1187,
+      "year": 1835,
+      "caption": "Greenwich Hospital at sunset, from the Thames. Lithograph by J. D. Harding"
     },
     {
       "file": "sandwich-grammar-school.jpg",
@@ -836,7 +876,8 @@
       "commons": "https://wellcomecollection.org/works/sc298up5/images?id=V0014463",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1265
+      "height": 1265,
+      "caption": "Sandwich Grammar School, Kent. Etching"
     },
     {
       "file": "lifeboat-launch.jpg",
@@ -850,7 +891,9 @@
       "commons": "https://wellcomecollection.org/works/nuppg295/images?id=V0039390",
       "sourceCredit": "",
       "width": 1600,
-      "height": 869
+      "height": 869,
+      "year": 1855,
+      "caption": "Launching a lifeboat to a boat in trouble. Wood engraving after E. Duncan"
     },
     {
       "file": "hogarth-sheerness.jpg",
@@ -864,7 +907,9 @@
       "commons": "https://wellcomecollection.org/works/dzqz5hbc/images?id=V0049281",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1144
+      "height": 1144,
+      "year": 1732,
+      "caption": "Hogarth sets off by boat near Sheerness, 1732. Etching after S. Scott and W. Hogarth"
     },
     {
       "file": "rijks-carpenter-1830.jpg",
@@ -942,7 +987,8 @@
       "width": 1600,
       "height": 812,
       "caption": "Margate beach, a stereograph by Valentine Blanchard.",
-      "crop": "left-half"
+      "crop": "left-half",
+      "year": 1865
     },
     {
       "file": "rijks-london-street.jpg",
@@ -958,7 +1004,8 @@
       "width": 1105,
       "height": 1600,
       "caption": "A street in London, photograph by the London Stereoscopic Company.",
-      "focus": "50% 55%"
+      "focus": "50% 55%",
+      "year": 1870
     },
     {
       "file": "rijks-farm-english-coast-1901.jpg",
@@ -1018,7 +1065,8 @@
       "sourceCredit": "Boven een gezicht op The Octagon, onder een gezicht op Dunedin.",
       "width": 1600,
       "height": 1123,
-      "caption": "Two views of Dunedin, the Octagon above and the town below: photographs of drawings."
+      "caption": "Two views of Dunedin, the Octagon above and the town below: photographs of drawings.",
+      "year": 1862
     },
     {
       "file": "rijks-william-iii-fishermans-hut-1689.jpg",
@@ -1049,7 +1097,8 @@
       "width": 1185,
       "height": 1600,
       "caption": "The collier Werfa beside an ocean steamer, probably in Sydney harbour.",
-      "focus": "50% 45%"
+      "focus": "50% 45%",
+      "year": 1895
     },
     {
       "file": "rijks-james-ii-faversham-1689.jpg",
@@ -1079,7 +1128,8 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 991,
-      "caption": "A street in Canterbury, photograph by John Muir Wood."
+      "caption": "A street in Canterbury, photograph by John Muir Wood.",
+      "year": 1847
     },
     {
       "file": "rijks-singapore-harbour-1.jpg",
@@ -1094,7 +1144,8 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 1219,
-      "caption": "Singapore harbour."
+      "caption": "Singapore harbour.",
+      "year": 1890
     },
     {
       "file": "rijks-singapore-harbour-2.jpg",
@@ -1109,7 +1160,8 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 1243,
-      "caption": "The inner harbour, Singapore."
+      "caption": "The inner harbour, Singapore.",
+      "year": 1890
     },
     {
       "file": "rijks-singapore-harbour-3.jpg",
@@ -1124,7 +1176,8 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 1291,
-      "caption": "A kampong in Singapore, seen from the water."
+      "caption": "A kampong in Singapore, seen from the water.",
+      "year": 1890
     },
     {
       "file": "rijks-london-boardmen.jpg",
@@ -1139,7 +1192,8 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 1023,
-      "caption": "A sandwich-board man in a London street, photograph by John Thomson."
+      "caption": "A sandwich-board man in a London street, photograph by John Thomson.",
+      "year": 1877
     },
     {
       "file": "rijks-street-locksmith.jpg",
@@ -1154,7 +1208,8 @@
       "sourceCredit": "",
       "width": 1600,
       "height": 1028,
-      "caption": "A street locksmith in London, photograph by John Thomson."
+      "caption": "A street locksmith in London, photograph by John Thomson.",
+      "year": 1877
     },
     {
       "file": "fishing-boat-beach-1779.jpg",
@@ -1215,7 +1270,8 @@
       "height": 1083,
       "caption": "Two nurses with two children in a hospital ward, early twentieth century.",
       "commons": "https://wellcomecollection.org/works/uahmwu3r/images?id=L0025625",
-      "sourceCredit": ""
+      "sourceCredit": "",
+      "year": 1910
     },
     {
       "file": "haymakers-1857.jpg",

@@ -3595,3 +3595,190 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   .sky-app[data-drawer="open"] .tree-hud-top * { pointer-events: auto; }
   .sky-app .family-switch { display: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   Life films: a round screen that plays ten seconds of a person's time.
+   --------------------------------------------------------------------------- */
+.film-screen {
+  --film-d: min(23rem, 82vw);
+  --ring: #eab06a;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  margin: 0;
+}
+.film-screen[data-palette="colour"] { --ring: #5cc6e6; }
+.film-screen[data-palette="kodachrome"] { --ring: #f08a62; }
+.film-screen[data-palette="silver"] { --ring: #cfd8e0; }
+.film-screen[data-palette="sepia"] { --ring: #eab06a; }
+.film-screen[data-palette="engraving"] { --ring: #e2c89c; }
+.film-disc {
+  position: relative;
+  width: var(--film-d);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #140e09;
+  box-shadow: 0 0 0 1px rgba(255, 240, 220, 0.12), 0 22px 60px rgba(10, 6, 3, 0.5), 0 0 80px color-mix(in srgb, var(--ring) 22%, transparent);
+  isolation: isolate;
+}
+.film-canvas, .film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.film-canvas[hidden], .film-video[hidden] { display: none; }
+.film-ring {
+  position: absolute;
+  inset: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+  overflow: visible;
+}
+.film-ring-track { fill: none; stroke: rgba(255, 240, 220, 0.16); stroke-width: 0.9; }
+.film-ring-bar { fill: none; stroke: var(--ring); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.film-big {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  color: #fff8ec;
+}
+.film-big span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4.2rem;
+  height: 4.2rem;
+  margin: -2.1rem 0 0 -2.1rem;
+  border-radius: 50%;
+  background: rgba(14, 10, 6, 0.62);
+  box-shadow: 0 0 0 2px rgba(255, 248, 236, 0.85);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.film-big span::after {
+  content: "";
+  position: absolute;
+  left: 52%;
+  top: 50%;
+  transform: translate(-40%, -50%);
+  border-style: solid;
+  border-width: 0.75rem 0 0.75rem 1.2rem;
+  border-color: transparent transparent transparent currentColor;
+}
+.film-screen[data-state="playing"] .film-big span,
+.film-screen[data-state="loading"] .film-big span { opacity: 0; transform: scale(0.85); }
+.film-screen[data-state="ended"] .film-big span::after {
+  /* Ended: the button replays. */
+  border: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% 50%, 0 50%);
+  transform: translate(-50%, -50%) rotate(-45deg);
+  left: 50%;
+}
+.film-big:focus-visible { outline: 3px solid var(--ring); outline-offset: 6px; }
+.film-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(10, 7, 4, 0.78);
+  color: #fff8ec;
+  font: 600 0.66rem/1.2 var(--font-ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.film-badge[hidden] { display: none; }
+.film-bar { display: grid; justify-items: center; gap: 0.45rem; max-width: max(var(--film-d), 22rem); text-align: center; }
+.film-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.film-tool {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  background: transparent;
+  color: inherit;
+  font: 500 0.82rem/1 var(--font-ui);
+  cursor: pointer;
+}
+.film-tool:hover { border-color: currentColor; }
+.film-tool[aria-pressed="true"] { background: var(--ring); border-color: var(--ring); color: #1b120a; }
+.film-tool:disabled { opacity: 0.7; cursor: progress; }
+.film-tool:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.film-honest { font: 0.74rem/1.45 var(--font-ui); opacity: 0.78; max-width: 44ch; }
+.film-transcript { font: 0.8rem/1.45 var(--font-ui); text-align: left; width: 100%; }
+.film-transcript summary { cursor: pointer; text-align: center; color: var(--seal); }
+.film-transcript ol { margin: 0.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+.film-transcript q { font-family: var(--font-display); font-size: 0.95rem; }
+.film-transcript .fine { display: block; }
+
+/* On a person's page: beside the name on a wide screen, under it on a phone. */
+.person-hero.has-film {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.person-hero.has-film > * { grid-column: 1; }
+.person-hero.has-film > .person-film { grid-column: 2; grid-row: 1 / span 12; align-self: center; padding-top: var(--sp-4); }
+.person-film .film-screen { --film-d: clamp(15rem, 30vw, 24rem); color: var(--ink-2); }
+@media (max-width: 760px) {
+  .person-hero.has-film { grid-template-columns: minmax(0, 1fr); }
+  .person-hero.has-film > .person-film { grid-column: 1; grid-row: auto; order: 5; padding-top: var(--sp-2); margin-bottom: var(--sp-3); }
+  .person-hero.has-film { display: flex; flex-direction: column; }
+  .person-hero.has-film > .kicker { order: 1; }
+  .person-hero.has-film > h1 { order: 2; }
+  .person-hero.has-film > .kin-line { order: 3; }
+  .person-hero.has-film > .fine { order: 4; }
+  .person-hero.has-film > * { order: 6; }
+  .person-hero.has-film > .kicker, .person-hero.has-film > h1 { order: 1; }
+  .person-hero.has-film > .kin-line { order: 2; }
+  .person-hero.has-film > .person-film { order: 3; align-self: center; }
+  .person-film .film-screen { --film-d: min(80vw, 21rem); }
+}
+
+/* In deep time: the chosen light grows into the screen, over the sky. */
+.sky-screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  color: rgba(255, 246, 230, 0.92);
+  will-change: transform;
+}
+.sky-screen[hidden] { display: none; }
+.sky-screen .film-screen { --film-d: inherit; }
+.sky-screen .film-bar { background: rgba(14, 10, 6, 0.55); padding: 0.4rem 0.6rem 0.5rem; border-radius: 1.2rem; backdrop-filter: blur(6px); }
+.sky-screen .film-honest { display: none; }
+.sky-app[data-screen="open"] .sky-port.is-current { opacity: 0 !important; }
+.sky-app[data-screen="open"] .sky-name.is-current { display: none; }
+.sky-app[data-screen="open"] .sky-person .sky-scene { display: none; }
+.sky-app[data-screen="open"] .sky-person.has-scene { grid-template-columns: minmax(0, 1fr); }
+.sky-app[data-screen="open"] .sky-person.has-scene > .sky-person-text { grid-column: 1; }
+.sky-app[data-screen="open"] .sky-hint { display: none; }
+.sky-play { margin-right: 0.2rem; }
+@media (max-width: 900px) {
+  /* A phone: the card shrinks to its name and actions while the film plays above it. */
+  .sky-app[data-screen="open"] .sky-person .sky-detail,
+  .sky-app[data-screen="open"] .sky-person .sky-era-line,
+  .sky-app[data-screen="open"] .sky-person .sky-film-wrap { display: none; }
+  .sky-screen .film-tool { min-height: 2.1rem; padding: 0.25rem 0.7rem; font-size: 0.78rem; }
+  .sky-screen [data-act="save"] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-big span { transition: none; }
+}
