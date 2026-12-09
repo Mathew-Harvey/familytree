@@ -391,7 +391,8 @@ export function mountTree(container, archive, mode, onSelect, options = {}) {
   container.innerHTML = "";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "tree-svg");
-  svg.setAttribute("role", "img");
+  // A group, not an image: its cards are links a screen reader must be able to reach.
+  svg.setAttribute("role", "group");
   svg.setAttribute("aria-label", `Family tree rooted at ${root?.displayName || "Elodie"}. ${layout.nodes.length} people.`);
   svg.setAttribute("width", String(layout.width));
   svg.setAttribute("height", String(layout.height));

@@ -2039,8 +2039,8 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
   el.dataset.palette = script.shots[0]?.palette || "";
   const label = `A ten-second film for ${script.name}, made from pictures of ${script.sex === "F" ? "her" : "his"} time`;
   const imagined = script.imagined;
-  el.innerHTML = `<div class="film-disc" role="img" aria-label="${esc(label)}">
-      <canvas class="film-canvas" aria-hidden="true"></canvas>
+  el.innerHTML = `<div class="film-disc">
+      <canvas class="film-canvas" role="img" aria-label="${esc(label)}"></canvas>
       ${imagined?.video ? `<video class="film-video" hidden muted playsinline preload="none"${imagined.poster ? ` poster="${esc(imagined.poster)}"` : ""}></video><span class="film-badge" hidden>Imagined · AI · not a likeness</span>` : ""}
       <svg class="film-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5" class="film-ring-track"/><circle cx="50" cy="50" r="48.5" class="film-ring-bar" pathLength="100"/></svg>
       <button type="button" class="film-big" data-act="toggle" aria-label="Play the film"><span aria-hidden="true"></span></button>

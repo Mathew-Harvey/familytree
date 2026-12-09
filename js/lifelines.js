@@ -63,7 +63,7 @@ function rowHtml(person, span, content) {
   const before = span.start < span.recordedStart ? `<span class="lf-tail" style="${pos(span.start, span.recordedStart)}"></span>` : "";
   const after = span.end > span.recordedEnd ? `<span class="lf-tail" style="${pos(span.recordedEnd, span.end)}"></span>` : "";
   const years = yearsLabel(span);
-  return `<li><a class="lf-row" data-palette="${esc(palette)}" href="#/person/${encodeURIComponent(person.id)}" title="${esc(`${label}: ${text}. ${confidence} dates.`)}" aria-label="${esc(`${label}, ${text}. Dates ${confidence}.`)}">
+  return `<li><a class="lf-row" data-palette="${esc(palette)}" href="#/person/${encodeURIComponent(person.id)}" title="${esc(`${label}: ${text}. ${confidence} dates.`)}" aria-label="${esc(`${label} ${years}: ${text}. Dates ${confidence}.`)}">
       <span class="lf-name">${esc(label)} <span class="lf-years-inline">${esc(years)}</span></span>
       <span class="lf-track" aria-hidden="true">
         ${before}<span class="lf-bar is-${confidence}" style="${pos(span.recordedStart, span.recordedEnd + 1)}"></span>${after}
@@ -78,7 +78,7 @@ function markerRow(person, only, content) {
   const palette = paletteFor(content, only.first);
   const marks = only.facts.map((fact) => `<span class="lf-mark" style="left:${pct(fact.date.year).toFixed(3)}%"></span>`).join("");
   const years = only.facts.map((fact) => `${fact.label.toLowerCase()} ${fact.date.year}`).join(", ");
-  return `<li><a class="lf-row lf-row-mark" data-palette="${esc(palette)}" href="#/person/${encodeURIComponent(person.id)}" title="${esc(`${label}: ${facts}. No birth or death recorded.`)}" aria-label="${esc(`${label}, ${facts}. No birth or death recorded.`)}">
+  return `<li><a class="lf-row lf-row-mark" data-palette="${esc(palette)}" href="#/person/${encodeURIComponent(person.id)}" title="${esc(`${label}: ${facts}. No birth or death recorded.`)}" aria-label="${esc(`${label} ${years}: ${facts}. No birth or death recorded.`)}">
       <span class="lf-name">${esc(label)} <span class="lf-years-inline">${esc(years)}</span></span>
       <span class="lf-track" aria-hidden="true">${marks}<span class="lf-years" style="left:${pct(only.last + 1).toFixed(3)}%">${esc(years)}</span></span>
     </a></li>`;

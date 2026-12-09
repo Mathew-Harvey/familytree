@@ -226,7 +226,7 @@ export function mountFan(container, archive, content, focusId, generations, { se
       const third = town || (person.living ? "" : kin);
       const lineChars = Math.floor((slot.ring === 1 ? 150 : 110) / (fs * 0.8 * 0.52));
       const lines = [second, third].filter(Boolean).map((line) => fitName(line, lineChars));
-      out.push(`<text class="fan-label fan-label-flat" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${fs}" text-anchor="middle">`);
+      out.push(`<text class="fan-label fan-label-flat" aria-hidden="true" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${fs}" text-anchor="middle">`);
       out.push(`<tspan x="${tx.toFixed(1)}" dy="${-fs * 0.45 * lines.length}">${esc(name)}</tspan>`);
       lines.forEach((line, i) => out.push(`<tspan class="${i === 0 && !person.living ? "fan-years" : "fan-detail"}" x="${tx.toFixed(1)}" dy="${fs * 1.2}" font-size="${(fs * 0.8).toFixed(1)}">${esc(line)}</tspan>`));
       out.push(`</text>`);
@@ -239,7 +239,7 @@ export function mountFan(container, archive, content, focusId, generations, { se
       const [tx, ty] = polar(cx, cy, r1 + 7, mid);
       const rotate = left ? 180 - (mid * 180) / Math.PI : -(mid * 180) / Math.PI;
       const twoLines = years && arcAtInner >= fs * 2.6;
-      out.push(`<text class="fan-label fan-label-radial" font-size="${fs}" text-anchor="${left ? "end" : "start"}" transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) rotate(${rotate.toFixed(2)})">`);
+      out.push(`<text class="fan-label fan-label-radial" aria-hidden="true" font-size="${fs}" text-anchor="${left ? "end" : "start"}" transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) rotate(${rotate.toFixed(2)})">`);
       out.push(`<tspan x="0" dy="${twoLines ? -fs * 0.25 : fs * 0.35}">${esc(name)}</tspan>`);
       if (twoLines) out.push(`<tspan class="fan-years" x="0" dy="${fs * 1.15}" font-size="${(fs * 0.85).toFixed(1)}">${esc(fitName(years, Math.floor(radial / (fs * 0.85 * 0.52))))}</tspan>`);
       out.push(`</text>`);
