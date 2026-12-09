@@ -41,7 +41,7 @@ export function lifeHtml(person, content, { badge }) {
     <h2>${esc(life?.headline || `${person.displayName} in their time`)}</h2>
     ${tradeChips || eraChips ? `<div class="chip-row">${tradeChips}${eraChips}</div>` : ""}
     ${known ? `<section><h3>What the record says</h3><ul class="known-list">${known}</ul></section>` : ""}
-    ${inferred ? `<section class="inferences"><h3>What we can reasonably assume</h3><p class="fine">Inferences from the time, the place and the trade. Each one says why. None is a fact until a record is found, and Grok or anyone else can move a line up into the record only with a source.</p><ul class="inference-list">${inferred}</ul></section>` : ""}
+    ${inferred ? `<section class="inferences"><h3>What we can reasonably assume</h3><p class="fine">Inferences from the time, the place and the trade. Each one says why. None is a fact until a record is found, and a line moves up into the record only when a source is found for it.</p><ul class="inference-list">${inferred}</ul></section>` : ""}
     ${vignette}
     ${world ? `<section><h3>The world around them</h3><ul class="world-list">${world}</ul></section>` : ""}
     ${quotes ? `<section><h3>Voices of the time</h3>${quotes}</section>` : ""}

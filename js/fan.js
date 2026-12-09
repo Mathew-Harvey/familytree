@@ -130,9 +130,10 @@ export function sectorPath(cx, cy, r1, r2, a, b) {
 }
 
 function fitName(name, maxChars) {
-  // A bracketed placeholder such as "[Unknown] Stevenson" reads better as "? Stevenson" when short.
-  if (name.length > maxChars && /^\[[^\]]+\]/.test(name)) name = name.replace(/^\[[^\]]+\]/, "?");
+  // A bracketed placeholder such as "[Unknown] Stevenson" reads as "? Stevenson", as on the tree.
+  if (/^\[[^\]]+\]/.test(name)) name = name.replace(/^\[[^\]]+\]\s*/, "? ");
   if (name.length <= maxChars) return name;
+  if (name.startsWith("? ")) return maxChars > 4 ? `${name.slice(0, maxChars - 1)}…` : "?";
   const parts = name.split(" ");
   if (parts.length > 2) {
     const short = `${parts[0]} ${parts.slice(1, -1).map((part) => `${part[0]}.`).join(" ")} ${parts[parts.length - 1]}`;
