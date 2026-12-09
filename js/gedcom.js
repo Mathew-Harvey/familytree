@@ -27,6 +27,7 @@ const FACT_LABEL = {
   CHR: "Christening",
   BAPM: "Baptism",
   MARR: "Married",
+  NICK: "Known as",
 };
 
 /** Places we know how to put on a map. Matching is against the place string in the file. */

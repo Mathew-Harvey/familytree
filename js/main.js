@@ -669,7 +669,7 @@ function drawerHtml(person) {
   }
   const siblingHtml = siblings.map((id) => `<li>${personLink(id)}</li>`).join("");
   const noteCount = person.living ? 0 : person.publicNotes.length;
-  const facts = person.living ? "" : person.publicFacts.map((fact) => `<li><span class="drawer-fact-label">${esc(fact.label || fact.tag)}</span><span>${esc([fact.date?.display, fact.place].filter(Boolean).join(", ") || fact.value || "")}</span>${badge(fact.confidence)}</li>`).join("");
+  const facts = person.living ? "" : person.publicFacts.map((fact) => `<li><span class="drawer-fact-label">${esc(fact.label || fact.tag)}</span><span>${esc([fact.date?.display, fact.place].filter(Boolean).join(", ") || (fact.value === "Y" ? "Yes, date not recorded" : fact.value) || "")}</span>${badge(fact.confidence)}</li>`).join("");
   return `<article class="drawer-person" data-palette="${era ? esc(era.palette) : ""}">
     <p class="kicker">${person.id === archive.rootId ? "The record starts here" : person.living ? "Living" : esc(person.years)}</p>
     <h2>${esc(person.displayName)}</h2>
@@ -791,7 +791,7 @@ function renderQuestions(markdown) {
     if (person.living) continue;
     for (const fact of person.publicFacts) {
       if (fact.confidence === "confirmed") continue;
-      const detail = [fact.value, fact.date?.display, fact.place].filter(Boolean).join(", ");
+      const detail = [fact.value === "Y" ? "" : fact.value, fact.date?.display, fact.place].filter(Boolean).join(", ") || (fact.value === "Y" ? "Date not recorded" : "");
       rows.push(`<li>${badge(fact.confidence)} ${personLink(person.id)} — ${esc(fact.label)}${detail ? `: ${esc(detail)}` : ""}. ${esc(fact.because)}</li>`);
     }
     for (const note of person.publicNotes) {

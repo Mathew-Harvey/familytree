@@ -374,6 +374,7 @@ Carol (@I20@) is public by given name only, linked as their child and as Glenn S
 - **Added:** Daphne's dates from her obituary on Tribute Archive: born 5 Feb 1939, died 11 Jan 2023, Kingston, Ontario. Her son and daughter are living and shown by given name only.
 - **Open, for Carol or Skye:** where and when Evaline and Ed Hodges were born and died, Evaline's maiden name, where the family lived when the girls were young, and whether the Hodges family came to Canada from England or elsewhere. Daphne's obituary may name her parents: the page could not be read in full from here.
 - **Open:** Daphne's husband's name (Kingsbury), and when and where they married.
+- **Ids used:** @I133@ updated; @I134@, @I135@, @F51@, @S72@ added. Next free ids: I136, F52, S73.
 
 ## Leads noted while building the site (9 Dec 2026)
 - **Camburn before 1778**: a researcher's compilation of Lawson descendants (Kit Withers, "LAWSON clues for Kent (1838–1899)", kitwithers.substack.com) names Michael Camburn, who married Elizabeth Lawson at Herne Hill in 1780, and George Camburn (1769–1845), who married Mary Lawson in 1801, and notes the spelling Canburn. Could either household hold James Camburn, born 1778? Unverified: a compilation, not a register.

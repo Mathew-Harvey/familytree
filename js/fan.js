@@ -101,6 +101,8 @@ function sectorPath(cx, cy, r1, r2, a, b) {
 }
 
 function fitName(name, maxChars) {
+  // A bracketed placeholder such as "[Unknown] Stevenson" reads better as "? Stevenson" when short.
+  if (name.length > maxChars && /^\[[^\]]+\]/.test(name)) name = name.replace(/^\[[^\]]+\]/, "?");
   if (name.length <= maxChars) return name;
   const parts = name.split(" ");
   if (parts.length > 2) {
@@ -178,7 +180,8 @@ export function mountFan(container, archive, content, focusId, generations, { se
     const title = `${person.displayName}${person.living ? "" : `, ${person.years}`}${kin ? ` · ${kin}` : ""}`;
     out.push(`<a class="${classes.join(" ")}" href="#/fan/${encodeURIComponent(focusId)}/${encodeURIComponent(person.id)}" data-id="${esc(person.id)}" data-ring="${slot.ring}"${sectorData(person, content)}>`);
     out.push(`<path class="fan-slice" d="${d}"><title>${esc(title)}</title></path>`);
-    const years = person.living ? "" : person.years;
+    // The fan has no room for "Deceased · date not recorded": a dagger says the same.
+    const years = person.living ? "" : /\d{3,4}/.test(person.years) ? person.years : "†";
     if (slot.ring <= 2) {
       const [tx, ty] = polar(cx, cy, (r1 + r2) / 2, mid);
       const maxChars = Math.floor((slot.ring === 1 ? 150 : 110) / (fs * 0.52));
