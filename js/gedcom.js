@@ -273,7 +273,8 @@ function readSource(node) {
   const note = notesOf(node).join("\n");
   const publ = firstValue(node, "PUBL");
   const text = firstValue(node, "TEXT");
-  const title = firstValue(node, "TITL");
+  // Some sources keep their title on the record line itself ("0 @S22@ SOUR FreeREG, …").
+  const title = firstValue(node, "TITL") || (node.value || "").trim();
   return {
     id: node.xref,
     title,
@@ -625,7 +626,8 @@ export function buildArchive(gedcomText) {
       person.sharedBirthplace = person.facts.find((fact) => fact.tag === "BIRT" && fact.place)?.place || "";
     }
     if (person.living) {
-      person.displayName = person.givn || "Unnamed";
+      // "Unknown" in a name field is a gap in the record, not a name.
+      person.displayName = person.givn && !/^\[?unknown\]?$/i.test(person.givn) ? person.givn : "Name not recorded";
       person.aka = [];
       person.surn = "";
       person.facts.forEach((fact) => {

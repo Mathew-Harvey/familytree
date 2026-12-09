@@ -47,21 +47,50 @@ export function depthOf(person) {
 
 export const DEPTH_LABELS = ["Nothing dated or placed", "One or two facts", "Three to five facts", "Six facts or more"];
 
+/**
+ * The family a slot follows upward. Where the file records both adoptive and birth
+ * parents, `line` chooses: "raised" follows the adoptive family, "birth" the birth family.
+ */
+function parentFamily(archive, person, line) {
+  const links = person.parents.filter((parent) => archive.byId.has(parent.id));
+  if (!links.length) return { links: [], via: "" };
+  const families = new Map();
+  for (const link of links) {
+    const key = link.familyId || "";
+    if (!families.has(key)) families.set(key, []);
+    families.get(key).push(link);
+  }
+  if (families.size === 1) return { links, via: "" };
+  const groups = [...families.values()];
+  const adopted = groups.find((group) => group.some((link) => link.pedi === "adopted"));
+  const birth = groups.find((group) => group !== adopted && group.every((link) => link.pedi !== "adopted"));
+  if (line === "birth" && birth) return { links: birth, via: adopted ? "birth" : "" };
+  if (adopted) return { links: adopted, via: "adopted" };
+  return { links: groups[0], via: "" };
+}
+
+/** Does anyone in this fan have both adoptive and birth parents in the file? */
+export function fanHasAdoption(archive, focusId, generations) {
+  const { slots } = fanLayout(archive, focusId, generations, "raised");
+  return slots.some((slot) => slot.person && parentFamily(archive, slot.person, "raised").via === "adopted");
+}
+
 /** Slots of the fan: ring 0 is the focus person, ring g holds 2^g ancestor slots. */
-export function fanLayout(archive, focusId, generations) {
+export function fanLayout(archive, focusId, generations, line = "raised") {
   const slots = [];
   let deepest = 0;
-  const place = (id, ring, index) => {
+  const place = (id, ring, index, via = "") => {
     const person = id ? archive.byId.get(id) : null;
-    slots.push({ id, ring, index, person });
+    slots.push({ id, ring, index, person, via });
     if (!person) return;
     if (ring > deepest) deepest = ring;
     if (ring >= generations) return;
-    const parents = person.parents.filter((parent) => archive.byId.has(parent.id));
-    const father = parents.find((parent) => archive.byId.get(parent.id).sex === "M") || parents[0] || null;
-    const mother = parents.find((parent) => parent !== father) || null;
-    place(father?.id || null, ring + 1, index * 2);
-    place(mother?.id || null, ring + 1, index * 2 + 1);
+    const { links, via: how } = parentFamily(archive, person, line);
+    const father = links.find((parent) => archive.byId.get(parent.id).sex === "M") || null;
+    const mother = links.find((parent) => parent !== father && archive.byId.get(parent.id).sex !== "M") || links.find((parent) => parent !== father) || null;
+    // A mother recorded alone keeps the mother's (right-hand) slot.
+    place(father?.id || null, ring + 1, index * 2, how);
+    place(mother?.id || null, ring + 1, index * 2 + 1, how);
   };
   place(focusId, 0, 0);
   return { slots, deepest };
@@ -85,13 +114,13 @@ export function ancestorDepth(archive, id) {
   return depth;
 }
 
-const FONT = { 1: 14, 2: 12, 3: 11, 4: 10, 5: 9, 6: 8, 7: 7, 8: 6.5, 9: 6 };
+const FONT = { 1: 15, 2: 13, 3: 12, 4: 11, 5: 10, 6: 9.5, 7: 8.5, 8: 7.5, 9: 7, 10: 6.5 };
 
 function polar(cx, cy, r, theta) {
   return [cx + r * Math.cos(theta), cy - r * Math.sin(theta)];
 }
 
-function sectorPath(cx, cy, r1, r2, a, b) {
+export function sectorPath(cx, cy, r1, r2, a, b) {
   const [x1, y1] = polar(cx, cy, r1, a);
   const [x2, y2] = polar(cx, cy, r2, a);
   const [x3, y3] = polar(cx, cy, r2, b);
@@ -120,20 +149,20 @@ function sectorData(person, content) {
   if (!person) return "";
   if (person.living) {
     const shared = regionOf(person.sharedBirthplace);
-    return ` data-palette="living" data-region="${shared ? esc(shared.id) : "living"}" data-depth="living"`;
+    return ` data-palette="living" data-era="living" data-region="${shared ? esc(shared.id) : "living"}" data-depth="living"`;
   }
   const birth = birthFact(person);
   const era = birth?.date?.year ? eraForYear(content, birth.date.year) : null;
   const region = regionOf(birthPlaceOf(person));
   const depth = depthOf(person);
-  return ` data-palette="${era ? esc(era.palette) : "none"}" data-region="${region ? esc(region.id) : "none"}" data-depth="${depth}"`;
+  return ` data-palette="${era ? esc(era.palette) : "none"}" data-era="${era ? esc(era.id) : "none"}" data-region="${region ? esc(region.id) : "none"}" data-depth="${depth}"`;
 }
 
 /**
  * Draw the fan into a container. Returns its pixel size and the deepest ring drawn.
  */
-export function mountFan(container, archive, content, focusId, generations, { selectedId = null, kinship = null } = {}) {
-  const { slots, deepest } = fanLayout(archive, focusId, generations);
+export function mountFan(container, archive, content, focusId, generations, { selectedId = null, kinship = null, line = "raised", growFrom = null } = {}) {
+  const { slots, deepest } = fanLayout(archive, focusId, generations, line);
   const rings = Math.max(1, Math.min(generations, deepest + (deepest < generations ? 1 : 0)));
   const r0 = 84;
   const ringW = rings <= 4 ? 118 : rings <= 6 ? 96 : rings <= 7 ? 82 : 70;
@@ -146,7 +175,7 @@ export function mountFan(container, archive, content, focusId, generations, { se
   const focus = archive.byId.get(focusId);
 
   const out = [];
-  out.push(`<svg class="fan-svg" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Ancestor fan centred on ${esc(focus?.displayName || "")}, ${rings} generations.">`);
+  out.push(`<svg class="fan-svg" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="group" aria-label="Ancestor fan centred on ${esc(focus?.displayName || "")}, ${rings} generations." data-cx="${cx}" data-cy="${cy}" style="--cx:${cx}px;--cy:${cy}px">`);
   // Ring guides.
   for (let g = 1; g <= rings; g += 1) {
     const r = r0 + g * ringW;
@@ -176,10 +205,14 @@ export function mountFan(container, archive, content, focusId, generations, { se
     const classes = ["fan-sector"];
     if (person.living) classes.push("is-living");
     if (person.id === selectedId) classes.push("is-selected");
+    if (slot.via) classes.push(slot.via === "adopted" ? "is-adoptive" : "is-birth");
+    if (growFrom !== null && slot.ring > growFrom) classes.push("is-growing");
     const kin = kinship?.get(person.id) || "";
-    const title = `${person.displayName}${person.living ? "" : `, ${person.years}`}${kin ? ` · ${kin}` : ""}`;
-    out.push(`<a class="${classes.join(" ")}" href="#/fan/${encodeURIComponent(focusId)}/${encodeURIComponent(person.id)}" data-id="${esc(person.id)}" data-ring="${slot.ring}"${sectorData(person, content)}>`);
-    out.push(`<path class="fan-slice" d="${d}"><title>${esc(title)}</title></path>`);
+    const born = shortPlace(birthPlaceOf(person));
+    const how = slot.via === "adopted" ? "adoptive parent" : slot.via === "birth" ? "birth parent" : "";
+    const title = [`${person.displayName}${person.living ? "" : `, ${person.years}`}`, kin, born ? `born in ${born}` : "", how].filter(Boolean).join(" · ");
+    out.push(`<a class="${classes.join(" ")}" href="#/fan/${encodeURIComponent(focusId)}/${encodeURIComponent(person.id)}" aria-label="${esc(title)}" data-id="${esc(person.id)}" data-ring="${slot.ring}" style="--ring:${slot.ring - (growFrom || 0)}"${sectorData(person, content)}>`);
+    out.push(`<path class="fan-slice" d="${d}" data-a="${a.toFixed(5)}" data-b="${b.toFixed(5)}" data-r1="${r1.toFixed(1)}" data-r2="${r2.toFixed(1)}"><title>${esc(title)}</title></path>`);
     // The fan has no room for "Deceased · date not recorded": a dagger says the same.
     const years = person.living ? "" : /\d{3,4}/.test(person.years) ? person.years : "†";
     if (slot.ring <= 2) {
@@ -205,7 +238,7 @@ export function mountFan(container, archive, content, focusId, generations, { se
       const twoLines = years && arcAtInner >= fs * 2.6;
       out.push(`<text class="fan-label fan-label-radial" font-size="${fs}" text-anchor="${left ? "end" : "start"}" transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) rotate(${rotate.toFixed(2)})">`);
       out.push(`<tspan x="0" dy="${twoLines ? -fs * 0.25 : fs * 0.35}">${esc(name)}</tspan>`);
-      if (twoLines) out.push(`<tspan class="fan-years" x="0" dy="${fs * 1.15}" font-size="${(fs * 0.85).toFixed(1)}">${esc(years)}</tspan>`);
+      if (twoLines) out.push(`<tspan class="fan-years" x="0" dy="${fs * 1.15}" font-size="${(fs * 0.85).toFixed(1)}">${esc(fitName(years, Math.floor(radial / (fs * 0.85 * 0.52))))}</tspan>`);
       out.push(`</text>`);
     }
     out.push(`</a>`);
@@ -213,7 +246,7 @@ export function mountFan(container, archive, content, focusId, generations, { se
   // Centre.
   if (focus) {
     const kin = focus.id === archive.rootId ? "" : kinship?.get(focus.id) || "";
-    out.push(`<a class="fan-centre${focus.living ? " is-living" : ""}${focus.id === selectedId ? " is-selected" : ""}" href="#/fan/${encodeURIComponent(focusId)}/${encodeURIComponent(focusId)}" data-id="${esc(focus.id)}"${sectorData(focus, content)}>`);
+    out.push(`<a class="fan-centre${focus.living ? " is-living" : ""}${focus.id === selectedId ? " is-selected" : ""}" href="#/fan/${encodeURIComponent(focusId)}/${encodeURIComponent(focusId)}" aria-label="${esc(focus.displayName)}${focus.living ? "" : `, ${esc(focus.years)}`}" data-id="${esc(focus.id)}"${sectorData(focus, content)}>`);
     out.push(`<circle class="fan-slice" cx="${cx}" cy="${cy}" r="${r0 - 2}"><title>${esc(focus.displayName)}</title></circle>`);
     out.push(`<text class="fan-centre-mono" x="${cx}" y="${cy - 26}" text-anchor="middle" font-size="22">${esc(monogram(focus))}</text>`);
     out.push(`<text class="fan-centre-name" x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="13">${esc(fitName(focus.displayName, 20))}</text>`);

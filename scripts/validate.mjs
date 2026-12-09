@@ -139,6 +139,19 @@ for (const id of index.ids) {
   checkFilms(life.films, where);
 }
 
+// A "Living" flag that the dates around it make impossible: the person would be shown
+// by given name only although the record is old enough to publish in full.
+const earliestYear = (person) => {
+  const years = person.facts.filter((fact) => ["BIRT", "BAPM", "CHR"].includes(fact.tag) && fact.date?.year).map((fact) => fact.date.year);
+  return years.length ? Math.min(...years) : null;
+};
+for (const person of archive.people.filter((p) => p.living)) {
+  const oldChild = person.children.map((child) => archive.byId.get(child.id)).find((child) => child && (earliestYear(child) ?? 9999) < 1920);
+  if (oldChild) warn(`${person.id} ${person.displayName} is marked living but is a parent of ${oldChild.displayName}, born ${earliestYear(oldChild)}`);
+  const oldMarriage = archive.families.find((family) => family.children.some((child) => child.id === person.id) && (family.marriage?.date?.year ?? 9999) < 1900);
+  if (oldMarriage) warn(`${person.id} ${person.displayName} is marked living but is a child of a marriage in ${oldMarriage.marriage.date.year} (${oldMarriage.id})`);
+}
+
 for (const message of warnings) console.warn("WARN", message);
 for (const message of errors) console.error("FAIL", message);
 console.log(`${errors.length} errors, ${warnings.length} warnings. ${eras.length} eras, ${trades.length} trades, ${index.ids.length} lives, ${credits.images.length} credited pictures.`);

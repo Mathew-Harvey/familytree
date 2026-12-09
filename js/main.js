@@ -1,8 +1,8 @@
 import { attachNarratives, buildArchive, generationLabel, geography } from "./gedcom.js";
 import { CHAPTERS, chapterById } from "./worlds.js";
-import { fitTree, monogram, mountTree, nodeDetail, shortPlace, visibleIds } from "./tree.js";
+import { NODE_H, fitTree, monogram, mountTree, nodeDetail, shortPlace, visibleIds } from "./tree.js";
 import { buildKinship } from "./kinship.js";
-import { DEPTH_LABELS, REGIONS, ancestorDepth, birthFact, birthPlaceOf, depthOf, mountFan, regionOf } from "./fan.js";
+import { DEPTH_LABELS, REGIONS, ancestorDepth, birthFact, birthPlaceOf, depthOf, fanHasAdoption, mountFan, regionOf, sectorPath } from "./fan.js";
 import { mountMap } from "./map.js";
 import { eraForYear, loadContent, lifespan, tradesFor } from "./content.js";
 import { esc, figure, filmBlock, reel, setCredits, wireFilmPlayer, wireReels } from "./media.js";
@@ -11,6 +11,9 @@ import { renderTrade, renderTrades } from "./trades.js";
 import { renderLifelines } from "./lifelines.js";
 import { lifeHtml } from "./lifeandtimes.js";
 import { pauseAmbience, resumeAmbience } from "./ambience.js";
+import { createPanZoom, prefersReducedMotion } from "./panzoom.js";
+import { captureFan, glowCards, tweenFan, withTransition } from "./motion.js";
+import { renderConstellation, wireConstellation } from "./constellation.js";
 
 const main = document.querySelector("#content");
 const navToggle = document.querySelector("#nav-toggle");
@@ -21,6 +24,8 @@ let kinship = new Map();
 let credits = null;
 let content = { eras: [], trades: [], lives: new Map(), erasById: new Map(), tradesById: new Map() };
 let stopReels = null;
+/** The canvas view on screen (tree or fan), when it can answer a route in place. */
+let activeView = null;
 let questionsMd = "";
 let shore = null;
 let shoreOn = false;
@@ -343,10 +348,30 @@ function setNav(name) {
   if (navToggle) navToggle.setAttribute("aria-expanded", "false");
 }
 
+/** The route in the address, or null for a plain in-page anchor such as #content. */
 function route() {
-  const hash = decodeURIComponent((location.hash || "#/").replace(/^#/, ""));
-  const parts = hash.split("/").filter(Boolean);
+  const raw = location.hash || "#/";
+  if (!raw.startsWith("#/")) return null;
+  const parts = raw.slice(2).split("/").filter(Boolean).map((part) => {
+    try {
+      return decodeURIComponent(part);
+    } catch {
+      return part;
+    }
+  });
   return { name: parts[0] || "home", arg: parts[1] || "", rest: parts[2] || "" };
+}
+
+/** Clean-up for the page on screen: listeners, timers, maps. Run before the next page. */
+const teardown = (window.__teardown ||= []);
+function runTeardown() {
+  for (const fn of teardown.splice(0)) {
+    try {
+      fn();
+    } catch {
+      /* a page that is already gone */
+    }
+  }
 }
 
 const FACT_VERBS = { BIRT: "born", BAPM: "baptised", CHR: "christened", MARR: "married", DEAT: "died", BURI: "buried" };
@@ -593,35 +618,62 @@ function renderPeople() {
   <div class="wall" id="wall">${wall}<p class="wall-empty" id="wall-empty" hidden>Nobody in the file matches. Clear a filter.</p></div>`;
 }
 
+function familySwitch(current, selectedId = "") {
+  const selected = selectedId ? p(selectedId) : null;
+  const items = [
+    ["tree", "Tree", selected ? `#/tree/${encodeURIComponent(selected.id)}` : "#/tree"],
+    ["fan", "Fan", selected && selected.parents.length ? `#/fan/${encodeURIComponent(selected.id)}` : "#/fan"],
+    ["constellation", "Deep time", selected ? `#/constellation/${encodeURIComponent(selected.id)}` : "#/constellation"],
+    ["people", "People", "#/people"],
+    ["lifelines", "Lifelines", "#/lifelines"],
+  ];
+  return `<nav class="hud-card family-switch" aria-label="Ways to see the family">${items.map(([id, label, href]) => `<a href="${href}" data-switch="${id}"${id === current ? ` aria-current="page"` : ""}>${label}</a>`).join("")}</nav>`;
+}
+
+function skyCardHtml(person) {
+  return `<article class="sky-person">
+    <a class="drawer-back sky-close" href="#/constellation" aria-label="Close">✕</a>
+    <p class="kicker">${person.living ? "Living" : esc(person.years)}</p>
+    <h2>${esc(person.displayName)}</h2>
+    ${kinLine(person, "drawer-kinline")}
+    <p class="drawer-actions"><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record</a><a class="button button-quiet" href="#/tree/${encodeURIComponent(person.id)}">On the tree</a>${person.parents.length ? `<a class="button button-quiet" href="#/fan/${encodeURIComponent(person.id)}">Fan</a>` : ""}</p>
+  </article>`;
+}
+
+function hudHelp(text) {
+  return `<details class="hud-help"><summary aria-label="How this works" title="How this works">?</summary><p>${text}</p></details>`;
+}
+
 function renderTree(selectedId) {
   const mode = sessionStorage.getItem("tree-mode") || "direct";
   const selected = selectedId ? p(selectedId) : null;
   const shown = visibleIds(archive, mode).size;
-  return `<div class="tree-app" id="tree-app" data-drawer="${selected ? "open" : "closed"}">
-    <div class="tree-viewport" id="tree-viewport" tabindex="0" aria-label="Family tree. Drag to move. Scroll or pinch to zoom. Plus and minus keys also zoom. Arrow keys pan.">
+  return `<div class="tree-app" id="tree-app" data-drawer="${selected ? "open" : "closed"}" data-sheet="half">
+    <div class="tree-viewport" id="tree-viewport" tabindex="0" aria-label="Family tree. Drag to move. Pinch, Ctrl and scroll, or the plus and minus keys zoom. Arrow keys pan.">
       <div class="tree-world" id="tree-world"></div>
     </div>
     <div class="tree-rail" id="tree-rail" aria-hidden="true"></div>
-    <div class="tree-hud tree-hud-top">
+    <div class="tree-hud tree-hud-top" id="tree-hud-top">
       <div class="hud-card hud-title">
-        <p class="kicker">Rooted at Elodie</p>
         <h1>The tree</h1>
-        <p class="hud-hint">${shown} of ${archive.people.length} people. Drag to move, scroll to zoom, choose anyone to light up the line between them and Elodie. Close family shows every direct line plus aunts, uncles and cousins; Everyone shows the whole file.</p>
+        <p class="hud-count">${shown} of ${archive.people.length} people</p>
+        ${hudHelp("Drag to move; pinch or scroll to zoom. Choose anyone to light up the line between them and Elodie. Close family shows every direct line with aunts, uncles and cousins; Everyone shows the whole file.")}
       </div>
+      ${familySwitch("tree", selectedId)}
       <div class="hud-card hud-search">
-        <input id="tree-search" type="search" placeholder="Find someone…" aria-label="Find someone on the tree" autocomplete="off" spellcheck="false">
+        <input id="tree-search" type="search" placeholder="Find someone" aria-label="Find someone on the tree" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="tree-results" aria-expanded="false">
         <ul id="tree-results" class="hud-results" role="listbox" hidden></ul>
       </div>
       <div class="hud-card segmented hud-modes" role="group" aria-label="Who to show">
-        <button type="button" class="mode-btn ${mode === "direct" ? "is-on" : ""}" data-mode="direct">Close family</button>
-        <button type="button" class="mode-btn ${mode === "full" ? "is-on" : ""}" data-mode="full">Everyone</button>
+        <button type="button" class="mode-btn ${mode === "direct" ? "is-on" : ""}" data-mode="direct" aria-pressed="${mode === "direct"}">Close family</button>
+        <button type="button" class="mode-btn ${mode === "full" ? "is-on" : ""}" data-mode="full" aria-pressed="${mode === "full"}">Everyone</button>
       </div>
     </div>
-    <div class="tree-hud tree-hud-side">
+    <div class="tree-hud tree-hud-side" role="group" aria-label="View">
       <button type="button" class="hud-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
       <button type="button" class="hud-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
-      <button type="button" class="hud-btn hud-btn-text" id="zoom-fit" title="Centre on Elodie">Elodie</button>
-      <button type="button" class="hud-btn hud-btn-text" id="zoom-all" title="Fit the whole tree">All</button>
+      <button type="button" class="hud-btn hud-btn-text" id="zoom-fit" title="Back to Elodie">Elodie</button>
+      <button type="button" class="hud-btn hud-btn-text" id="zoom-all" title="Show the whole tree">All</button>
     </div>
     <details class="tree-hud tree-legend">
       <summary>Key</summary>
@@ -635,16 +687,30 @@ function renderTree(selectedId) {
         <li class="legend-note">Cards are tinted by the era of the recorded birth, colour down to engraving.</li>
       </ul>
     </details>
-    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person" aria-live="polite">
-      <div class="drawer-bar">
+    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person">
+      <div class="drawer-bar" id="drawer-bar">
+        <span class="sheet-handle" aria-hidden="true"></span>
         <a class="drawer-back" href="#/tree" id="drawer-close" aria-label="Close">✕</a>
       </div>
-      <div class="drawer-body">${selected ? drawerHtml(selected) : ""}</div>
+      <div class="drawer-body" aria-live="polite">${selected ? drawerHtml(selected, { view: "tree" }) : ""}</div>
     </aside>
   </div>`;
 }
 
-function drawerHtml(person) {
+function drawerHtml(person, { view = "tree", focusId = "" } = {}) {
+  // Kin in the drawer stay in the view: choosing one moves the selection, not the page.
+  const inFan = view === "fan" ? new Set([...document.querySelectorAll("#fan-world [data-id]")].map((node) => node.dataset.id)) : null;
+  const kinHref = (id) => {
+    if (view === "tree") return `#/tree/${encodeURIComponent(id)}`;
+    if (view === "fan" && inFan?.has(id)) return `#/fan/${encodeURIComponent(focusId)}/${encodeURIComponent(id)}`;
+    return `#/person/${encodeURIComponent(id)}`;
+  };
+  const kinLink = (id) => {
+    const other = p(id);
+    if (!other) return "";
+    const extra = other.qualifier ? ` (${other.qualifier})` : "";
+    return `<a href="${kinHref(id)}">${esc(other.displayName)}${esc(extra)}</a>`;
+  };
   const life = content?.lives?.get(person.id);
   const era = (() => {
     const birth = person.living ? null : person.publicFacts.find((fact) => fact.tag === "BIRT" && fact.date?.year);
@@ -658,16 +724,16 @@ function drawerHtml(person) {
   for (const trade of trades.recorded) chips.push(`<a class="chip chip-trade" href="#/trade/${esc(trade.id)}">${esc(trade.title)}</a>`);
   for (const trade of trades.inferred) chips.push(`<a class="chip chip-trade chip-inferred" href="#/trade/${esc(trade.id)}" title="An inference, not a record">${esc(trade.title)}?</a>`);
   if (era) chips.push(`<a class="chip chip-era chip-${esc(era.palette)}" href="#/journey/${esc(era.id)}">${esc(era.title)}</a>`);
-  const parents = person.parents.map((parent) => `<li>${personLink(parent.id)}<span class="fine"> ${esc(parent.pedi || "parent")}</span></li>`).join("");
-  const spouses = person.spouses.map((spouse) => `<li>${personLink(spouse.id)}</li>`).join("");
-  const children = person.children.map((child) => `<li>${personLink(child.id)}</li>`).join("");
+  const parents = person.parents.map((parent) => `<li>${kinLink(parent.id)}${parent.pedi ? `<span class="fine"> ${esc(parent.pedi)}</span>` : ""}</li>`).join("");
+  const spouses = person.spouses.map((spouse) => `<li>${kinLink(spouse.id)}</li>`).join("");
+  const children = person.children.map((child) => `<li>${kinLink(child.id)}</li>`).join("");
   const siblings = [];
   for (const parent of person.parents) {
     for (const child of p(parent.id)?.children || []) {
       if (child.id !== person.id && !siblings.includes(child.id)) siblings.push(child.id);
     }
   }
-  const siblingHtml = siblings.map((id) => `<li>${personLink(id)}</li>`).join("");
+  const siblingHtml = siblings.map((id) => `<li>${kinLink(id)}</li>`).join("");
   const noteCount = person.living ? 0 : person.publicNotes.length;
   const facts = person.living ? "" : person.publicFacts.map((fact) => `<li><span class="drawer-fact-label">${esc(fact.label || fact.tag)}</span><span>${esc([fact.date?.display, fact.place].filter(Boolean).join(", ") || (fact.value === "Y" ? "Yes, date not recorded" : fact.value) || "")}</span>${badge(fact.confidence)}</li>`).join("");
   return `<article class="drawer-person" data-palette="${era ? esc(era.palette) : ""}">
@@ -687,14 +753,15 @@ function drawerHtml(person) {
     </div>
     ${noteCount ? `<p class="fine">${noteCount} research note${noteCount === 1 ? "" : "s"} in the file, with sources, on the full record.</p>` : ""}
     ${person.living ? "" : life ? `<p class="fine">The full record adds ${life.known?.length || 0} sourced facts, ${life.inferred?.length || 0} labelled inferences${life.vignette ? ", an imagined scene" : ""}${(life.films || []).length ? " and film of the time" : ""}.</p>` : ""}
-    <p class="drawer-actions"><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record${life ? " and life and times" : ""}</a>${person.parents.length ? `<a class="button button-quiet" href="#/fan/${encodeURIComponent(person.id)}">Fan of ancestors</a>` : ""}${location.hash.startsWith("#/fan") ? `<a class="button button-quiet" href="#/tree/${encodeURIComponent(person.id)}">On the tree</a>` : ""}</p>
+    <p class="drawer-actions"><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record${life ? " and life and times" : ""}</a>${person.parents.length && !(view === "fan" && focusId === person.id) ? `<a class="button button-quiet" href="#/fan/${encodeURIComponent(person.id)}">${view === "fan" ? "Centre the fan here" : "Fan of ancestors"}</a>` : ""}${view === "fan" ? `<a class="button button-quiet" href="#/tree/${encodeURIComponent(person.id)}">On the tree</a>` : ""}<a class="button button-quiet" href="#/constellation/${encodeURIComponent(person.id)}">In deep time</a></p>
   </article>`;
 }
 
 function kinLine(person, className) {
   if (person.id === archive.rootId) return "";
   const kin = kinship.get(person.id);
-  return kin ? `<p class="${className}">${esc(kin)} of Elodie</p>` : "";
+  if (!kin) return "";
+  return `<p class="${className}">${esc(kin)}${kinship.relativeToRoot?.has(person.id) ? " of Elodie" : ""}</p>`;
 }
 
 function renderTimeline() {
@@ -862,57 +929,102 @@ function renderCredits() {
   </section>`;
 }
 
+let lastRouteName = "";
+
 function render() {
-  const { name, arg, rest } = route();
-  setNav(name === "home" ? "home" : name);
-  let html = "";
-  if (name === "home" || name === "") html = renderHome();
-  else if (name === "people") html = renderPeople();
-  else if (name === "person") html = p(arg) ? personArticle(p(arg)) : missing();
-  else if (name === "tree") html = renderTree(arg);
-  else if (name === "fan") html = renderFan(arg, rest);
-  else if (name === "timeline") html = renderTimeline();
-  else if (name === "map") html = renderMapPage();
-  else if (name === "worlds") html = renderWorlds();
-  else if (name === "world") html = chapterById(arg) ? chapterHtml(chapterById(arg)) : missing();
-  else if (name === "stories") html = renderStories();
-  else if (name === "story") html = renderStory(arg);
-  else if (name === "questions") html = renderQuestions(questionsMd);
-  else if (name === "sources") html = renderSources();
-  else if (name === "about") html = renderAbout();
-  else if (name === "credits") html = renderCredits();
-  else if (name === "journey") html = renderJourney(archive, content, personLink);
-  else if (name === "trades") html = renderTrades(archive, content, personLink);
-  else if (name === "trade") html = renderTrade(arg, archive, content, personLink, badge) || missing();
-  else if (name === "lifelines") html = renderLifelines(archive, content);
-  else html = missing();
-  if (name !== "journey") unwireJourney();
-  document.body.classList.toggle("in-tree", name === "tree" || name === "fan");
-  document.body.classList.toggle("in-wall", name === "people");
-  if (stopReels) {
-    stopReels();
-    stopReels = null;
-  }
-  main.innerHTML = html;
-  const heading = main.querySelector("h1");
-  if (heading) heading.setAttribute("tabindex", "-1");
-  wire(name, arg, rest);
-  if (name !== "world") pauseShore();
-  else if (shoreOn) playShore();
-  if (name === "journey") resumeAmbience();
-  else pauseAmbience();
-  if (name !== "home") window.scrollTo({ top: 0, behavior: "instant" });
+  const current = route();
+  if (!current) return;
+  const { name, arg, rest } = current;
+  // A tree link to someone outside Close family opens Everyone, so they are on it.
+  if (name === "tree" && arg && p(arg) && !visibleIds(archive, sessionStorage.getItem("tree-mode") || "direct").has(arg)) sessionStorage.setItem("tree-mode", "full");
+  const from = lastRouteName;
+  lastRouteName = name;
+  const fanBefore = name === "fan" && from === "fan" ? captureFan() : null;
+  if (name === "fan" && from !== "fan" && fanGrowFrom === null) fanGrowFrom = 0;
+  const swap = () => {
+    runTeardown();
+    activeView = null;
+    setNav(name === "home" ? "home" : name);
+    let html = "";
+    if (name === "home" || name === "") html = renderHome();
+    else if (name === "people") html = renderPeople();
+    else if (name === "person") html = p(arg) ? personArticle(p(arg)) : missing();
+    else if (name === "tree") html = renderTree(arg);
+    else if (name === "fan") html = renderFan(arg, rest);
+    else if (name === "constellation") html = renderConstellation(arg, { familySwitch: (id) => familySwitch("constellation", id), hudHelp });
+    else if (name === "timeline") html = renderTimeline();
+    else if (name === "map") html = renderMapPage();
+    else if (name === "worlds") html = renderWorlds();
+    else if (name === "world") html = chapterById(arg) ? chapterHtml(chapterById(arg)) : missing();
+    else if (name === "stories") html = renderStories();
+    else if (name === "story") html = renderStory(arg);
+    else if (name === "questions") html = renderQuestions(questionsMd);
+    else if (name === "sources") html = renderSources();
+    else if (name === "about") html = renderAbout();
+    else if (name === "credits") html = renderCredits();
+    else if (name === "journey") html = renderJourney(archive, content, personLink);
+    else if (name === "trades") html = renderTrades(archive, content, personLink);
+    else if (name === "trade") html = renderTrade(arg, archive, content, personLink, badge) || missing();
+    else if (name === "lifelines") html = renderLifelines(archive, content);
+    else html = missing();
+    if (name !== "journey") unwireJourney();
+    document.body.classList.toggle("in-tree", name === "tree" || name === "fan" || name === "constellation");
+    document.body.classList.toggle("in-wall", name === "people");
+    if (stopReels) {
+      stopReels();
+      stopReels = null;
+    }
+    main.innerHTML = html;
+    const heading = main.querySelector("h1");
+    if (heading) heading.setAttribute("tabindex", "-1");
+    wire(name, arg, rest);
+    if (fanBefore) tweenFan(document.querySelector("#fan-world"), fanBefore, sectorPath);
+    if (name !== "world") pauseShore();
+    else if (shoreOn) playShore();
+    if (name === "journey") resumeAmbience();
+    else pauseAmbience();
+    // Back returns to where the reader was; anything else starts at the top.
+    const saved = history.state?.scrollY;
+    window.scrollTo({ top: typeof saved === "number" && name !== "tree" && name !== "fan" ? saved : 0, behavior: "instant" });
+    const title = heading?.textContent.trim();
+    document.title = name === "home" || !title ? "For Elodie · The family record" : `${title} · For Elodie`;
+    if (heading && from && from !== name) heading.focus({ preventScroll: true });
+  };
+  // Pages morph into one another; inside the tree or the fan, the view itself moves instead.
+  if (from && from !== name) withTransition(swap, name);
+  else swap();
 }
 
 function missing() {
   return `<section class="page-head"><h1>Not in this archive</h1><p>That page is not in the file. <a href="#/">Return to the record</a>.</p></section>`;
 }
 
+/** A link that names no one in the file says so, rather than quietly showing someone else. */
+function noticeUnknown(appSelector, ids) {
+  const missing = ids.filter((id) => id && !p(id));
+  const app = document.querySelector(appSelector);
+  if (!missing.length || !app) return;
+  const note = document.createElement("p");
+  note.className = "view-notice";
+  note.setAttribute("role", "status");
+  note.textContent = "That link names no one in this archive, so the view starts with Elodie.";
+  app.append(note);
+  const timer = setTimeout(() => note.remove(), 7000);
+  teardown.push(() => clearTimeout(timer));
+}
+
 function wire(name, arg, rest) {
+  if (name === "tree") noticeUnknown("#tree-app", [arg]);
+  if (name === "fan") noticeUnknown("#fan-app", [arg, rest]);
+  if (name === "constellation") noticeUnknown("#sky-app", [arg]);
   if (name === "home") stopReels = wireReels(main, { interval: 6000 });
   if (name === "people") wirePeople();
   if (name === "fan") wireFan(arg, rest);
   if (name === "tree") wireTree(arg);
+  if (name === "constellation") {
+    wireConstellation(arg, { archive, content, kinship, cardHtml: skyCardHtml, onLeave: (fn) => teardown.push(fn), setView: (view) => { activeView = view; } });
+    claimLinks(document.querySelector("#sky-app"));
+  }
   if (name === "timeline") wireTimeline();
   if (name === "map") wireMap();
   if (name === "world") wireChapter();
@@ -1006,83 +1118,116 @@ function wirePeople() {
   apply();
 }
 
+/** Rings to draw for a fan centred on someone: remembered per person, within the file's depth. */
+function fanGenerations(focus) {
+  const maxDepth = Math.max(1, ancestorDepth(archive, focus.id));
+  const stored = Number(sessionStorage.getItem(`fan-gens:${focus.id}`));
+  return { maxDepth, gens: Math.min(maxDepth, Math.max(2, stored || Math.min(window.innerWidth <= 700 ? 4 : 6, maxDepth))) };
+}
+
 function renderFan(focusArg, selectedArg) {
   const mode = sessionStorage.getItem("fan-mode") || "era";
+  const line = sessionStorage.getItem("fan-line") || "raised";
   const focus = p(focusArg) || p(archive.rootId);
   const selected = selectedArg ? p(selectedArg) : null;
   const depth = ancestorDepth(archive, focus.id);
-  return `<div class="tree-app fan-app" id="fan-app" data-mode="${esc(mode)}" data-drawer="${selected ? "open" : "closed"}">
-    <div class="tree-viewport" id="fan-viewport" tabindex="0" aria-label="Ancestor fan. Drag to move. Scroll to zoom. Choose a name for details.">
+  const { gens } = fanGenerations(focus);
+  const adoption = fanHasAdoption(archive, focus.id, gens);
+  const isRoot = focus.id === archive.rootId;
+  return `<div class="tree-app fan-app" id="fan-app" data-mode="${esc(mode)}" data-drawer="${selected ? "open" : "closed"}" data-sheet="half">
+    <div class="tree-viewport" id="fan-viewport" tabindex="0" aria-label="Ancestor fan. Drag to move. Pinch, Ctrl and scroll, or the plus and minus keys zoom.">
       <div class="tree-world" id="fan-world"></div>
     </div>
-    <div class="tree-hud tree-hud-top">
+    <div class="tree-hud tree-hud-top" id="fan-hud-top">
       <div class="hud-card hud-title">
-        <p class="kicker">${focus.id === archive.rootId ? "Rooted at Elodie" : `Centred on ${esc(focus.givn || focus.displayName)}`}</p>
         <h1>The fan</h1>
-        <p class="hud-hint">${depth} generation${depth === 1 ? "" : "s"} of ancestors in the file. Each ring is a generation, father's side to the left. Colour is data: the era of a birth, where it happened, or how much the file records. Choose a name for details; double-click to centre the fan there.</p>
+        <p class="hud-count">${isRoot ? "Elodie's ancestors" : `Centred on ${esc(focus.givn || focus.displayName)}`} · ${depth} generation${depth === 1 ? "" : "s"}</p>
+        ${hudHelp("Each ring is a generation, the father's side to the left. Colour is data: the era of a birth, where it happened, or how much the file records. Choose a name for details; double-click or double-tap to centre the fan on them.")}
       </div>
+      ${familySwitch("fan", selected ? selected.id : isRoot ? "" : focus.id)}
       <div class="hud-card segmented hud-modes" role="group" aria-label="Colour by">
-        <button type="button" class="mode-btn ${mode === "era" ? "is-on" : ""}" data-fan-mode="era">Era</button>
-        <button type="button" class="mode-btn ${mode === "region" ? "is-on" : ""}" data-fan-mode="region">Birthplace</button>
-        <button type="button" class="mode-btn ${mode === "depth" ? "is-on" : ""}" data-fan-mode="depth">What we know</button>
+        <button type="button" class="mode-btn ${mode === "era" ? "is-on" : ""}" data-fan-mode="era" aria-pressed="${mode === "era"}">Era</button>
+        <button type="button" class="mode-btn ${mode === "region" ? "is-on" : ""}" data-fan-mode="region" aria-pressed="${mode === "region"}">Birthplace</button>
+        <button type="button" class="mode-btn ${mode === "depth" ? "is-on" : ""}" data-fan-mode="depth" aria-pressed="${mode === "depth"}"><span class="wide-only">What we know</span><span class="narrow-only">Records</span></button>
       </div>
-      ${focus.id === archive.rootId ? `<a class="hud-card hud-link" href="#/tree">Open the tree</a>` : `<a class="hud-card hud-link" href="#/fan">Back to Elodie</a>`}
+      ${adoption ? `<div class="hud-card segmented hud-modes hud-line" role="group" aria-label="Where a child was adopted, follow">
+        <button type="button" class="mode-btn ${line === "raised" ? "is-on" : ""}" data-fan-line="raised" aria-pressed="${line === "raised"}" title="Follow the family that adopted and raised the child">Adoptive<span class="wide-only"> line</span></button>
+        <button type="button" class="mode-btn ${line === "birth" ? "is-on" : ""}" data-fan-line="birth" aria-pressed="${line === "birth"}" title="Follow the birth parents the file records">Birth<span class="wide-only"> line</span></button>
+      </div>` : ""}
+      ${isRoot ? "" : `<a class="hud-card hud-link" href="#/fan">Back to Elodie</a>`}
     </div>
-    <div class="tree-hud tree-hud-side">
+    <div class="tree-hud tree-hud-side" role="group" aria-label="View">
+      <div class="hud-rings" role="group" aria-label="Generations shown">
+        <button type="button" class="hud-btn" id="gens-less" aria-label="One fewer generation" title="One fewer generation">−</button>
+        <span class="hud-rings-count" id="gens-count">${gens}</span>
+        <button type="button" class="hud-btn" id="gens-more" aria-label="One more generation" title="One more generation">+</button>
+      </div>
       <button type="button" class="hud-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
       <button type="button" class="hud-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
       <button type="button" class="hud-btn hud-btn-text" id="zoom-fit" title="Fit the fan">Fit</button>
-      <button type="button" class="hud-btn hud-btn-text" id="gens-more" title="One more generation">+ ring</button>
-      <button type="button" class="hud-btn hud-btn-text" id="gens-less" title="One fewer generation">− ring</button>
     </div>
-    <details class="tree-hud tree-legend fan-legend" id="fan-legend-box"${sessionStorage.getItem("fan-key") === "open" ? " open" : ""}>
-      <summary>Key</summary>
-      <div id="fan-legend"></div>
-    </details>
-    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person" aria-live="polite">
-      <div class="drawer-bar">
+    <div class="tree-hud fan-key-strip" id="fan-legend" aria-live="polite"></div>
+    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person">
+      <div class="drawer-bar" id="drawer-bar">
+        <span class="sheet-handle" aria-hidden="true"></span>
         <a class="drawer-back" href="#/fan/${encodeURIComponent(focus.id)}" id="drawer-close" aria-label="Close">✕</a>
       </div>
-      <div class="drawer-body">${selected ? drawerHtml(selected) : ""}</div>
+      <div class="drawer-body" aria-live="polite">${selected ? drawerHtml(selected, { view: "fan", focusId: focus.id }) : ""}</div>
     </aside>
   </div>`;
 }
 
+const ERA_COLOURS = {
+  now: "#3a9bb5",
+  "late-century": "#2c7486",
+  postwar: "#b8573c",
+  wars: "#6b7681",
+  edwardian: "#b07c3c",
+  victorian: "#8c5d2e",
+  georgian: "#7a5c3c",
+  "early-georgian": "#5f4832",
+  stuart: "#4a3929",
+};
+const REGION_COLOURS = { kent: "#2a7f9b", devon: "#c2603f", canada: "#5f8a3c", nz: "#7a5aa6", australia: "#d9a441", ireland: "#4f9e8a", england: "#8a6232", other: "#6d6258" };
+const DEPTH_COLOURS = ["#3a3028", "#6a4b2e", "#a9742f", "#e0a24a"];
+
 function fanLegend(mode, counts) {
-  const row = (colour, label, n) => `<li><i class="swatch" style="background:${colour}"></i><span>${esc(label)}</span>${n !== undefined ? `<span class="fine"> ${n}</span>` : ""}</li>`;
+  const row = (colour, label, n, title = "", extra = "") => `<li${title ? ` title="${esc(title)}"` : ""}><i class="swatch${extra}" style="background:${colour}"></i><span>${esc(label)}</span><b>${n}</b></li>`;
+  const living = counts.get("living") ? row("#4a4036", "Living", counts.get("living"), "Living: no dates or places shown unless the family shared one", " swatch-living-fan") : "";
   if (mode === "era") {
-    const colours = { colour: "#2a7f9b", kodachrome: "#b8573c", silver: "#6b7681", sepia: "#9a6c35", engraving: "#5a4632" };
-    return `<p class="kicker">Era of birth</p><ul class="legend">${content.eras.map((era) => row(colours[era.palette] || "#3a3028", `${era.years} ${era.title}`, counts.get(era.palette) || undefined)).join("")}${row("#3a3028", "No year in the file")}${row("#4a4036", "Living: no dates shown")}</ul>`;
+    const rows = content.eras.filter((era) => counts.get(era.id)).map((era) => row(ERA_COLOURS[era.id] || "#3a3028", era.years, counts.get(era.id), era.title));
+    return `<p class="kicker">Era of birth</p><ul class="legend">${rows.join("")}${counts.get("none") ? row("#2a221c", "No year", counts.get("none"), "No year of birth in the file", " swatch-none") : ""}${living}</ul>`;
   }
   if (mode === "region") {
-    const colours = { kent: "#2a7f9b", devon: "#c2603f", canada: "#5f8a3c", nz: "#7a5aa6", australia: "#d9a441", ireland: "#4f9e8a", england: "#8a6232", other: "#6d6258" };
-    return `<p class="kicker">Where they were born</p><ul class="legend">${REGIONS.map((region) => row(colours[region.id], region.label, counts.get(region.id) || 0)).join("")}${row("#3a3028", "No place in the file", counts.get("none") || 0)}</ul>`;
+    const rows = REGIONS.filter((region) => counts.get(region.id)).map((region) => row(REGION_COLOURS[region.id], region.label, counts.get(region.id)));
+    return `<p class="kicker">Born in</p><ul class="legend">${rows.join("")}${counts.get("other") ? row(REGION_COLOURS.other, "Elsewhere", counts.get("other")) : ""}${counts.get("none") ? row("#2a221c", "No place", counts.get("none"), "No place of birth in the file", " swatch-none") : ""}${living}</ul>`;
   }
-  const colours = ["#3a3028", "#6a4b2e", "#a9742f", "#e0a24a"];
-  return `<p class="kicker">How much the file records</p><ul class="legend">${DEPTH_LABELS.map((label, i) => row(colours[i], label, counts.get(String(i)) || 0)).join("")}</ul><p class="legend-note">Dated or placed facts on the record, not the written entries.</p>`;
+  return `<p class="kicker" title="Dated or placed facts on the record, not the written entries">What the file records</p><ul class="legend">${DEPTH_LABELS.map((label, i) => (counts.get(String(i)) ? row(DEPTH_COLOURS[i], label, counts.get(String(i))) : "")).join("")}${living}</ul>`;
 }
+
+/** Set by the controls that rebuild the fan, so the new drawing can grow or glide into place. */
+let fanGrowFrom = null;
 
 function wireFan(focusArg, selectedArg) {
   const app = document.querySelector("#fan-app");
   const world = document.querySelector("#fan-world");
   const viewport = document.querySelector("#fan-viewport");
   const drawer = document.querySelector("#tree-drawer");
+  const drawerBody = drawer.querySelector(".drawer-body");
   const header = document.querySelector(".site-header");
-  const setHeight = () => app.style.setProperty("--header-h", `${header ? header.offsetHeight : 64}px`);
-  setHeight();
+  app.style.setProperty("--header-h", `${header ? header.offsetHeight : 64}px`);
   const focus = p(focusArg) || p(archive.rootId);
-  const maxDepth = Math.max(1, ancestorDepth(archive, focus.id));
-  const stored = Number(sessionStorage.getItem("fan-gens"));
-  const gens = Math.min(maxDepth, Math.max(2, stored || Math.min(window.innerWidth <= 700 ? 4 : 6, maxDepth)));
-  const size = mountFan(world, archive, content, focus.id, gens, { selectedId: selectedArg || null, kinship });
-  const svg = world.querySelector("svg");
+  const { maxDepth, gens } = fanGenerations(focus);
+  const line = sessionStorage.getItem("fan-line") || "raised";
+  const growFrom = fanGrowFrom;
+  fanGrowFrom = null;
+  const size = mountFan(world, archive, content, focus.id, gens, { selectedId: selectedArg || null, kinship, line, growFrom });
+  let current = selectedArg && p(selectedArg) ? selectedArg : "";
 
   const legend = document.querySelector("#fan-legend");
-  const legendBox = document.querySelector("#fan-legend-box");
-  legendBox.addEventListener("toggle", () => sessionStorage.setItem("fan-key", legendBox.open ? "open" : "closed"));
   const drawLegend = () => {
     const mode = app.dataset.mode;
-    const attr = mode === "era" ? "palette" : mode === "region" ? "region" : "depth";
+    const attr = mode === "era" ? "era" : mode === "region" ? "region" : "depth";
     const counts = new Map();
     for (const node of world.querySelectorAll(`.fan-sector[data-${attr}]`)) {
       const value = node.dataset[attr];
@@ -1095,107 +1240,219 @@ function wireFan(focusArg, selectedArg) {
     button.addEventListener("click", () => {
       app.dataset.mode = button.dataset.fanMode;
       sessionStorage.setItem("fan-mode", button.dataset.fanMode);
-      app.querySelectorAll("[data-fan-mode]").forEach((other) => other.classList.toggle("is-on", other === button));
+      app.querySelectorAll("[data-fan-mode]").forEach((other) => {
+        other.classList.toggle("is-on", other === button);
+        other.setAttribute("aria-pressed", String(other === button));
+      });
       drawLegend();
     });
   }
-  document.querySelector("#gens-more").addEventListener("click", () => {
-    sessionStorage.setItem("fan-gens", String(Math.min(maxDepth, gens + 1)));
+  for (const button of app.querySelectorAll("[data-fan-line]")) {
+    button.addEventListener("click", () => {
+      if (button.dataset.fanLine === line) return;
+      sessionStorage.setItem("fan-line", button.dataset.fanLine);
+      render();
+    });
+  }
+  const setGens = (next) => {
+    sessionStorage.setItem(`fan-gens:${focus.id}`, String(next));
+    if (next > gens) fanGrowFrom = gens;
     render();
-  });
-  document.querySelector("#gens-less").addEventListener("click", () => {
-    sessionStorage.setItem("fan-gens", String(Math.max(2, gens - 1)));
-    render();
-  });
+  };
+  document.querySelector("#gens-more").addEventListener("click", () => setGens(Math.min(maxDepth, gens + 1)));
+  document.querySelector("#gens-less").addEventListener("click", () => setGens(Math.max(2, gens - 1)));
   document.querySelector("#gens-more").disabled = gens >= maxDepth;
   document.querySelector("#gens-less").disabled = gens <= 2;
 
-  // Pan and zoom.
-  const state = { x: 0, y: 0, k: 1 };
-  const apply = () => {
-    world.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.k})`;
+  const close = () => {
+    history.replaceState(history.state, "", `#/fan/${encodeURIComponent(focus.id)}`);
+    select("");
   };
-  const drawerInset = () => (app.dataset.drawer === "open" && window.innerWidth > 900 ? drawer.offsetWidth : 0);
-  const fit = () => {
-    const w = viewport.clientWidth - drawerInset();
-    const h = viewport.clientHeight;
-    const narrow = window.innerWidth <= 700;
-    const k = narrow
-      ? Math.max(0.3, Math.min(1.1, (h - 230) / size.height))
-      : Math.max(0.2, Math.min(2, Math.min((w - 40) / size.width, (h - 150) / size.height)));
-    state.k = k;
-    state.x = narrow ? w / 2 - size.cx * k : (w - size.width * k) / 2;
-    state.y = narrow ? Math.max(150, h - size.height * k - 70) : Math.max(96, (h - size.height * k) / 2 + 30);
-    apply();
+  const recentre = (id) => {
+    if (!id || id === focus.id) return;
+    location.hash = `#/fan/${encodeURIComponent(id)}`;
   };
-  const zoomAt = (factor, px, py) => {
-    const k = Math.max(0.2, Math.min(4, state.k * factor));
-    const ratio = k / state.k;
-    state.x = px - (px - state.x) * ratio;
-    state.y = py - (py - state.y) * ratio;
-    state.k = k;
-    apply();
+  const pz = createPanZoom(viewport, world, {
+    min: 0.2,
+    max: 5,
+    freeArea: freeAreaFor(app, viewport),
+    onTap: (event) => {
+      if (!event.target.closest(".fan-sector, .fan-centre") && app.dataset.drawer === "open") close();
+    },
+    onDoubleTap: (event, point) => {
+      const sector = event.target.closest(".fan-sector");
+      if (sector) recentre(sector.dataset.id);
+      else pz.zoomAt(point.x, point.y, 1.5, { animate: true, duration: 340 });
+    },
+  });
+  const fit = (animate = false) => pz.fitBox({ x: 0, y: 0, width: size.width, height: size.height }, { pad: 12, maxK: 1.6, minK: 0.2, animate, duration: 520 });
+  const nodeFor = (id) => (id === focus.id ? world.querySelector(".fan-centre") : world.querySelector(`.fan-sector[data-id="${CSS.escape(id)}"]`));
+  /** Glide just far enough that a sector sits inside the visible band. */
+  const reveal = (id, animate = true) => {
+    const node = nodeFor(id);
+    const slice = node?.querySelector(".fan-slice");
+    if (!slice) return;
+    const box = slice.getBBox();
+    const free = pz.area();
+    const { x, y, k } = pz.state;
+    const sx = x + (box.x + box.width / 2) * k;
+    const sy = y + (box.y + box.height / 2) * k;
+    const margin = 24;
+    if (sx > free.left + margin && sx < free.right - margin && sy > free.top + margin && sy < free.bottom - margin) return;
+    pz.centreOn(box.x + box.width / 2, box.y + box.height / 2, k, { animate, duration: 520 });
   };
-  fit();
-  document.querySelector("#zoom-in").addEventListener("click", () => zoomAt(1.3, viewport.clientWidth / 2, viewport.clientHeight / 2));
-  document.querySelector("#zoom-out").addEventListener("click", () => zoomAt(1 / 1.3, viewport.clientWidth / 2, viewport.clientHeight / 2));
-  document.querySelector("#zoom-fit").addEventListener("click", fit);
-  viewport.addEventListener("wheel", (event) => {
-    event.preventDefault();
-    const rect = viewport.getBoundingClientRect();
-    if (event.ctrlKey || Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-      zoomAt(event.deltaY < 0 ? 1.1 : 1 / 1.1, event.clientX - rect.left, event.clientY - rect.top);
-    } else {
-      state.x -= event.deltaX;
-      apply();
+  const updateSwitch = (id) => {
+    const target = p(id || (focus.id !== archive.rootId ? focus.id : ""));
+    const treeLink = app.querySelector('[data-switch="tree"]');
+    if (treeLink) treeLink.href = target ? `#/tree/${encodeURIComponent(target.id)}` : "#/tree";
+  };
+  function select(id) {
+    current = id && p(id) ? id : "";
+    world.querySelectorAll(".is-selected").forEach((node) => node.classList.remove("is-selected"));
+    updateSwitch(current);
+    if (!current) {
+      app.dataset.drawer = "closed";
+      return;
     }
-  }, { passive: false });
-  let drag = null;
-  viewport.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0) return;
-    drag = { x: event.clientX, y: event.clientY, ox: state.x, oy: state.y, moved: false };
-    viewport.setPointerCapture(event.pointerId);
-  });
-  viewport.addEventListener("pointermove", (event) => {
-    if (!drag) return;
-    const dx = event.clientX - drag.x;
-    const dy = event.clientY - drag.y;
-    if (Math.hypot(dx, dy) > 4) drag.moved = true;
-    if (drag.moved) {
-      state.x = drag.ox + dx;
-      state.y = drag.oy + dy;
-      apply();
-    }
-  });
-  const endDrag = () => { drag = null; };
-  viewport.addEventListener("pointerup", endDrag);
-  viewport.addEventListener("pointercancel", endDrag);
-  world.addEventListener("click", (event) => {
-    if (drag?.moved) {
-      event.preventDefault();
-    }
-  }, true);
-  viewport.addEventListener("click", (event) => {
-    if (event.target === viewport || event.target === world || event.target === svg || event.target.classList?.contains("fan-ring")) {
-      if (app.dataset.drawer === "open") location.hash = `#/fan/${focus.id}`;
-    }
-  });
-  world.addEventListener("dblclick", (event) => {
-    const sector = event.target.closest(".fan-sector");
-    if (sector) {
-      event.preventDefault();
-      location.hash = `#/fan/${sector.dataset.id}`;
-    }
-  });
-  viewport.addEventListener("keydown", (event) => {
-    if (event.key === "+" || event.key === "=") zoomAt(1.2, viewport.clientWidth / 2, viewport.clientHeight / 2);
-    if (event.key === "-") zoomAt(1 / 1.2, viewport.clientWidth / 2, viewport.clientHeight / 2);
-    if (event.key === "Escape" && app.dataset.drawer === "open") location.hash = `#/fan/${focus.id}`;
-  });
-  if (selectedArg) {
-    const node = world.querySelector(`[data-id="${CSS.escape(selectedArg)}"]`);
-    if (node) node.querySelector(".fan-slice")?.scrollIntoView?.({ block: "nearest" });
+    nodeFor(current)?.classList.add("is-selected");
+    const wasOpen = app.dataset.drawer === "open";
+    drawerBody.innerHTML = drawerHtml(p(current), { view: "fan", focusId: focus.id });
+    drawerBody.scrollTop = 0;
+    app.dataset.drawer = "open";
+    if (!wasOpen) app.dataset.sheet = "half";
+    // Wait a frame for the drawer to take its place, then keep the person in view.
+    requestAnimationFrame(() => requestAnimationFrame(() => reveal(current)));
   }
+  activeView = {
+    accepts: (next) => next.name === "fan" && (p(next.arg) || p(archive.rootId)).id === focus.id,
+    show: (next) => select(next.rest),
+  };
+  const onEscape = (event) => {
+    if (event.key === "Escape" && app.dataset.drawer === "open") close();
+  };
+  document.addEventListener("keydown", onEscape);
+  teardown.push(() => document.removeEventListener("keydown", onEscape));
+  claimLinks(app);
+  wireSheet(app, drawer, close);
+  fit(false);
+  if (current) requestAnimationFrame(() => reveal(current, false));
+  updateSwitch(current);
+
+  document.querySelector("#zoom-in").addEventListener("click", () => pz.zoomBy(1.3));
+  document.querySelector("#zoom-out").addEventListener("click", () => pz.zoomBy(1 / 1.3));
+  document.querySelector("#zoom-fit").addEventListener("click", () => fit(true));
+  world.addEventListener("focusin", (event) => {
+    const node = event.target.closest(".fan-sector, .fan-centre");
+    if (node) reveal(node.dataset.id);
+  });
+  viewport.addEventListener("scroll", () => { viewport.scrollLeft = 0; viewport.scrollTop = 0; });
+  activeView.resize = () => {
+    app.style.setProperty("--header-h", `${header ? header.offsetHeight : 64}px`);
+    fit(false);
+    if (current) reveal(current, false);
+  };
+}
+
+/** Hash → route, for links that a view can answer without being rebuilt. */
+function routeOf(href) {
+  const hash = decodeURIComponent(String(href || "#/").replace(/^#/, ""));
+  const parts = hash.split("/").filter(Boolean);
+  return { name: parts[0] || "home", arg: parts[1] || "", rest: parts[2] || "" };
+}
+
+/**
+ * The tree and the fan answer a change of selection in place: the drawer and the
+ * highlight change, the view glides, and the Back button is not filled with people.
+ */
+function claimLinks(app) {
+  app.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a[href^='#/']");
+    if (!link || !activeView) return;
+    const href = link.getAttribute("href");
+    const next = routeOf(href);
+    if (!activeView.accepts(next)) return;
+    event.preventDefault();
+    history.replaceState(history.state, "", href);
+    activeView.show(next);
+  });
+}
+
+/** Mobile bottom sheet: a handle to drag up for more, or down to close. */
+function wireSheet(app, drawer, onClose) {
+  const bar = drawer.querySelector(".drawer-bar");
+  let start = null;
+  bar.addEventListener("pointerdown", (event) => {
+    if (window.innerWidth > 900 || event.target.closest("a, button")) return;
+    start = { y: event.clientY, sheet: app.dataset.sheet };
+    bar.setPointerCapture(event.pointerId);
+  });
+  bar.addEventListener("pointermove", (event) => {
+    if (!start) return;
+    const dy = event.clientY - start.y;
+    drawer.style.transform = `translateY(${Math.max(-40, dy)}px)`;
+  });
+  const end = (event) => {
+    if (!start) return;
+    const dy = event.clientY - start.y;
+    drawer.style.transform = "";
+    if (dy < -40) app.dataset.sheet = "full";
+    else if (dy > 70) {
+      if (start.sheet === "full") app.dataset.sheet = "half";
+      else onClose();
+    } else if (Math.abs(dy) < 6) app.dataset.sheet = app.dataset.sheet === "full" ? "half" : "full";
+    start = null;
+  };
+  bar.addEventListener("pointerup", end);
+  bar.addEventListener("pointercancel", end);
+}
+
+/** The visible band of a canvas view: below the top controls, left of the drawer, above the sheet. */
+function freeAreaFor(app, viewport, { left = 0 } = {}) {
+  return () => {
+    const box = viewport.getBoundingClientRect();
+    const narrow = window.innerWidth <= 900;
+    const open = app.dataset.drawer === "open";
+    const hud = app.querySelector(".tree-hud-top");
+    const drawer = app.querySelector(".tree-drawer");
+    const keyStrip = app.querySelector(".fan-key-strip");
+    let top = 12;
+    if (hud && !(narrow && open)) top = Math.max(top, hud.getBoundingClientRect().bottom - box.top + 10);
+    let right = box.width - 8;
+    let bottom = box.height - 12;
+    // The drawer may still be sliding in: use its resting size, not where it is this frame.
+    if (open && drawer) {
+      if (narrow) bottom = Math.min(bottom, box.height - drawer.offsetHeight - 8);
+      else right = Math.min(right, box.width - drawer.offsetWidth - 8);
+    }
+    // The zoom column on the right, and the fan's key strip along the foot.
+    const side = app.querySelector(".tree-hud-side");
+    if (side?.offsetParent && !narrow) right = Math.min(right, side.getBoundingClientRect().left - box.left - 8);
+    if (side?.offsetParent && narrow && !open) bottom = Math.min(bottom, side.getBoundingClientRect().top - box.top - 6);
+    if (keyStrip?.offsetParent) bottom = Math.min(bottom, keyStrip.getBoundingClientRect().top - box.top - 6);
+    return { left: narrow ? 6 : left, top, right, bottom: Math.max(top + 80, bottom) };
+  };
+}
+
+/** Draw the highlighted line generation by generation, from Elodie outward. */
+function drawLineage(paths, genOf) {
+  if (prefersReducedMotion()) return;
+  const ordered = paths.filter((path) => path.classList.contains("link-parent") || path.classList.contains("link-birth") || path.classList.contains("link-adopted"));
+  if (!ordered.length) return;
+  const gens = ordered.map((path) => genOf(path));
+  const low = Math.min(...gens);
+  ordered.forEach((path, i) => {
+    const length = path.getTotalLength?.() || 0;
+    if (!length || !path.animate) return;
+    path.style.strokeDasharray = `${length}`;
+    const animation = path.animate([{ strokeDashoffset: length }, { strokeDashoffset: 0 }], {
+      duration: 460,
+      delay: 80 + (gens[i] - low) * 150,
+      easing: "cubic-bezier(0.3, 0.7, 0.2, 1)",
+      fill: "backwards",
+    });
+    animation.onfinish = () => { path.style.strokeDasharray = ""; };
+  });
 }
 
 function wireTree(selectedId) {
@@ -1204,36 +1461,42 @@ function wireTree(selectedId) {
   const viewport = document.querySelector("#tree-viewport");
   const rail = document.querySelector("#tree-rail");
   const drawer = document.querySelector("#tree-drawer");
+  const drawerBody = drawer.querySelector(".drawer-body");
   const header = document.querySelector(".site-header");
   const setHeight = () => app.style.setProperty("--header-h", `${header ? header.offsetHeight : 64}px`);
   setHeight();
-  window.addEventListener("resize", setHeight, { once: true });
   const mode = sessionStorage.getItem("tree-mode") || "direct";
+  const shownIds = visibleIds(archive, mode);
+  let current = "";
   const layout = mountTree(world, archive, mode, (id) => {
-    if (location.hash !== `#/tree/${id}`) location.hash = `#/tree/${id}`;
+    const href = `#/tree/${encodeURIComponent(id)}`;
+    history.replaceState(history.state, "", href);
+    select(id);
   }, { kinship });
   world.querySelectorAll(".tree-node[data-born]").forEach((anchor) => {
     const era = eraForYear(content, Number(anchor.dataset.born));
     if (era) anchor.dataset.palette = era.palette;
   });
+  world.querySelectorAll(".tree-node").forEach((anchor) => anchor.setAttribute("draggable", "false"));
   const railText = (gen) => {
-    if (gen <= 3) return generationLabel(gen);
-    if (gen === 4) return "Great-great-grandparents";
+    if (gen === 0) return "Elodie's generation";
+    if (gen === 1) return "Parents";
+    if (gen === 2) return "Grandparents";
+    if (gen === 3) return "Great-grandparents";
     return `${gen - 2}× great-grandparents`;
   };
   rail.innerHTML = layout.labels.map((label) => `<span class="rail-label" data-y="${label.y}">${esc(railText(label.gen))}</span>`).join("");
   const railLabels = [...rail.querySelectorAll(".rail-label")];
+  const nodeById = new Map(layout.nodes.map((node) => [node.id, node]));
+  const anchors = new Map([...world.querySelectorAll(".tree-node")].map((anchor) => [anchor.dataset.id, anchor]));
+  const links = [...world.querySelectorAll(".link")];
+
   const ancestorsOf = (id) => {
     const set = new Set();
     const stack = [id];
     while (stack.length) {
-      const current = p(stack.pop());
-      if (!current) continue;
-      for (const parent of current.parents) {
-        if (!set.has(parent.id)) {
-          set.add(parent.id);
-          stack.push(parent.id);
-        }
+      for (const parent of p(stack.pop())?.parents || []) {
+        if (!set.has(parent.id)) { set.add(parent.id); stack.push(parent.id); }
       }
     }
     return set;
@@ -1242,13 +1505,8 @@ function wireTree(selectedId) {
     const set = new Set();
     const stack = [id];
     while (stack.length) {
-      const current = p(stack.pop());
-      if (!current) continue;
-      for (const child of current.children) {
-        if (!set.has(child.id)) {
-          set.add(child.id);
-          stack.push(child.id);
-        }
+      for (const child of p(stack.pop())?.children || []) {
+        if (!set.has(child.id)) { set.add(child.id); stack.push(child.id); }
       }
     }
     return set;
@@ -1260,184 +1518,223 @@ function wireTree(selectedId) {
     kin.add(id);
     for (const below of descendantsOf(id)) if (rootLine.has(below)) kin.add(below);
     world.classList.add("has-focus");
-    world.querySelectorAll(".tree-node").forEach((anchor) => anchor.classList.toggle("is-kin", kin.has(anchor.dataset.id)));
-    world.querySelectorAll(".link").forEach((path) => {
+    for (const [key, anchor] of anchors) {
+      anchor.classList.toggle("is-kin", kin.has(key));
+      anchor.classList.toggle("is-selected", key === id);
+    }
+    const lit = [];
+    for (const path of links) {
       const from = (path.dataset.from || "").split("+");
-      const to = path.dataset.to || "";
-      path.classList.toggle("is-kin", kin.has(to) && from.some((item) => kin.has(item)));
-    });
+      const on = kin.has(path.dataset.to || "") && from.some((item) => kin.has(item));
+      path.classList.toggle("is-kin", on);
+      if (on) lit.push(path);
+    }
+    drawLineage(lit, (path) => p(path.dataset.to)?.gen ?? 0);
+    const selectedGen = p(id)?.gen ?? 0;
+    const lowest = Math.min(selectedGen, ...[...kin].map((key) => p(key)?.gen ?? selectedGen));
+    glowCards([...kin].filter((key) => key !== id).map((key) => anchors.get(key)).filter(Boolean), (card) => (p(card.dataset.id)?.gen ?? 0) - lowest, { step: 150, delay: 380 });
   };
   const clearKin = () => {
     world.classList.remove("has-focus");
     world.querySelectorAll(".is-kin, .is-selected").forEach((item) => item.classList.remove("is-kin", "is-selected"));
   };
-  const drawerInset = () => (app.dataset.drawer === "open" && window.innerWidth > 900 ? drawer.offsetWidth : 0);
-  const state = { ...fitTree(viewport, layout, archive.rootId, { inset: drawerInset() }) };
-  let animating = 0;
-  const apply = () => {
-    world.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.k})`;
+
+  // View: pan, zoom, level of detail, and generation labels that move with the tree.
+  let lod = "";
+  const onView = (view) => {
+    const next = view.k < 0.42 ? "far" : view.k < 0.68 ? "mid" : "near";
+    if (next !== lod) { lod = next; world.dataset.lod = next; }
+    const height = viewport.clientHeight;
+    // On a phone the cards reach the left edge, so the label sits in the gap above its row.
+    const lift = viewport.clientWidth <= 600 ? -(NODE_H / 2) * view.k - 14 : 0;
     for (const label of railLabels) {
-      const y = state.y + Number(label.dataset.y) * state.k;
-      label.style.transform = `translateY(${y}px)`;
-      label.hidden = y < 0 || y > viewport.clientHeight;
+      const y = view.y + Number(label.dataset.y) * view.k + lift;
+      label.style.transform = `translateY(${y.toFixed(1)}px)`;
+      label.hidden = y < 70 || y > height - 20;
     }
   };
-  const animate = () => {
-    world.classList.add("is-animating");
-    clearTimeout(animating);
-    animating = setTimeout(() => world.classList.remove("is-animating"), 520);
+  const close = () => {
+    history.replaceState(history.state, "", "#/tree");
+    select("");
   };
-  const zoomAt = (mx, my, next) => {
-    const k = Math.min(2.5, Math.max(0.12, next));
-    state.x = mx - ((mx - state.x) * k) / state.k;
-    state.y = my - ((my - state.y) * k) / state.k;
-    state.k = k;
-    apply();
+  const pz = createPanZoom(viewport, world, {
+    min: 0.1,
+    max: 2.5,
+    onChange: onView,
+    freeArea: freeAreaFor(app, viewport, { left: 150 }),
+    onTap: (event) => {
+      if (!event.target.closest(".tree-node") && app.dataset.drawer === "open") close();
+    },
+    onDoubleTap: (event, point) => {
+      if (event.target.closest(".tree-node")) return;
+      pz.zoomAt(point.x, point.y, 1.6, { animate: true, duration: 360 });
+    },
+  });
+  const homeView = (animate) => {
+    // Readable from the start: Elodie near the foot, names at 13 px or more.
+    const root = nodeById.get(archive.rootId) || layout.nodes[0];
+    const free = pz.area();
+    const k = Math.max(0.82, Math.min(1, (free.height - 40) / (root.h * 5)));
+    return pz.set({ k, x: free.cx - (root.x + root.w / 2) * k, y: free.bottom - 24 - (root.y + root.h) * k }, { animate });
   };
-  const focusNode = (id, { zoom = true } = {}) => {
-    const node = layout.nodes.find((item) => item.id === id);
+  const flyTo = (id) => {
+    const node = nodeById.get(id);
     if (!node) return;
-    animate();
-    if (zoom) state.k = Math.max(state.k, 0.8);
-    const width = viewport.clientWidth - drawerInset();
-    state.x = width * 0.5 - (node.x + node.w / 2) * state.k;
-    state.y = viewport.clientHeight * 0.5 - (node.y + node.h / 2) * state.k;
-    apply();
-    viewport.querySelectorAll(".tree-node").forEach((anchor) => {
-      anchor.classList.toggle("is-selected", anchor.dataset.id === id);
-    });
-    highlightKin(id);
+    const k = Math.max(pz.state.k, 0.85);
+    pz.centreOn(node.x + node.w / 2, node.y + node.h / 2, k, { animate: true, duration: 680 });
   };
-  apply();
-  if (selectedId) requestAnimationFrame(() => focusNode(selectedId));
-  const centre = () => ({ x: (viewport.clientWidth - drawerInset()) / 2, y: viewport.clientHeight / 2 });
-  document.querySelector("#zoom-in").addEventListener("click", () => { animate(); zoomAt(centre().x, centre().y, state.k * 1.2); });
-  document.querySelector("#zoom-out").addEventListener("click", () => { animate(); zoomAt(centre().x, centre().y, state.k / 1.2); });
-  document.querySelector("#zoom-fit").addEventListener("click", () => {
-    animate();
-    Object.assign(state, fitTree(viewport, layout, archive.rootId, { inset: drawerInset() }));
-    apply();
-  });
+  const updateSwitch = (id) => {
+    const target = id ? p(id) : null;
+    const fanLink = app.querySelector('[data-switch="fan"]');
+    const treeLink = app.querySelector('[data-switch="tree"]');
+    if (fanLink) fanLink.href = target && target.parents.length ? `#/fan/${encodeURIComponent(target.id)}` : "#/fan";
+    if (treeLink) treeLink.href = target ? `#/tree/${encodeURIComponent(target.id)}` : "#/tree";
+  };
+  function select(id, { fly = true } = {}) {
+    if (id && !p(id)) {
+      // No such person: say nothing more here (the notice has), and keep the plain tree.
+      history.replaceState(history.state, "", "#/tree");
+      id = "";
+    }
+    if (id && !shownIds.has(id) && sessionStorage.getItem("tree-mode") !== "full") {
+      // Not in Close family: show everyone, then choose them.
+      sessionStorage.setItem("tree-mode", "full");
+      history.replaceState(history.state, "", `#/tree/${encodeURIComponent(id)}`);
+      render();
+      return;
+    }
+    const changed = id !== current;
+    current = id || "";
+    updateSwitch(current);
+    if (!current) {
+      app.dataset.drawer = "closed";
+      clearKin();
+      return;
+    }
+    const wasOpen = app.dataset.drawer === "open";
+    if (changed || !drawerBody.innerHTML) drawerBody.innerHTML = drawerHtml(p(current), { view: "tree" });
+    drawerBody.scrollTop = 0;
+    app.dataset.drawer = "open";
+    if (!wasOpen) app.dataset.sheet = "half";
+    highlightKin(current);
+    if (fly) requestAnimationFrame(() => flyTo(current));
+  }
+
+  activeView = {
+    accepts: (next) => next.name === "tree",
+    show: (next) => select(next.arg || ""),
+  };
+  claimLinks(app);
+  wireSheet(app, drawer, close);
+
+  if (selectedId) {
+    homeView(false);
+    select(selectedId, { fly: false });
+    if (current) requestAnimationFrame(() => flyTo(current));
+  } else {
+    homeView(false);
+    clearKin();
+  }
+
+  document.querySelector("#zoom-in").addEventListener("click", () => pz.zoomBy(1.25));
+  document.querySelector("#zoom-out").addEventListener("click", () => pz.zoomBy(1 / 1.25));
+  document.querySelector("#zoom-fit").addEventListener("click", () => homeView(true));
   document.querySelector("#zoom-all").addEventListener("click", () => {
-    animate();
-    Object.assign(state, fitTree(viewport, layout, archive.rootId, { all: true, inset: drawerInset() }));
-    apply();
+    pz.fitBox({ x: 0, y: 0, width: layout.width, height: layout.height }, { pad: 24, maxK: 1, minK: 0.1, animate: true, duration: 700 });
   });
-  document.querySelectorAll(".mode-btn").forEach((button) => {
+  document.querySelectorAll(".mode-btn[data-mode]").forEach((button) => {
     button.addEventListener("click", () => {
+      if (button.dataset.mode === mode) return;
       sessionStorage.setItem("tree-mode", button.dataset.mode);
       render();
     });
   });
+
   // Search
   const search = document.querySelector("#tree-search");
   const results = document.querySelector("#tree-results");
-  const everyone = archive.people.map((person) => ({ id: person.id, name: person.displayName, years: person.years, key: `${person.displayName} ${person.qualifier || ""}`.toLowerCase() }));
+  const everyone = archive.people.map((person) => ({ id: person.id, name: person.displayName, years: person.years, key: `${person.displayName} ${person.qualifier || ""} ${kinship.get(person.id) || ""}`.toLowerCase() }));
+  // A combobox: the list follows typing, arrow keys move through it, Enter chooses.
+  let active = -1;
+  const options = () => [...results.querySelectorAll("[role=option]")];
+  const setOpen = (open) => {
+    results.hidden = !open;
+    search.setAttribute("aria-expanded", String(open));
+    if (!open) { active = -1; search.removeAttribute("aria-activedescendant"); }
+  };
+  const highlight = (index) => {
+    const list = options();
+    if (!list.length) return;
+    active = (index + list.length) % list.length;
+    list.forEach((option, i) => option.setAttribute("aria-selected", String(i === active)));
+    search.setAttribute("aria-activedescendant", list[active].id);
+    list[active].scrollIntoView({ block: "nearest" });
+  };
   const showResults = () => {
     const query = search.value.trim().toLowerCase();
-    if (!query) { results.hidden = true; results.innerHTML = ""; return; }
+    if (!query) { results.innerHTML = ""; setOpen(false); return; }
     const hits = everyone.filter((item) => item.key.includes(query)).slice(0, 8);
     results.innerHTML = hits.length
-      ? hits.map((item) => `<li role="option"><button type="button" data-id="${esc(item.id)}"><span>${esc(item.name)}</span><span class="fine">${esc(item.years)}</span></button></li>`).join("")
-      : `<li class="hud-none">No one by that name in the file.</li>`;
-    results.hidden = false;
+      ? hits.map((item, i) => `<li role="option" id="tree-hit-${i}" aria-selected="false" data-id="${esc(item.id)}"><span>${esc(item.name)}</span><span class="fine">${esc(item.years)}</span></li>`).join("")
+      : `<li class="hud-none" role="presentation">No one by that name in the file.</li>`;
+    active = -1;
+    search.removeAttribute("aria-activedescendant");
+    setOpen(true);
+  };
+  const choose = (id) => {
+    setOpen(false);
+    search.value = "";
+    search.blur();
+    history.replaceState(history.state, "", `#/tree/${encodeURIComponent(id)}`);
+    select(id);
   };
   search.addEventListener("input", showResults);
   search.addEventListener("focus", showResults);
   search.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-      const first = results.querySelector("button[data-id]");
-      if (first) first.click();
-    }
-    if (event.key === "Escape") { results.hidden = true; search.blur(); }
-  });
-  results.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-id]");
-    if (!button) return;
-    const id = button.dataset.id;
-    results.hidden = true;
-    search.value = "";
-    if (!visibleIds(archive, sessionStorage.getItem("tree-mode") || "direct").has(id)) sessionStorage.setItem("tree-mode", "full");
-    if (location.hash === `#/tree/${id}`) render();
-    else location.hash = `#/tree/${id}`;
-  });
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest(".hud-search")) results.hidden = true;
-  }, { capture: true });
-  // Pointer: drag, pinch, wheel, keys
-  const pointers = new Map();
-  let moved = false;
-  viewport.addEventListener("pointerdown", (event) => {
-    if (event.target.closest && event.target.closest(".tree-node")) return;
-    viewport.focus({ preventScroll: true });
-    viewport.setPointerCapture(event.pointerId);
-    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    moved = false;
-    world.classList.remove("is-animating");
-  });
-  viewport.addEventListener("pointermove", (event) => {
-    if (!pointers.has(event.pointerId)) return;
-    const previous = [...pointers.entries()].map(([id, point]) => ({ id, ...point }));
-    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-    moved = true;
-    if (pointers.size === 1) {
-      const before = previous.find((point) => point.id === event.pointerId);
-      state.x += event.clientX - before.x;
-      state.y += event.clientY - before.y;
-      apply();
-    } else if (pointers.size === 2 && previous.length === 2) {
-      const dist = (pts) => Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
-      const after = [...pointers.values()];
-      const before = previous.map((point) => ({ x: point.x, y: point.y }));
-      const rect = viewport.getBoundingClientRect();
-      const midX = (after[0].x + after[1].x) / 2 - rect.left;
-      const midY = (after[0].y + after[1].y) / 2 - rect.top;
-      const ratio = dist(before) ? dist(after) / dist(before) : 1;
-      zoomAt(midX, midY, state.k * ratio);
-    }
-  });
-  const release = (event) => {
-    pointers.delete(event.pointerId);
-    if (!moved && event.type === "pointerup" && !event.target.closest(".tree-node") && app.dataset.drawer === "open") {
-      // A tap on empty canvas closes the drawer.
-      location.hash = "#/tree";
-    }
-  };
-  viewport.addEventListener("pointerup", release);
-  viewport.addEventListener("pointercancel", release);
-  viewport.addEventListener("dblclick", (event) => {
-    if (event.target.closest(".tree-node")) return;
-    const rect = viewport.getBoundingClientRect();
-    animate();
-    zoomAt(event.clientX - rect.left, event.clientY - rect.top, state.k * 1.6);
-  });
-  viewport.addEventListener("wheel", (event) => {
-    event.preventDefault();
-    const rect = viewport.getBoundingClientRect();
-    if (event.ctrlKey || Math.abs(event.deltaY) > Math.abs(event.deltaX) * 2 && !event.shiftKey) {
-      zoomAt(event.clientX - rect.left, event.clientY - rect.top, state.k * (event.deltaY < 0 ? 1.08 : 0.92));
-    } else {
-      state.x -= event.deltaX;
-      state.y -= event.shiftKey ? event.deltaY : 0;
-      apply();
-    }
-  }, { passive: false });
-  viewport.addEventListener("keydown", (event) => {
-    const c = centre();
-    if (event.key === "+" || event.key === "=") zoomAt(c.x, c.y, state.k * 1.12);
-    if (event.key === "-" || event.key === "_") zoomAt(c.x, c.y, state.k / 1.12);
-    const step = 60;
-    if (event.key === "ArrowLeft") state.x += step;
-    if (event.key === "ArrowRight") state.x -= step;
-    if (event.key === "ArrowUp") state.y += step;
-    if (event.key === "ArrowDown") state.y -= step;
-    if (event.key.startsWith("Arrow")) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      apply();
+      if (results.hidden) showResults();
+      highlight(active + (event.key === "ArrowDown" ? 1 : -1));
+    } else if (event.key === "Enter") {
+      const option = options()[Math.max(0, active)];
+      if (option) { event.preventDefault(); choose(option.dataset.id); }
+    } else if (event.key === "Escape") {
+      setOpen(false);
+      search.blur();
     }
-    if (event.key === "Escape" && app.dataset.drawer === "open") location.hash = "#/tree";
   });
-  if (!selectedId) clearKin();
+  results.addEventListener("pointerdown", (event) => event.preventDefault());
+  results.addEventListener("click", (event) => {
+    const option = event.target.closest("[role=option][data-id]");
+    if (option) choose(option.dataset.id);
+  });
+  app.addEventListener("click", (event) => {
+    if (!event.target.closest(".hud-search")) setOpen(false);
+  }, { capture: true });
+  const onEscape = (event) => {
+    if (event.key === "Escape" && app.dataset.drawer === "open" && !event.target.closest("input")) close();
+  };
+  document.addEventListener("keydown", onEscape);
+  teardown.push(() => document.removeEventListener("keydown", onEscape));
+  // Pan and zoom are transforms: the viewport itself must never scroll, even when focus moves.
+  viewport.addEventListener("scroll", () => { viewport.scrollLeft = 0; viewport.scrollTop = 0; });
+  world.addEventListener("focusin", (event) => {
+    const id = event.target.closest?.(".tree-node")?.dataset.id;
+    const node = id ? nodeById.get(id) : null;
+    if (!node) return;
+    const free = pz.area();
+    const { x, y, k } = pz.state;
+    const left = x + node.x * k;
+    const top = y + node.y * k;
+    if (left < free.left || top < free.top || left + node.w * k > free.right || top + node.h * k > free.bottom) {
+      pz.centreOn(node.x + node.w / 2, node.y + node.h / 2, k, { animate: true, duration: 320 });
+    }
+  });
+  activeView.resize = () => {
+    setHeight();
+    if (current) flyTo(current);
+    else homeView(false);
+  };
 }
 
 function wireTimeline() {
@@ -1559,7 +1856,34 @@ navToggle?.addEventListener("click", () => {
   navToggle.setAttribute("aria-expanded", open ? "true" : "false");
 });
 
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => {
+  clearTimeout(scrollSave);
+  const next = route();
+  if (!next) return;
+  if (activeView?.accepts(next)) {
+    activeView.show(next);
+    return;
+  }
+  render();
+});
+
+// Remember how far down each page the reader was, for Back.
+history.scrollRestoration = "manual";
+let scrollSave = 0;
+window.addEventListener("scroll", () => {
+  clearTimeout(scrollSave);
+  scrollSave = setTimeout(() => {
+    if (document.body.classList.contains("in-tree")) return;
+    history.replaceState({ ...(history.state || {}), scrollY: Math.round(window.scrollY) }, "");
+  }, 150);
+}, { passive: true });
+
+// One resize handler: the canvas views refit, everything else reflows by itself.
+let resizeTimer = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => activeView?.resize?.(), 120);
+});
 
 async function boot() {
   if (localStorage.getItem("photos-natural") === "1") document.body.classList.add("photos-natural");

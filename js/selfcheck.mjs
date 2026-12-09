@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs";
 import { attachNarratives, buildArchive, geography } from "./gedcom.js";
 import { layoutTree } from "./tree.js";
+import { buildKinship } from "./kinship.js";
+import { fanHasAdoption, fanLayout } from "./fan.js";
+import { constellationData } from "./constellation.js";
 
 const ged = readFileSync(new URL("../data/tree-public.ged", import.meta.url), "utf8");
 const peopleMd = readFileSync(new URL("../data/people-public.md", import.meta.url), "utf8");
@@ -154,6 +157,29 @@ for (const marker of geo.markers) {
 const placeholders = archive.people.filter((person) => person.givn === "[Unknown]");
 assert(placeholders.length === 2 && placeholders.every((person) => !person.living && person.surn), placeholders.map((person) => `${person.displayName} living=${person.living}`).join("|") || "no placeholders");
 assert(!archive.people.some((person) => person.givn === "Unknown" && person.living), "living Unknown");
+
+// Kinship: the birth line through an adopted child says so; the family that raised her does not.
+const kin = buildKinship(archive);
+const byGiven = (given, surname) => archive.people.find((person) => person.givn === given && (!surname || person.surn === surname));
+for (const [given, label] of [["Alison", "Birth grandmother"], ["Richard", "Birth grandfather"]]) {
+  const person = byGiven(given);
+  assert(person && kin.get(person.id) === label, `${given}: ${person && kin.get(person.id)}`);
+}
+const glenn = byGiven("Glenn Robert", "Stevens");
+assert(glenn && kin.get(glenn.id) === "Grandfather", `Glenn: ${glenn && kin.get(glenn.id)}`);
+assert(kin.relativeToRoot.has(glenn.id), "Glenn relative to root");
+
+// Fan: both lines can be drawn where a child was adopted, and the root has one.
+assert(fanHasAdoption(archive, archive.rootId, 4), "fan adoption toggle");
+const raisedFan = fanLayout(archive, archive.rootId, 4, "raised").slots.map((s) => s.person?.id).filter(Boolean);
+const birthFan = fanLayout(archive, archive.rootId, 4, "birth").slots.map((s) => s.person?.id).filter(Boolean);
+assert(raisedFan.includes(glenn.id) && !birthFan.includes(glenn.id), "fan lines differ at Glenn");
+
+// Deep time: living people carry no year, so nothing places them in time beyond "now".
+const eras = JSON.parse(readFileSync(new URL("../data/eras.json", import.meta.url), "utf8"));
+const sky = constellationData(archive, { eras: eras.eras || eras });
+assert(sky.nodes.length === archive.people.length, "sky nodes");
+assert(sky.nodes.every((node) => !node.person.living || (node.year === null && node.fz === 0)), "sky living year");
 
 console.log(failed ? `${failed} failed` : "OK", {
   people: archive.people.length,
