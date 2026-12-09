@@ -22,6 +22,11 @@ const imageFiles = new Set(credits.images.map((image) => image.file));
 const onDisk = new Set(readdirSync(new URL("assets/images/", root)));
 for (const file of imageFiles) if (!onDisk.has(file)) fail(`credits.json lists ${file} but assets/images/ does not have it`);
 for (const file of onDisk) if (!imageFiles.has(file) && /\.(jpe?g|png|webp)$/i.test(file)) fail(`assets/images/${file} has no entry in credits.json`);
+// Small copies for the tiles: a missing one only costs weight (the page falls back to the full picture).
+const thumbs = new Set(existsSync(new URL("assets/thumbs/", root)) ? readdirSync(new URL("assets/thumbs/", root)) : []);
+const noThumb = [...onDisk].filter((file) => /\.(jpe?g|png|webp)$/i.test(file) && !thumbs.has(file));
+if (noThumb.length) warn(`${noThumb.length} picture(s) have no small copy in assets/thumbs (${noThumb.slice(0, 3).join(", ")}${noThumb.length > 3 ? ", ..." : ""}); run python3 scripts/thumbs.py`);
+for (const file of thumbs) if (!onDisk.has(file)) warn(`assets/thumbs/${file} has no picture in assets/images; run python3 scripts/thumbs.py to clear it`);
 for (const image of credits.images) {
   for (const key of ["file", "license", "creator", "width", "height"]) if (image[key] === undefined || image[key] === "") fail(`credits.json ${image.file}: missing ${key}`);
   if (!image.page && !image.commons) fail(`credits.json ${image.file}: needs a source page (page or commons)`);

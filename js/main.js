@@ -6,7 +6,7 @@ import { DEPTH_LABELS, REGIONS, ancestorDepth, birthFact, birthPlaceOf, depthOf,
 import { mapAreas, mountMap, peopleAt, unmountMap } from "./map.js";
 import { eraForYear, loadContent, lifespan, tradesFor } from "./content.js";
 import { filmScript, mountFilm, withImagined } from "./lifefilm.js";
-import { creditList, esc, figure, filmBlock, reel, setCredits, setSwitch, switchButton, trackHeaderHeight, wireFilmPlayer, wireReels } from "./media.js";
+import { creditList, esc, figure, filmBlock, reel, setCredits, setSwitch, switchButton, thumbSrc, trackHeaderHeight, wireFilmPlayer, wireReels } from "./media.js";
 import { renderJourney, unwireJourney, wireJourney } from "./journey.js";
 import { renderTrade, renderTrades } from "./trades.js";
 import { renderLifelines } from "./lifelines.js";
@@ -378,7 +378,7 @@ function meetHtml() {
   const buttons = picks.map(({ person, script }, i) => {
     const file = thumb(script);
     return `<li><button type="button" class="meet-pick" data-meet="${esc(person.id)}" aria-pressed="false" style="--i:${i}">
-      <span class="meet-face" data-palette="${esc(script.shots[0].palette)}">${file ? `<img src="assets/images/${esc(file)}" alt="" loading="lazy" decoding="async">` : ""}</span>
+      <span class="meet-face" data-palette="${esc(script.shots[0].palette)}">${file ? `<img ${thumbSrc(file)} alt="" loading="lazy" decoding="async">` : ""}</span>
       <span class="meet-who"><strong>${esc(person.givn || person.displayName)}</strong><span>${esc(script.title.year)} · ${esc(script.kin)}</span></span>
     </button></li>`;
   }).join("");
@@ -501,6 +501,12 @@ function openFilmDialog(id) {
   const film = dialogFilm;
   if (!prefersReducedMotion()) film.ready.then(() => { if (dialogFilm === film) film.play(); });
 }
+
+// A small copy that is missing (a picture added without running scripts/thumbs.py): show the full one.
+document.addEventListener("error", (event) => {
+  const img = event.target;
+  if (img instanceof HTMLImageElement && img.dataset.full && img.getAttribute("src") !== img.dataset.full) img.src = img.dataset.full;
+}, true);
 
 document.addEventListener("click", (event) => {
   const button = event.target.closest?.("[data-film]");
@@ -954,7 +960,7 @@ function renderHome() {
   const eraStrip = content.eras.map((era) => {
     const image = (era.images || [])[0];
     return `<a class="era-stop era-stop-${esc(era.palette)}" data-palette="${esc(era.palette)}" href="#/journey/${esc(era.id)}">
-      ${image ? `<img src="assets/images/${esc(image)}" alt="" loading="lazy" decoding="async">` : ""}
+      ${image ? `<img ${thumbSrc(image)} alt="" loading="lazy" decoding="async">` : ""}
       <span class="era-stop-years">${esc(era.years)}</span>
       <span class="era-stop-title">${esc(era.title)}</span>
     </a>`;

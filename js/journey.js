@@ -112,7 +112,7 @@ export function renderJourney(archive, content, personLink, filmButton = null) {
     const events = era.worldEvents?.length ? `<ul class="era-events">${era.worldEvents.map((event) => `<li>${esc(event)}</li>`).join("")}</ul>` : "";
     const previous = content.eras[index - 1];
     const tone = previous ? ` style="${fromTone(previous.palette)}"` : "";
-    const backdrop = reel(era.images, { backdrop: true });
+    const backdrop = reel(era.images, { backdrop: true, lazy: index > 0 });
     return `<section class="era era-${esc(era.palette)}${backdrop ? "" : " era-no-picture"}"${tone} id="era-${esc(era.id)}" data-era="${esc(era.id)}" data-palette="${esc(era.palette)}" data-from="${era.from}" data-to="${era.to}" aria-labelledby="era-title-${esc(era.id)}">
       <div class="era-backdrop">${backdrop}</div>
       <div class="era-body">

@@ -9,7 +9,7 @@
 // their initial, as on the tree.
 import { eraForYear, tradesFor } from "./content.js";
 import { birthFact, birthPlaceOf, regionOf } from "./fan.js";
-import { creditFor, esc, filmBlock } from "./media.js";
+import { creditFor, esc, filmBlock, thumbSrc } from "./media.js";
 import { mountFilm } from "./lifefilm.js";
 import { prefersReducedMotion } from "./panzoom.js";
 import { monogram, shortPlace } from "./tree.js";
@@ -466,7 +466,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     const second = person.living ? "Living" : node.estimated ? "No year in the file" : person.years;
     const kin = kinFor(node.id);
     const detail = detailFor(node);
-    el.innerHTML = `<span class="sky-port-disc" style="--delay:${-(hash(node.id) % 17)}s">${file ? `<img src="assets/images/${esc(file)}" alt="" decoding="async">` : `<b>${esc(monogram(person))}</b>`}<i class="sky-grain"></i></span>`
+    el.innerHTML = `<span class="sky-port-disc" style="--delay:${-(hash(node.id) % 17)}s">${file ? `<img ${thumbSrc(file)} alt="" decoding="async">` : `<b>${esc(monogram(person))}</b>`}<i class="sky-grain"></i></span>`
       + `<span class="sky-port-tag"><b>${esc(person.displayName)}</b><span>${esc(second)}</span>${kin ? `<span class="sky-port-kin">${esc(kin)}</span>` : ""}${detail ? `<span class="sky-port-detail">${esc(detail)}</span>` : ""}</span>`;
     if (file) el.title = scene.imagined ? "Imagined, not a likeness" : `${creditFor(file)?.caption || creditFor(file)?.title || ""}: a scene of their time, not a picture of them. ${creditText(file)}`;
     ports.append(el);

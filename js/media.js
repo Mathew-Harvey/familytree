@@ -45,6 +45,11 @@ export function imageAttrs(meta) {
 }
 
 /** The first picture in a list that works as a small cropped thumbnail. */
+/** src for a picture shown small: the 640-pixel copy, falling back to the full picture if it is missing. */
+export function thumbSrc(file) {
+  return `src="assets/thumbs/${esc(file)}" data-full="assets/images/${esc(file)}"`;
+}
+
 export function thumbFor(files) {
   const list = (files || []).filter(creditFor);
   return list.find((file) => creditFor(file).thumb !== false) || list[0] || null;
@@ -82,13 +87,15 @@ export function gallery(files, { className = "gallery" } = {}) {
  * A slow pan-and-zoom reel of several pictures. JS cycles the layers; CSS does the motion.
  * With backdrop: true, a picture too small or too tall to fill the screen is shown whole, as a plate.
  */
-export function reel(files, { id = "", backdrop = false } = {}) {
+export function reel(files, { id = "", backdrop = false, lazy = false } = {}) {
   const items = (files || []).filter(creditFor);
   if (!items.length) return "";
   const layers = items.map((file, index) => {
     const meta = creditFor(file);
     const plate = backdrop && (meta.width < BACKDROP_MIN_WIDTH || meta.height > meta.width || Boolean(meta.crop));
-    return `<img class="reel-layer ${index === 0 ? "is-on" : ""} ${plate ? "is-plate" : ""}" src="assets/images/${esc(file)}" alt="" ${imageAttrs(meta)} data-title="${esc(meta.caption || meta.title)}" data-credit="${esc(creditText(meta))}" ${index === 0 ? "" : 'loading="lazy"'} decoding="async" aria-hidden="true">`;
+    // Only the first picture loads with the page; wireReels loads each of the others just before its turn.
+    const source = `${index === 0 ? "src" : "data-src"}="assets/images/${esc(file)}"`;
+    return `<img class="reel-layer ${index === 0 ? "is-on" : ""} ${plate ? "is-plate" : ""}" ${source} alt="" ${imageAttrs(meta)} data-title="${esc(meta.caption || meta.title)}" data-credit="${esc(creditText(meta))}" ${lazy && index === 0 ? 'loading="lazy"' : ""} decoding="async" aria-hidden="true">`;
   }).join("");
   const first = creditFor(items[0]);
   return `<div class="reel" ${id ? `id="${esc(id)}"` : ""} data-count="${items.length}">
@@ -97,25 +104,49 @@ export function reel(files, { id = "", backdrop = false } = {}) {
   </div>`;
 }
 
+/**
+ * Cycle each reel's pictures. A reel moves on only while it is on screen and the tab is shown,
+ * and loads its next picture a turn ahead, so a page of reels does not fetch every picture at once.
+ */
 export function wireReels(root = document, { interval = 7000 } = {}) {
   const timers = [];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seen = new WeakSet();
+  const watch = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+  }, { rootMargin: "25% 0px" }) : null;
+  const load = (layer) => {
+    if (layer?.dataset.src && !layer.getAttribute("src")) layer.src = layer.dataset.src;
+  };
   root.querySelectorAll(".reel").forEach((element) => {
     const layers = [...element.querySelectorAll(".reel-layer")];
     if (layers.length < 2 || reduced) return;
     let index = 0;
     const caption = element.querySelector(".reel-caption");
+    const shown = () => (watch ? seen.has(element) : true) && !document.hidden && element.dataset.paused !== "true";
+    watch?.observe(element);
     const timer = setInterval(() => {
       if (!element.isConnected) return clearInterval(timer);
-      if (element.dataset.paused === "true") return;
+      if (!shown()) return;
+      const next = layers[(index + 1) % layers.length];
+      load(next);
+      // Not here yet: wait a turn rather than fade to an empty frame.
+      if (!next.complete || !next.naturalWidth) return;
       layers[index].classList.remove("is-on");
       index = (index + 1) % layers.length;
-      layers[index].classList.add("is-on");
-      if (caption) caption.innerHTML = `<span class="reel-title">${esc(layers[index].dataset.title)}</span> <span class="credit-line">${esc(layers[index].dataset.credit)}</span>`;
+      next.classList.add("is-on");
+      load(layers[(index + 1) % layers.length]);
+      if (caption) caption.innerHTML = `<span class="reel-title">${esc(next.dataset.title)}</span> <span class="credit-line">${esc(next.dataset.credit)}</span>`;
     }, interval);
     timers.push(timer);
+    // The second picture comes once the first has had the line to itself.
+    const early = setTimeout(() => { if (element.isConnected && shown()) load(layers[1]); }, Math.min(2500, interval / 2));
+    timers.push(early);
   });
-  return () => timers.forEach(clearInterval);
+  return () => {
+    timers.forEach((timer) => { clearInterval(timer); clearTimeout(timer); });
+    watch?.disconnect();
+  };
 }
 
 export function filmBlock(film, { className = "film" } = {}) {

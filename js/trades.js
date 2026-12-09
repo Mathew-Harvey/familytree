@@ -2,7 +2,7 @@
  * The jobs people did. Content from data/trades.json.
  */
 
-import { creditFor, esc, filmGrid, gallery, imageAttrs, reel, thumbFor } from "./media.js";
+import { creditFor, esc, filmGrid, gallery, imageAttrs, reel, thumbFor, thumbSrc } from "./media.js";
 
 function peopleChips(ids, archive, personLink, label, badge) {
   const present = (ids || []).filter((id) => archive.byId.has(id));
@@ -20,7 +20,7 @@ export function renderTrades(archive, content, personLink) {
     const recorded = (trade.recordedFor || []).filter((id) => archive.byId.has(id)).map(nameOf);
     const inferred = (trade.inferredFor || []).filter((id) => archive.byId.has(id) && !(trade.recordedFor || []).includes(id)).map(nameOf);
     return `<a class="card trade-card" href="#/trade/${esc(trade.id)}">
-      ${image ? `<img src="assets/images/${esc(image)}" alt="" ${imageAttrs(creditFor(image))} loading="lazy" decoding="async">` : ""}
+      ${image ? `<img ${thumbSrc(image)} alt="" ${imageAttrs(creditFor(image))} loading="lazy" decoding="async">` : ""}
       <div>
         <p class="kicker">${esc(trade.era)}</p>
         <h2>${esc(trade.title)}</h2>
