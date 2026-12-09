@@ -2065,7 +2065,8 @@ const reduceMotion = () => typeof matchMedia === "function" && matchMedia("(pref
 function transcriptHtml(script, esc) {
   const items = script.shots.map((shot, i) => `<li>${i === 0 ? `<q>${esc(script.intro)}</q> ` : ""}${shot.line ? `<q>${esc(shot.line)}</q>` : ""}${shot.note ? ` <span class="badge">${esc(shot.note)}</span>` : ""}
     <span class="fine">Picture: ${shot.commons ? `<a href="${esc(shot.commons)}" rel="noopener noreferrer">${esc(shot.caption)}</a>` : esc(shot.caption)}. ${esc(shot.credit)}</span></li>`).join("");
-  return `<ol>${items}${script.kinLine ? `<li><q>${esc(script.kinLine)}</q></li>` : ""}</ol>`;
+  const clip = script.imagined?.video ? `<p class="fine"><strong>Imagined clip · AI · not a likeness.</strong> ${esc(script.imagined.note)} ${esc(script.imagined.credit)}</p>` : "";
+  return `<ol>${items}${script.kinLine ? `<li><q>${esc(script.kinLine)}</q></li>` : ""}</ol>${clip}`;
 }
 
 /**
@@ -2247,17 +2248,29 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
     if (video && mode === "imagined") video.currentTime = 0;
     play();
   };
+  // The line under the film says what is showing: the silhouette, or the imagined clip.
+  const honest = el.querySelector(".film-honest");
+  const honestFilm = honest?.textContent || "";
+  const honestClip = `An AI video tool imagined this ${script.sex === "F" ? "woman" : "man"} of ${script.sex === "F" ? "her" : "his"} time and place from the record's facts: not a likeness, and nothing in it is evidence.`;
   const playVideo = () => {
     canvas.hidden = true;
     video.hidden = false;
     badge.hidden = false;
+    if (honest) honest.textContent = honestClip;
     if (!video.src) video.src = script.imagined.video;
+    // The clip's own sound plays when Voice is on, as the film's voice does.
+    video.muted = !voiceOn();
     video.onended = () => finish();
     video.ontimeupdate = () => {
       bar.style.strokeDashoffset = String(100 - (video.currentTime / (video.duration || FILM_SECONDS)) * 100);
     };
     setState("playing");
-    return video.play().catch(() => setState("paused"));
+    // A browser may refuse sound before a tap: then it plays silent, and Voice turns the sound on.
+    return video.play().catch(() => {
+      if (video.muted) return setState("paused");
+      video.muted = true;
+      return video.play().catch(() => setState("paused"));
+    });
   };
   const setMode = (next) => {
     pause();
@@ -2269,6 +2282,7 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
         video.hidden = true;
         badge.hidden = true;
       }
+      if (honest) honest.textContent = honestFilm;
       canvas.hidden = false;
       draw();
     }
@@ -2357,18 +2371,27 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
       const on = !voiceOn();
       localStorage.setItem(SOUND_KEY, on ? "on" : "off");
       button.setAttribute("aria-pressed", String(on));
-      if (!on) {
-        stopVoice();
-        audio?.stop();
-      } else if (playing) projector()?.start();
-      if (on && !playing) restart();
+      if (video && mode === "imagined") {
+        // An imagined clip carries its own sound: Voice turns it on or off without starting again.
+        video.muted = !on;
+        if (on && (video.hidden || video.paused)) restart();
+      } else {
+        if (!on) {
+          stopVoice();
+          audio?.stop();
+        } else if (playing) projector()?.start();
+        if (on && !playing) restart();
+      }
     }
     if (act === "mode") setMode(mode === "imagined" ? "archive" : "imagined");
     if (act === "save") save(button);
     if (act === "close") onClose?.();
   });
   el.querySelector('[data-act="voice"]').setAttribute("aria-pressed", String(voiceOn()));
-  if (imagined?.video && imagined.default !== false) mode = "imagined";
+  if (imagined?.video && imagined.default !== false) {
+    mode = "imagined";
+    el.querySelector('[data-act="mode"]')?.setAttribute("aria-pressed", "true");
+  }
 
   if (autoplay && !reduce) ready.then(() => alive && play());
   const control = {

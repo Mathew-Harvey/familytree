@@ -4,10 +4,10 @@ One prompt for each of the 100 people in the file who have died and whom the rec
 
 How to use them:
 
-1. Paste a prompt into an AI video tool (Grok Imagine, or similar). Where the tool takes a starting picture, give it the start frame named under the prompt: a credited picture of the person's time and place from `assets/images`, never of the person.
+1. Paste a prompt into an AI video tool (Google Flow, Grok Imagine, or similar). Where the tool takes a starting picture, give it the start frame named under the prompt: a credited picture of the person's time and place from `assets/images`, never of the person.
 2. Keep a clip only if it fits the record: the right century, place and kind of clothes. Nothing in a clip is evidence.
 3. Compress it with the `ffmpeg` line, save it under `assets/films/`, and add the `data/imagined.json` entry. Run `node scripts/validate.mjs`.
-4. The site then offers the clip beside the person's own film, labelled **Imagined · AI · not a likeness**.
+4. The site then plays the clip in place of the person's own film, labelled **Imagined · AI · not a likeness**, with a button back to the film. A clip keeps its sound: the film's **Voice** button turns it on or off.
 
 No clip is ever made for a living person. For someone within living memory, ask the family first.
 
@@ -35,7 +35,7 @@ Start frame (optional, for image-to-video): `assets/images/christchurch-high-str
 Save as `assets/films/I5.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I5.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I5.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -70,7 +70,7 @@ Start frame (optional, for image-to-video): `assets/images/totnes-ashburton-bran
 Save as `assets/films/I6.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I6.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I6.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -103,7 +103,7 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 Save as `assets/films/I7.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I7.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I7.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -138,7 +138,7 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 Save as `assets/films/I14.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I14.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I14.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -173,7 +173,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 Save as `assets/films/I15.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I15.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I15.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -206,7 +206,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 Save as `assets/films/I17.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I17.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I17.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -239,7 +239,7 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 Save as `assets/films/I18.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I18.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I18.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -274,7 +274,7 @@ Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-s
 Save as `assets/films/I21.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I21.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I21.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -307,7 +307,7 @@ Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1
 Save as `assets/films/I32.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I32.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I32.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -340,7 +340,7 @@ Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1
 Save as `assets/films/I33.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I33.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I33.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -373,7 +373,7 @@ No credited picture of this place and time is in the archive yet: make the clip 
 Save as `assets/films/I37.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I37.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I37.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -406,7 +406,7 @@ No credited picture of this place and time is in the archive yet: make the clip 
 Save as `assets/films/I38.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I38.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I38.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -439,7 +439,7 @@ Start frame (optional, for image-to-video): `assets/images/lifeboat-launch.jpg`:
 Save as `assets/films/I39.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I39.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I39.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -472,7 +472,7 @@ Start frame (optional, for image-to-video): `assets/images/blean-church.jpg`: St
 Save as `assets/films/I40.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I40.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I40.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -505,7 +505,7 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 Save as `assets/films/I41.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I41.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I41.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -538,7 +538,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 Save as `assets/films/I42.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I42.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I42.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -571,7 +571,7 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 Save as `assets/films/I43.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I43.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I43.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -604,7 +604,7 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 Save as `assets/films/I44.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I44.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I44.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -637,7 +637,7 @@ Start frame (optional, for image-to-video): `assets/images/blean-church.jpg`: St
 Save as `assets/films/I45.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I45.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I45.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -670,7 +670,7 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 Save as `assets/films/I46.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I46.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I46.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -703,7 +703,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-william-iii-fis
 Save as `assets/films/I47.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I47.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I47.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -736,7 +736,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-william-iii-fis
 Save as `assets/films/I48.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I48.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I48.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -769,7 +769,7 @@ Start frame (optional, for image-to-video): `assets/images/harbledown-church.jpg
 Save as `assets/films/I49.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I49.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I49.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -802,7 +802,7 @@ Start frame (optional, for image-to-video): `assets/images/harbledown-church.jpg
 Save as `assets/films/I50.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I50.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I50.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -835,7 +835,7 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 Save as `assets/films/I51.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I51.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I51.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -868,7 +868,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 Save as `assets/films/I52.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I52.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I52.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -901,7 +901,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 Save as `assets/films/I53.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I53.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I53.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -934,7 +934,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 Save as `assets/films/I54.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I54.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I54.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -967,7 +967,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 Save as `assets/films/I55.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I55.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I55.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1000,7 +1000,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 Save as `assets/films/I56.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I56.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I56.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1033,7 +1033,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 Save as `assets/films/I57.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I57.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I57.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1066,7 +1066,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge
 Save as `assets/films/I58.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I58.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I58.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1099,7 +1099,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge
 Save as `assets/films/I59.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I59.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I59.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1132,7 +1132,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-ligh
 Save as `assets/films/I60.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I60.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I60.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1165,7 +1165,7 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 Save as `assets/films/I61.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I61.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I61.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1198,7 +1198,7 @@ Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-ro
 Save as `assets/films/I62.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I62.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I62.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1231,7 +1231,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-ness
 Save as `assets/films/I63.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I63.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I63.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1264,7 +1264,7 @@ Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-ro
 Save as `assets/films/I64.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I64.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I64.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1297,7 +1297,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-amyatt-place
 Save as `assets/films/I65.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I65.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I65.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1330,7 +1330,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-18
 Save as `assets/films/I66.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I66.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I66.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1363,7 +1363,7 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 Save as `assets/films/I67.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I67.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I67.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1396,7 +1396,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 Save as `assets/films/I68.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I68.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I68.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1429,7 +1429,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 Save as `assets/films/I69.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I69.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I69.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1462,7 +1462,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 Save as `assets/films/I70.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I70.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I70.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1495,7 +1495,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 Save as `assets/films/I71.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I71.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I71.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1528,7 +1528,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 Save as `assets/films/I72.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I72.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I72.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1561,7 +1561,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 Save as `assets/films/I73.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I73.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I73.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1594,7 +1594,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 Save as `assets/films/I74.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I74.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I74.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1627,7 +1627,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 Save as `assets/films/I75.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I75.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I75.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1660,7 +1660,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 Save as `assets/films/I76.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I76.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I76.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1693,7 +1693,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 Save as `assets/films/I77.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I77.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I77.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1726,7 +1726,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 Save as `assets/films/I78.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I78.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I78.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1761,7 +1761,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 Save as `assets/films/I79.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I79.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I79.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1794,7 +1794,7 @@ Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-s
 Save as `assets/films/I80.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I80.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I80.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1827,7 +1827,7 @@ Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants
 Save as `assets/films/I81.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I81.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I81.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1860,7 +1860,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-struan.jpg`: 
 Save as `assets/films/I82.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I82.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I82.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1893,7 +1893,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 Save as `assets/films/I83.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I83.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I83.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1926,7 +1926,7 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 Save as `assets/films/I84.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I84.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I84.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1959,7 +1959,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 Save as `assets/films/I85.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I85.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I85.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -1992,7 +1992,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 Save as `assets/films/I86.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I86.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I86.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2027,7 +2027,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 Save as `assets/films/I89.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I89.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I89.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2062,7 +2062,7 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 Save as `assets/films/I90.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I90.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I90.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2097,7 +2097,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-jemseg-river-steam
 Save as `assets/films/I91.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I91.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I91.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2132,7 +2132,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 Save as `assets/films/I92.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I92.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I92.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2165,7 +2165,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 Save as `assets/films/I93.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I93.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I93.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2200,7 +2200,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 Save as `assets/films/I94.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I94.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I94.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2235,7 +2235,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-jemseg-river-steam
 Save as `assets/films/I95.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I95.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I95.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2268,7 +2268,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 Save as `assets/films/I96.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I96.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I96.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2301,7 +2301,7 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 Save as `assets/films/I97.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I97.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I97.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2334,7 +2334,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 Save as `assets/films/I98.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I98.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I98.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2367,7 +2367,7 @@ No credited picture of this place and time is in the archive yet: make the clip 
 Save as `assets/films/I99.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I99.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I99.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2400,7 +2400,7 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 Save as `assets/films/I100.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I100.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I100.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2433,7 +2433,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 Save as `assets/films/I101.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I101.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I101.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2466,7 +2466,7 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 Save as `assets/films/I102.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I102.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I102.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2501,7 +2501,7 @@ Start frame (optional, for image-to-video): `assets/images/stayner-ontario-2012.
 Save as `assets/films/I103.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I103.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I103.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2549,7 +2549,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 Save as `assets/films/I107.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I107.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I107.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2582,7 +2582,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 Save as `assets/films/I108.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I108.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I108.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2615,7 +2615,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 Save as `assets/films/I109.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I109.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I109.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2648,7 +2648,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 Save as `assets/films/I110.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I110.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I110.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2681,7 +2681,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 Save as `assets/films/I111.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I111.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I111.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2714,7 +2714,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-18
 Save as `assets/films/I112.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I112.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I112.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2747,7 +2747,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 Save as `assets/films/I113.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I113.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I113.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2780,7 +2780,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 Save as `assets/films/I114.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I114.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I114.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2813,7 +2813,7 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 Save as `assets/films/I115.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I115.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I115.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2846,7 +2846,7 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 Save as `assets/films/I116.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I116.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I116.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2879,7 +2879,7 @@ Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-ch
 Save as `assets/films/I120.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I120.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I120.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2912,7 +2912,7 @@ Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-ch
 Save as `assets/films/I121.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I121.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I121.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2945,7 +2945,7 @@ Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-ch
 Save as `assets/films/I122.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I122.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I122.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -2978,7 +2978,7 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 Save as `assets/films/I123.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I123.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I123.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3011,7 +3011,7 @@ No credited picture of this place and time is in the archive yet: make the clip 
 Save as `assets/films/I124.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I124.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I124.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3044,7 +3044,7 @@ No credited picture of this place and time is in the archive yet: make the clip 
 Save as `assets/films/I125.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I125.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I125.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3077,7 +3077,7 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 Save as `assets/films/I126.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I126.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I126.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3110,7 +3110,7 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 Save as `assets/films/I127.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I127.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I127.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3143,7 +3143,7 @@ Start frame (optional, for image-to-video): `assets/images/bristol-clifton-suspe
 Save as `assets/films/I128.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I128.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I128.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3176,7 +3176,7 @@ Start frame (optional, for image-to-video): `assets/images/bristol-clifton-suspe
 Save as `assets/films/I129.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I129.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I129.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3209,7 +3209,7 @@ Start frame (optional, for image-to-video): `assets/images/swindon-new-swindon-i
 Save as `assets/films/I130.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I130.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I130.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3242,7 +3242,7 @@ No credited picture of this place and time is in the archive yet: make the clip 
 Save as `assets/films/I131.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I131.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I131.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3275,7 +3275,7 @@ No credited picture of this place and time is in the archive yet: make the clip 
 Save as `assets/films/I132.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I132.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I132.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:
@@ -3310,7 +3310,7 @@ Start frame (optional, for image-to-video): `assets/images/kingston-ontario-prin
 Save as `assets/films/I133.mp4` (ten seconds, square, under 1.5 MB):
 
 ```bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I133.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I133.mp4
 ```
 
 Then add to `data/imagined.json` under `people`:

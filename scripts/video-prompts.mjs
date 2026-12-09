@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Writes docs/video-prompts.md: one ten-second video prompt for each person in the
- * file who has died, for an AI video tool (Grok Imagine or similar), built from the
+ * file who has died, for an AI video tool (Google Flow, Grok Imagine or similar), built from the
  * same facts as the site's own film. Nothing for the living.
  *
  * Run: node scripts/video-prompts.mjs
@@ -170,7 +170,7 @@ ${startFrame ? `Start frame (optional, for image-to-video): \`assets/images/${st
 Save as \`assets/films/${person.id.replace(/@/g, "")}.mp4\` (ten seconds, square, under 1.5 MB):
 
 \`\`\`bash
-ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/${person.id.replace(/@/g, "")}.mp4
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/${person.id.replace(/@/g, "")}.mp4
 \`\`\`
 
 Then add to \`data/imagined.json\` under \`people\`:
@@ -187,10 +187,10 @@ One prompt for each of the ${count} people in the file who have died and whom th
 
 How to use them:
 
-1. Paste a prompt into an AI video tool (Grok Imagine, or similar). Where the tool takes a starting picture, give it the start frame named under the prompt: a credited picture of the person's time and place from \`assets/images\`, never of the person.
+1. Paste a prompt into an AI video tool (Google Flow, Grok Imagine, or similar). Where the tool takes a starting picture, give it the start frame named under the prompt: a credited picture of the person's time and place from \`assets/images\`, never of the person.
 2. Keep a clip only if it fits the record: the right century, place and kind of clothes. Nothing in a clip is evidence.
 3. Compress it with the \`ffmpeg\` line, save it under \`assets/films/\`, and add the \`data/imagined.json\` entry. Run \`node scripts/validate.mjs\`.
-4. The site then offers the clip beside the person's own film, labelled **Imagined · AI · not a likeness**.
+4. The site then plays the clip in place of the person's own film, labelled **Imagined · AI · not a likeness**, with a button back to the film. A clip keeps its sound: the film's **Voice** button turns it on or off.
 
 No clip is ever made for a living person. For someone within living memory, ask the family first.
 

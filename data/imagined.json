@@ -1,4 +1,10 @@
 {
   "about": "Imagined clips: short videos made with an AI video tool from the prompts in docs/video-prompts.md, one per person who has died. Each is labelled on the site as imagined, AI, not a likeness. Never add one for a living person. Each entry needs video (a file under assets/films/ or an https URL), note (what it is and how it was made) and credit (tool and date). Optional: poster (an image shown before it plays). See GROK.md.",
-  "people": {}
+  "people": {
+    "I39": {
+      "video": "assets/films/I39.mp4",
+      "note": "Imagined with Google Flow from the prompt for Wallace Camburn: an ordinary Whitstable carpenter of about 1882, waving and saying his name, his trade and his town as the record gives them. An AI's invention, not a likeness of him.",
+      "credit": "Generated with Google Flow, December 2026."
+    }
+  }
 }
