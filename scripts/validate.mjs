@@ -95,7 +95,10 @@ for (const trade of trades || []) {
   checkFilms(trade.films, where);
   for (const id of trade.recordedFor || []) {
     const person = archive.byId.get(id);
-    if (person && !person.publicFacts.some((fact) => fact.tag === "OCCU") && !person.notes.join(" ").toLowerCase().includes(trade.title.split(" ")[0].toLowerCase())) {
+    const notes = person ? person.notes.join(" ").toLowerCase().replace(/\s+/g, " ") : "";
+    const titleWords = trade.title.toLowerCase().split(/[^a-z]+/).filter((word) => word.length > 4);
+    const named = titleWords.some((word) => notes.includes(word) || notes.includes(word.replace(/layer$/, " layer")));
+    if (person && !person.publicFacts.some((fact) => fact.tag === "OCCU") && !named) {
       warn(`${where}: ${person.displayName} is listed as recorded but has no OCCU line; check the source`);
     }
   }

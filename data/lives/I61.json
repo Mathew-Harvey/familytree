@@ -1,0 +1,87 @@
+{
+  "id": "@I61@",
+  "name": "Annie Hope",
+  "headline": "From Beaumaris on Anglesey to a fisherman's house in Devon",
+  "eras": [
+    "victorian",
+    "edwardian",
+    "wars"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Born about 1866 at Beaumaris, Anglesey, North Wales, according to the 1891 census. Her birth and parents have not been found.",
+      "source": "1891 census (FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Married Charles Nathan, January to March 1886, Newton Abbot district. A daughter, Emily Hope Nathan, was registered in the same district later that year.",
+      "source": "FreeBMD 5b/254; 5b/113",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Mother of Charlotte Laura May Nathan, born 1901: the GRO index gives the mother's maiden name Hope.",
+      "source": "GRO online index",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "An Annie Nathan aged 57 died in the Newton Abbot district in 1919. The age does not fit well.",
+      "source": "FreeBMD 5b/137",
+      "confidence": "guess"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She came to Devon by sea or in service. Beaumaris was a small port and resort; a girl of twenty in Teignmouth in 1886 had most likely come as a servant or with a seafaring household.",
+      "basis": "Teignmouth and Beaumaris were both coasting-trade ports; Welsh girls went into service in English resorts.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "She gave each child her maiden name or an initial of it, which is how the family's births can be picked out of the index.",
+      "basis": "Emily Hope Nathan, 1886; the pattern of middle initials in the Newton Abbot Nathan births.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "She spoke Welsh as a child and English at home in Devon.",
+      "basis": "Anglesey was overwhelmingly Welsh-speaking in the 1870s.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1866,
+      "text": "Born about this year at Beaumaris."
+    },
+    {
+      "year": 1886,
+      "text": "Marries Charles Nathan at Newton Abbot; Emily Hope born."
+    },
+    {
+      "year": 1891,
+      "text": "At Park Street, Teignmouth, with two daughters."
+    },
+    {
+      "year": 1901,
+      "text": "Charlotte born."
+    },
+    {
+      "year": 1919,
+      "text": "Possible death, in the influenza years."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "teignmouth-beach.jpg",
+    "rijks-teignmouth-ness-rocks.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "9MMzZM17Rvw",
+      "title": "Gallant Devon fishermen (1921)",
+      "source": "British Pathé",
+      "caption": "Devon fishing families after the war."
+    }
+  ]
+}

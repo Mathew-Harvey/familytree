@@ -5,13 +5,13 @@
 
 import { generationLabel } from "./gedcom.js";
 
-export const NODE_W = 176;
-export const NODE_H = 102;
-const INNER = 14;
-const BLOCK_GAP = 48;
-const ROW_GAP = 112;
-const MARGIN_X = 188;
-const MARGIN_Y = 28;
+export const NODE_W = 212;
+export const NODE_H = 92;
+const INNER = 18;
+const BLOCK_GAP = 72;
+const ROW_GAP = 128;
+const MARGIN_X = 120;
+const MARGIN_Y = 60;
 
 function person(archive, id) {
   return archive.byId.get(id);
@@ -336,6 +336,14 @@ function escapeHtml(value) {
   }[char]));
 }
 
+function monogram(item) {
+  const parts = String(item.displayName || "").split(/\s+/).filter(Boolean);
+  if (!parts.length) return "·";
+  const first = parts[0][0] || "";
+  const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
+  return (first + last).toUpperCase();
+}
+
 function curve(link) {
   if (link.kind === "couple") {
     return `M ${link.x1} ${link.y1} L ${link.x2} ${link.y2}`;
@@ -358,15 +366,6 @@ export function mountTree(container, archive, mode, onSelect) {
 
   const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
   svg.appendChild(defs);
-
-  for (const label of layout.labels) {
-    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    text.setAttribute("x", "12");
-    text.setAttribute("y", String(label.y));
-    text.setAttribute("class", "gen-label");
-    text.textContent = label.text;
-    svg.appendChild(text);
-  }
 
   for (const link of layout.links) {
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -405,10 +404,14 @@ export function mountTree(container, archive, mode, onSelect) {
     const qualifier = item.qualifier ? `<span class="tree-node-sub">${escapeHtml(item.qualifier)}</span>` : "";
     const birth = item.living ? null : item.publicFacts.find((fact) => fact.tag === "BIRT" && fact.date?.year);
     const born = birth ? ` data-born="${birth.date.year}"` : "";
-    foreign.innerHTML = `<a xmlns="http://www.w3.org/1999/xhtml" class="${classes.join(" ")}" href="#/person/${encodeURIComponent(item.id)}" data-id="${escapeHtml(item.id)}"${born}>
-      <span class="tree-node-name">${escapeHtml(item.displayName)}</span>
-      ${qualifier}
-      <span class="tree-node-meta">${escapeHtml(item.years)}</span>
+    const mono = monogram(item);
+    foreign.innerHTML = `<a xmlns="http://www.w3.org/1999/xhtml" class="${classes.join(" ")}" href="#/person/${encodeURIComponent(item.id)}" data-id="${escapeHtml(item.id)}" data-gen="${item.gen}"${born} title="${escapeHtml(item.displayName)}, ${escapeHtml(item.years)}">
+      <span class="tree-node-mono" aria-hidden="true">${escapeHtml(mono)}</span>
+      <span class="tree-node-text">
+        <span class="tree-node-name">${escapeHtml(item.displayName)}</span>
+        <span class="tree-node-meta">${escapeHtml(item.years)}</span>
+        ${qualifier}
+      </span>
     </a>`;
     svg.appendChild(foreign);
   }
@@ -424,16 +427,22 @@ export function mountTree(container, archive, mode, onSelect) {
   return layout;
 }
 
-export function fitTree(viewport, layout, rootId) {
+export function fitTree(viewport, layout, rootId, { all = false, inset = 0 } = {}) {
   const root = layout.nodes.find((node) => node.id === rootId) || layout.nodes[0];
-  if (!root || !viewport.clientWidth) return { x: 0, y: 0, k: 1 };
-  const pad = 28;
+  const width = Math.max(320, viewport.clientWidth - inset);
   const height = viewport.clientHeight || 640;
-  // Show every generation, centred on Elodie. The chart is wide, so sideways pan reaches the other branches.
-  const scale = Math.min(1, Math.max(0.2, (height - pad) / layout.height));
+  if (!root || !viewport.clientWidth) return { x: 0, y: 0, k: 1 };
+  const pad = 40;
+  const fitK = Math.min((height - pad) / layout.height, (width - pad) / layout.width);
+  if (all) {
+    const k = Math.max(0.12, Math.min(1, fitK));
+    return { k, x: (width - layout.width * k) / 2, y: (height - layout.height * k) / 2 };
+  }
+  // Readable by default: Elodie near the foot, her parents and grandparents in view.
+  const k = Math.max(0.5, Math.min(1, fitK));
   return {
-    k: scale,
-    x: viewport.clientWidth / 2 - (root.x + root.w / 2) * scale,
-    y: Math.max(12, (height - layout.height * scale) / 2),
+    k,
+    x: width / 2 - (root.x + root.w / 2) * k,
+    y: height - pad - (root.y + root.h) * k,
   };
 }

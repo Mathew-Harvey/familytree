@@ -1,0 +1,95 @@
+{
+  "id": "@I64@",
+  "name": "Rebecca Nathan",
+  "headline": "A tailoress with four children in West Teignmouth, 1841",
+  "eras": [
+    "georgian",
+    "victorian"
+  ],
+  "trades": [
+    "fish-dealer"
+  ],
+  "known": [
+    {
+      "text": "Born about 1806 to 1809. The 1851 census says Bristol; the 1841 census says Devon.",
+      "source": "Censuses 1841, 1851 (FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "In 1841, aged 35, a tailoress at East Hayes, West Teignmouth, with Samuel 12, Philip 9, Sarah Ann 5 and William Henry 2. No husband is in the house.",
+      "source": "1841 census (FreeCEN)",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "In 1851, aged 42, head of the household at Park Street, West Teignmouth, described as 'hawker's wife', with Samuel 22, Philip 19 and William 12.",
+      "source": "1851 census (FreeCEN)",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Her husband is not named in either census. This is the earliest Nathan record found for the family.",
+      "source": "Open questions",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "Her husband was a travelling hawker who was away on census night in both 1841 and 1851, or had left her.",
+      "basis": "'Hawker's wife' with no husband present, twice, ten years apart; her son Philip was a hawker at 19.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "She kept the family by needle: making and mending the coarse clothes of fishermen and labourers.",
+      "basis": "Tailoress in 1841, with four children under 13 and no man in the house.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "The family had come to Teignmouth from elsewhere, possibly Bristol, in the 1820s or 1830s, as hawkers did.",
+      "basis": "Bristol as her birthplace in 1851; the conflicting 1841 'Devon' is the kind of answer given when the enumerator asked only 'born in this county?'.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "The name Nathan does not here indicate a Jewish family; no record of that has been found and the family were fishermen and hawkers in a Devon port.",
+      "basis": "Susser's history of the Jews of south-west England names no Teignmouth Nathans; the family's trades and parishes are those of the Devon poor.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1807,
+      "text": "Born about this year."
+    },
+    {
+      "year": 1829,
+      "text": "Samuel born, her first child in the record."
+    },
+    {
+      "year": 1832,
+      "text": "Philip born."
+    },
+    {
+      "year": 1841,
+      "text": "A tailoress at East Hayes, Teignmouth."
+    },
+    {
+      "year": 1846,
+      "text": "The railway reaches Teignmouth."
+    },
+    {
+      "year": 1851,
+      "text": "At Park Street, 'hawker's wife', with three sons."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Rebecca Nathan, 35, tailoress. Samuel 12, Philip 9, Sarah Ann 5, William Henry 2.",
+      "source": "1841 census, East Hayes, West Teignmouth (FreeCEN)",
+      "year": 1841
+    }
+  ],
+  "images": [
+    "teignmouth-beach.jpg",
+    "rijks-teignmouth-ness-rocks.jpg"
+  ],
+  "films": []
+}

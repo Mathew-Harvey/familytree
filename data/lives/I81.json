@@ -1,0 +1,130 @@
+{
+  "id": "@I81@",
+  "name": "Leslie David Glenn",
+  "headline": "Father of ten in Chipman, New Brunswick",
+  "eras": [
+    "edwardian",
+    "wars",
+    "postwar"
+  ],
+  "trades": [
+    "nb-settler"
+  ],
+  "known": [
+    {
+      "text": "Born 25 February 1883 at Chipman, Queens County, New Brunswick.",
+      "source": "Find a Grave 136453170",
+      "confidence": "probable"
+    },
+    {
+      "text": "Married Bella Carlin at Saint John, New Brunswick, in 1907: 24 June by her memorial, 24 July by his.",
+      "source": "Find a Grave; conflict unresolved",
+      "confidence": "probable"
+    },
+    {
+      "text": "Named as the father of Ferne Stevens, Tillie Boyd and Otty Glenn in their obituaries, which between them name ten children.",
+      "source": "Daily Gleaner, 30 May 2005; obituaries 2009 and 2012",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Died 22 January 1952 at Chipman; buried Red Bank Cemetery.",
+      "source": "Find a Grave 136453170",
+      "confidence": "probable"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He farmed on the Salmon River and went to the woods in winter; the family's ten children were born over twenty-one years in the same parish.",
+      "basis": "Children's births at Chipman from 1908 to 1929; no recorded occupation. See the trade.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He was 31 when the war began and 35 at conscription in 1917, with five children: he most likely stayed on the farm, which was exempt work.",
+      "basis": "The Military Service Act exempted farmers with dependants. No service record has been seen.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He saw his children scatter: to nursing in Ontario, to New Zealand, to Vancouver, as New Brunswick's children did through the Depression and the war.",
+      "basis": "Ferne nursed in Windsor, Ontario; Muriel died in Taranaki, New Zealand; Juanita is said to have died in Vancouver.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Chipman, January 1952",
+    "text": [
+      "He dies in the parish he was born in, in the deep of a Queens County winter, with the river frozen and the woods roads iced for the sleds that are now trucks. Ten children: the eldest is 43, the youngest 22. Ferne, 31, is nursing in Ontario and comes home on the train through the snow.",
+      "His father saw the railway come; he has seen the car, the telephone and the radio come to the Salmon River, and the lumber camps close one by one."
+    ],
+    "note": "Imagined. The date, the place and the children are in the record. The weather is January's, the train is a guess."
+  },
+  "world": [
+    {
+      "year": 1883,
+      "text": "Born at Chipman."
+    },
+    {
+      "year": 1907,
+      "text": "Marries Bella Carlin at Saint John."
+    },
+    {
+      "year": 1908,
+      "text": "Bernice born, the first of ten."
+    },
+    {
+      "year": 1914,
+      "text": "War."
+    },
+    {
+      "year": 1920,
+      "text": "Ferne born."
+    },
+    {
+      "year": 1929,
+      "text": "Juanita born, the last; the crash."
+    },
+    {
+      "year": 1945,
+      "text": "Grandson Glenn born in Windsor, Ontario."
+    },
+    {
+      "year": 1952,
+      "text": "Dies at Chipman, aged 68."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "canada-railway-snow-1880.jpg",
+    "nb-ship-struan.jpg",
+    "letter-from-emigrants-1891.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "BqO-fd4ShB0",
+      "title": "Glimpses of New Brunswick (1938)",
+      "source": "Archive travelogue",
+      "caption": "The province as a promotional film showed it."
+    },
+    {
+      "kind": "youtube",
+      "id": "lHHACCG9B60",
+      "title": "Out of the forest (1920s)",
+      "source": "PeriscopeFilm",
+      "caption": "Lumbering and the log drive."
+    },
+    {
+      "kind": "youtube",
+      "id": "_JTW9N1PlEA",
+      "title": "Saint John in the 1920s",
+      "source": "Discover Saint John",
+      "caption": "The port city of the Glenn and Carlin marriage."
+    },
+    {
+      "kind": "youtube",
+      "id": "lP1RzKgXt6s",
+      "title": "Canada in the 1930s",
+      "source": "Huntley Film Archives",
+      "caption": "The country in the years his children left home."
+    }
+  ]
+}

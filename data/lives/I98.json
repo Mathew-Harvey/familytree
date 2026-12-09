@@ -1,0 +1,62 @@
+{
+  "id": "@I98@",
+  "name": "William Quested Harvey",
+  "headline": "The eldest son, baptised five months after the wedding",
+  "eras": [
+    "georgian",
+    "victorian"
+  ],
+  "trades": [
+    "farm-labourer"
+  ],
+  "known": [
+    {
+      "text": "Baptised at Woodnesborough on 16 January 1832, son of Isaac John, labourer, and Rebecca.",
+      "source": "FreeREG",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "A William is in Isaac Harvey's household at Womenswold in 1841.",
+      "source": "1841 census (FamilySearch ark MQKK-X9L)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Nothing later has been found for him.",
+      "source": "Open questions",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He was conceived before his parents married, which was common and not scandalous among Kent labourers.",
+      "basis": "Marriage 20 August 1831, baptism 16 January 1832.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "Quested is a family surname, perhaps his mother's mother's or a godparent's; the Questeds were an old east Kent family.",
+      "basis": "A surname used as a middle name in 1832 usually honoured a relative.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He went to the fields before he was ten and had left home by 1851.",
+      "basis": "He is absent from the 1851 household; boys of nineteen were usually living in on a farm.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1832,
+      "text": "Baptised; the Reform Act passes."
+    },
+    {
+      "year": 1841,
+      "text": "At home at Womenswold, aged nine."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "threshing-flails.jpg"
+  ],
+  "films": []
+}

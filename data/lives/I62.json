@@ -1,0 +1,131 @@
+{
+  "id": "@I62@",
+  "name": "Philip Nathan",
+  "headline": "A blind fisherman of Ivy Lane, East Teignmouth",
+  "eras": [
+    "georgian",
+    "victorian",
+    "edwardian"
+  ],
+  "trades": [
+    "fisherman"
+  ],
+  "known": [
+    {
+      "text": "Born about 1832 at Teignmouth; aged 9 in 1841, 19 in 1851, 27 in 1861 and 37 in 1871.",
+      "source": "Censuses 1841–1871 (FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Son of Rebecca Nathan, in whose household he was in 1841 and 1851. In 1851 he was a hawker.",
+      "source": "Censuses 1841, 1851 (FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "In 1861, a fisherman, 27, blind, with his wife Ellen and sons William, 3, and Samuel, 1.",
+      "source": "1861 census",
+      "confidence": "probable"
+    },
+    {
+      "text": "In 1871, head of the household at Teign Villa, Ivy Lane, East Teignmouth: fisherman, born Teignmouth, blind; Ellen, 36, dealer in fish; children William D 14, John Willes 8, Charles 5, Ellen 3, Emily 2 months.",
+      "source": "1871 census (FreeCEN)",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "His marriage to Ellen has not been found in the Newton Abbot district index between 1850 and 1865.",
+      "source": "FreeBMD",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He lost his sight between 1851 and 1861, in his twenties, and went on calling himself a fisherman because that was his family's boat and his place in it.",
+      "basis": "Hawker, sighted, in 1851; 'fisherman, blind' at 27 in 1861 and again in 1871. A man blind from birth would hardly have been a hawker at 19.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "Blind, he worked ashore: mending and baiting, knowing the gear by touch, while his sons went out with the boat and his wife sold the catch.",
+      "basis": "Ellen was 'dealer in fish' in 1871; William D was 14, old enough to crew. A blind man in a fishing family was still useful at the net.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "The cause was an accident or infection common on the coast: a blow, a splinter, or ophthalmia from salt and sun.",
+      "basis": "The commonest causes of acquired blindness in young working men before 1860. Nothing in the record says.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "Teign Villa was a court or a subdivided house, not a villa.",
+      "basis": "Ivy Lane, East Teignmouth, was a lane of fishermen's cottages. Grand names on poor houses were ordinary.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Ivy Lane, East Teignmouth, April 1871",
+    "text": [
+      "The boat went out before dawn with William, 14, in it, under a neighbour. Philip sits on the step with the net across his knees, the shuttle in his hand, hearing the tide on the bar and the trains on the sea wall. He knows every mesh by touch. Ellen has gone up the hill with the basket and will be back by noon with the money or without it.",
+      "Charles, five, is sent to tell him when the boat is in sight. On Sunday night the enumerator will write him down as fisherman, blind, as he did ten years ago. He has not seen his two youngest children's faces."
+    ],
+    "note": "Imagined. The household, the blindness, the trades and the ages are in the 1871 census. The step and the shuttle are not."
+  },
+  "world": [
+    {
+      "year": 1832,
+      "text": "Born about this year, at Teignmouth."
+    },
+    {
+      "year": 1846,
+      "text": "Brunel's South Devon Railway reaches Teignmouth along the sea wall."
+    },
+    {
+      "year": 1851,
+      "text": "A hawker at 19, at Park Street."
+    },
+    {
+      "year": 1861,
+      "text": "A fisherman, blind, married with two sons."
+    },
+    {
+      "year": 1865,
+      "text": "Charles born."
+    },
+    {
+      "year": 1871,
+      "text": "At Teign Villa, Ivy Lane, with five children."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Philip Nathan, head, 37, fisherman, born Teignmouth, blind. Ellen, wife, 36, dealer in fish, born Swanage, Dorset.",
+      "source": "1871 census, Ivy Lane, East Teignmouth (FreeCEN)",
+      "year": 1871
+    }
+  ],
+  "images": [
+    "rijks-teignmouth-ness-rocks.jpg",
+    "fishing-boat-beach-1779.jpg",
+    "rijks-teignmouth-lighthouse.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "9MMzZM17Rvw",
+      "title": "Gallant Devon fishermen (1921)",
+      "source": "British Pathé",
+      "caption": "Devon boats and crews."
+    },
+    {
+      "kind": "youtube",
+      "id": "7vwCSI8ukv4",
+      "title": "The red trawlers of Brixham (1933)",
+      "source": "British Pathé",
+      "caption": "Brixham, across Tor Bay from Teignmouth."
+    },
+    {
+      "kind": "youtube",
+      "id": "L6qycKWXxfo",
+      "title": "Teignmouth in the 1970s",
+      "source": "Huntley Film Archives",
+      "caption": "The town a century after the censuses."
+    }
+  ]
+}

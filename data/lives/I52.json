@@ -1,0 +1,91 @@
+{
+  "id": "@I52@",
+  "name": "Fanny Jenner",
+  "headline": "Thomas Philip's mother, married at Womenswold in 1876",
+  "eras": [
+    "victorian",
+    "edwardian"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Married Charles Harvey at Womenswold on 26 November 1876.",
+      "source": "FamilySearch England Marriages (ark NNXQ-V2Z); banns in the Canterbury parish registers",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Mother of Thomas Philip Harvey, born 1882: the GRO birth index gives his mother's maiden name as Jenner and the 1891 census names his mother Fanny.",
+      "source": "GRO online index (searched 9 Dec 2026); 1891 census",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "In the Womenswold household with Charles in 1881, 1891 and 1901. A daughter, Olive Weston Harvey, was born in 1888.",
+      "source": "Censuses 1881–1901 (FamilySearch); FreeBMD 2a/833",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Her own birth and parents are not proven. The best candidate is a Fanny Jenner christened at Tunstall on 29 March 1846, daughter of Samuel and Eliza, who was a servant at Barham, next to Womenswold, in 1871.",
+      "source": "FamilySearch (arks CNMF-TW6Z, SGRC-4GN, M7PF-YTN, VF8G-33J)",
+      "confidence": "guess"
+    },
+    {
+      "text": "A Fanny Harvey aged 62 died in the Blean district, October to December 1908. Not proven to be her.",
+      "source": "FreeBMD 2a/548",
+      "confidence": "guess"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She came to Womenswold as a farm or domestic servant and met Charles there, which was the usual way a village girl from another parish married in.",
+      "basis": "The candidate Fanny was a servant at Barham in 1871, aged about 25; the marriage was five years later in the next parish.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "She bore at least eight children between 1877 and 1888 and raised them on a labourer's wage.",
+      "basis": "Six children at home in 1891, five more or fewer in other censuses; births registered at Bridge from 1878 to 1888.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "She moved with Charles to Whitstable after 1901 and died there.",
+      "basis": "Charles was in Whitstable in 1911 without a wife; the 1908 Blean death fits.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1876,
+      "text": "Marries Charles Harvey at Womenswold, the year the telephone is patented."
+    },
+    {
+      "year": 1882,
+      "text": "Thomas Philip born."
+    },
+    {
+      "year": 1888,
+      "text": "Olive Weston born, her youngest child in the record."
+    },
+    {
+      "year": 1901,
+      "text": "Still at Womenswold at the old Queen's death."
+    },
+    {
+      "year": 1908,
+      "text": "Probable death, in the Blean district."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "village-wedding.jpg",
+    "hop-picking-2.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "q-jfrdGFj6g",
+      "title": "Harvesting hops in Kent (1930)",
+      "source": "British Pathé",
+      "caption": "Women and children at the hop picking."
+    }
+  ]
+}

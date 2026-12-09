@@ -1,0 +1,128 @@
+{
+  "id": "@I60@",
+  "name": "Charles Nathan",
+  "headline": "Fisherman of Park Street, West Teignmouth; Charlotte's father",
+  "eras": [
+    "victorian",
+    "edwardian",
+    "wars"
+  ],
+  "trades": [
+    "fisherman"
+  ],
+  "known": [
+    {
+      "text": "Born about 1865 at East Teignmouth, son of Philip and Ellen Nathan; aged 5 in the 1871 household at Ivy Lane.",
+      "source": "1871 census (FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Married Annie Hope, January to March 1886, Newton Abbot district. The only Nathan and Hope marriage in the index between 1878 and 1901.",
+      "source": "FreeBMD 5b/254",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "In 1891, a fisherman, 26, at Park Street, West Teignmouth, with Annie, 25, born Beaumaris, and daughters Emily, 4, and Ada E, 3.",
+      "source": "1891 census (FreeCEN)",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Father of Charlotte Laura May Nathan, born 1901; the 1911 census at Teignmouth names her parents Annie and Charles.",
+      "source": "GRO index; 1911 census (FamilySearch ark XW97-HFZ)",
+      "confidence": "probable"
+    },
+    {
+      "text": "A Charles Nathan aged 73 died in the Newton Abbot district, July to September 1939.",
+      "source": "FreeBMD 5b/181",
+      "confidence": "probable"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He went to sea as a boy in his family's boat while his father mended nets ashore.",
+      "basis": "Son of a blind fisherman; a fisherman himself at 26. Teignmouth boys crewed from about ten.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "Park Street was the same street where his grandmother Rebecca lived in 1851: the family stayed within a few hundred yards for sixty years.",
+      "basis": "Rebecca at Park Street in 1851; Charles at Park Street in 1891.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He fathered at least twelve children between 1886 and 1904, Charlotte among the youngest.",
+      "basis": "Newton Abbot Nathan births 1886 to 1904 in FreeBMD with the Hope middle name pattern; not every birth is proven his.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He lived to see his daughter Charlotte marry in 1924 and his granddaughter Mary born in 1937, and died the month the Second World War began.",
+      "basis": "The 1939 death at 73 fits his age; Charlotte married in 1924 and Mary was born in the Totnes district in 1937.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1865,
+      "text": "Born about this year at East Teignmouth."
+    },
+    {
+      "year": 1871,
+      "text": "Aged five in his blind father's house."
+    },
+    {
+      "year": 1886,
+      "text": "Marries Annie Hope."
+    },
+    {
+      "year": 1891,
+      "text": "Fisherman at Park Street, two daughters."
+    },
+    {
+      "year": 1901,
+      "text": "Charlotte born."
+    },
+    {
+      "year": 1924,
+      "text": "Charlotte marries Ernest Holmes."
+    },
+    {
+      "year": 1939,
+      "text": "Probable death, aged 73, as war begins."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Charles Nathan, 26, fisherman, born East Teignmouth; Annie, wife, 25, born Beaumaris, North Wales; Emily 4, Ada E 3.",
+      "source": "1891 census, Park Street, West Teignmouth (FreeCEN)",
+      "year": 1891
+    }
+  ],
+  "images": [
+    "rijks-teignmouth-lighthouse.jpg",
+    "teignmouth-ness.jpg",
+    "fishing-boat-beach-1779.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "9MMzZM17Rvw",
+      "title": "Gallant Devon fishermen (1921)",
+      "source": "British Pathé",
+      "caption": "Devon boats and crews."
+    },
+    {
+      "kind": "youtube",
+      "id": "7vwCSI8ukv4",
+      "title": "The red trawlers of Brixham (1933)",
+      "source": "British Pathé",
+      "caption": "Brixham, across Tor Bay from Teignmouth."
+    },
+    {
+      "kind": "youtube",
+      "id": "L6qycKWXxfo",
+      "title": "Teignmouth in the 1970s",
+      "source": "Huntley Film Archives",
+      "caption": "The town a century after the censuses."
+    }
+  ]
+}

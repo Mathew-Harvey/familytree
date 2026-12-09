@@ -1,0 +1,101 @@
+{
+  "id": "@I68@",
+  "name": "Rebecca Drayson",
+  "headline": "From Lyminge to Womenswold; a widow at Telegraph Cottages",
+  "eras": [
+    "georgian",
+    "victorian",
+    "edwardian"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Born at Lyminge, Kent, about 1813. A Rebecca Drayson, daughter of Daniel, labourer, and Mercy, was baptised at Lyminge on 25 September 1814.",
+      "source": "1871 census (FreeCEN); FreeREG",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Married Isaac John Harvey at Woodnesborough on 20 August 1831; their son William Quested was baptised there on 16 January 1832.",
+      "source": "FreeREG",
+      "confidence": "probable"
+    },
+    {
+      "text": "Mother of Charles, born about 1843, and of at least nine other children baptised or registered between 1832 and 1855.",
+      "source": "Censuses 1841–1861; FreeBMD Bridge district",
+      "confidence": "probable"
+    },
+    {
+      "text": "In 1871, a widow of 58 and head of the household at Telegraph Cottages, Barham and Womenswold, with Charles, 27, and Ruth, 20.",
+      "source": "1871 census (FreeCEN)",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Her death has not been found. Candidates are a Rebecca Harvey in the Bridge district in 1880 and one aged 78 in the Blean district in 1884.",
+      "source": "FreeBMD",
+      "confidence": "guess"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She named a daughter Mercy after her own mother.",
+      "basis": "Mercy Harvey, born 1839, is in the 1851 household; the Lyminge baptism names Rebecca's mother Mercy.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "She had about ten pregnancies in twenty-three years and buried some of the children.",
+      "basis": "Births are recorded from 1832 to 1855; not all the children appear in later censuses.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "Telegraph Cottages were on the site of the old Admiralty signal station on Barham Downs, and the name was still used sixty years after the last message.",
+      "basis": "The London to Deal shutter telegraph ran across Barham Downs from 1796 to 1814. Local names outlast their purpose.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "After Isaac's death she lived on her son's wage and parish relief, and ended in a child's house or the Bridge workhouse.",
+      "basis": "The usual fate of an agricultural labourer's widow before old-age pensions. No record of her death has been seen.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1814,
+      "text": "Baptised at Lyminge, the year Napoleon abdicates."
+    },
+    {
+      "year": 1831,
+      "text": "Marries at Woodnesborough."
+    },
+    {
+      "year": 1832,
+      "text": "William Quested baptised."
+    },
+    {
+      "year": 1843,
+      "text": "Charles born."
+    },
+    {
+      "year": 1869,
+      "text": "Widowed, probably."
+    },
+    {
+      "year": 1871,
+      "text": "Head of the house at Telegraph Cottages, aged 58."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "rijks-farm-family-interior-1821.jpg",
+    "hop-picking-1.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "wvJErlM29kQ",
+      "title": "Two minutes in Kent (1924)",
+      "source": "British Pathé",
+      "caption": "Kent villages half a century after her last census."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "@I79@",
+  "name": "Ferne Rita Glenn",
+  "headline": "Head nurse of pediatrics, Fredericton; Glenn's mother",
+  "eras": [
+    "wars",
+    "postwar",
+    "late-century"
+  ],
+  "trades": [
+    "nurse"
+  ],
+  "known": [
+    {
+      "text": "Born 1920 at Chipman, Queens County, New Brunswick, one of the ten children of Leslie and Bella (Carlin) Glenn.",
+      "source": "Find a Grave 190543641; obituary, Daily Gleaner, 30 May 2005",
+      "confidence": "probable"
+    },
+    {
+      "text": "A registered nurse: began at Woodstock, New Brunswick; several years at Windsor, Ontario; returned to the Victoria Public Hospital, Fredericton, in 1960, became Head Nurse of Pediatrics, and continued at the Dr. Everett Chalmers Hospital until she retired.",
+      "source": "Obituary, 30 May 2005",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Wife of George Stevens; mother of Glenn, born at Windsor, Ontario, in 1945, and of a daughter.",
+      "source": "Obituaries 2005 and 2022",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Died 28 May 2005 at the Dr. Everett Chalmers Hospital, Fredericton, after a long illness.",
+      "source": "Obituary",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Burial: the obituary says Chipman United Church Cemetery; Find a Grave says Red Bank Cemetery. Unresolved.",
+      "source": "Obituary; Find a Grave",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She trained in a hospital school about 1938 to 1941 and qualified during the war, when nurses were in desperate demand.",
+      "basis": "Born 1920; nursing careers began at 18; her first post was at Woodstock, which had a hospital school.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "She went to Windsor, Ontario, in the war years because the war plants and the Detroit border made it a boom town short of nurses, and George found work there.",
+      "basis": "Glenn was born at Windsor in July 1945. Windsor's factories ran at capacity through the war.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "She nursed through the polio summers of the early 1950s and saw the vaccine arrive in 1955.",
+      "basis": "A children's nurse in Canada in those years. Polio epidemics peaked in 1953.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "She came home to Fredericton in 1960 because her mother died that March and her father was already dead.",
+      "basis": "Bella died 12 March 1960 at Saint John; Ferne returned to New Brunswick in 1960. The connection is a guess.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "She died in the hospital where she had been head nurse.",
+      "basis": "The Dr. Everett Chalmers Hospital, where she finished her career, is her place of death.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Victoria Public Hospital, Fredericton, winter 1961",
+    "text": [
+      "Seven in the morning on the children's ward. The night nurse hands over: a boy in a plaster spica from a sled, two tonsils for theatre, a baby with croup under a steam tent. The head nurse, 40, has been back in the province a year. Her son is fifteen and at school in the city; her husband is at work.",
+      "The doctors come at nine. She has the charts ready and the student nurses standing straight. Parents are allowed two hours in the afternoon. By 1976 the ward will move across the river to a new hospital with her, and she will die there, after a long illness, in the spring of 2005."
+    ],
+    "note": "Imagined. Her post, the hospital and the dates are from her obituary; the cases are the ordinary work of a 1960s children's ward."
+  },
+  "world": [
+    {
+      "year": 1920,
+      "text": "Born at Chipman."
+    },
+    {
+      "year": 1929,
+      "text": "The crash; New Brunswick's woods and mines go slack."
+    },
+    {
+      "year": 1939,
+      "text": "War. Canada declares on 10 September."
+    },
+    {
+      "year": 1945,
+      "text": "Glenn born at Windsor, Ontario, two months after VE Day."
+    },
+    {
+      "year": 1955,
+      "text": "The Salk polio vaccine arrives in Canada."
+    },
+    {
+      "year": 1960,
+      "text": "Returns to Fredericton; her mother dies."
+    },
+    {
+      "year": 1976,
+      "text": "The Dr. Everett Chalmers Hospital opens."
+    },
+    {
+      "year": 1984,
+      "text": "George dies."
+    },
+    {
+      "year": 2005,
+      "text": "Dies at Fredericton, aged 84 or 85."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "childrens-ward-nurses.jpg",
+    "childrens-ward-portsmouth-1902.jpg",
+    "canada-railway-snow-1880.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "SfrrBx1tlHo",
+      "title": "Children's hospital (1953)",
+      "source": "British Pathé",
+      "caption": "A children's ward in her working years."
+    },
+    {
+      "kind": "youtube",
+      "id": "njoqStJAxpg",
+      "title": "Nurses (1948)",
+      "source": "British Pathé",
+      "caption": "Training as a nurse after the war."
+    },
+    {
+      "kind": "youtube",
+      "id": "zaB61fsSIvA",
+      "title": "It happened in Windsor (1940s)",
+      "source": "Michael Evans",
+      "caption": "Windsor, Ontario, where her son was born."
+    },
+    {
+      "kind": "youtube",
+      "id": "eO2rPY2E7g8",
+      "title": "Vintage downtown Fredericton",
+      "source": "RetroNB",
+      "caption": "Old photographs of the city where she worked."
+    }
+  ]
+}

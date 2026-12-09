@@ -1,0 +1,94 @@
+{
+  "id": "@I63@",
+  "name": "Ellen Nathan",
+  "headline": "Dealer in fish; the breadwinner of a blind man's house",
+  "eras": [
+    "georgian",
+    "victorian",
+    "edwardian",
+    "wars"
+  ],
+  "trades": [
+    "fish-dealer"
+  ],
+  "known": [
+    {
+      "text": "Born about 1834 at Swanage, Dorset.",
+      "source": "1871 census (FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Wife of Philip Nathan by 1861, when they had sons William, 3, and Samuel, 1.",
+      "source": "1861 census",
+      "confidence": "probable"
+    },
+    {
+      "text": "In 1871, aged 36, a dealer in fish at Teign Villa, Ivy Lane, East Teignmouth, with five children from 14 down to two months.",
+      "source": "1871 census (FreeCEN)",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Her maiden name has not been found. An Ellen Nathan aged 80 died in the Newton Abbot district in 1914.",
+      "source": "FreeBMD 5b/129",
+      "confidence": "guess"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She came to Teignmouth from Dorset as a young woman, perhaps in service or with a fishing family that followed the mackerel along the coast.",
+      "basis": "Swanage was a quarrying and fishing village fifty miles east. Girls left it for work in the 1850s.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "Her fish dealing was the family's main cash income, and she bought from other boats as well as her own.",
+      "basis": "A blind husband and five children; a 'dealer' rather than a hawker suggests a regular pitch or round.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "She lived to see the 1911 census and died at Teignmouth before the war.",
+      "basis": "The 1914 death of an Ellen Nathan aged 80 in the right district fits her age exactly.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1834,
+      "text": "Born about this year at Swanage."
+    },
+    {
+      "year": 1858,
+      "text": "William born, her eldest."
+    },
+    {
+      "year": 1865,
+      "text": "Charles born."
+    },
+    {
+      "year": 1871,
+      "text": "Dealer in fish, Ivy Lane."
+    },
+    {
+      "year": 1886,
+      "text": "Charles marries Annie Hope."
+    },
+    {
+      "year": 1914,
+      "text": "Probable death, aged 80, as war begins."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "fishwife-newhaven-1830s.jpg",
+    "teignmouth-beach.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "7vwCSI8ukv4",
+      "title": "The red trawlers of Brixham (1933)",
+      "source": "British Pathé",
+      "caption": "Landing the catch on the Devon coast."
+    }
+  ]
+}

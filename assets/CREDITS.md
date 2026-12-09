@@ -704,3 +704,128 @@ These were added for the “walk back through time”. Wellcome Collection image
 - Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
 - Holding institution: Rijksmuseum, Amsterdam (via Europeana)
 - Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F25491-B
+
+
+## Pictures for the Devon, Kent labourer and New Brunswick lines
+
+Added for the Holmes, Nathan, Radford, Isaac Harvey, Glenn and Stevens entries. None shows a member of this family.
+
+### fishing-boat-beach-1779.jpg
+
+- Title: A fishing boat drawn up on to the beach at Scheveningen, surrounded by fishermen and a fishwife selling fish to customers. Etching by C. Weisbrod and engraving by J.P. Le Bas, 1779, after P. Bout.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/dgvhwx78/images?id=V0039538
+
+### fishwife-newhaven-1830s.jpg
+
+- Title: A fisherman's wife from Newhaven selling fish to a man in a market in Edinburgh. Etching by Walter Geikie.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/fzds84yh/images?id=V0039557
+
+### childrens-ward-portsmouth-1902.jpg
+
+- Title: Royal Portsmouth Hospital: children's ward, with patients, nurses and members of the medical staff. Photograph, 1902.
+- Maker: Wellcome Collection
+- Licence: Attribution 4.0 International (CC BY 4.0) (http://creativecommons.org/licenses/by/4.0/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/q6m69vzv/images?id=L0023995
+
+### childrens-ward-nurses.jpg
+
+- Title: Part of a children's ward in a hospital with two nurses attending two children. Photograph.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/uahmwu3r/images?id=L0025625
+
+### haymakers-1857.jpg
+
+- Title: Haymakers sitting down in the shade of a hay-rick to eat. Etching by J.J. Veyrassat, ca. 1857.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/afbwe2nt/images?id=V0025644
+
+### canada-railway-snow-1880.jpg
+
+- Title: Canada: the railway crossing the St. Lawrence River; a train with passengers, in the snow. Photograph, ca. 1880.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/qqfqhnhv/images?id=V0038306
+
+### billingsgate-auction-1870.jpg
+
+- Title: An auctioneer selling fish from a platform to an excited audience, at Billingsgate Market. Coloured crayon-manner lithograph by M. Prior, 1870.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/q2uyea8y/images?id=V0016235
+
+### letter-from-emigrants-1891.jpg
+
+- Title: A family sits and listens to a letter from emigrants being read to them by a young man. Process print after Thomas Faed.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/bttn6uew/images?id=V0038719
+
+### rijks-teignmouth-lighthouse.jpg
+
+- Title: Vuurtoren te Teignmouth
+- Maker: Bedford, Francis
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F04616
+
+### rijks-teignmouth-ness-rocks.jpg
+
+- Title: Rotsen kangs de kust bij de Ness te Teignmouth
+- Maker: Bedford, Francis
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F04617
+
+### rijks-sidmouth-bridge.jpg
+
+- Title: Brug over de Sid
+- Maker: Bedford, Francis
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F04628
+
+### rijks-dartmoor-cottage-1861.jpg
+
+- Title: Moorland Cottage Dartmoor, Devon
+- Maker: Palmer, William
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F14319
+
+### rijks-torquay-harbour.jpg
+
+- Title: Haven van Torquay
+- Maker: Norman, Carl
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F80257
+
+### nb-ship-struan.jpg
+
+- Title: Fullrigger 'Struan' (built 1877, St. John, New Brunswick)
+- Maker: Unknown photographer
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana)
+- Source page: https://digitaltmuseum.org/011014245932
+
+### nb-ship-lagertha.jpg
+
+- Title: Brig 'Lagertha' (built 1864, Clifton, New Brunswick, Canada)
+- Maker: Unknown photographer
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana)
+- Source page: https://digitaltmuseum.org/021018795368

@@ -1,0 +1,71 @@
+{
+  "id": "@I65@",
+  "name": "William Radford",
+  "headline": "House painter of Sidmouth for forty years",
+  "eras": [
+    "victorian",
+    "edwardian"
+  ],
+  "trades": [
+    "bricklayer"
+  ],
+  "known": [
+    {
+      "text": "Born about 1829 at Sidmouth.",
+      "source": "1881 census (FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "A painter at the baptisms of his daughters Eliza (1868) and Emily (1869) at Sidmouth, abode Eastern Town.",
+      "source": "FreeREG",
+      "confidence": "probable"
+    },
+    {
+      "text": "In 1881, aged 52, painter, at Mill Street, Sidmouth, with his wife Elizabeth, 52, born Salcombe Regis, and children Thomas 27, Susan 21, Ellen 17, George 14, Eliza 12, Emily 11 and Emma 8.",
+      "source": "1881 census (FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Named as father, painter, at Eliza's marriage in 1891.",
+      "source": "FreeREG",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He painted the lodging houses and villas of a resort that repainted every few years for the season, and worked for the builders rather than on his own account.",
+      "basis": "A painter in a small resort for over twenty years; Sidmouth's trade was visitors.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He handled white lead all his working life and may have suffered for it.",
+      "basis": "House paint was lead-based until the twentieth century; painter's colic was an occupational disease.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1829,
+      "text": "Born about this year at Sidmouth."
+    },
+    {
+      "year": 1868,
+      "text": "Eliza baptised."
+    },
+    {
+      "year": 1881,
+      "text": "At Mill Street with seven children at home."
+    },
+    {
+      "year": 1891,
+      "text": "Eliza marries."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "rijks-sidmouth-bridge.jpg",
+    "trades-etching-2.jpg"
+  ],
+  "films": []
+}

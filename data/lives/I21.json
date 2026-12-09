@@ -1,0 +1,85 @@
+{
+  "id": "@I21@",
+  "name": "Glenn Robert Stevens",
+  "headline": "Born in Windsor, Ontario, in the summer the war ended",
+  "eras": [
+    "postwar",
+    "late-century",
+    "now"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Born 7 July 1945 at Windsor, Ontario, son of George and Ferne (Glenn) Stevens.",
+      "source": "Obituary, 2022; his mother's obituary, 2005",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Married; adoptive father of Skye's line in this tree, as the family says, and named with his wife and child in both obituaries.",
+      "source": "Obituaries 2005 and 2022; family, 9 Dec 2026",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Died 20 September 2022. Funeral arrangements were by a funeral home in Stayner, Ontario. The place of death is not stated.",
+      "source": "Obituary (Echovita)",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He grew up partly in Windsor and, from fifteen, in Fredericton, where his mother was head nurse.",
+      "basis": "Born Windsor 1945; the family returned to Fredericton in 1960.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He settled in southern Ontario, near Georgian Bay, in later life.",
+      "basis": "The funeral home that arranged his service is at Stayner, Simcoe County.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He was a child of the baby boom who saw the Maple Leaf flag raised in 1965 and the centennial in 1967 as a young man of 21 and 22.",
+      "basis": "Birth year.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1945,
+      "text": "Born two months after VE Day and a month before Hiroshima."
+    },
+    {
+      "year": 1960,
+      "text": "The family moves to Fredericton."
+    },
+    {
+      "year": 1965,
+      "text": "Canada's new flag."
+    },
+    {
+      "year": 1967,
+      "text": "Centennial year; Expo 67."
+    },
+    {
+      "year": 2005,
+      "text": "His mother dies."
+    },
+    {
+      "year": 2022,
+      "text": "Dies, aged 77."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "childrens-ward-nurses.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "zaB61fsSIvA",
+      "title": "It happened in Windsor (1940s)",
+      "source": "Michael Evans",
+      "caption": "His birthplace, in the decade he was born."
+    }
+  ]
+}

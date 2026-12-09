@@ -1,0 +1,82 @@
+{
+  "id": "@I59@",
+  "name": "Eliza Radford",
+  "headline": "A painter's daughter from Mill Street, Sidmouth",
+  "eras": [
+    "victorian",
+    "edwardian",
+    "wars"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Baptised at Sidmouth on 29 April 1868, daughter of William Radford, painter, and Elizabeth, of Eastern Town.",
+      "source": "FreeREG",
+      "confidence": "probable"
+    },
+    {
+      "text": "In 1881, aged 12, at Mill Street, Sidmouth, with her parents and six brothers and sisters.",
+      "source": "1881 census (FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Married William Henry Holmes at Sidmouth on 26 January 1891, aged 22.",
+      "source": "FreeREG",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Mother of Ernest Charles Holmes, born 1900: mother's maiden name Radford in the GRO index; 'Eliza Holmes' in the 1911 St Thomas census.",
+      "source": "GRO index; 1911 census",
+      "confidence": "probable"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She was in service in Sidmouth before her marriage, as the daughters of tradesmen in a resort usually were.",
+      "basis": "Aged 22 at marriage; Sidmouth's economy was lodging houses and villas.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "She bore at least seven children between 1891 and 1908 and raised them in St Thomas on a bricklayer's wage.",
+      "basis": "The 1911 household; births registered at Honiton and St Thomas.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1868,
+      "text": "Baptised at Sidmouth."
+    },
+    {
+      "year": 1881,
+      "text": "At Mill Street, aged 12."
+    },
+    {
+      "year": 1891,
+      "text": "Marries William Henry Holmes."
+    },
+    {
+      "year": 1900,
+      "text": "Ernest born."
+    },
+    {
+      "year": 1911,
+      "text": "In St Thomas, Exeter, with seven children."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "rijks-sidmouth-bridge.jpg",
+    "exeter-cathedral-1890.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "FRpHi7fYR-0",
+      "title": "Sidmouth's new park (1934)",
+      "source": "British Pathé",
+      "caption": "The town she was born in."
+    }
+  ]
+}

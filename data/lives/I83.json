@@ -1,0 +1,102 @@
+{
+  "id": "@I83@",
+  "name": "Joseph John Josiah Glenn",
+  "headline": "Born on the Salmon River in 1849; buried there in 1929",
+  "eras": [
+    "victorian",
+    "edwardian",
+    "wars"
+  ],
+  "trades": [
+    "nb-settler"
+  ],
+  "known": [
+    {
+      "text": "Born November 1849 at Chipman, Queens County, New Brunswick.",
+      "source": "Find a Grave 136453572",
+      "confidence": "probable"
+    },
+    {
+      "text": "Husband of Jennie Fulton; father of Leslie David Glenn, born 1883.",
+      "source": "Find a Grave family links only; no record seen",
+      "confidence": "probable"
+    },
+    {
+      "text": "Died 1929 at Chipman.",
+      "source": "Find a Grave 136453572",
+      "confidence": "probable"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He farmed and worked in the woods and on the river drive, as his father had.",
+      "basis": "No occupation is recorded; Chipman's economy. See the trade.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He saw the railway come to Chipman and the coal mines open along Grand Lake, and may have worked in one in winter.",
+      "basis": "The Grand Lake coalfield was worked from the 1870s; the Central Railway reached Chipman in the 1880s.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He lived to see his granddaughter Ferne, who was nine when he died.",
+      "basis": "Ferne born 1920; Joseph died 1929; both at Chipman.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1849,
+      "text": "Born at Chipman."
+    },
+    {
+      "year": 1867,
+      "text": "Confederation."
+    },
+    {
+      "year": 1883,
+      "text": "Leslie born."
+    },
+    {
+      "year": 1914,
+      "text": "War; New Brunswick battalions sail."
+    },
+    {
+      "year": 1920,
+      "text": "Granddaughter Ferne born."
+    },
+    {
+      "year": 1929,
+      "text": "Dies, the year of the crash."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "canada-railway-snow-1880.jpg",
+    "nb-ship-struan.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "BqO-fd4ShB0",
+      "title": "Glimpses of New Brunswick (1938)",
+      "source": "Archive travelogue",
+      "caption": "The province as a promotional film showed it."
+    },
+    {
+      "kind": "youtube",
+      "id": "lHHACCG9B60",
+      "title": "Out of the forest (1920s)",
+      "source": "PeriscopeFilm",
+      "caption": "Lumbering and the log drive."
+    },
+    {
+      "kind": "youtube",
+      "id": "_JTW9N1PlEA",
+      "title": "Saint John in the 1920s",
+      "source": "Discover Saint John",
+      "caption": "The port city of the Glenn and Carlin marriage."
+    }
+  ]
+}

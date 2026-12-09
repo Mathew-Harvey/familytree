@@ -1,8 +1,8 @@
-import { attachNarratives, buildArchive, geography } from "./gedcom.js";
+import { attachNarratives, buildArchive, generationLabel, geography } from "./gedcom.js";
 import { CHAPTERS, chapterById } from "./worlds.js";
-import { fitTree, mountTree } from "./tree.js";
+import { fitTree, mountTree, visibleIds } from "./tree.js";
 import { mountMap } from "./map.js";
-import { eraForYear, loadContent, lifespan } from "./content.js";
+import { eraForYear, loadContent, lifespan, tradesFor } from "./content.js";
 import { esc, figure, filmBlock, reel, setCredits, wireFilmPlayer, wireReels } from "./media.js";
 import { renderJourney, unwireJourney, wireJourney } from "./journey.js";
 import { renderTrade, renderTrades } from "./trades.js";
@@ -425,37 +425,87 @@ function renderPeople() {
 function renderTree(selectedId) {
   const mode = sessionStorage.getItem("tree-mode") || "direct";
   const selected = selectedId ? p(selectedId) : null;
-  return `<section class="page-head tree-head">
-    <p class="kicker">Rooted at Elodie</p>
-    <h1>The tree</h1>
-    <p>Elodie is at the foot. Parents stand above her, and their parents above them. A solid line is a parent as recorded. A green line is the birth link the file marks, and a double line is the adoptive one. A dashed line is a step relationship: spouse of a parent, not recorded as a parent. Living people are given names only. Each card is tinted by the era of the birth it records, from full colour down to the engraved brown of the 1600s. Choose anyone and the line between them and Elodie lights up. Drag the chart, or scroll while the pointer is over it, to reach the branches off to either side.</p>
-  </section>
-  <div class="tree-toolbar">
-    <div class="segmented" role="group" aria-label="Who to show">
-      <button type="button" class="mode-btn ${mode === "full" ? "is-on" : ""}" data-mode="full">Whole archive</button>
-      <button type="button" class="mode-btn ${mode === "direct" ? "is-on" : ""}" data-mode="direct">Elodie’s lines</button>
-    </div>
-    <div class="zoom-btns">
-      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
-      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
-      <button type="button" id="zoom-fit">Fit Elodie</button>
-    </div>
-  </div>
-  <div class="tree-layout">
-    <div class="tree-viewport" id="tree-viewport" tabindex="0" aria-label="Family tree. Drag to move. Scroll to zoom. Plus and minus keys also zoom.">
+  const shown = visibleIds(archive, mode).size;
+  return `<div class="tree-app" id="tree-app" data-drawer="${selected ? "open" : "closed"}">
+    <div class="tree-viewport" id="tree-viewport" tabindex="0" aria-label="Family tree. Drag to move. Scroll or pinch to zoom. Plus and minus keys also zoom. Arrow keys pan.">
       <div class="tree-world" id="tree-world"></div>
     </div>
-    <aside class="tree-panel" id="tree-panel" aria-live="polite">
-      ${selected ? personArticle(selected, { compact: true }) : `<div class="panel-empty"><h2>Choose someone</h2><p>Start with Elodie, at the bottom, or search the <a href="#/people">list of people</a>.</p></div>`}
+    <div class="tree-rail" id="tree-rail" aria-hidden="true"></div>
+    <div class="tree-hud tree-hud-top">
+      <div class="hud-card hud-title">
+        <p class="kicker">Rooted at Elodie</p>
+        <h1>The tree</h1>
+        <p class="hud-hint">${shown} of ${archive.people.length} people. Drag to move, scroll to zoom, choose anyone to light up the line between them and Elodie.</p>
+      </div>
+      <div class="hud-card hud-search">
+        <input id="tree-search" type="search" placeholder="Find someone…" aria-label="Find someone on the tree" autocomplete="off" spellcheck="false">
+        <ul id="tree-results" class="hud-results" role="listbox" hidden></ul>
+      </div>
+      <div class="hud-card segmented hud-modes" role="group" aria-label="Who to show">
+        <button type="button" class="mode-btn ${mode === "direct" ? "is-on" : ""}" data-mode="direct">Elodie’s lines</button>
+        <button type="button" class="mode-btn ${mode === "full" ? "is-on" : ""}" data-mode="full">Everyone</button>
+      </div>
+    </div>
+    <div class="tree-hud tree-hud-side">
+      <button type="button" class="hud-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" class="hud-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button type="button" class="hud-btn hud-btn-text" id="zoom-fit" title="Centre on Elodie">Elodie</button>
+      <button type="button" class="hud-btn hud-btn-text" id="zoom-all" title="Fit the whole tree">All</button>
+    </div>
+    <details class="tree-hud tree-legend">
+      <summary>Key</summary>
+      <ul class="legend">
+        <li><i class="swatch swatch-parent"></i> Parent, as recorded</li>
+        <li><i class="swatch swatch-birth"></i> Birth parent, where the file says birth</li>
+        <li><i class="swatch swatch-adopted"></i> Adoptive parent</li>
+        <li><i class="swatch swatch-step"></i> Step</li>
+        <li><i class="swatch swatch-couple"></i> Spouses</li>
+        <li><i class="swatch swatch-living"></i> Living: given name only</li>
+        <li class="legend-note">Cards are tinted by the era of the recorded birth, colour down to engraving.</li>
+      </ul>
+    </details>
+    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person" aria-live="polite">
+      <div class="drawer-bar">
+        <a class="drawer-back" href="#/tree" id="drawer-close" aria-label="Close">✕</a>
+      </div>
+      <div class="drawer-body">${selected ? drawerHtml(selected) : ""}</div>
     </aside>
-  </div>
-  <ul class="legend">
-    <li><i class="swatch swatch-parent"></i> Parent, as recorded</li>
-    <li><i class="swatch swatch-birth"></i> Birth parent, where the file says birth</li>
-    <li><i class="swatch swatch-adopted"></i> Adoptive parent</li>
-    <li><i class="swatch swatch-step"></i> Step</li>
-    <li><i class="swatch swatch-couple"></i> Spouses</li>
-  </ul>`;
+  </div>`;
+}
+
+function drawerHtml(person) {
+  const life = content?.lives?.get(person.id);
+  const era = (() => {
+    const birth = person.living ? null : person.publicFacts.find((fact) => fact.tag === "BIRT" && fact.date?.year);
+    return birth ? eraForYear(content, birth.date.year) : null;
+  })();
+  const head = life
+    ? `<p class="drawer-headline">${esc(life.headline)}</p>`
+    : "";
+  const chips = [];
+  const trades = tradesFor(content, person.id);
+  for (const trade of trades.recorded) chips.push(`<a class="chip chip-trade" href="#/trade/${esc(trade.id)}">${esc(trade.title)}</a>`);
+  for (const trade of trades.inferred) chips.push(`<a class="chip chip-trade chip-inferred" href="#/trade/${esc(trade.id)}" title="An inference, not a record">${esc(trade.title)}?</a>`);
+  if (era) chips.push(`<a class="chip chip-era chip-${esc(era.palette)}" href="#/journey/${esc(era.id)}">${esc(era.title)}</a>`);
+  const parents = person.parents.map((parent) => `<li>${personLink(parent.id)}<span class="fine"> ${esc(parent.pedi || "parent")}</span></li>`).join("");
+  const spouses = person.spouses.map((spouse) => `<li>${personLink(spouse.id)}</li>`).join("");
+  const children = person.children.map((child) => `<li>${personLink(child.id)}</li>`).join("");
+  const facts = person.living ? "" : person.publicFacts.slice(0, 6).map((fact) => `<li><span class="drawer-fact-label">${esc(fact.label || fact.tag)}</span><span>${esc([fact.date?.display, fact.place].filter(Boolean).join(", ") || fact.value || "")}</span>${badge(fact.confidence)}</li>`).join("");
+  return `<article class="drawer-person" data-palette="${era ? esc(era.palette) : ""}">
+    <p class="kicker">${person.id === archive.rootId ? "The record starts here" : person.living ? "Living" : esc(person.years)}</p>
+    <h2>${esc(person.displayName)}</h2>
+    ${person.qualifier ? `<p class="fine">${esc(person.qualifier)}</p>` : ""}
+    ${head}
+    ${chips.length ? `<p class="chip-row">${chips.join("")}</p>` : ""}
+    ${person.living ? `<p class="person-status">Shown by given name only. Dates, places and surname are kept out of the public file.</p>` : ""}
+    ${facts ? `<ul class="drawer-facts">${facts}</ul>` : ""}
+    <div class="drawer-kin">
+      ${parents ? `<div><h3>Parents</h3><ul>${parents}</ul></div>` : ""}
+      ${spouses ? `<div><h3>Spouse</h3><ul>${spouses}</ul></div>` : ""}
+      ${children ? `<div><h3>Children</h3><ul>${children}</ul></div>` : ""}
+    </div>
+    <p class="drawer-actions"><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record${life ? " and life and times" : ""}</a></p>
+  </article>`;
 }
 
 function renderTimeline() {
@@ -647,6 +697,7 @@ function render() {
   else if (name === "lifelines") html = renderLifelines(archive, content);
   else html = missing();
   if (name !== "journey") unwireJourney();
+  document.body.classList.toggle("in-tree", name === "tree");
   if (stopReels) {
     stopReels();
     stopReels = null;
@@ -689,8 +740,15 @@ function wireSearch() {
 }
 
 function wireTree(selectedId) {
+  const app = document.querySelector("#tree-app");
   const world = document.querySelector("#tree-world");
   const viewport = document.querySelector("#tree-viewport");
+  const rail = document.querySelector("#tree-rail");
+  const drawer = document.querySelector("#tree-drawer");
+  const header = document.querySelector(".site-header");
+  const setHeight = () => app.style.setProperty("--header-h", `${header ? header.offsetHeight : 64}px`);
+  setHeight();
+  window.addEventListener("resize", setHeight, { once: true });
   const mode = sessionStorage.getItem("tree-mode") || "direct";
   const layout = mountTree(world, archive, mode, (id) => {
     if (location.hash !== `#/tree/${id}`) location.hash = `#/tree/${id}`;
@@ -699,6 +757,13 @@ function wireTree(selectedId) {
     const era = eraForYear(content, Number(anchor.dataset.born));
     if (era) anchor.dataset.palette = era.palette;
   });
+  const railText = (gen) => {
+    if (gen <= 3) return generationLabel(gen);
+    if (gen === 4) return "Great-great-grandparents";
+    return `${gen - 2}× great-grandparents`;
+  };
+  rail.innerHTML = layout.labels.map((label) => `<span class="rail-label" data-y="${label.y}">${esc(railText(label.gen))}</span>`).join("");
+  const railLabels = [...rail.querySelectorAll(".rail-label")];
   const ancestorsOf = (id) => {
     const set = new Set();
     const stack = [id];
@@ -743,24 +808,41 @@ function wireTree(selectedId) {
       path.classList.toggle("is-kin", kin.has(to) && from.some((item) => kin.has(item)));
     });
   };
-  const view = fitTree(viewport, layout, archive.rootId);
-  const state = { ...view };
+  const clearKin = () => {
+    world.classList.remove("has-focus");
+    world.querySelectorAll(".is-kin, .is-selected").forEach((item) => item.classList.remove("is-kin", "is-selected"));
+  };
+  const drawerInset = () => (app.dataset.drawer === "open" && window.innerWidth > 900 ? drawer.offsetWidth : 0);
+  const state = { ...fitTree(viewport, layout, archive.rootId, { inset: drawerInset() }) };
+  let animating = 0;
   const apply = () => {
     world.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.k})`;
+    for (const label of railLabels) {
+      const y = state.y + Number(label.dataset.y) * state.k;
+      label.style.transform = `translateY(${y}px)`;
+      label.hidden = y < 0 || y > viewport.clientHeight;
+    }
+  };
+  const animate = () => {
+    world.classList.add("is-animating");
+    clearTimeout(animating);
+    animating = setTimeout(() => world.classList.remove("is-animating"), 520);
   };
   const zoomAt = (mx, my, next) => {
-    const k = Math.min(2.5, Math.max(0.3, next));
+    const k = Math.min(2.5, Math.max(0.12, next));
     state.x = mx - ((mx - state.x) * k) / state.k;
     state.y = my - ((my - state.y) * k) / state.k;
     state.k = k;
     apply();
   };
-  const focusNode = (id) => {
+  const focusNode = (id, { zoom = true } = {}) => {
     const node = layout.nodes.find((item) => item.id === id);
     if (!node) return;
-    state.k = Math.max(state.k, 0.85);
-    state.x = viewport.clientWidth * 0.38 - (node.x + node.w / 2) * state.k;
-    state.y = viewport.clientHeight * 0.45 - (node.y + node.h / 2) * state.k;
+    animate();
+    if (zoom) state.k = Math.max(state.k, 0.8);
+    const width = viewport.clientWidth - drawerInset();
+    state.x = width * 0.5 - (node.x + node.w / 2) * state.k;
+    state.y = viewport.clientHeight * 0.5 - (node.y + node.h / 2) * state.k;
     apply();
     viewport.querySelectorAll(".tree-node").forEach((anchor) => {
       anchor.classList.toggle("is-selected", anchor.dataset.id === id);
@@ -768,37 +850,77 @@ function wireTree(selectedId) {
     highlightKin(id);
   };
   apply();
-  if (selectedId) focusNode(selectedId);
-  document.querySelector("#zoom-in").addEventListener("click", () => zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, state.k * 1.15));
-  document.querySelector("#zoom-out").addEventListener("click", () => zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, state.k / 1.15));
+  if (selectedId) requestAnimationFrame(() => focusNode(selectedId));
+  const centre = () => ({ x: (viewport.clientWidth - drawerInset()) / 2, y: viewport.clientHeight / 2 });
+  document.querySelector("#zoom-in").addEventListener("click", () => { animate(); zoomAt(centre().x, centre().y, state.k * 1.2); });
+  document.querySelector("#zoom-out").addEventListener("click", () => { animate(); zoomAt(centre().x, centre().y, state.k / 1.2); });
   document.querySelector("#zoom-fit").addEventListener("click", () => {
-    const next = fitTree(viewport, layout, archive.rootId);
-    state.x = next.x;
-    state.y = next.y;
-    state.k = next.k;
+    animate();
+    Object.assign(state, fitTree(viewport, layout, archive.rootId, { inset: drawerInset() }));
+    apply();
+  });
+  document.querySelector("#zoom-all").addEventListener("click", () => {
+    animate();
+    Object.assign(state, fitTree(viewport, layout, archive.rootId, { all: true, inset: drawerInset() }));
     apply();
   });
   document.querySelectorAll(".mode-btn").forEach((button) => {
     button.addEventListener("click", () => {
       sessionStorage.setItem("tree-mode", button.dataset.mode);
-      const keep = route().arg;
       render();
-      if (keep && location.hash === `#/tree/${keep}`) {
-        /* render already used the new mode */
-      }
     });
   });
+  // Search
+  const search = document.querySelector("#tree-search");
+  const results = document.querySelector("#tree-results");
+  const everyone = archive.people.map((person) => ({ id: person.id, name: person.displayName, years: person.years, key: `${person.displayName} ${person.qualifier || ""}`.toLowerCase() }));
+  const showResults = () => {
+    const query = search.value.trim().toLowerCase();
+    if (!query) { results.hidden = true; results.innerHTML = ""; return; }
+    const hits = everyone.filter((item) => item.key.includes(query)).slice(0, 8);
+    results.innerHTML = hits.length
+      ? hits.map((item) => `<li role="option"><button type="button" data-id="${esc(item.id)}"><span>${esc(item.name)}</span><span class="fine">${esc(item.years)}</span></button></li>`).join("")
+      : `<li class="hud-none">No one by that name in the file.</li>`;
+    results.hidden = false;
+  };
+  search.addEventListener("input", showResults);
+  search.addEventListener("focus", showResults);
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      const first = results.querySelector("button[data-id]");
+      if (first) first.click();
+    }
+    if (event.key === "Escape") { results.hidden = true; search.blur(); }
+  });
+  results.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-id]");
+    if (!button) return;
+    const id = button.dataset.id;
+    results.hidden = true;
+    search.value = "";
+    if (!visibleIds(archive, sessionStorage.getItem("tree-mode") || "direct").has(id)) sessionStorage.setItem("tree-mode", "full");
+    if (location.hash === `#/tree/${id}`) render();
+    else location.hash = `#/tree/${id}`;
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".hud-search")) results.hidden = true;
+  }, { capture: true });
+  // Pointer: drag, pinch, wheel, keys
   const pointers = new Map();
+  let moved = false;
   viewport.addEventListener("pointerdown", (event) => {
     if (event.target.closest && event.target.closest(".tree-node")) return;
-    viewport.focus();
+    viewport.focus({ preventScroll: true });
     viewport.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    moved = false;
+    world.classList.remove("is-animating");
   });
   viewport.addEventListener("pointermove", (event) => {
     if (!pointers.has(event.pointerId)) return;
     const previous = [...pointers.entries()].map(([id, point]) => ({ id, ...point }));
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    moved = true;
     if (pointers.size === 1) {
       const before = previous.find((point) => point.id === event.pointerId);
       state.x += event.clientX - before.x;
@@ -815,18 +937,37 @@ function wireTree(selectedId) {
       zoomAt(midX, midY, state.k * ratio);
     }
   });
-  const release = (event) => pointers.delete(event.pointerId);
+  const release = (event) => {
+    pointers.delete(event.pointerId);
+    if (!moved && event.type === "pointerup" && !event.target.closest(".tree-node") && app.dataset.drawer === "open") {
+      // A tap on empty canvas closes the drawer.
+      location.hash = "#/tree";
+    }
+  };
   viewport.addEventListener("pointerup", release);
   viewport.addEventListener("pointercancel", release);
+  viewport.addEventListener("dblclick", (event) => {
+    if (event.target.closest(".tree-node")) return;
+    const rect = viewport.getBoundingClientRect();
+    animate();
+    zoomAt(event.clientX - rect.left, event.clientY - rect.top, state.k * 1.6);
+  });
   viewport.addEventListener("wheel", (event) => {
     event.preventDefault();
     const rect = viewport.getBoundingClientRect();
-    zoomAt(event.clientX - rect.left, event.clientY - rect.top, state.k * (event.deltaY < 0 ? 1.08 : 0.92));
+    if (event.ctrlKey || Math.abs(event.deltaY) > Math.abs(event.deltaX) * 2 && !event.shiftKey) {
+      zoomAt(event.clientX - rect.left, event.clientY - rect.top, state.k * (event.deltaY < 0 ? 1.08 : 0.92));
+    } else {
+      state.x -= event.deltaX;
+      state.y -= event.shiftKey ? event.deltaY : 0;
+      apply();
+    }
   }, { passive: false });
   viewport.addEventListener("keydown", (event) => {
-    if (event.key === "+" || event.key === "=") zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, state.k * 1.12);
-    if (event.key === "-" || event.key === "_") zoomAt(viewport.clientWidth / 2, viewport.clientHeight / 2, state.k / 1.12);
-    const step = 40;
+    const c = centre();
+    if (event.key === "+" || event.key === "=") zoomAt(c.x, c.y, state.k * 1.12);
+    if (event.key === "-" || event.key === "_") zoomAt(c.x, c.y, state.k / 1.12);
+    const step = 60;
     if (event.key === "ArrowLeft") state.x += step;
     if (event.key === "ArrowRight") state.x -= step;
     if (event.key === "ArrowUp") state.y += step;
@@ -835,7 +976,9 @@ function wireTree(selectedId) {
       event.preventDefault();
       apply();
     }
+    if (event.key === "Escape" && app.dataset.drawer === "open") location.hash = "#/tree";
   });
+  if (!selectedId) clearKin();
 }
 
 function wireTimeline() {

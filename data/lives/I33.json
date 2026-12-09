@@ -1,0 +1,125 @@
+{
+  "id": "@I33@",
+  "name": "Charlotte L M Nathan",
+  "headline": "A fisherman's daughter who became Mary's mother",
+  "eras": [
+    "edwardian",
+    "wars",
+    "postwar",
+    "late-century"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Born 9 May 1901; registered as Charlotte Laura May Nathan, Newton Abbot district, April to June 1901, mother's maiden name Hope.",
+      "source": "FreeBMD 5b/90; GRO online index; death index",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Daughter of Charles and Annie Nathan, at Teignmouth in the 1911 census.",
+      "source": "1911 census (FamilySearch ark XW97-HFZ)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Married Ernest C Holmes, October to December 1924, Newton Abbot district.",
+      "source": "FreeBMD 5b/279",
+      "confidence": "probable"
+    },
+    {
+      "text": "Mother of Mary, born in the Totnes district, October to December 1937, mother's maiden name Nathan.",
+      "source": "FreeBMD 5b/183; family recollection, 9 Dec 2026",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Died 1981, Torbay district, as Charlotte Laura Holmes.",
+      "source": "FreeBMD death index 21/2495",
+      "confidence": "probable"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She grew up on the beach at Teignmouth among boats and nets, the youngest or nearly youngest of a large family.",
+      "basis": "Born to a fisherman at Park Street with children since 1886.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "She was in service or shop work in the Newton Abbot or Torquay area before her marriage at 23.",
+      "basis": "The usual work of a fisherman's daughter after school; the marriage was in the Newton Abbot district.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "The family moved to the Totnes side of Devon in the 1930s, where Mary was born, and later to Torbay, where both she and Ernest died.",
+      "basis": "Mary's birth registered at Totnes, 1937; Ernest's death at Torbay, 1978; hers at Torbay, 1981.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "She saw her daughter Mary marry Brian Bishop in 1956 and leave for New Zealand, and did not see her again often.",
+      "basis": "Mary married in the Totnes district in 1956 and died in Christchurch, New Zealand; the date of emigration is not recorded.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Teignmouth, April 1911",
+    "text": [
+      "The enumerator's form is filled in by her father, or by a neighbour for him, and Charlotte, nine, is written down as born in Teignmouth and at school. There are older brothers at sea and sisters in service. The Den has a bandstand now and the summer people come by train; in winter the town is the fishermen's again.",
+      "Twenty-six years later she will register a daughter at Totnes, and that daughter will die in New Zealand. None of it is in the form."
+    ],
+    "note": "Imagined. The census, the ages and the later registrations are in the record."
+  },
+  "world": [
+    {
+      "year": 1901,
+      "text": "Born, four months after Queen Victoria's death."
+    },
+    {
+      "year": 1911,
+      "text": "At Teignmouth, aged nine, in the census."
+    },
+    {
+      "year": 1914,
+      "text": "War; Teignmouth's young men go to the navy and the army."
+    },
+    {
+      "year": 1924,
+      "text": "Marries Ernest Holmes."
+    },
+    {
+      "year": 1937,
+      "text": "Mary born in the Totnes district."
+    },
+    {
+      "year": 1956,
+      "text": "Mary marries Brian Bishop."
+    },
+    {
+      "year": 1978,
+      "text": "Ernest dies at Torbay."
+    },
+    {
+      "year": 1981,
+      "text": "Dies, aged 79 or 80, Torbay."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "teignmouth-beach.jpg",
+    "torquay-harbour.jpg",
+    "newton-abbot-tower-c1895.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "9MMzZM17Rvw",
+      "title": "Gallant Devon fishermen (1921)",
+      "source": "British Pathé",
+      "caption": "Her father's trade in her twentieth year."
+    },
+    {
+      "kind": "youtube",
+      "id": "L6qycKWXxfo",
+      "title": "Teignmouth in the 1970s",
+      "source": "Huntley Film Archives",
+      "caption": "Her home town in her old age."
+    }
+  ]
+}

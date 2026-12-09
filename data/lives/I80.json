@@ -1,0 +1,81 @@
+{
+  "id": "@I80@",
+  "name": "George Colman Stevens",
+  "headline": "Ferne's husband; a gravestone and two obituaries",
+  "eras": [
+    "wars",
+    "postwar",
+    "late-century"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Born about 1920; died 1984. Buried Red Bank Cemetery, Queens County, New Brunswick, in a memorial linked to Ferne's.",
+      "source": "Find a Grave 190543640",
+      "confidence": "probable"
+    },
+    {
+      "text": "Named as 'the late George Stevens' in Ferne's 2005 obituary and as father in Glenn's 2022 obituary.",
+      "source": "Obituaries",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "His birthplace, parents and marriage have not been found.",
+      "source": "Open questions",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He was in Windsor, Ontario, in 1945, where his son was born, and worked in the war industries or the car plants there.",
+      "basis": "Glenn born Windsor, July 1945; Windsor was Canada's motor city. No occupation is recorded.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He was of military age through the whole war and may have served.",
+      "basis": "Born about 1920. No record has been seen.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He returned to New Brunswick with Ferne in 1960 and died there.",
+      "basis": "Buried in Queens County; Ferne returned in 1960.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1920,
+      "text": "Born about this year."
+    },
+    {
+      "year": 1939,
+      "text": "War."
+    },
+    {
+      "year": 1945,
+      "text": "Glenn born at Windsor."
+    },
+    {
+      "year": 1960,
+      "text": "To Fredericton."
+    },
+    {
+      "year": 1984,
+      "text": "Dies."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "canada-railway-snow-1880.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "zaB61fsSIvA",
+      "title": "It happened in Windsor (1940s)",
+      "source": "Michael Evans",
+      "caption": "Windsor, Ontario, in the decade his son was born."
+    }
+  ]
+}

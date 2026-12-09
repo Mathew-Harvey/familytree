@@ -5,7 +5,9 @@
       "id": "mariner",
       "title": "Mariner",
       "era": "1820s–1880s",
-      "recordedFor": ["@I41@"],
+      "recordedFor": [
+        "@I41@"
+      ],
       "inferredFor": [],
       "summary": "William Camburn's census occupation in 1871, at 63. In Whitstable a mariner worked the coastal trade: colliers carrying coal from the Tyne into the new harbour, hoys to London, oyster smacks on the flats.",
       "day": [
@@ -16,19 +18,49 @@
       ],
       "risks": "Drowning, hernia, rheumatism, and a hard old age. Pensions did not exist. A mariner who reached 83, as William did, was unusual.",
       "pay": "A Thames collier's able seaman earned roughly £3 to £4 a month in the 1850s; an oyster dredger's share depended on the season.",
-      "sources": ["1871 census (FreeCEN)", "A. O. Collard, The Oyster and Dredgers of Whitstable, 1902 (archive.org: oysterdredgersof00collrich)", "Hasted, History of Kent, 1790, quoted by Collard"],
-      "images": ["sailor-woodcut.jpg", "rijks-collier-ship.jpg", "whitstable-dredging-1891.jpg", "whitstable-oyster-yawl.jpg"],
+      "sources": [
+        "1871 census (FreeCEN)",
+        "A. O. Collard, The Oyster and Dredgers of Whitstable, 1902 (archive.org: oysterdredgersof00collrich)",
+        "Hasted, History of Kent, 1790, quoted by Collard"
+      ],
+      "images": [
+        "sailor-woodcut.jpg",
+        "rijks-collier-ship.jpg",
+        "whitstable-dredging-1891.jpg",
+        "whitstable-oyster-yawl.jpg"
+      ],
       "films": [
-        { "kind": "youtube", "id": "N9xzDovYm2U", "title": "Majestic with her swelling sails (1931)", "source": "British Pathé", "caption": "Thames sailing barges under way." },
-        { "kind": "youtube", "id": "R2kbwrwpghM", "title": "Oyster fishing (1948)", "source": "British Pathé", "caption": "Dredging under sail." },
-        { "kind": "youtube", "id": "st6v5oASpxg", "title": "Oysters at Whitstable", "source": "British Movietone", "caption": "The Whitstable fishery on newsreel." }
+        {
+          "kind": "youtube",
+          "id": "N9xzDovYm2U",
+          "title": "Majestic with her swelling sails (1931)",
+          "source": "British Pathé",
+          "caption": "Thames sailing barges under way."
+        },
+        {
+          "kind": "youtube",
+          "id": "R2kbwrwpghM",
+          "title": "Oyster fishing (1948)",
+          "source": "British Pathé",
+          "caption": "Dredging under sail."
+        },
+        {
+          "kind": "youtube",
+          "id": "st6v5oASpxg",
+          "title": "Oysters at Whitstable",
+          "source": "British Movietone",
+          "caption": "The Whitstable fishery on newsreel."
+        }
       ]
     },
     {
       "id": "carpenter",
       "title": "Carpenter and joiner",
       "era": "1860s–1990s",
-      "recordedFor": ["@I39@", "@I14@"],
+      "recordedFor": [
+        "@I39@",
+        "@I14@"
+      ],
       "inferredFor": [],
       "summary": "Wallace Camburn was a carpenter at 18 in 1871. His grandson Wallace Harvey was a carpenter too. The trade ran in the family for a century and more.",
       "day": [
@@ -39,20 +71,53 @@
       ],
       "risks": "Cut hands, falls from scaffolds, dust in the lungs. A slow trade in winter and in bad years.",
       "pay": "A Kent journeyman carpenter earned about 5d to 6d an hour in the 1870s, roughly 28 shillings a week; around 1s 6d an hour by the 1920s.",
-      "sources": ["1871 census (FreeCEN)", "Canterbury Cathedral Archives CCA-U467 catalogue", "Kent Archaeological Society obituary of Wallace Harvey"],
-      "images": ["muybridge-carpenter-sawing.jpg", "muybridge-carpenter-planing.jpg", "rijks-carpenter-1830.jpg", "rijks-carpenter-1694.jpg", "wheelwrights.jpg"],
+      "sources": [
+        "1871 census (FreeCEN)",
+        "Canterbury Cathedral Archives CCA-U467 catalogue",
+        "Kent Archaeological Society obituary of Wallace Harvey"
+      ],
+      "images": [
+        "muybridge-carpenter-sawing.jpg",
+        "muybridge-carpenter-planing.jpg",
+        "rijks-carpenter-1830.jpg",
+        "rijks-carpenter-1694.jpg",
+        "wheelwrights.jpg"
+      ],
       "films": [
-        { "kind": "youtube", "id": "Nwwdpa3YWsY", "title": "Boat building (1950)", "source": "British Pathé", "caption": "Timber work by hand and eye." },
-        { "kind": "youtube", "id": "NGkCrORQ0MM", "title": "Soothing woodcarving (1961)", "source": "British Pathé", "caption": "Chisels and gouges." },
-        { "kind": "youtube", "id": "lkFew7oPAu8", "title": "Builders at work (1947)", "source": "British Pathé", "caption": "A building site of the kind the Harveys ran." }
+        {
+          "kind": "youtube",
+          "id": "Nwwdpa3YWsY",
+          "title": "Boat building (1950)",
+          "source": "British Pathé",
+          "caption": "Timber work by hand and eye."
+        },
+        {
+          "kind": "youtube",
+          "id": "NGkCrORQ0MM",
+          "title": "Soothing woodcarving (1961)",
+          "source": "British Pathé",
+          "caption": "Chisels and gouges."
+        },
+        {
+          "kind": "youtube",
+          "id": "lkFew7oPAu8",
+          "title": "Builders at work (1947)",
+          "source": "British Pathé",
+          "caption": "A building site of the kind the Harveys ran."
+        }
       ]
     },
     {
       "id": "builder-undertaker",
       "title": "Builder and undertaker",
       "era": "1875–1945",
-      "recordedFor": ["@I39@", "@I14@"],
-      "inferredFor": ["@I17@"],
+      "recordedFor": [
+        "@I39@",
+        "@I14@"
+      ],
+      "inferredFor": [
+        "@I17@"
+      ],
       "summary": "The family firm. Wallace Camburn founded it; Wallace Harvey came back to it in 1927 after his father's death; the uncles sold it in 1945. In a town of 7,000 the builder who put up your terrace also measured you for your coffin.",
       "day": [
         "Mornings on site or in the yard. A small builder employed a few men and a boy, took on a terrace of cottages or a shop front at a time, and did repairs for the landlords of the town.",
@@ -62,11 +127,31 @@
       ],
       "risks": "Debt. Builders were paid on completion and went under in slumps. Infectious disease, from laying out the dead in the days of typhoid and tuberculosis.",
       "pay": "A master builder in a small town was a tradesman of standing: the Camburns owned graves in the cemetery's numbered plots, which not every family could afford.",
-      "sources": ["Canterbury Cathedral Archives CCA-U467 catalogue: 'his grandfather Wallace Camburn, a builder and undertaker'", "Find a Grave memorials 237731811, 237731810, 237731528, 237740138"],
-      "images": ["undertaker-etching-1.jpg", "undertaker-etching-2.jpg", "village-wedding.jpg", "whitstable-map.jpg"],
+      "sources": [
+        "Canterbury Cathedral Archives CCA-U467 catalogue: 'his grandfather Wallace Camburn, a builder and undertaker'",
+        "Find a Grave memorials 237731811, 237731810, 237731528, 237740138"
+      ],
+      "images": [
+        "undertaker-etching-1.jpg",
+        "undertaker-etching-2.jpg",
+        "village-wedding.jpg",
+        "whitstable-map.jpg"
+      ],
       "films": [
-        { "kind": "youtube", "id": "P1N70BwUBck", "title": "Funeral of Councillor W. Westcott (1920s)", "source": "British Pathé", "caption": "A town funeral in the years Wallace Harvey joined the firm." },
-        { "kind": "youtube", "id": "1csfUZfechY", "title": "Building a house (1940s)", "source": "British Pathé", "caption": "Brick, mortar, joists." }
+        {
+          "kind": "youtube",
+          "id": "P1N70BwUBck",
+          "title": "Funeral of Councillor W. Westcott (1920s)",
+          "source": "British Pathé",
+          "caption": "A town funeral in the years Wallace Harvey joined the firm."
+        },
+        {
+          "kind": "youtube",
+          "id": "1csfUZfechY",
+          "title": "Building a house (1940s)",
+          "source": "British Pathé",
+          "caption": "Brick, mortar, joists."
+        }
       ]
     },
     {
@@ -74,7 +159,11 @@
       "title": "Farming at Ash, 1917",
       "era": "1917–1927",
       "recordedFor": [],
-      "inferredFor": ["@I17@", "@I18@", "@I14@"],
+      "inferredFor": [
+        "@I17@",
+        "@I18@",
+        "@I14@"
+      ],
       "summary": "The Canterbury Cathedral Archives catalogue says the family moved to a farm at Paramour Street, Ash, in 1917. Whether Thomas Philip farmed it himself, or managed it, or simply lived there, the file does not say. This entry is what farming in that place and year was like.",
       "day": [
         "Ash lies in the flat, rich land between Canterbury and Sandwich: wheat, barley, potatoes, orchards and hops, with sheep on the marsh toward the sea.",
@@ -84,12 +173,38 @@
       ],
       "risks": "Weather, prices, and the collapse of farm incomes after 1921 when wartime guarantees were withdrawn. Many small farmers were ruined in the early 1920s.",
       "pay": "Farm labourers in Kent earned about 25 shillings a week in 1917, rising to a guaranteed minimum of 30s in 1918 and falling back after 1921.",
-      "sources": ["Canterbury Cathedral Archives CCA-U467 catalogue", "FreeBMD death index, Eastry district, March quarter 1925"],
-      "images": ["hop-picking-1.jpg", "hop-picking-2.jpg", "threshing-flails.jpg", "rijks-farm-english-coast-1901.jpg"],
+      "sources": [
+        "Canterbury Cathedral Archives CCA-U467 catalogue",
+        "FreeBMD death index, Eastry district, March quarter 1925"
+      ],
+      "images": [
+        "hop-picking-1.jpg",
+        "hop-picking-2.jpg",
+        "threshing-flails.jpg",
+        "rijks-farm-english-coast-1901.jpg"
+      ],
       "films": [
-        { "kind": "youtube", "id": "hghhXhvHLbQ", "title": "Women's Land Army (1917)", "source": "British Pathé", "caption": "The year of the move." },
-        { "kind": "youtube", "id": "EY_VfFUd3VE", "title": "Farm life (1922)", "source": "British Pathé", "caption": "Horses, hand tools, long days." },
-        { "kind": "youtube", "id": "q-jfrdGFj6g", "title": "Harvesting hops in Kent (1930)", "source": "British Pathé", "caption": "September in east Kent." }
+        {
+          "kind": "youtube",
+          "id": "hghhXhvHLbQ",
+          "title": "Women's Land Army (1917)",
+          "source": "British Pathé",
+          "caption": "The year of the move."
+        },
+        {
+          "kind": "youtube",
+          "id": "EY_VfFUd3VE",
+          "title": "Farm life (1922)",
+          "source": "British Pathé",
+          "caption": "Horses, hand tools, long days."
+        },
+        {
+          "kind": "youtube",
+          "id": "q-jfrdGFj6g",
+          "title": "Harvesting hops in Kent (1930)",
+          "source": "British Pathé",
+          "caption": "September in east Kent."
+        }
       ]
     },
     {
@@ -97,7 +212,9 @@
       "title": "Cook in the Royal Air Force",
       "era": "1954–1960s",
       "recordedFor": [],
-      "inferredFor": ["@I5@"],
+      "inferredFor": [
+        "@I5@"
+      ],
       "summary": "A family story, not yet a record: Brian Bishop was a cook or chef in the air force. Born in 1936, he was due for National Service at eighteen, in 1954. Many conscripts who chose to sign on as regulars did so in a trade, and catering was one of the largest RAF trades.",
       "day": [
         "Reveille at six. Breakfast for several hundred airmen out by seven: porridge, fried bread, tea from an urn. The RAF fed its people better than the other services, and knew it.",
@@ -107,22 +224,66 @@
       ],
       "risks": "Burns and scalds. For the Grapple veterans, a lifelong argument with the government about radiation. The family links Brian's bowel cancer to it. No medical or service record in this archive says so.",
       "pay": "A National Serviceman got 28 shillings a week in 1954; a regular Senior Aircraftman cook about £6 a week by 1960, with board and lodging.",
-      "sources": ["GEDCOM note on Brian Bishop (family stories, unverified)", "Christchurch City Council cemeteries database (occupation: Chef Lecturer)"],
-      "images": ["singapore-harbour-junks.jpg", "singapore-c1880-2.jpg"],
+      "sources": [
+        "GEDCOM note on Brian Bishop (family stories, unverified)",
+        "Christchurch City Council cemeteries database (occupation: Chef Lecturer)"
+      ],
+      "images": [
+        "singapore-harbour-junks.jpg",
+        "singapore-c1880-2.jpg"
+      ],
       "films": [
-        { "kind": "youtube", "id": "ThzqxycrNLk", "title": "Grub à la carte (1957)", "source": "British Pathé", "caption": "RAF cooks." },
-        { "kind": "youtube", "id": "Plb-V5U1SHI", "title": "Catering course school (1952)", "source": "British Pathé", "caption": "Service catering training." },
-        { "kind": "youtube", "id": "TI_-0AlEeMU", "title": "Army cooks (1960)", "source": "British Pathé", "caption": "A service kitchen at work." },
-        { "kind": "youtube", "id": "4AlUJUWoIzY", "title": "Britain's H-bomb (1957)", "source": "British Pathé", "caption": "Operation Grapple." },
-        { "kind": "youtube", "id": "JrLib_pSB4U", "title": "Singapore naval base opened (1938)", "source": "British Pathé", "caption": "The British military presence in Singapore." },
-        { "kind": "youtube", "id": "lNYnxDEIJPk", "title": "Feeding the troops in Malaya", "source": "British Pathé", "caption": "Service cooking in the Far East." }
+        {
+          "kind": "youtube",
+          "id": "ThzqxycrNLk",
+          "title": "Grub à la carte (1957)",
+          "source": "British Pathé",
+          "caption": "RAF cooks."
+        },
+        {
+          "kind": "youtube",
+          "id": "Plb-V5U1SHI",
+          "title": "Catering course school (1952)",
+          "source": "British Pathé",
+          "caption": "Service catering training."
+        },
+        {
+          "kind": "youtube",
+          "id": "TI_-0AlEeMU",
+          "title": "Army cooks (1960)",
+          "source": "British Pathé",
+          "caption": "A service kitchen at work."
+        },
+        {
+          "kind": "youtube",
+          "id": "4AlUJUWoIzY",
+          "title": "Britain's H-bomb (1957)",
+          "source": "British Pathé",
+          "caption": "Operation Grapple."
+        },
+        {
+          "kind": "youtube",
+          "id": "JrLib_pSB4U",
+          "title": "Singapore naval base opened (1938)",
+          "source": "British Pathé",
+          "caption": "The British military presence in Singapore."
+        },
+        {
+          "kind": "youtube",
+          "id": "lNYnxDEIJPk",
+          "title": "Feeding the troops in Malaya",
+          "source": "British Pathé",
+          "caption": "Service cooking in the Far East."
+        }
       ]
     },
     {
       "id": "chef-lecturer",
       "title": "Chef lecturer",
       "era": "1970s–1990s",
-      "recordedFor": ["@I5@"],
+      "recordedFor": [
+        "@I5@"
+      ],
       "inferredFor": [],
       "summary": "The one occupation for Brian Bishop that is in a record: the Christchurch City Council cemetery database gives 'Chef Lecturer'. In Christchurch that almost certainly means teaching professional cookery at the Christchurch Technical Institute, which became Christchurch Polytechnic and is now Ara.",
       "day": [
@@ -132,18 +293,36 @@
       ],
       "risks": "Few, after the service years. The trade's long-term damage, to feet, back and lungs, was already done.",
       "pay": "A polytechnic tutor in New Zealand in the 1980s earned a salary comparable to a secondary teacher's.",
-      "sources": ["Christchurch City Council cemeteries database, interment 143387"],
-      "images": ["christchurch-tram-shelter-c1910.jpg"],
+      "sources": [
+        "Christchurch City Council cemeteries database, interment 143387"
+      ],
+      "images": [
+        "christchurch-tram-shelter-c1910.jpg"
+      ],
       "films": [
-        { "kind": "youtube", "id": "Supgbx1MCg8", "title": "Chef at work (1957)", "source": "British Pathé", "caption": "Professional cookery of the period." },
-        { "kind": "youtube", "id": "UsD5ogGRv5E", "title": "Around Christchurch (1967)", "source": "British Pathé", "caption": "The city." }
+        {
+          "kind": "youtube",
+          "id": "Supgbx1MCg8",
+          "title": "Chef at work (1957)",
+          "source": "British Pathé",
+          "caption": "Professional cookery of the period."
+        },
+        {
+          "kind": "youtube",
+          "id": "UsD5ogGRv5E",
+          "title": "Around Christchurch (1967)",
+          "source": "British Pathé",
+          "caption": "The city."
+        }
       ]
     },
     {
       "id": "historian",
       "title": "Local historian and author",
       "era": "1948–2000",
-      "recordedFor": ["@I14@"],
+      "recordedFor": [
+        "@I14@"
+      ],
       "inferredFor": [],
       "summary": "Wallace Harvey joined the Kent Archaeological Society in 1948, founded the Whitstable Historical Society, helped create Whitstable Museum, and published five books between 1971 and 1993. The University of Kent made him an honorary Master of Arts in 1995.",
       "day": [
@@ -154,11 +333,348 @@
       ],
       "risks": "None but eyesight. He died at 94.",
       "pay": "Local history pays in reputation. The honorary degree was the town's thanks.",
-      "sources": ["Kent Archaeological Society obituary", "Times Higher Education, 4 August 1995", "Canterbury Cathedral Archives CCA-U467"],
-      "images": ["canterbury-beaney.jpg", "whitstable-oyster-yawl.jpg", "smugglers.jpg"],
+      "sources": [
+        "Kent Archaeological Society obituary",
+        "Times Higher Education, 4 August 1995",
+        "Canterbury Cathedral Archives CCA-U467"
+      ],
+      "images": [
+        "canterbury-beaney.jpg",
+        "whitstable-oyster-yawl.jpg",
+        "smugglers.jpg"
+      ],
       "films": [
-        { "kind": "youtube", "id": "x6sjDqUzOGE", "title": "Whitstable oyster season (1938)", "source": "British Pathé", "caption": "The town he recorded." },
-        { "kind": "youtube", "id": "pVSgQMgV9h0", "title": "Maundy money at Canterbury (1965)", "source": "British Pathé", "caption": "Canterbury in the year its university was chartered." }
+        {
+          "kind": "youtube",
+          "id": "x6sjDqUzOGE",
+          "title": "Whitstable oyster season (1938)",
+          "source": "British Pathé",
+          "caption": "The town he recorded."
+        },
+        {
+          "kind": "youtube",
+          "id": "pVSgQMgV9h0",
+          "title": "Maundy money at Canterbury (1965)",
+          "source": "British Pathé",
+          "caption": "Canterbury in the year its university was chartered."
+        }
+      ]
+    },
+    {
+      "id": "fisherman",
+      "title": "Fisherman at Teignmouth",
+      "era": "1840s–1930s",
+      "recordedFor": [
+        "@I62@",
+        "@I60@"
+      ],
+      "inferredFor": [],
+      "summary": "Philip Nathan was a fisherman at East Teignmouth in 1861 and 1871, and blind; his son Charles was a fisherman at Park Street, West Teignmouth, in 1891. Teignmouth's fishery was the seine and drift fishery of the Teign estuary and Lyme Bay: open boats hauled up the beach, salmon nets in the river, pilchards, herring and mackerel offshore, and the hook-and-line men who worked the bay through the winter.",
+      "day": [
+        "Before dawn on the beach by the Point, reading the sea. A seine boat with four or five men; the net shot in a half-circle off the beach and hauled in by hand with the whole crew, and whoever was on the shore, on the ropes.",
+        "Salmon season in the river from spring: licensed seine nets worked between the bridge and the bar, each boat its turn, the catch sold to the dealers on the quay and railed to London the same day after 1846.",
+        "Autumn and winter: mackerel and herring with drift nets, or hook and line for whiting and pollack off the Ness. A blind man could not go to sea; the 1861 and 1871 censuses still wrote Philip down as a fisherman, which in a fishing family meant mending and baiting, barking nets, and the knowledge in his head.",
+        "Home to a court off Park Street or Ivy Lane. The wife sold the fish. Children were on the beach as soon as they could pull a rope."
+      ],
+      "risks": "Drowning on the bar, where the Teign meets the sea over a shifting bank; lost gear in a gale; rheumatism from wet wool; the bad seasons when the pilchards did not come. No earnings when the boat did not go out.",
+      "pay": "A share of the catch after the boat and net took theirs. A Devon fisherman's family in the 1870s might see 12s to £1 in a fair week and nothing in a bad one. The 1871 census shows the wives dealing in fish to even it out.",
+      "sources": [
+        "1841, 1851, 1861, 1871 and 1891 censuses, Teignmouth (FreeCEN)",
+        "Sea Fisheries Commission, Report, 1866 (evidence from the Devon coast)",
+        "Devon and Exeter Gazette reports of the Teignmouth salmon fishery, 1870s–1890s"
+      ],
+      "images": [
+        "rijks-teignmouth-ness-rocks.jpg",
+        "fishing-boat-beach-1779.jpg",
+        "rijks-teignmouth-lighthouse.jpg",
+        "teignmouth-beach.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "9MMzZM17Rvw",
+          "title": "Gallant Devon fishermen (1921)",
+          "source": "British Pathé",
+          "caption": "Devon boats and their crews, a generation after Charles Nathan's."
+        },
+        {
+          "kind": "youtube",
+          "id": "7vwCSI8ukv4",
+          "title": "The red trawlers of Brixham (1933)",
+          "source": "British Pathé",
+          "caption": "The sailing trawlers of Brixham, across the bay from Teignmouth."
+        },
+        {
+          "kind": "youtube",
+          "id": "H_zt3nPDuTs",
+          "title": "Old fishermen at Sidmouth (First World War)",
+          "source": "CriticalPast",
+          "caption": "Beach fishing on the east Devon coast with the young men away at war."
+        },
+        {
+          "kind": "youtube",
+          "id": "Y3mhcjYx-l8",
+          "title": "Devon fishing net industry (1911)",
+          "source": "Films by the Year",
+          "caption": "Net making in Devon before the First World War."
+        }
+      ]
+    },
+    {
+      "id": "fish-dealer",
+      "title": "Fish dealer, hawker and tailoress",
+      "era": "1840s–1870s",
+      "recordedFor": [
+        "@I63@",
+        "@I64@"
+      ],
+      "inferredFor": [
+        "@I61@"
+      ],
+      "summary": "The women's side of the Teignmouth fishery. Rebecca Nathan was a tailoress in 1841 and a 'hawker's wife' in 1851; her son Philip was a hawker at 19; Philip's wife Ellen was a 'dealer in fish' in 1871, with a blind husband and five children. Selling the catch was the family's cash income.",
+      "day": [
+        "Up when the boats land. Buying or taking the family's fish off the beach, gutting and packing it in baskets with weed to keep it cool.",
+        "Hawking it door to door through Teignmouth and up the hill to Bishopsteignton and the farms, with a basket on the head or a donkey, calling the fish; or a pitch at the Saturday market.",
+        "Tailoring, in Rebecca's case, was piecework at home: seamen's and labourers' clothes, mending, sewing by the window until the light went.",
+        "Back to the court at dark; the children fed on fish, potatoes and bread; the nets to mend by the fire."
+      ],
+      "risks": "Fish that did not sell was a day's money gone. Hawkers needed a licence after 1810 and were moved on by the police. The family's whole income rested on the woman when the man was blind or at sea.",
+      "pay": "Pennies a pound for fish bought on the beach and sold inland at double. A hawker's wife in 1851 lived on what she carried.",
+      "sources": [
+        "1841, 1851 and 1871 censuses, Teignmouth (FreeCEN)",
+        "Henry Mayhew, London Labour and the London Poor, 1851, on fish hawkers (for comparison)"
+      ],
+      "images": [
+        "fishwife-newhaven-1830s.jpg",
+        "billingsgate-auction-1870.jpg",
+        "teignmouth-beach.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "7vwCSI8ukv4",
+          "title": "The red trawlers of Brixham (1933)",
+          "source": "British Pathé",
+          "caption": "Landing and selling the catch on the Devon coast."
+        }
+      ]
+    },
+    {
+      "id": "farm-labourer",
+      "title": "Agricultural labourer on the Kent downs",
+      "era": "1830s–1870s",
+      "recordedFor": [
+        "@I51@",
+        "@I67@"
+      ],
+      "inferredFor": [
+        "@I98@"
+      ],
+      "summary": "Isaac Harvey was a labourer when his son William was baptised at Woodnesborough in 1832, and his widow Rebecca was 'widow of an agricultural labourer' at Telegraph Cottages, Womenswold, in 1871. Their son Charles, 27, was an agricultural labourer in the same house. Womenswold and Barham sit on the chalk downs between Canterbury and Dover: sheep, barley, wheat, hops in the valleys, and the big estates of Barham Court and Broome Park.",
+      "day": [
+        "Out at six, or at light in winter, to the farm that hired by the week or the day. Ploughing behind horses, hedging and ditching, hoeing turnips, mucking out.",
+        "Harvest from July: mowing with the scythe, binding, carting, threshing by flail or, by the 1850s, a hired steam thresher. Harvest wages were the one time of year a labourer saw a lump sum, and the family was in the field together.",
+        "Hop picking in September for the women and children, in the gardens round Barham and Bridge, for cash.",
+        "Home to a tied cottage. Telegraph Cottages took their name from the Admiralty semaphore station on the hill that had worked between London and Deal in the French wars."
+      ],
+      "risks": "Laid off in a wet winter. Rheumatism, hernias, machine injuries after the 1850s. The workhouse at Bridge for an old man without sons. The Swing riots of 1830, in which Kent labourers broke threshing machines, began a few miles away; the year Isaac married.",
+      "pay": "About 10s to 12s a week in east Kent in the 1830s, 13s to 15s by 1870, with beer at harvest and a cottage below the market rent if the farmer owned it. A family needed the wife's and children's earnings to eat.",
+      "sources": [
+        "Woodnesborough baptism register, 16 January 1832 (FreeREG)",
+        "1841, 1851, 1861 and 1871 censuses, Womenswold and Barham (FamilySearch, FreeCEN)",
+        "Reports of the Royal Commission on the Employment of Children, Young Persons and Women in Agriculture, 1867–69, Kent evidence"
+      ],
+      "images": [
+        "haymakers-1857.jpg",
+        "threshing-flails.jpg",
+        "hop-picking-1.jpg",
+        "rijks-farm-family-interior-1821.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "rcyzAIkMwrg",
+          "title": "English harvest (1938)",
+          "source": "BFI",
+          "caption": "Horse-drawn harvest work, much as it had been done for a century."
+        },
+        {
+          "kind": "youtube",
+          "id": "5LpMTATMoO0",
+          "title": "A bumper crop (1933)",
+          "source": "British Pathé",
+          "caption": "Reaping and binding."
+        },
+        {
+          "kind": "youtube",
+          "id": "q-jfrdGFj6g",
+          "title": "Harvesting hops in Kent (1930)",
+          "source": "British Pathé",
+          "caption": "Hop picking, the cash crop of the Kent labourer's family."
+        }
+      ]
+    },
+    {
+      "id": "bricklayer",
+      "title": "Bricklayer and house painter",
+      "era": "1860s–1900s",
+      "recordedFor": [
+        "@I58@",
+        "@I65@"
+      ],
+      "inferredFor": [],
+      "summary": "William Henry Holmes was a brick layer of 24 when he married at Sidmouth in January 1891, and his father William was a brick layer too. The bride's father, William Radford, was a painter, at Mill Street and Eastern Town, Sidmouth, for forty years. Sidmouth, Exmouth and Exeter were building fast: villas and terraces for the visitors and the retired, and the men who built them walked to work with their tools.",
+      "day": [
+        "On site at six in summer, seven in winter, for a ten-hour day. Mortar mixed by the labourer; the bricklayer laid 800 to 1,000 bricks a day on straight walling, far fewer on a chimney or an arch.",
+        "Rain stopped work and stopped pay. Winter was short days and short money; many building men took other work from November to February.",
+        "The painter followed the bricklayer and plasterer into the finished house: lead paint ground with oil, mixed on site, four coats on outside work, graining and marbling for the better houses.",
+        "The Holmeses moved to the Exeter side, St Thomas, by 1900. Exeter was putting up streets of red-brick terraces; a bricklayer followed the work."
+      ],
+      "risks": "Falls from scaffold; hands and knees ruined by lime; for the painter, lead colic and 'painter's palsy' from the white lead. No work in frost.",
+      "pay": "A Devon bricklayer's rate was about 6d an hour in the 1890s, 27s to 30s for a full week, which few got all year. A house painter earned a little less.",
+      "sources": [
+        "Sidmouth marriage register, 26 January 1891 (FreeREG)",
+        "Sidmouth baptism registers, 1868 and 1869 (FreeREG)",
+        "1881 census, Mill Street, Sidmouth (FreeCEN)",
+        "1911 census, St Thomas, Exeter (FamilySearch)"
+      ],
+      "images": [
+        "rijks-sidmouth-bridge.jpg",
+        "exeter-high-street-c1895.jpg",
+        "trades-etching-2.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "2v_6NnmEczU",
+          "title": "Bricks of old (1938)",
+          "source": "British Pathé",
+          "caption": "Brickmaking by hand."
+        },
+        {
+          "kind": "youtube",
+          "id": "jvXYB-pukNw",
+          "title": "Modern bricklaying (1948)",
+          "source": "British Pathé",
+          "caption": "The trade a generation after William Henry Holmes."
+        },
+        {
+          "kind": "youtube",
+          "id": "83ryJET0VR4",
+          "title": "Apprentice builders (1948)",
+          "source": "British Pathé",
+          "caption": "Learning the building trades."
+        }
+      ]
+    },
+    {
+      "id": "nurse",
+      "title": "Registered nurse",
+      "era": "1940s–1980s",
+      "recordedFor": [
+        "@I79@"
+      ],
+      "inferredFor": [],
+      "summary": "Ferne Rita Glenn trained as a nurse and worked at Woodstock, New Brunswick, then for several years at Windsor, Ontario, where her son Glenn was born in 1945. In 1960 she went back to the Victoria Public Hospital in Fredericton, became Head Nurse of Pediatrics, and finished her career at the Dr. Everett Chalmers Hospital, which replaced the Victoria in 1976.",
+      "day": [
+        "Three years' training in a hospital school, living in the nurses' residence under a matron, with lectures in the evening and the wards all day. Probationers did the cleaning and the bedpans before they touched a dressing.",
+        "A ward of twenty or thirty children, polio in the summers of the 1940s and 1950s, the iron lungs, tonsils and appendixes, burns and broken arms. Visiting hours were short and parents were sent home; the nurses were the children's company.",
+        "As head nurse from 1960: the drug round, the doctors' rounds, the staffing book, the student nurses to teach, the telephone to the parents.",
+        "Shift work: days, evenings, nights, in a starched uniform and cap until the 1970s, when the caps went."
+      ],
+      "risks": "Polio and tuberculosis were occupational hazards until the vaccines. Back injuries from lifting. Low pay for long hours; New Brunswick nurses did not win a collective agreement until the late 1960s.",
+      "pay": "A staff nurse in New Brunswick earned about $1,500 a year in 1945 and about $3,000 in 1960, with a head nurse somewhat above.",
+      "sources": [
+        "Obituary, The Daily Gleaner, Fredericton, 30 May 2005",
+        "Victoria Public Hospital, Fredericton, 1888–1976 (Dr. Everett Chalmers Hospital opened 1976)"
+      ],
+      "images": [
+        "childrens-ward-nurses.jpg",
+        "childrens-ward-portsmouth-1902.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "SfrrBx1tlHo",
+          "title": "Children's hospital (1953)",
+          "source": "British Pathé",
+          "caption": "A children's ward in the 1950s."
+        },
+        {
+          "kind": "youtube",
+          "id": "njoqStJAxpg",
+          "title": "Nurses (1948)",
+          "source": "British Pathé",
+          "caption": "Training as a nurse after the war."
+        },
+        {
+          "kind": "youtube",
+          "id": "6TYaxhGc7MA",
+          "title": "A hospital in the 1950s",
+          "source": "Kinolibrary",
+          "caption": "Wards, nurses and patients, 16 mm film."
+        }
+      ]
+    },
+    {
+      "id": "nb-settler",
+      "title": "Farming and the woods at Chipman, New Brunswick",
+      "era": "1840s–1950s",
+      "recordedFor": [],
+      "inferredFor": [
+        "@I85@",
+        "@I83@",
+        "@I81@"
+      ],
+      "summary": "No occupation is recorded for the Glenn men. Chipman, on the Salmon River where it enters Grand Lake, lived on three things: farms cleared from the forest, the winter lumber camps and the spring log drive down the river to the mills, and from the 1870s the coal seams of the Grand Lake field, worked by hand. Matthew Glenn came from Ireland about the time of the Famine; three generations of Glenns were born, married and buried in the same parish.",
+      "day": [
+        "Summer on the farm: hay, oats, potatoes, buckwheat, a few cattle, in fields won from the spruce. The frost came in September and did not leave until May.",
+        "Winter in the woods: into the lumber camps after freeze-up, felling spruce and pine with axe and crosscut saw, hauling the logs out on sleds over iced roads, living in a log camp of forty men with a cook and one stove.",
+        "Spring: the river drive, logs rafted down the Salmon River and across Grand Lake to the Saint John River and the mills at Saint John. Then back to the plough.",
+        "Sunday at the Baptist or United church, where the family's graves are."
+      ],
+      "risks": "The woods killed men every winter: falling trees, sleds, the river drive. Farms on Queens County soil did not pay well; sons left for Saint John, Maine and the west. Isolation, and a doctor a day away until the railway came.",
+      "pay": "A woodsman's wage was about $1 a day with board in the 1880s, paid at the end of the winter. The farm fed the family rather than paying it.",
+      "sources": [
+        "Find a Grave memorials, Red Bank and First Chipman United Baptist cemeteries",
+        "Obituaries of Ferne Stevens (2005), Tillie Boyd (2009) and Otty Glenn (2012)",
+        "W. F. Ganong and the New Brunswick Historical Society on Queens County settlement (general history)"
+      ],
+      "images": [
+        "canada-railway-snow-1880.jpg",
+        "nb-ship-struan.jpg",
+        "nb-ship-lagertha.jpg",
+        "letter-from-emigrants-1891.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "BqO-fd4ShB0",
+          "title": "Glimpses of New Brunswick (1938)",
+          "source": "Archive travelogue",
+          "caption": "The province as a promotional film showed it in Ferne Glenn's youth."
+        },
+        {
+          "kind": "youtube",
+          "id": "lHHACCG9B60",
+          "title": "Out of the forest (1920s)",
+          "source": "PeriscopeFilm",
+          "caption": "A 1920s educational film on lumbering and the log drive."
+        },
+        {
+          "kind": "youtube",
+          "id": "VUqbhMJw1q8",
+          "title": "Canadian logging (1947)",
+          "source": "British Pathé",
+          "caption": "Felling and hauling in the Canadian woods."
+        },
+        {
+          "kind": "youtube",
+          "id": "_JTW9N1PlEA",
+          "title": "Saint John in the 1920s",
+          "source": "Discover Saint John",
+          "caption": "The port city where Leslie Glenn and Bella Carlin married in 1907."
+        }
       ]
     }
   ]

@@ -1,0 +1,136 @@
+{
+  "id": "@I67@",
+  "name": "Isaac Harvey",
+  "headline": "A labourer on the downs, married the year of the Swing riots",
+  "eras": [
+    "georgian",
+    "victorian"
+  ],
+  "trades": [
+    "farm-labourer"
+  ],
+  "known": [
+    {
+      "text": "Born about 1807. The 1851 census says Womenswold, the 1861 census says Lyminge; the 1841 census rounds him to 1811, as it did all adults.",
+      "source": "Censuses 1841, 1851, 1861 (FamilySearch arks MQKK-X9L, SGRC-H7B, M7PF-RTG)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Isaac John Harvey, bachelor, married Rebecca Drayson, spinster, by banns at Woodnesborough on 20 August 1831.",
+      "source": "FreeREG; Canterbury parish registers (ark QGN2-8LK6)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Father, a labourer, at the baptism of William Quested Harvey at Woodnesborough on 16 January 1832.",
+      "source": "FreeREG",
+      "confidence": "probable"
+    },
+    {
+      "text": "Head of a household at Womenswold in 1841, 1851 and 1861, with Rebecca and children including Charles.",
+      "source": "Censuses (FamilySearch)",
+      "confidence": "probable"
+    },
+    {
+      "text": "An Isaac Harvey aged 62 died in the Bridge district, January to March 1869, which fits Rebecca being a widow in 1871.",
+      "source": "FreeBMD 2a/440",
+      "confidence": "guess"
+    },
+    {
+      "text": "His baptism and parents have not been found.",
+      "source": "Open questions",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He was a farm labourer all his life, hired by the week, and moved between Woodnesborough and Womenswold to follow work.",
+      "basis": "Labourer at the 1832 baptism; his widow is 'widow of an agricultural labourer' in 1871; the two parishes are ten miles apart on the same chalk.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He saw the Swing riots. In the autumn of 1830 Kent labourers broke threshing machines and burned ricks, starting around Elham and Lyminge, and the trials at Maidstone and Canterbury followed in the winter before his wedding.",
+      "basis": "The first machine-breaking of the Swing movement was at Lower Hardres and Elham, within a few miles of Lyminge and Womenswold, in August 1830.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "The family lived on about 10s to 12s a week, in a tied cottage, and the children went to the fields early.",
+      "basis": "Standard east Kent labouring wages of the period; four of his children are in the 1861 Birchington and Womenswold censuses as servants and labourers in their teens.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He could not write and signed the register with a mark.",
+      "basis": "A Kent labourer born about 1807 had little schooling. The register has not been seen.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Woodnesborough, 20 August 1831",
+    "text": [
+      "Harvest is half in. A Saturday wedding, by banns because a licence costs money, in the church on the ridge above the Sandwich marshes. The bride is from Lyminge and has come to the district for work; the groom is a labourer of about 24. They walk back to a cottage lent by the farmer. In January there will be a son.",
+      "It is a year since the ricks burned. The men who broke the threshing machines at Elham were tried in the winter, and a farmer who hires a steam thresher this year still posts a watch. Isaac has a strong back and no machine, and the farmers need both."
+    ],
+    "note": "Imagined. The date, the parishes, the banns and the son are in the registers. The weather and the watchman are the year's, not his."
+  },
+  "world": [
+    {
+      "year": 1807,
+      "text": "Born about this year, as Britain fights Napoleon."
+    },
+    {
+      "year": 1815,
+      "text": "Waterloo; the Corn Law keeps bread dear."
+    },
+    {
+      "year": 1830,
+      "text": "Swing riots begin in east Kent."
+    },
+    {
+      "year": 1831,
+      "text": "Marries Rebecca Drayson at Woodnesborough."
+    },
+    {
+      "year": 1834,
+      "text": "The new Poor Law: the workhouse for the destitute."
+    },
+    {
+      "year": 1841,
+      "text": "The first census to name him."
+    },
+    {
+      "year": 1843,
+      "text": "Charles born."
+    },
+    {
+      "year": 1869,
+      "text": "Probable death, aged about 62."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Isaac John Harvey, bachelor, and Rebecca Drayson, spinster, by banns.",
+      "source": "Woodnesborough marriage register, 20 August 1831 (FreeREG)",
+      "year": 1831
+    }
+  ],
+  "images": [
+    "threshing-flails.jpg",
+    "rijks-farm-family-interior-1821.jpg",
+    "haymakers-1857.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "rcyzAIkMwrg",
+      "title": "English harvest (1938)",
+      "source": "BFI",
+      "caption": "Horse-drawn harvest work, little changed in a century."
+    },
+    {
+      "kind": "youtube",
+      "id": "q-jfrdGFj6g",
+      "title": "Harvesting hops in Kent (1930)",
+      "source": "British Pathé",
+      "caption": "The Kent labourer's family at the hop picking."
+    }
+  ]
+}

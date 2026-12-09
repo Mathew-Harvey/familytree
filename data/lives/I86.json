@@ -1,0 +1,72 @@
+{
+  "id": "@I86@",
+  "name": "Isabella Whitney",
+  "headline": "Nova Scotia born; a Chipman matriarch",
+  "eras": [
+    "georgian",
+    "victorian",
+    "edwardian"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Born 1816 in Nova Scotia. Maiden name Whitney.",
+      "source": "Find a Grave 209334976",
+      "confidence": "guess"
+    },
+    {
+      "text": "Wife of Matthew Glenn; mother of Joseph John Josiah Glenn.",
+      "source": "Find a Grave family links only",
+      "confidence": "guess"
+    },
+    {
+      "text": "Died 22 January 1903 at Chipman, Queens County, New Brunswick.",
+      "source": "Find a Grave 209334976",
+      "confidence": "probable"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She was of Loyalist or pre-Loyalist New England descent, as most Nova Scotia Whitneys were.",
+      "basis": "Whitney is a New England name carried to Nova Scotia after 1760 and 1783. Not proven.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "She married the Irish newcomer in the 1840s and the household kept house on a cleared farm with a wood stove and a well.",
+      "basis": "The ordinary rural New Brunswick household of the period.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1816,
+      "text": "Born in Nova Scotia."
+    },
+    {
+      "year": 1849,
+      "text": "Joseph born."
+    },
+    {
+      "year": 1867,
+      "text": "Confederation."
+    },
+    {
+      "year": 1903,
+      "text": "Dies at Chipman, aged about 86."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "canada-railway-snow-1880.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "BqO-fd4ShB0",
+      "title": "Glimpses of New Brunswick (1938)",
+      "source": "Archive travelogue",
+      "caption": "The province a generation after her death."
+    }
+  ]
+}

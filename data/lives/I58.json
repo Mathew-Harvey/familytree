@@ -1,0 +1,105 @@
+{
+  "id": "@I58@",
+  "name": "William Henry Holmes",
+  "headline": "A Sidmouth bricklayer who moved to Exeter",
+  "eras": [
+    "victorian",
+    "edwardian",
+    "wars"
+  ],
+  "trades": [
+    "bricklayer"
+  ],
+  "known": [
+    {
+      "text": "Married Eliza Radford at Sidmouth, St Giles and St Nicholas, on 26 January 1891: aged 24, bachelor, brick layer, of Sidmouth, father William Holmes, brick layer.",
+      "source": "FreeREG; FreeBMD Honiton 5b/63",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Born about 1866 or 1867. His baptism and parents have not been found.",
+      "source": "Marriage register age",
+      "confidence": "probable"
+    },
+    {
+      "text": "Father of Ernest Charles Holmes, born 1900, St Thomas, Exeter: the GRO index gives the mother's maiden name Radford, and the 1911 census names the parents William and Eliza.",
+      "source": "GRO index; 1911 census (FamilySearch ark XW93-Q1Z)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Head of a household in St Thomas, Exeter, in 1911, with Eliza and children Frank, William, Fredrick, Olive, Ernest, Edward and Phyllis.",
+      "source": "1911 census",
+      "confidence": "probable"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He learned bricklaying from his father, on the villas and terraces Sidmouth was building for its visitors in the 1880s.",
+      "basis": "Father and son both brick layers in 1891; Sidmouth's building boom of the period.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He moved to St Thomas, Exeter, in the 1890s because that was where the work was: red-brick terraces were going up by the street.",
+      "basis": "Married at Sidmouth 1891; children registered at Honiton 1892 and St Thomas from 1898.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He lost months of work every winter and the family lived close to the edge.",
+      "basis": "Building work stopped in frost and rain; seven children on a bricklayer's wage.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1867,
+      "text": "Born about this year."
+    },
+    {
+      "year": 1891,
+      "text": "Marries Eliza Radford at Sidmouth."
+    },
+    {
+      "year": 1900,
+      "text": "Ernest born in St Thomas."
+    },
+    {
+      "year": 1911,
+      "text": "Seven children in the house."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "William Henry Holmes, 24, bachelor, brick layer, of Sidmouth, father William Holmes, brick layer. Eliza Radford, 22, spinster, of Sidmouth, father William, painter.",
+      "source": "Sidmouth marriage register, 26 January 1891 (FreeREG)",
+      "year": 1891
+    }
+  ],
+  "images": [
+    "rijks-sidmouth-bridge.jpg",
+    "exeter-high-street-c1895.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "2v_6NnmEczU",
+      "title": "Bricks of old (1938)",
+      "source": "British Pathé",
+      "caption": "Brickmaking by hand."
+    },
+    {
+      "kind": "youtube",
+      "id": "jvXYB-pukNw",
+      "title": "Modern bricklaying (1948)",
+      "source": "British Pathé",
+      "caption": "The trade a generation on."
+    },
+    {
+      "kind": "youtube",
+      "id": "FRpHi7fYR-0",
+      "title": "Sidmouth's new park (1934)",
+      "source": "British Pathé",
+      "caption": "His home town between the wars."
+    }
+  ]
+}

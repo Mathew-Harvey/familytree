@@ -1,0 +1,114 @@
+{
+  "id": "@I32@",
+  "name": "Ernest C Holmes",
+  "headline": "A bricklayer's son from Exeter; Mary's father",
+  "eras": [
+    "edwardian",
+    "wars",
+    "postwar",
+    "late-century"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Born 4 March 1900; registered in the St Thomas district, Exeter, April to June 1900, mother's maiden name Radford.",
+      "source": "FreeBMD 5b/48; GRO online index; death index",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Son of William and Eliza Holmes; in 1911 'Earnest Holmes', son, born St Thomas the Apostle, Exeter, in a household with Frank, William, Fredrick, Olive, Edward and Phyllis.",
+      "source": "1911 census (FamilySearch ark XW93-Q1Z)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Married Charlotte L M Nathan, October to December 1924, Newton Abbot district.",
+      "source": "FreeBMD 5b/279",
+      "confidence": "probable"
+    },
+    {
+      "text": "Father of Mary, born 1937, Totnes district; family recollection confirms the names.",
+      "source": "FreeBMD; family, 9 Dec 2026",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Died 1978, Torbay district, as Ernest Charles Holmes, born 4 March 1900.",
+      "source": "FreeBMD death index 21/2626",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He was the fourth or fifth of at least seven children in a bricklayer's house in St Thomas, the working-class parish across the Exe from Exeter.",
+      "basis": "The 1911 household lists seven children; his father was a bricklayer at his 1891 marriage.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He turned eighteen in March 1918 and was called up in the last year of the war, but probably did not reach the front before the Armistice.",
+      "basis": "Conscription applied at 18 from 1918; men of his birth month were in training when the war ended. No service record has been seen.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He followed a building or railway trade; Newton Abbot, where he married, was a Great Western Railway works town.",
+      "basis": "A bricklayer's son in Devon between the wars; the marriage district. No occupation is recorded.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He retired to Torbay and died there, as many Devon working people did.",
+      "basis": "Death at Torbay, 1978; his wife's three years later.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1900,
+      "text": "Born in St Thomas, Exeter, during the Boer War."
+    },
+    {
+      "year": 1911,
+      "text": "In the census with six brothers and sisters."
+    },
+    {
+      "year": 1918,
+      "text": "Turns eighteen in the war's last year."
+    },
+    {
+      "year": 1924,
+      "text": "Marries Charlotte Nathan."
+    },
+    {
+      "year": 1937,
+      "text": "Mary born."
+    },
+    {
+      "year": 1956,
+      "text": "Mary marries."
+    },
+    {
+      "year": 1978,
+      "text": "Dies at Torbay, aged 77 or 78."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "exeter-high-street-c1895.jpg",
+    "exeter-cathedral-1890.jpg",
+    "rijks-torquay-harbour.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "bf5WldbOM08",
+      "title": "The City of Exe: Exeter (1935)",
+      "source": "British Pathé",
+      "caption": "His birthplace in his thirties."
+    },
+    {
+      "kind": "youtube",
+      "id": "83ryJET0VR4",
+      "title": "Apprentice builders (1948)",
+      "source": "British Pathé",
+      "caption": "The building trades his father followed."
+    }
+  ]
+}

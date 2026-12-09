@@ -1,0 +1,124 @@
+{
+  "id": "@I85@",
+  "name": "Matthew Glenn",
+  "headline": "Out of Ireland to the Salmon River; dead at 95",
+  "eras": [
+    "georgian",
+    "victorian",
+    "edwardian"
+  ],
+  "trades": [
+    "nb-settler"
+  ],
+  "known": [
+    {
+      "text": "Born 1816 in Ireland.",
+      "source": "Find a Grave 209336863",
+      "confidence": "guess"
+    },
+    {
+      "text": "Husband of Isabella Whitney and father of Joseph John Josiah Glenn, born 1849 at Chipman.",
+      "source": "Find a Grave family links only; no record seen",
+      "confidence": "guess"
+    },
+    {
+      "text": "Died 12 September 1911; buried First Chipman United Baptist Cemetery, Chipman, Queens County, New Brunswick.",
+      "source": "Find a Grave 209336863",
+      "confidence": "probable"
+    },
+    {
+      "text": "To verify: the 1851 to 1901 censuses of Chipman parish at Library and Archives Canada, which have not been consulted.",
+      "source": "Open questions",
+      "confidence": "confirmed"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He left Ireland in the 1830s or 1840s, before or during the Famine, when Saint John was one of the main landing ports for Irish emigrants.",
+      "basis": "Born 1816 in Ireland; his son was born in New Brunswick in 1849. Saint John received tens of thousands of Irish in 1840 to 1847 and Partridge Island was its quarantine station.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He was a Protestant from Ulster, which is why the family are buried in a Baptist cemetery and married into Nova Scotian stock.",
+      "basis": "Glenn is a Scots-Irish name; Baptist burial; his wife was Nova Scotia-born. Not proven.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He took up land on the Salmon River and cleared it, farming in summer and going to the woods in winter like every man in the parish.",
+      "basis": "Chipman's economy in the 1840s to 1880s. No occupation is recorded.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He lived to see his grandson Leslie marry and the first of his great-grandchildren born.",
+      "basis": "Died 1911; Leslie married in 1907 and Bernice was born in 1908.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Chipman, September 1911",
+    "text": [
+      "The old man is buried from the Baptist church with the first frost on the stubble. He has been in the parish sixty years and was born under George III in another country. The Intercolonial Railway that runs past the village came in his middle age; his grandson's children will go to Fredericton on it.",
+      "Three of his great-grandchildren are living in the parish. One of them, born nine years later, will become a nurse and die in Fredericton in 2005."
+    ],
+    "note": "Imagined. The dates and the cemetery are from Find a Grave, not a seen record. The railway and the frost are the place's."
+  },
+  "world": [
+    {
+      "year": 1816,
+      "text": "Born in Ireland, the year without a summer."
+    },
+    {
+      "year": 1845,
+      "text": "The Irish Famine begins; emigration to Saint John peaks in 1847."
+    },
+    {
+      "year": 1849,
+      "text": "Joseph born at Chipman."
+    },
+    {
+      "year": 1867,
+      "text": "Confederation: New Brunswick joins Canada."
+    },
+    {
+      "year": 1877,
+      "text": "The Great Fire of Saint John."
+    },
+    {
+      "year": 1883,
+      "text": "Grandson Leslie born."
+    },
+    {
+      "year": 1911,
+      "text": "Dies at 95."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "letter-from-emigrants-1891.jpg",
+    "nb-ship-lagertha.jpg",
+    "canada-railway-snow-1880.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "BqO-fd4ShB0",
+      "title": "Glimpses of New Brunswick (1938)",
+      "source": "Archive travelogue",
+      "caption": "The province as a promotional film showed it."
+    },
+    {
+      "kind": "youtube",
+      "id": "lHHACCG9B60",
+      "title": "Out of the forest (1920s)",
+      "source": "PeriscopeFilm",
+      "caption": "Lumbering and the log drive."
+    },
+    {
+      "kind": "youtube",
+      "id": "_JTW9N1PlEA",
+      "title": "Saint John in the 1920s",
+      "source": "Discover Saint John",
+      "caption": "The port city of the Glenn and Carlin marriage."
+    }
+  ]
+}

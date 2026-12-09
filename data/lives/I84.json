@@ -1,0 +1,64 @@
+{
+  "id": "@I84@",
+  "name": "Jennie Fulton",
+  "headline": "Leslie Glenn's mother; two gravestones, one woman?",
+  "eras": [
+    "victorian",
+    "edwardian",
+    "wars"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Born about 1850 in Canada. Maiden name Fulton.",
+      "source": "Find a Grave 269047485",
+      "confidence": "probable"
+    },
+    {
+      "text": "Wife of Joseph John Josiah Glenn; mother of Leslie David Glenn.",
+      "source": "Find a Grave family links only",
+      "confidence": "probable"
+    },
+    {
+      "text": "Died 1922 in New Brunswick. A separate memorial for a 'Janie Fulton Glenn', born 1849 and said to have died in the 1940s, may be the same woman or a duplicate.",
+      "source": "Find a Grave 269047485; 135936334",
+      "confidence": "guess"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She was from a Queens County or Saint John River family and married within the parish.",
+      "basis": "Born in Canada; married a Chipman man; Fulton families were settled along the river.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "She raised a large family through the lean years of the 1880s and 1890s, when New Brunswick lost people to Boston and the west every year.",
+      "basis": "The province's population barely grew between 1881 and 1901.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1850,
+      "text": "Born about this year."
+    },
+    {
+      "year": 1883,
+      "text": "Leslie born."
+    },
+    {
+      "year": 1907,
+      "text": "Leslie marries Bella Carlin."
+    },
+    {
+      "year": 1922,
+      "text": "Probable death."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "canada-railway-snow-1880.jpg"
+  ],
+  "films": []
+}

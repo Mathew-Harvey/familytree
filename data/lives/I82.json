@@ -1,0 +1,98 @@
+{
+  "id": "@I82@",
+  "name": "Isobel Carlin",
+  "headline": "Bella: a Saint John girl who raised ten on the Salmon River",
+  "eras": [
+    "edwardian",
+    "wars",
+    "postwar"
+  ],
+  "trades": [],
+  "known": [
+    {
+      "text": "Born 13 September 1889 at Saint John, New Brunswick. Called Bella; written Isabel, Isabelle, Isabell and 'Bella Isabel Carlen' in different places.",
+      "source": "Find a Grave 136453153",
+      "confidence": "probable"
+    },
+    {
+      "text": "Married Leslie David Glenn at Saint John in 1907, aged 17.",
+      "source": "Find a Grave; month in conflict",
+      "confidence": "probable"
+    },
+    {
+      "text": "Named 'Bella (Carlin) Glenn' as Ferne's mother in the obituaries of Ferne and Tillie.",
+      "source": "Daily Gleaner, 2005; obituary 2009",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Died 12 March 1960 at Saint John. Her parents are not known.",
+      "source": "Find a Grave 136453153",
+      "confidence": "probable"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "She was a city girl who went to a farm parish at 17, and returned to Saint John in widowhood, where she died.",
+      "basis": "Born and died at Saint John; married and raised her family at Chipman; Leslie died in 1952.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "Carlin is an Irish name and her people were part of Saint John's large Irish population.",
+      "basis": "Saint John was the most Irish city in Canada after the Famine migrations. Not proven.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "She bore ten children between 18 and 40, and buried at least one before her own death.",
+      "basis": "Births 1908 to 1929; Helen and Vernon are named as deceased in later obituaries, dates unknown.",
+      "confidence": "likely"
+    }
+  ],
+  "vignette": null,
+  "world": [
+    {
+      "year": 1889,
+      "text": "Born at Saint John, twelve years after the Great Fire."
+    },
+    {
+      "year": 1907,
+      "text": "Marries Leslie Glenn."
+    },
+    {
+      "year": 1920,
+      "text": "Ferne born."
+    },
+    {
+      "year": 1929,
+      "text": "Her tenth child born."
+    },
+    {
+      "year": 1952,
+      "text": "Widowed."
+    },
+    {
+      "year": 1960,
+      "text": "Dies at Saint John, aged 70."
+    }
+  ],
+  "quotes": [],
+  "images": [
+    "nb-ship-struan.jpg",
+    "childrens-ward-nurses.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "_JTW9N1PlEA",
+      "title": "Saint John in the 1920s",
+      "source": "Discover Saint John",
+      "caption": "Her native city."
+    },
+    {
+      "kind": "youtube",
+      "id": "ar-2aUxqHHU",
+      "title": "Vintage Saint John",
+      "source": "RetroNB",
+      "caption": "Old photographs of the city."
+    }
+  ]
+}

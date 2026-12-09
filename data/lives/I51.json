@@ -1,0 +1,150 @@
+{
+  "id": "@I51@",
+  "name": "Charles Harvey",
+  "headline": "A Womenswold labourer whose son moved to the oyster town",
+  "eras": [
+    "victorian",
+    "edwardian",
+    "wars"
+  ],
+  "trades": [
+    "farm-labourer"
+  ],
+  "known": [
+    {
+      "text": "Born about 1843 at Womenswold, Kent; a Charles Harvey's birth was registered in the Bridge district, April to June 1843.",
+      "source": "1851, 1861, 1871 censuses (FamilySearch, FreeCEN); FreeBMD vol 5 p 38",
+      "confidence": "probable"
+    },
+    {
+      "text": "Son of Isaac and Rebecca Harvey, in whose household he appears in 1851 and 1861; in 1871, aged 27, an agricultural labourer at Telegraph Cottages, Barham and Womenswold, with his widowed mother and his sister Ruth.",
+      "source": "Censuses 1851, 1861, 1871 (FamilySearch ark SGRC-HWQ, M7PF-RTR; FreeCEN)",
+      "confidence": "probable"
+    },
+    {
+      "text": "Married Fanny Jenner at Womenswold on 26 November 1876, after banns.",
+      "source": "FamilySearch England Marriages (ark NNXQ-V2Z); Canterbury parish registers (ark QGNN-P5NL)",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Head of a household at Womenswold in 1881, 1891 and 1901. In 1891 the house held Fanny and six children, Thomas Philip among them.",
+      "source": "Censuses 1881–1901 (FamilySearch)",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "In 1911 he was head of a household in Whitstable, aged about 67, with Israel, Ruth, Olive Warner and Eva Warner, and no wife listed.",
+      "source": "1911 census (FamilySearch ark XW69-7WL)",
+      "confidence": "confirmed"
+    },
+    {
+      "text": "Died 1917. A death of Charles Harvey, aged 74, was registered in the Eastry district, October to December 1917; Find a Grave records a Charles Harvey, 1843 to 5 October 1917, at Hamilton Road Cemetery, Deal.",
+      "source": "FreeBMD 2a/1296; Find a Grave 255247130",
+      "confidence": "probable"
+    }
+  ],
+  "inferred": [
+    {
+      "claim": "He never learned a trade. He went from his father's cottage to the fields and stayed in them for thirty years.",
+      "basis": "Agricultural labourer at 27 in 1871, in the same hamlet where he was born and where his father had laboured.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "The family moved from Womenswold to Whitstable between 1901 and 1908, and that is how his son Thomas Philip came to marry a Whitstable builder's daughter in 1905.",
+      "basis": "Charles was at Womenswold in 1901 and in Whitstable in 1911. Thomas Philip's marriage was registered in the Blean district, which covered Whitstable, in 1905. A Fanny Harvey aged 62 died in the Blean district in 1908.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "Fanny died in 1908 and Charles was a widower in his last decade.",
+      "basis": "No wife is listed with him in 1911. The 1908 Blean death fits her probable birth year of 1846.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He spent his last years with his grandson's family at Ash or Deal, which is why his death was registered at Eastry.",
+      "basis": "The Eastry district covered Ash, Deal and Sandwich. His son Thomas Philip's family moved to Ash in 1917, the year Charles died. Nothing else places him at Deal.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He could read a little and sign his name, but was not a reader.",
+      "basis": "Born before the 1870 Education Act, in a parish with a National school. Most Kent labourers of his age signed the marriage register by 1876.",
+      "confidence": "possible"
+    }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Womenswold, April 1891",
+    "text": [
+      "The census man comes up the lane on a Sunday night with his book. Charles, 47, is in from the fields; Fanny has six children in the cottage, the eldest in their teens and already earning, the youngest, Olive, three. The boy Thomas Philip is nine and at the village school on weekdays, in the field at harvest.",
+      "The downs are green with the barley coming. There is work through the summer on the farm and the women will go hop picking in September. Nobody in the room has seen the sea more than a dozen times, though it is eight miles away at Deal. Within twenty years Charles will live beside it."
+    ],
+    "note": "Imagined. The census, the children's ages and the move to Whitstable are in the record; the rest is the ordinary shape of a Kent labourer's year."
+  },
+  "world": [
+    {
+      "year": 1843,
+      "text": "Born. Kent labourers earn about 11s a week."
+    },
+    {
+      "year": 1846,
+      "text": "The Corn Laws are repealed."
+    },
+    {
+      "year": 1867,
+      "text": "The Agricultural Gangs Act regulates child field labour."
+    },
+    {
+      "year": 1870,
+      "text": "Forster's Education Act: a school for every parish."
+    },
+    {
+      "year": 1872,
+      "text": "Joseph Arch founds the agricultural labourers' union."
+    },
+    {
+      "year": 1876,
+      "text": "Marries Fanny Jenner at Womenswold."
+    },
+    {
+      "year": 1882,
+      "text": "Thomas Philip is born."
+    },
+    {
+      "year": 1905,
+      "text": "Thomas Philip marries Julia Camburn at Whitstable."
+    },
+    {
+      "year": 1911,
+      "text": "In Whitstable, a widower, with his younger children."
+    },
+    {
+      "year": 1917,
+      "text": "Dies, aged about 74, in the third year of the war."
+    }
+  ],
+  "quotes": [
+    {
+      "text": "Rebecca Harvey, head, widow, 58, widow of an agricultural labourer, born Lyminge. Charles, son, unmarried, 27, agricultural labourer, born Womenswold.",
+      "source": "1871 census, Telegraph Cottages, Barham and Womenswold (FreeCEN)",
+      "year": 1871
+    }
+  ],
+  "images": [
+    "haymakers-1857.jpg",
+    "hop-picking-1.jpg",
+    "threshing-flails.jpg"
+  ],
+  "films": [
+    {
+      "kind": "youtube",
+      "id": "rcyzAIkMwrg",
+      "title": "English harvest (1938)",
+      "source": "BFI",
+      "caption": "Horse-drawn harvest work, little changed in a century."
+    },
+    {
+      "kind": "youtube",
+      "id": "q-jfrdGFj6g",
+      "title": "Harvesting hops in Kent (1930)",
+      "source": "British Pathé",
+      "caption": "The Kent labourer's family at the hop picking."
+    }
+  ]
+}
