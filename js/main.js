@@ -754,18 +754,23 @@ function wallCard(person) {
   const birth = birthFact(person);
   const era = birth?.date?.year ? eraForYear(content, birth.date.year) : null;
   const isRoot = person.id === archive.rootId;
-  const kin = isRoot ? "The record starts here" : kinship.get(person.id) || "";
+  const kin = isRoot ? "The record starts here" : kinText(person.id);
   const trades = tradesFor(content, person.id);
   const life = content.lives.get(person.id);
   const detail = person.living ? (person.sharedBirthplace ? `b. ${shortPlace(person.sharedBirthplace)}` : "") : nodeDetail(person);
   const depth = recordDepth(person);
   const region = regionOf(birthPlaceOf(person));
+  // "born 1855" only tells two people of the same name apart; leave it out when the years already say it.
+  const bornYear = /^born (\d{3,4})$/.exec(person.qualifier || "")?.[1];
+  const qualifier = person.qualifier && !(bornYear && person.years.includes(bornYear)) ? person.qualifier : "";
   const chips = [];
   for (const trade of trades.recorded.slice(0, 2)) chips.push(`<i class="wall-chip">${esc(trade.title)}</i>`);
   if (!trades.recorded.length) for (const trade of trades.inferred.slice(0, 1)) chips.push(`<i class="wall-chip wall-chip-inferred" title="An inference, not a record">${esc(trade.title)}?</i>`);
-  if (era) chips.push(`<i class="wall-chip wall-chip-era">${esc(era.title)}</i>`);
-  const dots = depth ? `<span class="wall-depth" title="${esc(depth.title)}" aria-label="${esc(depth.title)}">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < depth.score ? "on" : ""}"></i>`).join("")}</span>` : "";
-  const searchable = [person.displayName, kin, detail, life?.headline || "", ...trades.recorded.map((trade) => trade.title), region?.label || "", era?.title || ""].join(" ").toLowerCase();
+  if (era) chips.push(`<i class="wall-chip wall-chip-era" title="${esc(`${era.years} · ${era.title}`)}">${esc(era.title)}</i>`);
+  const dots = depth
+    ? `<span class="wall-depth" role="img" title="${esc(depth.title)}" aria-label="How much the file records: ${esc(depth.title)}">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < depth.score ? "on" : ""}"></i>`).join("")}</span>`
+    : "";
+  const searchable = [person.displayName, kin, detail, life?.headline || "", ...trades.recorded.map((trade) => trade.title), region?.label || "", era?.title || "", person.living ? "living" : "deceased"].join(" ").toLowerCase();
   const classes = ["wall-card", person.living ? "is-living" : "is-deceased"];
   if (isRoot) classes.push("is-root");
   return `<a class="${classes.join(" ")}" href="#/person/${encodeURIComponent(person.id)}"
@@ -774,22 +779,32 @@ function wallCard(person) {
       data-living="${person.living ? 1 : 0}" data-born="${birth?.date?.year ?? ""}" data-depth="${depth ? depth.score : -1}">
     <span class="wall-mono" aria-hidden="true">${esc(monogram(person))}</span>
     <span class="wall-body">
-      ${kin ? `<span class="wall-kin">${esc(kin)}</span>` : ""}
+      ${kin ? `<span class="wall-kin" title="${esc(kin)}">${esc(kin)}</span>` : ""}
       <span class="wall-name">${esc(person.displayName)}</span>
-      <span class="wall-years">${esc(person.qualifier ? `${person.years} · ${person.qualifier}` : person.years)}</span>
+      <span class="wall-years">${esc(qualifier ? `${person.years} · ${qualifier}` : person.years)}</span>
       ${detail ? `<span class="wall-detail">${esc(detail)}</span>` : ""}
       ${life ? `<span class="wall-headline">${esc(life.headline)}</span>` : ""}
-      ${chips.length ? `<span class="wall-chips">${chips.join("")}</span>` : ""}
+      ${chips.length || dots ? `<span class="wall-foot"><span class="wall-chips">${chips.join("")}</span>${dots}</span>` : ""}
     </span>
-    ${dots}
   </a>`;
 }
 
+/** Tree · Fan · People · Lifelines: four views of the same people. Shared markup, class "family-switch". */
+function familySwitch(current) {
+  const views = [["tree", "Tree"], ["fan", "Fan"], ["people", "People"], ["lifelines", "Lifelines"]];
+  return `<nav class="family-switch" aria-label="Ways to see the family">${views.map(([id, label]) => `<a href="#/${id}"${id === current ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>`;
+}
+
+function depthDots(score) {
+  return `<span class="wall-depth" aria-hidden="true">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < score ? "on" : ""}"></i>`).join("")}</span>`;
+}
+
 function renderPeople() {
+  // Youngest generation first: Elodie, then each generation back. People not yet joined to her line come last.
   const people = archive.people.slice().sort((a, b) => {
-    const ga = a.gen ?? -99;
-    const gb = b.gen ?? -99;
-    if (gb !== ga) return gb - ga;
+    const ga = a.gen ?? 999;
+    const gb = b.gen ?? 999;
+    if (ga !== gb) return ga - gb;
     const ya = birthFact(a)?.date?.year ?? 99999;
     const yb = birthFact(b)?.date?.year ?? 99999;
     if (ya !== yb) return ya - yb;
@@ -826,11 +841,12 @@ function renderPeople() {
   const trades = new Set();
   for (const person of people) for (const trade of tradesFor(content, person.id).recorded) trades.add(trade.id);
   const wall = groups.map((group) => `<div class="wall-group" data-gen="${group.key ?? ""}"><h2>${esc(generationName(group.key))}</h2><span>${group.people.length}</span></div>${group.people.map(wallCard).join("")}`).join("");
-  return `<section class="wall-head">
-    <div>
+  return `<section class="page-head wall-head">
+    ${familySwitch("people")}
+    <div class="wall-intro">
       <p class="kicker">Everyone in the file</p>
       <h1>People</h1>
-      <p class="lede">Every person the archive holds, youngest generation first, tinted by the era of their birth. The small dots say how much the file records. Living people keep a given name and their kinship to Elodie, nothing more.</p>
+      <p class="lede">Every person the archive holds, from Elodie's generation back to the oldest, tinted by the era of their birth. Living people keep a given name and their kinship to Elodie, nothing more.</p>
     </div>
     <div class="wall-figures" aria-label="Figures">
       <p><strong>${people.length}</strong>people</p>
@@ -840,19 +856,25 @@ function renderPeople() {
       <p><strong>${trades.size}</strong>trades recorded</p>
     </div>
   </section>
-  <div class="wall-tools" id="wall-tools">
-    <input id="wall-search" type="search" placeholder="Find a name, a trade, a kinship: cousin, mariner, Whitstable…" aria-label="Find someone" autocomplete="off" spellcheck="false">
-    <div class="segmented" role="group" aria-label="Who to show">
-      <button type="button" class="is-on" data-who="all">All</button>
-      <button type="button" data-who="deceased">Deceased</button>
-      <button type="button" data-who="living">Living</button>
+  <div class="wall-tools" id="wall-tools" data-open="false">
+    <div class="wall-find">
+      <input id="wall-search" type="search" placeholder="Name, place or trade" aria-label="Find someone by name, trade, place or kinship" autocomplete="off" spellcheck="false">
+      <button type="button" class="wall-filter-toggle" id="wall-filter-toggle" aria-expanded="false" aria-controls="wall-filters">Filter<span class="wall-filter-count" id="wall-filter-count"></span></button>
     </div>
-    <select id="wall-line" aria-label="Family line"><option value="">Every line</option>${lines.map(([line, n]) => `<option value="${esc(line.toLowerCase())}">${esc(line)} (${n})</option>`).join("")}</select>
-    <select id="wall-era" aria-label="Era of birth"><option value="">Every era</option>${eras.map(([era, n]) => `<option value="${esc(era.id)}">${esc(era.years)} ${esc(era.title)} (${n})</option>`).join("")}</select>
-    <select id="wall-region" aria-label="Region of birth"><option value="">Everywhere</option>${regions.map(([id, n]) => `<option value="${esc(id)}">${esc(regionLabel(id))} (${n})</option>`).join("")}</select>
-    <select id="wall-sort" aria-label="Order"><option value="gen">By generation</option><option value="born">By birth year</option><option value="name">By name</option><option value="depth">Most recorded first</option></select>
-    <span class="wall-count" id="wall-count">${people.length} people</span>
+    <div class="wall-filters" id="wall-filters">
+      <div class="segmented" role="group" aria-label="Who to show">
+        <button type="button" data-who="all" aria-pressed="true">All</button>
+        <button type="button" data-who="deceased" aria-pressed="false">Deceased</button>
+        <button type="button" data-who="living" aria-pressed="false">Living</button>
+      </div>
+      <select id="wall-line" aria-label="Family line"><option value="">Every line</option>${lines.map(([line, n]) => `<option value="${esc(line.toLowerCase())}">${esc(line)} (${n})</option>`).join("")}</select>
+      <select id="wall-era" aria-label="Era of birth"><option value="">Every era</option>${eras.map(([era, n]) => `<option value="${esc(era.id)}">${esc(era.years)} ${esc(era.title)} (${n})</option>`).join("")}</select>
+      <select id="wall-region" aria-label="Region of birth"><option value="">Everywhere</option>${regions.map(([id, n]) => `<option value="${esc(id)}">${esc(regionLabel(id))} (${n})</option>`).join("")}</select>
+      <select id="wall-sort" aria-label="Order"><option value="gen">By generation</option><option value="born">By birth year</option><option value="name">By name</option><option value="depth">Most recorded first</option></select>
+    </div>
+    <span class="wall-count" id="wall-count" aria-live="polite">${people.length} people</span>
   </div>
+  <p class="wall-legend">${depthDots(3)} <span>How much the file records: a dot each for any facts, four or more facts, a confirmed source, a research note, and a written life and times.</span></p>
   <div class="wall" id="wall">${wall}<p class="wall-empty" id="wall-empty" hidden>Nobody in the file matches. Clear a filter.</p></div>`;
 }
 
@@ -1289,6 +1311,7 @@ function wire(name, arg, rest) {
 
 function wirePeople() {
   const wall = document.querySelector("#wall");
+  const tools = document.querySelector("#wall-tools");
   const search = document.querySelector("#wall-search");
   const whoButtons = [...document.querySelectorAll("#wall-tools [data-who]")];
   const line = document.querySelector("#wall-line");
@@ -1297,22 +1320,29 @@ function wirePeople() {
   const sort = document.querySelector("#wall-sort");
   const countOut = document.querySelector("#wall-count");
   const empty = document.querySelector("#wall-empty");
+  const filterToggle = document.querySelector("#wall-filter-toggle");
+  const filterCount = document.querySelector("#wall-filter-count");
   const original = [...wall.children].filter((node) => node !== empty);
   const cards = original.filter((node) => node.classList.contains("wall-card"));
   const groups = original.filter((node) => node.classList.contains("wall-group"));
   const header = document.querySelector(".site-header");
-  document.querySelector("#wall-tools").style.setProperty("--header-h", `${header ? header.offsetHeight + 8 : 72}px`);
+  tools.style.setProperty("--header-h", `${header ? header.offsetHeight + 8 : 72}px`);
+  const whoValues = whoButtons.map((button) => button.dataset.who);
+  // A saved value that the current file no longer offers (a line, an era) falls back to the default.
+  const pick = (select, value) => {
+    select.value = [...select.options].some((option) => option.value === value) ? value : select.options[0].value;
+  };
   let who = "all";
   const saved = sessionStorage.getItem("wall-state");
   if (saved) {
     try {
-      const state = JSON.parse(saved);
-      who = state.who || "all";
-      search.value = state.q || "";
-      line.value = state.line || "";
-      era.value = state.era || "";
-      region.value = state.region || "";
-      sort.value = state.sort || "gen";
+      const state = JSON.parse(saved) || {};
+      who = whoValues.includes(state.who) ? state.who : "all";
+      search.value = typeof state.q === "string" ? state.q : "";
+      pick(line, state.line);
+      pick(era, state.era);
+      pick(region, state.region);
+      pick(sort, state.sort);
     } catch { /* ignore a bad saved state */ }
   }
   const apply = () => {
@@ -1358,8 +1388,14 @@ function wirePeople() {
       for (const card of ordered) wall.insertBefore(card, empty);
     }
     empty.hidden = shown > 0;
-    countOut.textContent = `${shown} of ${cards.length} people`;
-    whoButtons.forEach((button) => button.classList.toggle("is-on", button.dataset.who === who));
+    countOut.textContent = shown === cards.length ? `${cards.length} people` : `${shown} of ${cards.length} people`;
+    whoButtons.forEach((button) => {
+      const on = button.dataset.who === who;
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const active = [who !== "all", line.value, era.value, region.value, sort.value !== "gen"].filter(Boolean).length;
+    filterCount.textContent = active ? ` · ${active}` : "";
     sessionStorage.setItem("wall-state", JSON.stringify({ who, q: search.value, line: line.value, era: era.value, region: region.value, sort: sort.value }));
   };
   search.addEventListener("input", apply);
@@ -1370,6 +1406,11 @@ function wirePeople() {
       apply();
     });
   }
+  filterToggle.addEventListener("click", () => {
+    const open = tools.dataset.open !== "true";
+    tools.dataset.open = open ? "true" : "false";
+    filterToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
   apply();
 }
 
