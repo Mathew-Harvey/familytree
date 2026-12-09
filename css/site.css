@@ -777,6 +777,32 @@ body.photos-natural .hero-backdrop .reel-layer { filter: none; }
 .hero-reel .button-quiet { color: #fbf7f0; border-color: rgba(251, 247, 240, 0.6); }
 .hero-reel .button-quiet:hover { background: #fbf7f0; color: var(--ink); }
 
+/* Two equal ways in: the walk back, and deep time. */
+.hero-doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; max-width: 42rem; margin: 1.4rem 0 0.9rem; }
+.hero-door {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0.85rem 1rem 0.95rem;
+  border-radius: 14px;
+  background: var(--seal);
+  color: #fff8f2;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+.hero-door:hover { background: #5e2420; color: #fff; }
+.hero-door-title { font-family: var(--sans); font-size: 1.02rem; font-weight: 600; line-height: 1.25; }
+.hero-door-line { font-family: var(--sans); font-size: 0.85rem; line-height: 1.4; color: rgba(255, 248, 242, 0.9); }
+.hero-door:hover .card-arrow, .hero-door:focus-visible .card-arrow { transform: translateX(4px); }
+.hero-door:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+@media (max-width: 560px) {
+  .hero-doors { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-door:hover .card-arrow { transform: none; }
+}
+
 /* Home: the nine stops, each a picture of its era */
 .era-strip-wrap { margin: 1.8rem 0; }
 
@@ -895,6 +921,10 @@ body.photos-natural .hero-backdrop .reel-layer { filter: none; }
 .journey-end .journey-year { color: var(--lamp); }
 .journey-end .kicker { margin-top: 0.6rem; }
 .journey-doors { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.4rem; }
+.journey-deep { margin: 0.9rem 0 0; font-family: var(--sans); font-size: 0.95rem; }
+.journey-deep a { display: inline-flex; align-items: center; min-height: 44px; color: var(--lamp); text-underline-offset: 0.22em; }
+.journey-deep a::after { content: "→"; margin-left: 0.4rem; text-decoration: none; }
+.journey-deep a:hover { color: #f6cf98; }
 
 /* The era dial: a dark bar pinned under the header, with a year that counts back as you read. */
 .era-dial {

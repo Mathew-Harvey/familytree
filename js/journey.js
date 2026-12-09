@@ -152,6 +152,7 @@ export function renderJourney(archive, content, personLink) {
         ${switchButton("photo-tone", "Pictures in full colour", natural)}
       </div>
       <p class="fine">Ambience is generated in the browser from noise and tone: sea, wind, a town, an engine, a bell. It is a mood, not a recording of any place or year. With full colour off, each era's pictures are toned to its palette.</p>
+      <p class="journey-deep"><a href="#/constellation">See them all at once in Deep time</a></p>
     </header>
     <nav class="era-dial" aria-label="Stops on the walk">
       <div class="dial-compact">
@@ -176,6 +177,7 @@ export function renderJourney(archive, content, personLink) {
         <a class="button button-quiet" href="#/trades">The trades</a>
         <a class="button button-quiet" href="#/tree">The tree</a>
       </p>
+      <p class="journey-deep"><a href="#/constellation">See them all at once in Deep time</a></p>
     </section>
   </article>`;
 }

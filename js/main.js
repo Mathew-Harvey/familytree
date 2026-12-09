@@ -490,8 +490,17 @@ function renderHome() {
       <p class="eyebrow">${esc(latest)} back to ${esc(earliest ?? "")}${generations ? ` · ${generations} generations on file` : ""}</p>
       <h1>Where you come from</h1>
       <p class="lede">A record of your family made only from the archive set aside for you, and around it the world each of them lived in: the oyster town, the carpenter's yard, the service cookhouse, the garden city.</p>
+      <div class="hero-doors">
+        <a class="hero-door" href="#/journey">
+          <span class="hero-door-title">Walk back through time <span class="card-arrow" aria-hidden="true">→</span></span>
+          <span class="hero-door-line">Nine stops, from Elodie's Christchurch to a Kentish parish in the 1670s.</span>
+        </a>
+        <a class="hero-door" href="#/constellation">
+          <span class="hero-door-title">Fly through deep time <span class="card-arrow" aria-hidden="true">→</span></span>
+          <span class="hero-door-line">Every person in the file at once, in 3D: the nearer, the more recent. Fly in to go back.</span>
+        </a>
+      </div>
       <div class="hero-actions">
-        <a class="button" href="#/journey">Walk back through time</a>
         <a class="button button-quiet" href="#/tree">Open the tree</a>
         <a class="button button-quiet" href="#/lifelines">Lifelines</a>
       </div>
