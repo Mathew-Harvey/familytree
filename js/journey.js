@@ -71,8 +71,8 @@ function possibleDetail(entry) {
   return `${start}${last}; no death recorded`;
 }
 
-function chip(entry, detail, personLink) {
-  return `<li class="who-chip">${personLink(entry.person.id)} <span class="fine">${esc(detail)}</span></li>`;
+function chip(entry, detail, personLink, filmButton) {
+  return `<li class="who-chip">${filmButton?.(entry.person.id) || ""}${personLink(entry.person.id)} <span class="fine">${esc(detail)}</span></li>`;
 }
 
 function depthLine(archive, era, depths) {
@@ -88,7 +88,7 @@ function depthLine(archive, era, depths) {
   return `<p class="era-depth">${esc(gens)}. A pedigree has ${esc(placeList)} places at ${first === last ? "that depth" : "those depths"}; the file names ${esc(people)}.</p>`;
 }
 
-export function renderJourney(archive, content, personLink) {
+export function renderJourney(archive, content, personLink, filmButton = null) {
   if (!content.eras.length) {
     return `<section class="page-head"><h1>The walk back through time</h1><p>The eras file did not load. The journey needs <code>data/eras.json</code>.</p></section>`;
   }
@@ -97,12 +97,12 @@ export function renderJourney(archive, content, personLink) {
   const sections = content.eras.map((era, index) => {
     const { recorded, possible } = eraPeople(archive, era);
     const recordedList = recorded.length
-      ? `<ul class="who-list">${recorded.map((entry) => chip(entry, recordedDetail(entry, era), personLink)).join("")}</ul>`
+      ? `<ul class="who-list">${recorded.map((entry) => chip(entry, recordedDetail(entry, era), personLink, filmButton)).join("")}</ul>`
       : `<p class="fine">Nobody in the file has a dated fact in these years.</p>`;
     const possibleList = possible.length ? `<details class="who-possible">
         <summary><span class="badge badge-inference badge-possible">inference</span> Possibly alive: ${possible.length} more</summary>
         <p class="fine">No birth or no death is recorded for these people, so the site assumes a life of up to ${ASSUMED_LIFE} years. They may have been alive in these years. That is an assumption, not a record.</p>
-        <ul class="who-list">${possible.map((entry) => chip(entry, possibleDetail(entry), personLink)).join("")}</ul>
+        <ul class="who-list">${possible.map((entry) => chip(entry, possibleDetail(entry), personLink, filmButton)).join("")}</ul>
       </details>` : "";
     const senses = era.senses ? `<dl class="senses">
         <div><dt>Sound</dt><dd>${esc(era.senses.sound)}</dd></div>
@@ -276,7 +276,8 @@ export function wireJourney(targetEra) {
       last = best;
       setActive(best);
     }
-    if (ready) {
+    // A click on a person can leave the walk before this frame runs: never pull the address back.
+    if (ready && (location.hash === "#/journey" || location.hash.startsWith("#/journey/"))) {
       // Above the first stop the address is the journey itself; past the last it stays on the last.
       const above = !covering && sections[0].getBoundingClientRect().top > middle;
       const wanted = above ? "#/journey" : eraHref(best.dataset.era);

@@ -441,6 +441,79 @@ function wirePersonFilm(id) {
   teardown.push(() => watch.disconnect());
 }
 
+// One window for any film, opened from a [data-film] button anywhere on the site.
+let filmDialog = null;
+let dialogFilm = null;
+function closeFilmDialog() {
+  if (filmDialog?.open) filmDialog.close();
+}
+function openFilmDialog(id) {
+  const person = p(id);
+  const script = filmFor(person);
+  if (!script) return;
+  if (!filmDialog) {
+    filmDialog = document.createElement("dialog");
+    filmDialog.className = "film-dialog";
+    filmDialog.setAttribute("aria-labelledby", "film-dialog-title");
+    document.body.append(filmDialog);
+    filmDialog.addEventListener("close", () => {
+      dialogFilm?.destroy();
+      dialogFilm = null;
+      filmDialog.replaceChildren();
+      // The walk's sound comes back only on the walk.
+      if (location.hash.startsWith("#/journey")) resumeAmbience();
+    });
+    // A click on the dark around the film closes it.
+    filmDialog.addEventListener("click", (event) => {
+      if (event.target === filmDialog || event.target.classList.contains("film-dialog-body")) closeFilmDialog();
+    });
+    // Esc belongs to the window while it is open, not to the page under it.
+    filmDialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") event.stopPropagation();
+    });
+    window.addEventListener("hashchange", closeFilmDialog);
+  }
+  dialogFilm?.destroy();
+  const kin = kinship.get(person.id);
+  const kinText = person.id === archive.rootId ? "" : kin ? `${kin}${kinship.relativeToRoot?.has(person.id) ? " of Elodie" : ""}` : "";
+  filmDialog.dataset.palette = script.shots[0]?.palette || "";
+  filmDialog.innerHTML = `<div class="film-dialog-body">
+    <button type="button" class="film-dialog-x" aria-label="Close the film"><span aria-hidden="true"></span></button>
+    <div class="film-dialog-card">
+      <header class="film-dialog-head">
+        ${kinText ? `<p class="kicker">${esc(kinText)}</p>` : ""}
+        <h2 id="film-dialog-title">${esc(person.displayName)}</h2>
+        ${person.years ? `<p class="film-dialog-years">${esc(person.years)}</p>` : ""}
+      </header>
+      <div class="film-dialog-film"></div>
+      <p class="film-dialog-links"><a class="button button-quiet" href="#/person/${encodeURIComponent(person.id)}">Full record</a><a class="button button-quiet" href="#/constellation/${encodeURIComponent(person.id)}">In deep time</a></p>
+    </div>
+  </div>`;
+  dialogFilm = mountFilm(filmDialog.querySelector(".film-dialog-film"), script, { esc });
+  filmDialog.querySelector(".film-dialog-x").addEventListener("click", closeFilmDialog);
+  pauseAmbience();
+  if (!filmDialog.open) filmDialog.showModal();
+  filmDialog.querySelector(".film-big")?.focus({ preventScroll: true });
+  const film = dialogFilm;
+  if (!prefersReducedMotion()) film.ready.then(() => { if (dialogFilm === film) film.play(); });
+}
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest?.("[data-film]");
+  if (!button) return;
+  event.preventDefault();
+  openFilmDialog(button.dataset.film);
+});
+
+/** A small "play their film" button, or nothing for the living and the undated. */
+function filmButton(id, { label = "Play their film", quiet = false, icon = false } = {}) {
+  const person = p(id);
+  if (!filmFor(person)) return "";
+  const name = person.givn || person.displayName;
+  if (icon) return `<button type="button" class="film-chip" data-film="${esc(id)}" aria-label="Play ${esc(name)}'s ten-second film"><span aria-hidden="true"></span></button>`;
+  return `<button type="button" class="button${quiet ? " button-quiet" : ""} button-film" data-film="${esc(id)}"><span class="button-film-icon" aria-hidden="true"></span>${esc(label)}</button>`;
+}
+
 function personArticle(person, { compact = false } = {}) {
   const isRoot = person.id === archive.rootId;
   const birth = person.living ? null : birthFact(person);
@@ -1254,7 +1327,7 @@ function drawerHtml(person, { view = "tree", focusId = "" } = {}) {
     </div>
     ${noteCount ? `<p class="fine">${noteCount} research note${noteCount === 1 ? "" : "s"} in the file, with sources, on the full record.</p>` : ""}
     ${person.living ? "" : life ? `<p class="fine">The full record adds ${life.known?.length || 0} sourced facts, ${life.inferred?.length || 0} labelled inferences${life.vignette ? ", an imagined scene" : ""}${(life.films || []).length ? " and film of the time" : ""}.</p>` : ""}
-    <p class="drawer-actions"><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record${life ? " and life and times" : ""}</a>${person.parents.length && !(view === "fan" && focusId === person.id) ? `<a class="button button-quiet" href="#/fan/${encodeURIComponent(person.id)}">${view === "fan" ? "Centre the fan here" : "Fan of ancestors"}</a>` : ""}${view === "fan" ? `<a class="button button-quiet" href="#/tree/${encodeURIComponent(person.id)}">On the tree</a>` : ""}<a class="button button-quiet" href="#/constellation/${encodeURIComponent(person.id)}">In deep time</a></p>
+    <p class="drawer-actions">${filmButton(person.id)}<a class="button${filmFor(person) ? " button-quiet" : ""}" href="#/person/${encodeURIComponent(person.id)}">Full record${life ? " and life and times" : ""}</a>${person.parents.length && !(view === "fan" && focusId === person.id) ? `<a class="button button-quiet" href="#/fan/${encodeURIComponent(person.id)}">${view === "fan" ? "Centre the fan here" : "Fan of ancestors"}</a>` : ""}${view === "fan" ? `<a class="button button-quiet" href="#/tree/${encodeURIComponent(person.id)}">On the tree</a>` : ""}<a class="button button-quiet" href="#/constellation/${encodeURIComponent(person.id)}">In deep time</a></p>
   </article>`;
 }
 
@@ -1585,7 +1658,7 @@ function render() {
     else if (name === "sources") html = renderSources();
     else if (name === "about") html = renderAbout();
     else if (name === "credits") html = renderCredits();
-    else if (name === "journey") html = renderJourney(archive, content, personLink);
+    else if (name === "journey") html = renderJourney(archive, content, personLink, (id) => filmButton(id, { icon: true }));
     else if (name === "trades") html = renderTrades(archive, content, personLink);
     else if (name === "trade") html = renderTrade(arg, archive, content, personLink, badge) || missing();
     else if (name === "lifelines") html = renderLifelines(archive, content);
