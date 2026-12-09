@@ -61,7 +61,7 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 
 | Path | Role |
 | --- | --- |
-| `index.html` | The only page. Routes are hashes (`#/tree`, `#/person/I25`, `#/world/whitstable`). |
+| `index.html` | The only page. Routes are hashes (`#/tree`, `#/person/I25`, `#/world/whitstable`). To open fast on a phone it lists every script in `js/` as a `modulepreload` (add a line for a new module), asks for the data files and the lives while the scripts load, and on the home page asks early for the first hero picture. |
 | `css/site.css` | Layout, type, and the sepia-to-colour treatment. |
 | `js/gedcom.js` | GEDCOM parser, names, confidence, relationships, map places. |
 | `js/tree.js` | Zoomable tree. Elodie is at the bottom; ancestors stand above her. |
