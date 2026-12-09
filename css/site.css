@@ -4054,3 +4054,6 @@ html:has(.film-dialog[open]) { overflow: hidden; }
 .film-chip.is-inline span { border-width: 0.3rem 0 0.3rem 0.48rem; }
 .film-chip.is-inline:hover { background: var(--seal); border-color: var(--seal); color: #fff; }
 .film-chip.is-inline:focus-visible { outline-color: var(--seal); }
+/* Straight after the dark hero, Meet them joins it: one dark room, not two with a gap. */
+.hero:has(+ .meet) { margin-bottom: 0; }
+.hero + .meet { margin-top: 0; border-top: 1px solid rgb(255 240 220 / 0.08); }
