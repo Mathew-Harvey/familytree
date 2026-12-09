@@ -254,12 +254,21 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
   const tick = () => {
     if (!alive || !graph) return;
     const camera = graph.camera();
-    for (const mark of markEls) {
+    // Nearest first; a farther century that would land on a nearer one is hidden.
+    const placed = [];
+    let crowded = false;
+    for (let i = markEls.length - 1; i >= 0; i -= 1) {
+      const mark = markEls[i];
       const z = zOf(Number(mark.dataset.year));
       const behind = camera.position.z < z + 5;
       const point = graph.graph2ScreenCoords(-150, -120, z);
-      mark.hidden = behind || !Number.isFinite(point.x);
-      if (!mark.hidden) mark.style.transform = `translate(${point.x.toFixed(0)}px, ${point.y.toFixed(0)}px)`;
+      // Once one century crowds a nearer one, the farther ones only crowd closer still.
+      crowded ||= placed.some((other) => Math.abs(other.x - point.x) < 64 && Math.abs(other.y - point.y) < 26);
+      mark.hidden = behind || !Number.isFinite(point.x) || crowded;
+      if (!mark.hidden) {
+        placed.push(point);
+        mark.style.transform = `translate(${point.x.toFixed(0)}px, ${point.y.toFixed(0)}px)`;
+      }
     }
     syncNames();
     for (const [id, el] of nameEls) {
