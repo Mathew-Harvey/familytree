@@ -3743,12 +3743,17 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   align-items: start;
 }
 .person-hero.has-film > * { grid-column: 1; }
-.person-hero.has-film > .person-film { grid-column: 2; grid-row: 1 / span 12; align-self: center; padding-top: var(--sp-4); }
+/* The name sits level with the middle of the film: spare height goes to the first and last rows. */
+.person-hero.has-film { grid-template-rows: 1fr repeat(10, auto) 1fr; }
+/* An empty first cell, so the kicker, name and the rest flow in order below it. */
+.person-hero.has-film::after { content: ""; grid-column: 1; grid-row: 1; }
+.person-hero.has-film > .person-film { grid-column: 2; grid-row: 1 / -1; align-self: center; padding-top: var(--sp-4); }
 .person-film .film-screen { --film-d: clamp(15rem, 30vw, 24rem); color: var(--ink-2); }
 @media (max-width: 760px) {
   .person-hero.has-film { grid-template-columns: minmax(0, 1fr); }
   .person-hero.has-film > .person-film { grid-column: 1; grid-row: auto; order: 5; padding-top: var(--sp-2); margin-bottom: var(--sp-3); }
   .person-hero.has-film { display: flex; flex-direction: column; }
+  .person-hero.has-film::after { content: none; }
   .person-hero.has-film > .kicker { order: 1; }
   .person-hero.has-film > h1 { order: 2; }
   .person-hero.has-film > .kin-line { order: 3; }
