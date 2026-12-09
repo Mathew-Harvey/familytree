@@ -201,7 +201,7 @@ GEDCOM IDs refer to tree.ged.
 ### Anthony
 - Living (given name only; details withheld).
 
-### Unknown
+### @I37@ / @I38@ Brian's parents (placeholders)
 - Living (given name only; details withheld).
 
 # Skye's side (Mat's wife)
@@ -257,6 +257,16 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 ## Marjorie T V (Griffiths) Millington (1915-1964)
 - Born about 1915 (probably Swindon); died 1964, Hay (age 49). PROBABLE (FreeBMD index entries only).
 - Source: FreeBMD, https://www.freebmd.org.uk/ (searched 9 Dec 2026).
+
+## Evaline Hodges (presumed deceased)
+- Carol's mother (Carol is Skye's adoptive mother, living, given name only). Name as given by Mat (told 9 Dec 2026), spelling not checked against any record. CONFIRMED only as named by Mat; dates and places unknown.
+- **Presumed deceased (guess):** no death record found, but she is the mother of a woman born in the 1940s. Married Ed Hodges (@F46@); children Carol and Daphne (both living, given names only).
+- Searches 9 Dec 2026 found no obituary: Find a Grave (Evaline, Eveline, Evalyn Hodges: no Ontario match; no Hodges in Stayner Union or Red Bank cemeteries), Echovita, web search. Source: Mat, told 9 Dec 2026.
+
+## Edward "Ed" Hodges (presumed deceased)
+- Carol's father. Known as Ed (Edward is a guess). Mat once wrote the surname as Hodgers, probably a typo; both spellings were searched. Dates and places unknown.
+- **Presumed deceased (guess):** no death record found, but he is the father of a woman born in the 1940s. Married Evaline (@F46@).
+- No obituary found in free sources (9 Dec 2026). Source: Mat, told 9 Dec 2026.
 
 ## Teena Millington (1972-1987)
 - **Deceased**, aged 15. Buried in Stayner Union Cemetery, Stayner, Simcoe County, Ontario.
@@ -643,3 +653,14 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - @I111@/@I112@ William and Mary Denner: married 23 Aug 1825, Salcombe Regis; Mary's maiden name Farrant (FreeREG https://www.freereg.org.uk/search_records/6830d7eb8655745677c082f7): probable. Possible baptism of Mary, 20 Apr 1800, Salcombe Regis, daughter of John and Mary Farrant: guess.
 - @I114@ Susan Webber: possible baptism 6 Oct 1765, Sidmouth, daughter of John and Susanna Webber (https://www.freereg.org.uk/search_records/5fdf6a4df493fd31f4d7fb63): guess.
 - @I115@ Robert Hope: possible 1861 census entry, Beaumaris, Robert J Hope, widower, 31, bootmaker, born Caernarfon: guess.
+
+## Round 18 updates (9 Dec 2026, Perth time; Mat's FamilySearch CSVs, @S70@)
+- @I128@ John Griffiths and @I129@ Alice (Albert William Griffiths's parents): upgraded from guess to PROBABLE (leaning confirmed). 1901 census, Swindon: Albert Griffiths, born about 1887 Wincanton, father John, mother Alice; siblings Frederick, Maggie, Stanley, Daisy, Nelly, Edith, Lily (https://www.familysearch.org/ark:/61903/1:1:XSKQ-LW5). Family @F48@. Children not added as people.
+- @I107@ Samuel Jenner: no baptism found (29 FamilySearch index rows, all children of fathers named Samuel Jenner). Parents still unknown.
+- @I121@ Rhoda Owen: no matching birth or christening in the FamilySearch search (surname Ward); birth parents still unknown. Bishop (@I37@/@I38@): no 1939 Register result (not in the FamilySearch collection list); parents still unknown.
+
+## Round 19 updates (9 Dec 2026, Perth time; Mat's FamilySearch CSVs, @S71@)
+- Rhoda Owen (@I121@), 1901 census (Montgomery, Forden district; FamilySearch ark 1:1:X9BP-LLJ): Rhoda Ward Owen, daughter, born 1890 Cheshire; father Maurice Owen, mother Mary Matilda Owen. Probable: same household as 1891 Llandyssil. Conflicts flagged: Cheshire (1901) versus Seaforth, Lancashire (1891); 1890 versus the 1889 birth index. Ward is her given middle name (not an adopted-in surname).
+- Mary Matilda Owen (@I131@, "Mary M" in 1891) and her husband Maurice Owen (@I132@, dead before 1891): probable, from the 1901 index only. Family @F50@.
+- Samuel Jenner (@I107@): exact-name christening search, Canterbury 1821-1825: 24 rows, all fathers, no baptism of Samuel. Parents still unknown.
+- Carol's lineage (Mat's request, 9 Dec 2026): Evaline (@I124@) and Edward "Ed" (@I125@) Hodges, family @F46@, are now public as presumed deceased (guess; no records found). Carol (@I20@) is their child and Glenn Stevens's wife. Daphne (@I133@, surname private), Carol's sister, confirmed by Mat, is added as a second child of @F46@ and stays given-name only in the public copy.

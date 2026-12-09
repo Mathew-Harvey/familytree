@@ -443,6 +443,10 @@ function yearsLabel(person) {
     return `${start}–${death.date.year}`;
   }
   if (death?.date?.year) return `died ${death.date.display}`;
+  if (person.facts.some((fact) => fact.tag === "DEAT")) {
+    if (birth?.date?.year) return `born ${birth.date.display} · deceased, date not recorded`;
+    return "Deceased · date not recorded";
+  }
   if (birth?.date?.year) return `born ${birth.date.display}`;
   const baptised = person.facts.find((fact) => (fact.tag === "BAPM" || fact.tag === "CHR") && fact.date?.year);
   if (baptised?.date) return `baptised ${baptised.date.display}`;
@@ -604,11 +608,13 @@ export function buildArchive(gedcomText) {
     // on purpose (a deceased ancestor). "DEAT Y" is a death with no date.
     const calledLiving = person.notes.some((note) => /^\s*Living\b/.test(note));
     const calledDeceased = person.notes.some((note) => /\b(?:deceased|predeceased)\b/i.test(note));
+    // "1 DEAT Y" is a death with no date. It means deceased, including when the value is only Y.
     const hasDeath = person.facts.some((fact) => fact.tag === "DEAT");
     const birthYear = lifeYear(person);
     const longDead = birthYear != null && birthYear < 1900;
-    if (calledLiving) person.living = true;
-    else if (calledDeceased || hasDeath || longDead || person.surn) person.living = false;
+    if (hasDeath || calledDeceased || longDead) person.living = false;
+    else if (calledLiving) person.living = true;
+    else if (person.surn) person.living = false;
     else person.living = true;
 
     if (person.living) {

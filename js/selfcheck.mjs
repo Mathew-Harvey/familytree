@@ -14,9 +14,9 @@ function assert(condition, message) {
   }
 }
 
-assert(archive.people.length === 127, `people ${archive.people.length}`);
-assert(archive.families.length === 47, `families ${archive.families.length}`);
-assert(archive.sources.length === 52, `sources ${archive.sources.length}`);
+assert(archive.people.length === 131, `people ${archive.people.length}`);
+assert(archive.families.length === 48, `families ${archive.families.length}`);
+assert(archive.sources.length === 62, `sources ${archive.sources.length}`);
 assert(!archive.warnings.length, archive.warnings.join("; "));
 
 const elodie = archive.byId.get(archive.rootId);
@@ -43,6 +43,13 @@ for (const person of archive.people) {
   assert(!person.surn, `${person.givn} kept a surname`);
   assert(person.publicFacts.length === 0, `${person.givn} has public facts`);
   assert(!/\d{4}/.test(person.years), `${person.givn} years ${person.years}`);
+}
+
+const presumedDead = archive.people.filter((person) => person.facts.some((fact) => fact.tag === "DEAT" && /^Y$/i.test(fact.value || "") && !fact.date));
+assert(presumedDead.length > 0, "no DEAT Y");
+for (const person of presumedDead) {
+  assert(!person.living && person.publicFacts.some((fact) => fact.tag === "DEAT"), `${person.id} DEAT Y hidden`);
+  assert(/deceased/i.test(person.years), `${person.id} years ${person.years}`);
 }
 
 const wallace = archive.people.find((person) => person.givn === "Wallace" && person.surn === "Harvey");
@@ -90,7 +97,7 @@ const matthew = archive.people.find((person) => person.givn === "Matthew");
 assert(mathew.displayName === "Mathew" && matthew.displayName === "Matthew", "spelling");
 
 const full = layoutTree(archive, "full");
-assert(full.nodes.length === 127, `nodes ${full.nodes.length}`);
+assert(full.nodes.length === 131, `nodes ${full.nodes.length}`);
 const elodieNode = full.nodes.find((node) => node.id === elodie.id);
 const mathewNode = full.nodes.find((node) => node.id === mathew.id);
 assert(elodieNode.y > mathewNode.y, "Elodie is below her father");
@@ -133,8 +140,9 @@ for (const marker of geo.markers) {
   }
 }
 
-const unknowns = archive.people.filter((person) => person.givn === "Unknown");
-assert(unknowns.length === 2 && unknowns.every((person) => person.living && person.qualifier), "unknowns disambiguated");
+const placeholders = archive.people.filter((person) => person.givn === "[Unknown]");
+assert(placeholders.length === 2 && placeholders.every((person) => !person.living && person.surn), placeholders.map((person) => `${person.displayName} living=${person.living}`).join("|") || "no placeholders");
+assert(!archive.people.some((person) => person.givn === "Unknown" && person.living), "living Unknown");
 
 console.log(failed ? `${failed} failed` : "OK", {
   people: archive.people.length,
