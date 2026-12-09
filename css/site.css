@@ -4038,3 +4038,19 @@ html:has(.film-dialog[open]) { overflow: hidden; }
 .film-chip:hover { background: var(--lamp, #e2b77c); border-color: var(--lamp, #e2b77c); color: #1b120a; transform: scale(1.06); }
 .film-chip:focus-visible { outline: 3px solid var(--lamp, #e2b77c); outline-offset: 2px; }
 .who-chip:has(.film-chip) { padding-right: 2.9rem; }
+/* Beside a relative's name on a person page: the same button, in the line of text. */
+.film-chip.is-inline {
+  position: relative;
+  right: auto;
+  top: auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: -0.2rem 0 0 0.45rem;
+  vertical-align: middle;
+  color: var(--seal);
+  border-color: color-mix(in srgb, var(--seal) 45%, transparent);
+  background: transparent;
+}
+.film-chip.is-inline span { border-width: 0.3rem 0 0.3rem 0.48rem; }
+.film-chip.is-inline:hover { background: var(--seal); border-color: var(--seal); color: #fff; }
+.film-chip.is-inline:focus-visible { outline-color: var(--seal); }

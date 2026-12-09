@@ -227,6 +227,8 @@ function factHtml(fact) {
 }
 
 function relationsHtml(person) {
+  // Each relative's name, and a small play button where they have a film.
+  const kin = (id) => `${personLink(id)}${filmButton(id, { icon: true, inline: true })}`;
   const groups = [];
   const families = new Map();
   for (const parent of person.parents) {
@@ -235,16 +237,16 @@ function relationsHtml(person) {
   }
   for (const group of families.values()) {
     const label = group.pedi === "adopted" ? "Adoptive parents" : group.pedi === "birth" ? "Birth parents" : "Parents";
-    groups.push({ label, items: group.ids.map(personLink) });
+    groups.push({ label, items: group.ids.map(kin) });
   }
-  if (person.spouses.length) groups.push({ label: person.spouses.length === 1 ? "Spouse" : "Spouses", items: person.spouses.map((item) => personLink(item.id)) });
+  if (person.spouses.length) groups.push({ label: person.spouses.length === 1 ? "Spouse" : "Spouses", items: person.spouses.map((item) => kin(item.id)) });
   if (person.children.length) {
     groups.push({
       label: "Children",
-      items: person.children.map((child) => personLink(child.id) + (child.pedi ? ` <span class="fine">(${esc(child.pedi)})</span>` : "")),
+      items: person.children.map((child) => kin(child.id) + (child.pedi ? ` <span class="fine">(${esc(child.pedi)})</span>` : "")),
     });
   }
-  if (person.siblings.length) groups.push({ label: "Siblings", items: person.siblings.map((item) => personLink(item.id)) });
+  if (person.siblings.length) groups.push({ label: "Siblings", items: person.siblings.map((item) => kin(item.id)) });
   if (person.steps.length) {
     groups.push({
       label: "Step",
@@ -474,6 +476,8 @@ function openFilmDialog(id) {
     window.addEventListener("hashchange", closeFilmDialog);
   }
   dialogFilm?.destroy();
+  // One film at a time: the page's own film waits while this one plays.
+  document.querySelectorAll(".film-screen").forEach((screen) => { if (screen.filmControl?.isPlaying) screen.filmControl.pause(); });
   const kin = kinship.get(person.id);
   const kinText = person.id === archive.rootId ? "" : kin ? `${kin}${kinship.relativeToRoot?.has(person.id) ? " of Elodie" : ""}` : "";
   filmDialog.dataset.palette = script.shots[0]?.palette || "";
@@ -506,11 +510,11 @@ document.addEventListener("click", (event) => {
 });
 
 /** A small "play their film" button, or nothing for the living and the undated. */
-function filmButton(id, { label = "Play their film", quiet = false, icon = false } = {}) {
+function filmButton(id, { label = "Play their film", quiet = false, icon = false, inline = false } = {}) {
   const person = p(id);
   if (!filmFor(person)) return "";
   const name = person.givn || person.displayName;
-  if (icon) return `<button type="button" class="film-chip" data-film="${esc(id)}" aria-label="Play ${esc(name)}'s ten-second film"><span aria-hidden="true"></span></button>`;
+  if (icon) return `<button type="button" class="film-chip${inline ? " is-inline" : ""}" data-film="${esc(id)}" aria-label="Play ${esc(name)}'s ten-second film"><span aria-hidden="true"></span></button>`;
   return `<button type="button" class="button${quiet ? " button-quiet" : ""} button-film" data-film="${esc(id)}"><span class="button-film-icon" aria-hidden="true"></span>${esc(label)}</button>`;
 }
 
