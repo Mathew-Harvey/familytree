@@ -339,6 +339,91 @@ function filmFor(person) {
   return filmCache.get(person.id);
 }
 
+// The home page's "Meet them": Elodie's direct line, one ancestor an era, best-pictured first.
+function meetPicks() {
+  const depth = new Map([[archive.rootId, 0]]);
+  const queue = [archive.rootId];
+  while (queue.length) {
+    const id = queue.shift();
+    for (const parent of p(id)?.parents || []) {
+      if (depth.has(parent.id)) continue;
+      depth.set(parent.id, depth.get(id) + 1);
+      queue.push(parent.id);
+    }
+  }
+  const picks = [];
+  for (const era of content.eras) {
+    let best = null;
+    for (const [id, level] of depth) {
+      const person = p(id);
+      const span = person && !person.living ? lifespan(person) : null;
+      if (!span || span.start < era.from || span.start > era.to) continue;
+      const script = filmFor(person);
+      if (!script || script.young) continue;
+      const painted = script.shots.filter((shot) => shot.painted).length;
+      const score = painted * 10 + level - (script.shots.some((shot) => shot.kind === "work") ? 2 : 0);
+      if (!best || score < best.score) best = { person, script, score, level };
+    }
+    if (best) picks.push(best);
+  }
+  return picks;
+}
+
+function meetHtml() {
+  const picks = meetPicks();
+  if (!picks.length) return "";
+  const thumb = (script) => script.shots.find((shot) => !shot.painted)?.file;
+  const buttons = picks.map(({ person, script }, i) => {
+    const file = thumb(script);
+    return `<li><button type="button" class="meet-pick" data-meet="${esc(person.id)}" aria-pressed="false" style="--i:${i}">
+      <span class="meet-face" data-palette="${esc(script.shots[0].palette)}">${file ? `<img src="assets/images/${esc(file)}" alt="" loading="lazy" decoding="async">` : ""}</span>
+      <span class="meet-who"><strong>${esc(person.givn || person.displayName)}</strong><span>${esc(script.title.year)} · ${esc(script.kin)}</span></span>
+    </button></li>`;
+  }).join("");
+  return `<section class="meet" aria-labelledby="meet-title">
+    <div class="meet-copy">
+      <p class="kicker">Ten seconds each</p>
+      <h2 id="meet-title">Meet them</h2>
+      <p>Everyone in the file who has died has a short film made from their record: where they began, what they did, how it ended, and who they are to Elodie. A silhouette in the clothes of the time stands in for them. Choose one from Elodie's line, an era at a time.</p>
+      <ol class="meet-picks" aria-label="Elodie's line, newest first">${buttons}</ol>
+      <p class="meet-more"><a href="#/constellation">See everyone in deep time <span class="card-arrow" aria-hidden="true">→</span></a></p>
+    </div>
+    <div class="meet-film" id="meet-film" aria-live="off"></div>
+  </section>`;
+}
+
+function wireMeet() {
+  const host = document.querySelector("#meet-film");
+  const buttons = [...document.querySelectorAll("[data-meet]")];
+  if (!host || !buttons.length) return;
+  let film = null;
+  let seen = false;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show = (id, { play = false } = {}) => {
+    const script = filmFor(p(id));
+    if (!script) return;
+    film?.destroy();
+    host.dataset.palette = script.shots[0].palette;
+    film = mountFilm(host, script, { esc });
+    buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.meet === id)));
+    if (play && !reduce) film.ready.then(() => film?.play());
+  };
+  // A different ancestor each day, so the page changes as it is revisited.
+  const day = Math.floor(Date.now() / 86400000);
+  show(buttons[day % buttons.length].dataset.meet);
+  for (const button of buttons) button.addEventListener("click", () => show(button.dataset.meet, { play: true }));
+  teardown.push(() => film?.destroy());
+  if (typeof IntersectionObserver !== "function" || reduce) return;
+  const watch = new IntersectionObserver((entries) => {
+    if (seen || !entries.some((entry) => entry.isIntersecting && entry.intersectionRatio > 0.6)) return;
+    seen = true;
+    watch.disconnect();
+    film?.ready.then(() => film?.play());
+  }, { threshold: [0, 0.6, 1] });
+  watch.observe(host);
+  teardown.push(() => watch.disconnect());
+}
+
 function wirePersonFilm(id) {
   const host = document.querySelector("#person-film");
   const script = filmFor(p(id));
@@ -823,6 +908,7 @@ function renderHome() {
     </div>
   </section>
   ${onThisDayHtml()}
+  ${meetHtml()}
   <section class="stat-row" aria-label="What the record holds">
     <p class="stat"><strong>${archive.people.length}</strong><span>people in the family record</span></p>
     <p class="stat"><strong>${deceased}</strong><span>who have died, and are shown in full</span></p>
@@ -1554,7 +1640,10 @@ function wire(name, arg, rest) {
   if (name === "tree") noticeUnknown("#tree-app", [arg]);
   if (name === "fan") noticeUnknown("#fan-app", [arg, rest]);
   if (name === "constellation") noticeUnknown("#sky-app", [arg]);
-  if (name === "home") stopReels = wireReels(main, { interval: 6000 });
+  if (name === "home") {
+    stopReels = wireReels(main, { interval: 6000 });
+    wireMeet();
+  }
   if (name === "people") wirePeople();
   if (name === "fan") wireFan(arg, rest);
   if (name === "tree") wireTree(arg);

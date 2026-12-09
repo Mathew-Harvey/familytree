@@ -1632,7 +1632,7 @@ function drawCameo(ctx, costume, cx, cy, r, alpha, rim) {
  * Draw one frame at time t (seconds). `assets` holds the toned pictures.
  * Everything a frame needs is in the script, so a recording is the same film.
  */
-function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true } = {}) {
+function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true, poster = false } = {}) {
   const plan = timeline(script.shots.length);
   const first = script.shots[0];
   ctx.save();
@@ -1777,7 +1777,8 @@ function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true
       lines.push({ text: script.intro, from: span.from + 0.3, to: span.from + 1.95 });
       if (shot.line) lines.push({ text: shot.line, note: shot.note, from: span.from + 2.0, to: span.to - 0.2 });
     } else if (shot.line) lines.push({ text: shot.line, note: shot.note, from: span.from + 0.35, to: (shotIndex === script.shots.length - 1 ? plan.end[0] : span.to) - 0.1 });
-    for (const line of lines) {
+    // The poster leaves the words to the play button's side of things: they start when it plays.
+    for (const line of poster ? [] : lines) {
       const a = fade(t, line.from, line.from + 0.3, line.to - 0.3, line.to);
       if (a <= 0) continue;
       const left = figure && figureAlpha > 0.3;
@@ -1999,8 +2000,9 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
   };
   const draw = () => {
     if (!size || !alive) return;
-    drawFrame(ctx, size, size, t, script, assets, { reduce });
-    bar.style.strokeDashoffset = String(100 - Math.min(100, (t / FILM_SECONDS) * 100));
+    const poster = el.dataset.state === "ready" || el.dataset.state === "loading";
+    drawFrame(ctx, size, size, t, script, assets, { reduce, poster });
+    bar.style.strokeDashoffset = poster ? "100" : String(100 - Math.min(100, (t / FILM_SECONDS) * 100));
   };
   const observer = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
   observer?.observe(el.querySelector(".film-disc"));
