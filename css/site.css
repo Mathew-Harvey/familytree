@@ -4239,3 +4239,12 @@ html:has(.film-dialog[open]), html:has(body.nav-open) { overflow: hidden; }
   .hud-rings::after { content: ""; position: absolute; right: -0.4rem; top: 20%; bottom: 20%; border-right: 1px solid rgba(255, 240, 220, 0.18); }
 }
 @media (min-width: 901px) and (min-height: 501px) { .tree-hud-side .hud-rings { margin-bottom: 0.3rem; } }
+
+/* People on a phone on its side: the tools scroll away with the page and the filters fold behind the Filter button, so the cards keep the short screen. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .wall-tools { position: static; }
+  .wall-find { flex: 1 1 14rem; }
+  .wall-filter-toggle { display: inline-flex; align-items: center; }
+  .wall-filters { display: none; width: 100%; }
+  .wall-tools[data-open="true"] .wall-filters { display: flex; }
+}
