@@ -200,9 +200,11 @@ main {
 
 .stat {
   margin: 0;
-  padding: 1rem;
-  background: rgba(255, 252, 247, 0.7);
-  border: 1px solid var(--rule);
+  padding: 1.1rem 1.2rem;
+  background: rgba(255, 252, 247, 0.75);
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 10px 30px rgba(60, 40, 20, 0.07);
 }
 
 .stat strong {
@@ -229,9 +231,11 @@ main {
   color: inherit;
   text-decoration: none;
   background: #fbf7f0;
-  border: 1px solid var(--rule);
-  padding: 1.1rem 1.15rem 1.2rem;
+  border: 0;
+  border-radius: 18px;
+  padding: 1.2rem 1.25rem 1.3rem;
   box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   min-height: 9rem;
 }
 
@@ -243,13 +247,16 @@ main {
 }
 
 .card p { margin: 0; color: var(--ink-soft); }
+.card:hover { transform: translateY(-3px); box-shadow: 0 24px 50px rgba(60, 40, 20, 0.14); }
 
 .card[data-kind="atlas"] { background: #f3f6f4; }
 .card[data-kind="unverified"] { background: #f8f1ee; }
 .card[data-kind="limit"] { background: #f7f3ea; }
 
 .era-panel, .how, .fact, .person-card, .event, .conflict, .unverified-box {
-  border: 1px solid var(--rule);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 6px 22px rgba(60, 40, 20, 0.06);
   background: rgba(255, 252, 247, 0.72);
 }
 
@@ -1077,12 +1084,13 @@ body.photos-natural .era .reel-layer { filter: none; }
 .day-list { padding-left: 1.3rem; }
 .day-list li { margin: 0.6rem 0; }
 .day-list li::marker { font-family: var(--sans); color: var(--gold); }
-.trade-side { background: rgba(255, 252, 247, 0.72); border: 1px solid var(--rule); padding: 0.9rem 1rem; }
+.trade-side { background: rgba(255, 252, 247, 0.72); border: 0; border-radius: 14px; padding: 0.9rem 1rem; }
 .trade-side h3 { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin: 0.6rem 0 0.3rem; }
 .fine-list li { font-size: 0.9rem; color: var(--faded); margin: 0.25rem 0; }
 
 /* Lifelines */
-.lifelines-wrap { overflow-x: auto; border: 1px solid var(--rule); background: rgba(255, 252, 247, 0.72); }
+.lifelines-wrap { overflow-x: auto; border: 0; border-radius: 18px; background: rgba(255, 252, 247, 0.72); box-shadow: 0 10px 30px rgba(60, 40, 20, 0.07); padding: 0.5rem 0; }
+.lifelines { width: 100%; height: auto; }
 .lifelines { display: block; min-width: 900px; font-family: var(--sans); }
 .era-band { opacity: 0.16; }
 .era-band-colour { fill: var(--p-colour); }

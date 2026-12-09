@@ -851,7 +851,9 @@ function matchSection(person, sections) {
   if (person.living || !person.displayName) return null;
   // A heading that starts @I…@ is one person's entry. Do not reuse it for
   // someone who is only mentioned in that entry.
+  // A research-round heading ("Round 6b: Mary's Devon lines…") is a log, not a person's entry.
   return sections.find((item) => {
+    if (/^Round\b/i.test(item.name) || /^Relatives named/i.test(item.name)) return false;
     const otherPerson = /^@I\d+@/.test(item.name)
       && !(item.name.includes(person.givn) && (!person.surn || item.name.includes(person.surn)));
     if (otherPerson) return false;

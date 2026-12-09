@@ -92,7 +92,7 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 - Dashed line: a step relationship. It is drawn when someone is the spouse of a parent and is not recorded as a parent. It is a reading of the links, explained on the page, not a new person.
 - “Whole archive” shows everyone. “Elodie’s lines” keeps her ancestors, their spouses, and the step relationships on those lines.
 
-Drag the chart, scroll to zoom, or use the buttons. Plus and minus work when the chart has focus.
+The tree fills the window. Drag the canvas, scroll or pinch to zoom, double-click to zoom in, or use the buttons; type a name to jump to anyone, and choose a card to open a drawer with their facts and the line back to Elodie. Plus and minus work when the chart has focus.
 
 ### The map
 

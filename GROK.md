@@ -53,8 +53,14 @@ Add a chapter object in `js/worlds.js` and, if a GEDCOM place string should atta
 - Work on a branch named `grok/<topic>` (or `research/<topic>`). Push it. Open a pull request against `main`.
 - The check workflow runs `node js/selfcheck.mjs` and `node scripts/validate.mjs`. Green means the data is consistent with the site; it does not mean the history is right.
 - Keep data changes and code changes in separate pull requests where you can. Data merges are routine. Code merges get a look.
-- If `selfcheck.mjs` fails on counts (`people 50`, `families 22`, `sources 12`), update those numbers in the same pull request as the GEDCOM change; they are there to catch an accidental drop of a person.
+- If `selfcheck.mjs` fails on counts (`people 99`, `families 34`, `sources 41` at the time of writing), update those numbers in the same pull request as the GEDCOM change; they are there to catch an accidental drop of a person.
 - `main` deploys to GitHub Pages. If the deploy workflow fails with "Ensure GitHub Pages has been enabled", set **Settings → Pages → Source** to **GitHub Actions** once; the workflow now also tries to enable it itself.
+
+## What is covered so far
+
+- Life files exist for every deceased direct ancestor in the file (42 at the time of writing). People with no dates and no facts (for example the Harvey siblings known only from a census list) have none; add one when a record gives something to say.
+- Trades: mariner, carpenter, builder-undertaker, farmer, service-cook, chef-lecturer, historian, fisherman, fish-dealer, farm-labourer, bricklayer, nurse, nb-settler. Reuse an id before inventing one.
+- The tree page (`#/tree`) is a full-screen canvas. Everything on it comes from the GEDCOM; the only data it reads from this layer is the era palette of each birth year and the life headline in the side drawer.
 
 ## Run the checks locally
 
