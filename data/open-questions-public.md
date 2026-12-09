@@ -338,11 +338,44 @@ https://heritage.christchurchcitylibraries.com/Cemeteries/interment.asp?id=14338
 
 **Files:** people @I126@-@I131@, families @F47@-@F50@, sources @S66@-@S69@. Next free ids: I132, F51, S70.
 
+## Round 18: Mat's four FamilySearch CSVs (9 Dec 2026, Perth time)
+
+**Which CSV answered which search:** edeba4c4 = Brian Bishop (1939/Kent); ddf41f31 = Rhoda Winifred Ward (1889, Lancashire); 027ffe60 = Albert Griffiths (1901 census); 2d3e7685 = Samuel Jenner (Hackington baptism). The Tomozine Kemp 1881 search returned zero results (a no-first-name Kemp search 1881, born 1844-1850, Swindon, is pending). Source @S70@.
+
+1. **Albert Griffiths's parents: PROBABLE, leaning confirmed.** 1901 census, Swindon (ark 1:1:XSKQ-LW5): Albert Griffiths, born 1887 Wincanton, father John, mother Alice; siblings Frederick, Maggie, Stanley, Daisy, Nelly, Edith, Lily. This matches the 1891 FreeCEN household (John, Alice, Fred, Alice, Albert, Standley). Not conflict: the 1891 daughter Alice (6) is absent from the 1901 list (probably away). Still unproven that this Albert is the 1912 groom (name, age, Swindon only). Maiden name of Alice and John's parents: unknown. Edits: @I128@, @I129@, @F48@.
+2. **Samuel Jenner's baptism: NOT FOUND.** The 29 rows are index entries where a Samuel Jenner is the father of a child; none is Samuel's own baptism, and the CSV has no dates or places to tie them to a family. The row set includes the miller Samuel Walter Jenner (mother Eliza), already rejected. Samuel's parents remain unknown. The 1823 Hackington/St Stephen birthplace from the 1871 census stands (probable).
+3. **Brian Bishop in the 1939 Register: NOT FOUND.** The FamilySearch results contain no 1939 Register collection at all (it is not part of FamilySearch's free index as far as these results show; it is hosted on Ancestry and Findmypast, which are paid), and no Brian Bishop of 24 Feb 1936. Rows seen are other Brian Bishops (deaths, funeral notices, US obituaries). Brian's parents are still unknown; the Fareham (1924) and West Ham (1924) Bishop x Stevenson couples stay as unlinked guesses. No evidence for or against either.
+4. **Rhoda Ward's birth parents: NOT FOUND.** The search used the surname Ward as a guess from the index entry "Rhoda Ward Owen"; no Rhoda Ward birth or christening came back (the rows are other Wards' christenings). Next: search her as Rhoda OWEN (her registered surname), see below.
+
+**Next FamilySearch searches for Mat (send back the CSV)**
+1. Rhoda Owen's christening or birth at Seaforth, 1889-1890: https://www.familysearch.org/en/search/record/results?q.givenName=Rhoda&q.surname=Owen&q.birthLikeDate.from=1889&q.birthLikeDate.to=1890&q.birthLikePlace=Seaforth%2C%20Lancashire%2C%20England&f.collectionId=1473014
+2. Rhoda Owen in the 1901 census, Montgomeryshire (shows Mary M Owen's household and relationships): https://www.familysearch.org/en/search/record/results?q.givenName=Rhoda&q.surname=Owen&q.birthLikeDate.from=1888&q.birthLikeDate.to=1890&q.residencePlace=Montgomeryshire%2C%20Wales&f.collectionId=1888129
+3. Samuel Jenner as a CHILD in a christening, Canterbury area, exact surname, 1821-1825 (look for the 'Principal' rows with a date and place; the first search returned only fathers): https://www.familysearch.org/en/search/record/results?q.givenName=Samuel&q.givenName.exact=on&q.surname=Jenner&q.surname.exact=on&q.birthLikeDate.from=1821&q.birthLikeDate.to=1825&q.birthLikePlace=Canterbury%2C%20Kent%2C%20England&f.collectionId=1473014&q.recordCountry=England
+4. Kemp, 1881 census, Swindon, no first name (already requested): https://www.familysearch.org/en/search/record/results?q.surname=Kemp&q.birthLikeDate.from=1844&q.birthLikeDate.to=1850&q.residencePlace=Swindon%2C%20Wiltshire%2C%20England&f.collectionId=1416598
+No clean free route exists for Brian's 1939 Register entry; a better route is a GRO birth certificate for Brian (Blean, Jun quarter 1936, 2a/1791), which is a paid item and so not recommended without Mat's yes.
+
+**Files:** source @S70@; no new people or families. Next free ids: I132, F51, S71.
+
+## Round 19: Mat's two CSVs; Carol's lineage published; audit (9 Dec 2026, Perth time)
+
+**CSVs:** 37f56faa = Samuel Jenner exact-name christening, Canterbury 1821-1825; c7a58c8e = Rhoda Owen, 1901 census, Montgomeryshire. The Seaforth christening search and the Kemp 1881 search had no hits. Source @S71@.
+
+1. **Samuel Jenner's baptism: NOT FOUND (again).** All 24 rows have Samuel Jenner as FATHER (mothers Eliza, Elizabeth, Sarah, Mary Ann); none is a baptism of Samuel himself, and the rows carry no dates or places. His birthplace "St Stephens, Canterbury" (1871 census) may be loose, or the baptism may be unindexed or in a nonconformist register. Parents unknown. Next: a Kent parish transcript for St Stephen (Hackington) and Canterbury parishes (not a FamilySearch search).
+2. **Rhoda's 1901 household: found (probable, leaning confirmed).** FamilySearch ark 1:1:X9BP-LLJ: Rhoda Ward Owen, daughter, born 1890 Cheshire, living at Montgomery (Forden district), father Maurice Owen, mother Mary Matilda Owen. The CSV gives the principal only; the other household members are not in it. This ties to the 1891 widow Mary M Owen (now Mary Matilda) and gives her husband Maurice (died before 1891). New: @I132@ Maurice Owen; @I131@ gains the full name. Ward is a middle name (the earlier suggestion that it was a birth surname is dropped).
+   - **Conflicts, not resolved:** birthplace Cheshire (1901) versus Seaforth, Lancashire (1891); born 1890 versus Sep quarter 1889 (index). The 1901 index treats her as an ordinary daughter, with no "adopted" label. Her birth parents remain unknown.
+Carol (@I20@) is public by given name only, linked as their child and as Glenn Stevens's wife. Daphne (@I133@) is Carol's sister (confirmed by Mat). She died on 11 January 2023 in Kingston, Ontario, so she is shown in full as Daphne Jean Kingsbury; her son and daughter are living and given-name only.
+4. **Audit of private-only records:** published @I37@/@I38@ (Brian's parents, placeholders, presumed deceased), @I100@-@I102@ (William Harvey, Sarah Beer and Isaac Harvey, bapt. 1833), sources @S8@, @S11@, @S12@, @S49@, @S51@, @S52@ (cited by deceased people), and fuller public records for Wallace Harvey and Brian Bishop. Kept private: @I105@/@I106@/@F36@ (Susan's probable parents: they lead directly to Susan, who is living) and sources @S47@, @S48@, @S50@, @S53@-@S57@ Stubs that stay given-name only: living people, and Peter, Jean, Anthony and Ted (living or unknown).
+
+**Next search for Mat (optional, untested URL):** Ontario marriage of Edward and Evaline Hodges: https://www.familysearch.org/en/search/record/results?q.givenName=Evaline&q.surname=Hodges&q.spouseGivenName=Edward&q.spouseSurname=Hodges&q.marriageLikePlace=Ontario%2C%20Canada
+
+**Files:** people @I132@, @I133@; source @S71@. Next free ids: I134, F51, S72.
+
+## Carol's family (Hodges), 9 Dec 2026, website pass
+- **Added:** Daphne's dates from her obituary on Tribute Archive: born 5 Feb 1939, died 11 Jan 2023, Kingston, Ontario. Her son and daughter are living and shown by given name only.
+- **Open, for Carol or Skye:** where and when Evaline and Ed Hodges were born and died, Evaline's maiden name, where the family lived when the girls were young, and whether the Hodges family came to Canada from England or elsewhere. Daphne's obituary may name her parents: the page could not be read in full from here.
+- **Open:** Daphne's husband's name (Kingsbury), and when and where they married.
+
 ## Leads noted while building the site (9 Dec 2026)
 - **Camburn before 1778**: a researcher's compilation of Lawson descendants (Kit Withers, "LAWSON clues for Kent (1838–1899)", kitwithers.substack.com) names Michael Camburn, who married Elizabeth Lawson at Herne Hill in 1780, and George Camburn (1769–1845), who married Mary Lawson in 1801, and notes the spelling Canburn. Could either household hold James Camburn, born 1778? Unverified: a compilation, not a register.
 - **Camburns at sea, 1915**: Royal Museums Greenwich crew list RSS/CL/1915/3392/16 for the Estafette (official number 80516) names Edward Camburn, master, 44, born Whitstable, previous ship Sunshine of Faversham, and W. Camburn, boy, 14, born Whitstable. Relationship to Wallace Camburn's line not established.
 
-## Carol's family (Hodges), 9 Dec 2026
-- **Added:** Carol's sister Daphne Jean Kingsbury (5 Feb 1939 – 11 Jan 2023, Kingston, Ontario), from her obituary on Tribute Archive and from Glenn Stevens's obituary, which gives Carol's maiden name as Hodges. Daphne's son and daughter are living and shown by given name only.
-- **Open, for Carol or Skye:** the names of Carol's and Daphne's parents, where and when they were born, where the family lived when the girls were young, and whether the Hodges family came to Canada from England or elsewhere. Daphne's obituary may name her parents: the page could not be read in full from here.
-- **Open:** Daphne's husband's name (Kingsbury), and when and where they married.
