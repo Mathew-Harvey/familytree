@@ -53,46 +53,117 @@ const WORLD_EVENTS = [
   { sort: 20200311, year: "2020", title: "Covid-19 is called a pandemic", text: "The World Health Organization’s description, 11 March 2020. World history." },
 ];
 
+/** Inline markdown: `code`, [links](url), bare URLs, **bold**, *italic* and ~~struck~~ text. */
 function inline(text) {
+  const kept = [];
+  const keep = (html) => `\u0000${kept.push(html) - 1}\u0000`;
   let html = esc(text);
-  html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-  html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-  html = html.replace(/https?:\/\/[^\s<]+/g, (url) => {
-    const clean = url.replace(/[),.;]+$/, "");
-    const trail = url.slice(clean.length);
-    return `<a href="${clean}" rel="noopener noreferrer">${clean}</a>${trail}`;
+  html = html.replace(/`([^`]+)`/g, (_, code) => keep(`<code>${code}</code>`));
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => keep(`<a href="${url}" rel="noopener noreferrer">${label}</a>`));
+  html = html.replace(/https?:\/\/[^\s<\u0000]+/g, (url) => {
+    const clean = url.replace(/[),.;:]+$/, "");
+    return keep(`<a class="md-url" href="${clean}" rel="noopener noreferrer">${clean}</a>`) + url.slice(clean.length);
   });
-  return html;
+  html = html.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/~~([^~]+?)~~/g, "<s>$1</s>");
+  html = html.replace(/(^|[^\w*])\*(?!\s)([^*]+?)\*(?!\w)/g, "$1<em>$2</em>");
+  return html.replace(/\u0000(\d+)\u0000/g, (_, index) => kept[Number(index)]);
 }
 
-function renderMd(markdown) {
-  const lines = String(markdown || "").split(/\n/);
+function mdTable(rows) {
+  const cells = (row) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
+  const body = rows.filter((row) => !/^\s*\|?\s*:?-{3,}/.test(row));
+  if (!body.length) return "";
+  const [head, ...rest] = body;
+  return `<div class="md-table-wrap"><table class="md-table">
+    <thead><tr>${cells(head).map((cell) => `<th scope="col">${inline(cell)}</th>`).join("")}</tr></thead>
+    <tbody>${rest.map((row) => `<tr>${cells(row).map((cell) => `<td>${inline(cell)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+/**
+ * Block markdown for the written record and the research notes: headings (# to ######),
+ * paragraphs, bullet and numbered lists (nested by indentation), simple tables, rules and quotes.
+ * `level` is the heading level that a single # becomes. It never makes an h1: a page has one.
+ */
+function renderMd(markdown, { level = 2 } = {}) {
+  const lines = String(markdown || "").replace(/\r/g, "").replace(/\t/g, "  ").split("\n");
   let html = "";
-  let list = false;
-  const close = () => {
-    if (list) {
-      html += "</ul>";
-      list = false;
-    }
+  let para = [];
+  let table = [];
+  const lists = [];
+  let gap = false;
+  const flushPara = () => {
+    if (para.length) html += `<p>${inline(para.join(" "))}</p>`;
+    para = [];
+  };
+  const flushTable = () => {
+    if (table.length) html += mdTable(table);
+    table = [];
+  };
+  const closeLists = (indent = -1) => {
+    while (lists.length && lists[lists.length - 1].indent > indent) html += `</li></${lists.pop().tag}>`;
   };
   for (const line of lines) {
-    if (line.startsWith("- ")) {
-      if (!list) {
-        html += "<ul>";
-        list = true;
-      }
-      html += `<li>${inline(line.slice(2))}</li>`;
-    } else if (!line.trim()) {
-      close();
-    } else if (line.startsWith("# ")) {
-      close();
-      html += `<h2>${inline(line.slice(2))}</h2>`;
-    } else {
-      close();
-      html += `<p>${inline(line)}</p>`;
+    const item = line.match(/^(\s*)([-*+]|\d{1,3}[a-z]?[.)])\s+(.*)$/);
+    const heading = line.match(/^(#{1,6})\s+(.*)$/);
+    if (!line.trim()) {
+      flushPara();
+      flushTable();
+      gap = true;
+      continue;
     }
+    if (/^\s*\|/.test(line)) {
+      flushPara();
+      closeLists();
+      table.push(line);
+      gap = false;
+      continue;
+    }
+    flushTable();
+    if (heading) {
+      flushPara();
+      closeLists();
+      const tag = `h${Math.min(6, Math.max(2, level + heading[1].length - 1))}`;
+      html += `<${tag}>${inline(heading[2].trim())}</${tag}>`;
+    } else if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) {
+      flushPara();
+      closeLists();
+      html += "<hr>";
+    } else if (item) {
+      flushPara();
+      const indent = item[1].length;
+      const ordered = !/^[-*+]$/.test(item[2]);
+      const tag = ordered ? "ol" : "ul";
+      closeLists(indent);
+      const top = lists[lists.length - 1];
+      if (top && top.indent === indent && top.tag !== tag) {
+        html += `</li></${lists.pop().tag}>`;
+      }
+      const current = lists[lists.length - 1];
+      if (!current || current.indent < indent) {
+        html += ordered ? `<ol class="md-ol">` : "<ul>";
+        lists.push({ indent, tag });
+      } else {
+        html += "</li>";
+      }
+      const marker = ordered ? `<span class="md-num">${esc(item[2].replace(/\)$/, "."))}</span> ` : "";
+      html += `<li>${marker}${inline(item[3])}`;
+    } else if (lists.length && !gap && /^\s+/.test(line)) {
+      html += ` ${inline(line.trim())}`;
+    } else if (/^\s*>\s?/.test(line)) {
+      flushPara();
+      closeLists();
+      html += `<blockquote><p>${inline(line.replace(/^\s*>\s?/, ""))}</p></blockquote>`;
+    } else {
+      closeLists();
+      para.push(line.trim());
+    }
+    gap = false;
   }
-  close();
+  flushPara();
+  flushTable();
+  closeLists();
   return html;
 }
 
@@ -112,59 +183,75 @@ function badge(level) {
   return `<span class="badge badge-${esc(level)}">${esc(level)}</span>`;
 }
 
+function factValue(fact) {
+  const parts = [];
+  if (fact.value && fact.value !== "Y" && fact.tag !== "BIRT" && fact.tag !== "DEAT" && fact.tag !== "BURI") parts.push(esc(fact.value));
+  if (fact.date?.display) parts.push(esc(fact.date.display));
+  if (fact.place) parts.push(`<span class="record-place">${esc(fact.place)}</span>`);
+  if (!parts.length) return fact.value === "Y" ? "Recorded, no date given" : "No detail in the file";
+  return parts.join(" ");
+}
+
+/** One row of the record: label, value and confidence, with the reason and the sources folded under it. */
 function factHtml(fact) {
-  const bits = [];
-  if (fact.value && fact.tag !== "BIRT" && fact.tag !== "DEAT" && fact.tag !== "BURI") {
-    bits.push(`<p class="fact-value">${esc(fact.value)}</p>`);
-  }
-  if (fact.date?.display) bits.push(`<p class="fact-value">${esc(fact.date.display)}</p>`);
-  if (fact.place) bits.push(`<p class="fact-place">${esc(fact.place)}</p>`);
-  if (fact.note) bits.push(`<blockquote>${esc(fact.note)}</blockquote>`);
-  const sources = (fact.citations || []).map((citation) => {
+  const citations = fact.citations || [];
+  const sources = citations.map((citation) => {
     const title = citation.title || "Source";
     const url = citation.urls?.[0];
-    const titleHtml = url
-      ? `<a href="${esc(url)}" rel="noopener noreferrer">${esc(title)}</a>`
-      : esc(title);
-    const page = citation.page ? `<span class="fine">${esc(citation.page)}</span>` : "";
-    const note = citation.note ? `<span class="fine">${esc(citation.note)}</span>` : "";
-    const quote = citation.text ? `<blockquote>${esc(citation.text)}</blockquote>` : "";
-    return `<p class="source">${titleHtml}${page}${note}</p>${quote}`;
+    const titleHtml = url ? `<a href="${esc(url)}" rel="noopener noreferrer">${esc(title)}</a>` : esc(title);
+    return `<li>
+      <span class="source-cite-title">${titleHtml}</span>
+      ${citation.page ? `<span class="source-cite-line">${esc(citation.page)}</span>` : ""}
+      ${citation.note ? `<span class="source-cite-line">${esc(citation.note)}</span>` : ""}
+      ${citation.text ? `<blockquote>${esc(citation.text)}</blockquote>` : ""}
+    </li>`;
   }).join("");
-  return `<article class="fact">
-    <header><h3>${esc(fact.label)}</h3>${badge(fact.confidence)}</header>
-    ${bits.join("")}
-    <p class="because">${esc(fact.because)}</p>
-    ${sources}
-  </article>`;
+  const count = citations.length ? `${citations.length} source${citations.length === 1 ? "" : "s"}` : "no source of its own";
+  return `<li class="record-fact">
+    <span class="record-label">${esc(fact.label || fact.tag)}</span>
+    <span class="record-value">${factValue(fact)}</span>
+    ${badge(fact.confidence)}
+    ${fact.note ? `<p class="record-note">${esc(fact.note)}</p>` : ""}
+    <details class="record-sources">
+      <summary>Why ${esc(fact.confidence || "shown")} · ${count}</summary>
+      <p class="because">${esc(fact.because)}</p>
+      ${sources ? `<ul class="source-cites">${sources}</ul>` : ""}
+    </details>
+  </li>`;
 }
 
 function relationsHtml(person) {
+  const groups = [];
   const families = new Map();
   for (const parent of person.parents) {
     if (!families.has(parent.familyId)) families.set(parent.familyId, { pedi: parent.pedi, ids: [] });
     families.get(parent.familyId).ids.push(parent.id);
   }
-  const parentBlocks = [...families.values()].map((group) => {
+  for (const group of families.values()) {
     const label = group.pedi === "adopted" ? "Adoptive parents" : group.pedi === "birth" ? "Birth parents" : "Parents";
-    return `<p><span class="rel-label">${label}</span> ${group.ids.map(personLink).join(" and ")}</p>`;
-  }).join("");
-  const spouses = person.spouses.length
-    ? `<p><span class="rel-label">Spouse</span> ${person.spouses.map((item) => personLink(item.id)).join(" · ")}</p>`
-    : "";
-  const children = person.children.length
-    ? `<p><span class="rel-label">Children</span> ${person.children.map((child) => {
-      const tag = child.pedi ? ` <span class="fine">(${esc(child.pedi)})</span>` : "";
-      return personLink(child.id) + tag;
-    }).join(" · ")}</p>`
-    : "";
-  const siblings = person.siblings.length
-    ? `<p><span class="rel-label">Siblings</span> ${person.siblings.map((item) => personLink(item.id)).join(" · ")}</p>`
-    : "";
-  const steps = person.steps.length
-    ? `<p><span class="rel-label">Step</span> ${person.steps.map((item) => personLink(item.id)).join(" · ")} <span class="fine">Shown because ${esc(person.displayName)} is recorded as the spouse of a parent, and is not recorded as the parent.</span></p>`
-    : "";
-  return `<div class="rels">${parentBlocks}${spouses}${children}${siblings}${steps}</div>`;
+    groups.push({ label, items: group.ids.map(personLink) });
+  }
+  if (person.spouses.length) groups.push({ label: person.spouses.length === 1 ? "Spouse" : "Spouses", items: person.spouses.map((item) => personLink(item.id)) });
+  if (person.children.length) {
+    groups.push({
+      label: "Children",
+      items: person.children.map((child) => personLink(child.id) + (child.pedi ? ` <span class="fine">(${esc(child.pedi)})</span>` : "")),
+    });
+  }
+  if (person.siblings.length) groups.push({ label: "Siblings", items: person.siblings.map((item) => personLink(item.id)) });
+  if (person.steps.length) {
+    groups.push({
+      label: "Step",
+      items: person.steps.map((item) => personLink(item.id)),
+      note: `Shown because ${esc(person.displayName)} is recorded as the spouse of a parent, and is not recorded as the parent.`,
+    });
+  }
+  if (!groups.length) return `<p class="fine">No family links are recorded for ${esc(person.displayName)}.</p>`;
+  return `<div class="record-kin">${groups.map((group) => `<div>
+      <h3 class="record-label">${group.label}</h3>
+      <ul>${group.items.map((item) => `<li>${item}</li>`).join("")}</ul>
+      ${group.note ? `<p class="fine">${group.note}</p>` : ""}
+    </div>`).join("")}</div>`;
 }
 
 function worldLinks(person) {
@@ -177,14 +264,15 @@ function worldLinks(person) {
     const chapter = CHAPTERS.find((item) => item.placeId === marker.id || item.placeIds?.includes(marker.id));
     if (!chapter || seenChapters.has(chapter.id)) continue;
     seenChapters.add(chapter.id);
-    const tone = marker.unverified ? "Unverified story" : marker.countryOnly ? "Country only" : "Recorded place";
-    links.push(`<a class="text-link" href="#/world/${chapter.id}">${esc(chapter.title)} <span class="fine">${tone}</span></a>`);
+    const tone = marker.unverified ? "unverified story" : marker.countryOnly ? "country only" : "recorded place";
+    links.push(`<li><a class="world-chip${marker.unverified ? " is-unverified" : ""}" href="#/world/${chapter.id}"><span class="world-chip-title">${esc(chapter.title)}</span><span class="world-chip-tone">${tone}</span></a></li>`);
   }
-  if (!links.length) {
-    return `<p class="fine">No place in the file for ${esc(person.displayName)} matches a chapter.</p>`;
-  }
-  return `<p class="world-links"><span class="rel-label">Their world</span> ${links.join("")}</p>
-    <p class="fine">Those chapters are general history of the place. They are not a claim about a house, a job, or a day.</p>`;
+  if (!links.length) return "";
+  return `<div class="record-world">
+    <h3 class="record-label">Their world</h3>
+    <ul class="world-chips">${links.join("")}</ul>
+    <p class="fine">General history of the place. Not a claim about a house, a job, or a day.</p>
+  </div>`;
 }
 
 function isWallace(person) {
@@ -206,55 +294,77 @@ function degreeConflict() {
 function brianCaveat() {
   return `<aside class="unverified-box">
     <h2>Family stories, not verified</h2>
-    <p>The note in the GEDCOM says the air force, the polytechnic, Singapore, the nuclear tests, and the cause of death were told by the family, and that none of them is verified by a record found so far. This page does not add a unit, a base, a test, or a medical detail.</p>
+    <p>The research note on this record says the air force, the polytechnic, Singapore, the nuclear tests, and the cause of death were told by the family, and that none of them is verified by a record found so far. This page does not add a unit, a base, a test, or a medical detail.</p>
     <p>Separate from that note, the written record quotes a cemetery occupation: Chef Lecturer. That title is not the same thing as a posting, a polytechnic, or a cause of death.</p>
   </aside>`;
 }
 
+function personActions(person, { jump = false } = {}) {
+  const id = encodeURIComponent(person.id);
+  const actions = [`<a class="button button-quiet" href="#/tree/${id}">On the tree</a>`];
+  // On a phone the record follows the story, so offer a way straight to it.
+  if (jump) actions.unshift(`<a class="button button-quiet person-jump" href="#/person/${id}" data-jump="record-title">The record</a>`);
+  if (person.parents.length) actions.push(`<a class="button button-quiet" href="#/fan/${id}">Fan of ancestors</a>`);
+  if (!person.living && person.publicFacts.some((fact) => fact.date?.sort)) actions.push(`<a class="button button-quiet" href="#/timeline">In the timeline</a>`);
+  return `<p class="person-actions">${actions.join("")}</p>`;
+}
+
+function researchNotesHtml(person) {
+  if (person.living || !person.publicNotes.length) return "";
+  const items = person.publicNotes.map((note) => `<li>
+      <p class="note-meta">${badge(note.level)}${note.because ? `<span class="fine">${esc(note.because)}</span>` : ""}</p>
+      <blockquote>${esc(note.text)}</blockquote>
+    </li>`).join("");
+  return `<section class="research-notes">
+    <h2>Research notes</h2>
+    <p class="fine">Notes the researchers wrote on this record. Each says how sure it is. A note is not a fact until a source settles it.</p>
+    <ul class="note-list">${items}</ul>
+  </section>`;
+}
+
 function personArticle(person, { compact = false } = {}) {
+  const isRoot = person.id === archive.rootId;
+  const birth = person.living ? null : birthFact(person);
+  const era = birth?.date?.year ? eraForYear(content, birth.date.year) : null;
+  const kicker = isRoot ? "The record starts here" : person.living ? "Living" : person.years;
   const aka = person.aka.length && !person.living
     ? `<p class="aka">Also recorded as ${person.aka.map(esc).join("; ")}.</p>`
     : "";
   const status = person.living
-    ? `<p class="person-status">Living. Shown by given name only. Dates and surnames are not in the public file, and none are added here.${person.sharedBirthplace ? ` Born in ${esc(person.sharedBirthplace)}, a place the family chose to share.` : ""}</p>`
-    : `<p class="person-status">${esc(person.years)}</p>`;
+    ? `<p class="person-status">Shown by given name only. Dates and surnames are not in the public file, and none are added here.${person.sharedBirthplace ? ` Born in ${esc(person.sharedBirthplace)}, a place the family chose to share.` : ""}</p>`
+    : "";
   const caption = person.narrative?.caption
     ? `<p class="caption-line">The written record heads this entry: ${esc(person.narrative.caption)}.</p>`
     : "";
   const facts = person.publicFacts.map(factHtml).join("");
-  const notes = person.publicNotes.map((note) => `
-    <article class="fact">
-      <header><h3>Note in the GEDCOM</h3>${badge(note.level)}</header>
-      <blockquote>${esc(note.text)}</blockquote>
-      ${note.because ? `<p class="because">${esc(note.because)}</p>` : ""}
-    </article>`).join("");
-  const narrative = person.narrative?.body
-    ? `<section class="narrative"><h2>In the written record</h2>${renderMd(person.narrative.body)}</section>`
-    : "";
-  const research = [...person.publicFacts.filter((fact) => fact.confidence !== "confirmed"), ...person.publicNotes.filter((note) => note.level && note.level !== "confirmed")];
-  const open = research.length
-    ? `<section><h2>Still open</h2><ul class="open-list">${research.map((item) => `<li>${badge(item.level || item.confidence)} ${esc(item.label || "Note")} — ${esc(item.because)}</li>`).join("")}</ul></section>`
-    : "";
   const extra = isWallace(person) ? degreeConflict() : isBrian(person) ? brianCaveat() : "";
-  const more = compact
-    ? `<p><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record</a></p>`
-    : `<p class="back-line"><a href="#/tree/${encodeURIComponent(person.id)}">See ${esc(person.displayName)} on the tree</a></p>`;
-  return `<article class="person">
-    <p class="kicker">${person.id === archive.rootId ? "The record starts here" : "In the archive"}</p>
-    <h1>${esc(person.displayName)}</h1>
-    ${kinLine(person, "kin-line")}
-    ${person.qualifier ? `<p class="fine">${esc(person.qualifier)}</p>` : ""}
-    ${status}
-    ${aka}
-    ${caption}
-    ${extra}
-    ${relationsHtml(person)}
-    ${worldLinks(person)}
-    ${facts || notes ? `<section><h2>Facts</h2><div class="facts">${facts}${notes}</div></section>` : ""}
-    ${compact ? "" : narrative}
-    ${compact ? "" : lifeHtml(person, content, { badge })}
-    ${compact ? "" : open}
-    ${more}
+  const narrative = person.narrative?.body && !person.living
+    ? `<section class="narrative"><h2>In the written record</h2>${renderMd(person.narrative.body, { level: 3 })}</section>`
+    : "";
+  const story = compact ? "" : [extra, lifeHtml(person, content, { badge }), narrative, researchNotesHtml(person)].join("").trim();
+  const record = `<aside class="person-record" aria-labelledby="record-title">
+      <h2 class="record-title" id="record-title" tabindex="-1">The record</h2>
+      ${facts ? `<p class="fine">From the family file. Open a line to see why it is marked as it is, and its sources.</p><ul class="record-facts">${facts}</ul>` : ""}
+      <h3 class="record-head">Family</h3>
+      ${relationsHtml(person)}
+      ${worldLinks(person)}
+    </aside>`;
+  return `<article class="person"${era ? ` data-palette="${esc(era.palette)}"` : ""}>
+    <header class="person-hero">
+      <p class="kicker">${esc(kicker)}</p>
+      <h1>${esc(person.displayName)}</h1>
+      ${kinLine(person, "kin-line")}
+      ${person.qualifier ? `<p class="fine">${esc(person.qualifier)}</p>` : ""}
+      ${status}
+      ${aka}
+      ${caption}
+      ${personActions(person, { jump: Boolean(story) })}
+    </header>
+    <div class="person-grid${story ? "" : " is-record-only"}">
+      ${story ? `<div class="person-story">${story}</div>` : ""}
+      ${record}
+    </div>
+    <p class="back-line"><a href="#/people">Everyone in the file</a> · <a href="#/questions">Open questions</a></p>
   </article>`;
 }
 
@@ -601,15 +711,24 @@ function reelHtml(files) {
   return reel(files);
 }
 
+/** A generation heading on the People wall. It names the generation, not a kinship: a group holds cousins and in-laws too. */
 function generationName(gen) {
   if (gen === null || gen === undefined || Number.isNaN(gen)) return "Not yet joined to Elodie's line";
   if (gen < 0) return "Younger than Elodie";
   if (gen === 0) return "Elodie's generation";
-  if (gen === 1) return "Parents and their generation";
-  if (gen === 2) return "Grandparents and their generation";
-  if (gen === 3) return "Great-grandparents";
-  if (gen === 4) return "Great-great-grandparents";
-  return `${gen - 2}× great-grandparents`;
+  if (gen === 1) return "Generation of Elodie's parents";
+  if (gen === 2) return "Generation of Elodie's grandparents";
+  if (gen === 3) return "Generation of Elodie's great-grandparents";
+  if (gen === 4) return "Generation of Elodie's great-great-grandparents";
+  return `Generation of Elodie's ${gen - 2}× great-grandparents`;
+}
+
+/** Kinship text for a person, whether the kinship map holds a string or a structured label. */
+function kinText(id) {
+  const value = kinship.get(id);
+  if (!value) return "";
+  if (typeof value === "string") return value;
+  return String(value.label || value.text || value.short || value.name || "");
 }
 
 function recordDepth(person) {
@@ -907,16 +1026,47 @@ function renderWorlds() {
   <div class="card-grid">${cards}</div>`;
 }
 
+const STORIES = [
+  {
+    id: "wallace",
+    find: isWallace,
+    image: "whitstable-map.jpg",
+    alt: "A 1938 plan of Whitstable harbour and the railway",
+    caption: "Plan of Whitstable Harbour and the railway, 1938. A map of the town, not a family document.",
+    summary: "Whitstable's historian. The file records the honorary Kent M.A. of 1995, with its source, and keeps beside it the family's memory of a Cambridge doctorate that no source supports.",
+  },
+  {
+    id: "brian",
+    find: isBrian,
+    image: "christchurch-square-c1910.jpg",
+    alt: "Cathedral Square, Christchurch, about 1910",
+    caption: "Cathedral Square, Christchurch, about 1910. The city, long before he lived there; not a picture of the family.",
+    summary: "A confirmed death and burial in Christchurch, and a cemetery occupation, Chef Lecturer. The air force, Singapore and the nuclear tests are family stories the file marks as unverified.",
+  },
+];
+
 function renderStories() {
+  const cards = STORIES.map((story) => {
+    const person = archive.people.find(story.find);
+    if (!person) return "";
+    const kin = kinText(person.id);
+    return `<a class="story-card" href="#/story/${story.id}">
+      ${figure(story.image, story.alt, story.caption, { className: "plate story-plate" })}
+      <span class="story-card-body">
+        <span class="kicker">${esc([kin, person.years].filter(Boolean).join(" · "))}</span>
+        <span class="story-card-title">${esc(person.displayName)}</span>
+        <span class="story-card-text">${esc(story.summary)}</span>
+        <span class="story-card-more">Read the record</span>
+      </span>
+    </a>`;
+  }).join("");
   return `<section class="page-head">
     <p class="kicker">Two records, told carefully</p>
     <h1>Stories</h1>
-    <p>These pages gather what the archive already says. They add the conflict about a degree, because the family remembers one thing and the source says another. They do not add a life that is not in the file.</p>
+    <p>These pages gather what the archive already says about two people whose lives the family talks about most. They keep a conflict in view where the family remembers one thing and a source says another. They do not add a life that is not in the file.</p>
   </section>
-  <div class="card-grid">
-    <a class="card" href="#/story/wallace"><h2>Wallace Harvey</h2><p>Whitstable, Canterbury, the honorary Kent M.A., and a Cambridge doctorate that is not in the sources.</p></a>
-    <a class="card" href="#/story/brian"><h2>Brian Bishop</h2><p>A confirmed death and burial in Christchurch. Family stories the file marks as unverified.</p></a>
-  </div>`;
+  ${cards ? `<div class="story-grid">${cards}</div>` : `<p>Neither person is in the current file, so no story is shown.</p>`}
+  <p class="fine story-note">Pictures on these pages are general history of the places. None is a picture of the family. <a href="#/credits">Picture credits</a>.</p>`;
 }
 
 function renderStory(which) {
@@ -929,6 +1079,33 @@ function renderStory(which) {
   return personArticle(person);
 }
 
+const WITHHELD_LINE = /^\s*-\s*Living \(given name only; details withheld\)\.?\s*$/i;
+
+/** Split the research notes into the opening lines and one section per "## " heading. */
+function noteSections(markdown) {
+  const pre = [];
+  const sections = [];
+  let current = null;
+  for (const line of String(markdown || "").replace(/\r/g, "").split("\n")) {
+    const heading = /^##\s+(.*)$/.exec(line);
+    if (heading) {
+      current = { title: heading[1].trim(), lines: [] };
+      sections.push(current);
+    } else if (current) {
+      current.lines.push(line);
+    } else if (!/^#\s/.test(line)) {
+      // The page has one title; the file's own "# Open questions" lines are dropped.
+      pre.push(line);
+    }
+  }
+  const withheld = (section) => section.lines.every((line) => !line.trim() || /^#{3,}\s/.test(line) || WITHHELD_LINE.test(line));
+  return {
+    pre: pre.join("\n"),
+    sections: sections.filter((section) => !withheld(section)),
+    withheld: sections.filter(withheld).length,
+  };
+}
+
 function renderQuestions(markdown) {
   const rows = [];
   for (const person of archive.people) {
@@ -936,53 +1113,97 @@ function renderQuestions(markdown) {
     for (const fact of person.publicFacts) {
       if (fact.confidence === "confirmed") continue;
       const detail = [fact.value === "Y" ? "" : fact.value, fact.date?.display, fact.place].filter(Boolean).join(", ") || (fact.value === "Y" ? "Date not recorded" : "");
-      rows.push(`<li>${badge(fact.confidence)} ${personLink(person.id)} — ${esc(fact.label)}${detail ? `: ${esc(detail)}` : ""}. ${esc(fact.because)}</li>`);
+      rows.push(`<li>${badge(fact.confidence)} ${personLink(person.id)} — ${esc(fact.label)}${detail ? `: ${esc(detail)}` : ""}. <span class="fine">${esc(fact.because)}</span></li>`);
     }
     for (const note of person.publicNotes) {
       if (!note.level || note.level === "confirmed") continue;
-      rows.push(`<li>${badge(note.level)} ${personLink(person.id)} — note. ${esc(note.because)}</li>`);
+      rows.push(`<li>${badge(note.level)} ${personLink(person.id)} — a research note. <span class="fine">${esc(note.because)}</span></li>`);
     }
   }
   rows.push(`<li>${badge("guess")} <a href="#/story/wallace">Wallace Harvey</a> — family memory of a Cambridge doctorate disagrees with the sourced honorary M.A. from Kent in 1995. The doctorate is not in the files.</li>`);
+  const notes = noteSections(markdown);
+  const sections = notes.sections.map((section, index) => ({ ...section, id: `notes-${index + 1}` }));
+  const toc = [...sections.map((section) => [section.id, section.title]), ["notes-visible", "Not settled in this copy"]];
+  const details = sections.map((section, index) => `<details class="md-section" id="${section.id}"${index === 0 ? " open" : ""}>
+      <summary><h2>${inline(section.title)}</h2></summary>
+      <div class="md-body">${renderMd(section.lines.join("\n"), { level: 1 })}</div>
+    </details>`).join("");
   return `<section class="page-head">
     <p class="kicker">What is not settled</p>
     <h1>Open questions</h1>
-    ${renderMd(markdown)}
+    <p class="lede">These are the researchers' working notes: what has been searched, what was found, and what is still unknown. They were written as the work went, round by round, so they repeat themselves and sometimes change their minds. Nothing in them becomes part of the family record until a source settles it.</p>
   </section>
-  <section>
-    <h2>Visible in this public copy</h2>
-    <p>The public questions file points back at the private notes. The list below is only what this copy already shows: lines without a firm source, and the degree the family remembers.</p>
-    <ul class="open-list">${rows.join("")}</ul>
-  </section>`;
+  <div class="questions">
+    <nav class="md-toc" aria-label="Sections of the notes">
+      <details class="md-toc-box"${window.matchMedia("(max-width: 900px)").matches ? "" : " open"}>
+        <summary class="kicker">In these notes</summary>
+        <ol>${toc.map(([id, title]) => `<li><a href="#/questions" data-jump="${id}">${inline(title)}</a></li>`).join("")}</ol>
+      </details>
+    </nav>
+    <div class="md-doc">
+      <div class="md-intro">${renderMd(notes.pre, { level: 3 })}</div>
+      <p class="md-tools">
+        <button type="button" class="button button-quiet" data-md-all="open">Open every section</button>
+        <button type="button" class="button button-quiet" data-md-all="close">Close every section</button>
+      </p>
+      ${details}
+      ${notes.withheld ? `<p class="fine md-withheld">${notes.withheld} more section${notes.withheld === 1 ? " is" : "s are"} about living relatives and ${notes.withheld === 1 ? "is" : "are"} withheld from this public copy.</p>` : ""}
+      <details class="md-section" id="notes-visible">
+        <summary><h2>Not settled in this copy</h2></summary>
+        <div class="md-body">
+          <p>The notes above point back at the private research. This list is only what the public record already marks: ${rows.length} lines without a firm source, and the degree the family remembers.</p>
+          <ul class="open-list">${rows.join("")}</ul>
+        </div>
+      </details>
+    </div>
+  </div>`;
 }
 
 function renderSources() {
   const items = archive.sources.map((source) => {
     const url = source.urls?.[0];
     const title = url ? `<a href="${esc(url)}" rel="noopener noreferrer">${esc(source.title)}</a>` : esc(source.title);
-    return `<article class="fact"><header><h2>${title}</h2></header>
-      ${source.publ ? `<p>${esc(source.publ)}</p>` : ""}
+    return `<li class="source-item">
+      <p class="source-title">${title}</p>
+      ${source.publ ? `<p class="source-line">${esc(source.publ)}</p>` : ""}
       ${source.text ? `<blockquote>${esc(source.text)}</blockquote>` : ""}
-      ${source.note ? `<p class="fine">${esc(source.note)}</p>` : ""}
-    </article>`;
+      ${source.note ? `<p class="source-line fine">${esc(source.note)}</p>` : ""}
+    </li>`;
   }).join("");
-  return `<section class="page-head"><p class="kicker">Cited in the GEDCOM</p><h1>Sources</h1><p>These are the source records in the file. A fact is confirmed when one of them is attached, or when its own note says confirmed.</p></section><div class="facts">${items}</div>`;
+  return `<section class="page-head">
+    <p class="kicker">Where the facts come from</p>
+    <h1>Sources</h1>
+    <p>These are the ${archive.sources.length} records cited in the family file: indexes, censuses, registers, gravestones, newspapers and family recollection. A fact is marked confirmed when one of them is attached to it, or when its own note says confirmed.</p>
+  </section>
+  <ol class="source-list">${items}</ol>`;
 }
 
 function renderAbout() {
-  return `<section class="page-head">
-    <p class="kicker">For the next person who tends this</p>
+  return `<section class="page-head about">
+    <p class="kicker">How to read this record</p>
     <h1>How the record works</h1>
-    <p>The browser reads <code>data/tree-public.ged</code> when the page loads. People, links, dates, and places come from that file. The written entries come from <code>data/people-public.md</code>. Nothing is typed in by hand as a relative.</p>
+    <p class="lede">Everything here about the people comes from one family file, a public copy of the private tree kept for Elodie. The site reads that file each time it opens. Nobody is added by hand, and nothing the file does not say is shown as a fact.</p>
     <h2>Living people</h2>
-    <p>Anyone whose note says Living is shown by given name only. Dates and a surname on that record are not displayed, even if a future file still holds them. A place is shown for a living person only where the note says the family chose to share a birthplace, and then only the birthplace. A surname the public file kept is shown. So is a death, including <code>DEAT Y</code>, a note that says deceased, or a birth or baptism before 1900.</p>
-    <h2>Confidence</h2>
-    <p>Confirmed, probable, and guess are read from the wording already in the file. “Confirmed” in a note, or a source cited on the line, is confirmed. “Per family”, or a line with no source, is probable. A note that says the story is not verified is a guess.</p>
-    <h2>Adopted, birth, and step</h2>
-    <p>PEDI adopted and PEDI birth are drawn as different lines. A step line is not a new fact. It means the person is the spouse of a parent and is not recorded as a parent.</p>
-    <h2>Places</h2>
-    <p>The map and the “recorded” chapters use place strings from the file. Atlas chapters are general history of towns the wider project asked to portray. They stay unattached unless a fact names them. Singapore is attached only as an unverified mention.</p>
-    <p><a href="README.md">Read the repository README</a> for how to replace the GEDCOM and how the files are laid out.</p>
+    <p>Anyone who may still be living is shown by a given name only, with the word Living. Their dates, places and surname stay out of this copy, even if a later file holds them. The one exception is a birthplace the family chose to share, and then only the birthplace.</p>
+    <p>Someone is shown in full when the file records a death, when a note says they have died, or when they were born or baptised before 1900.</p>
+    <h2>How sure each line is</h2>
+    <p>Every fact carries one of three words, read from the wording already in the file. <strong>Confirmed</strong> means a record is cited, or the note says confirmed. <strong>Probable</strong> means the line is in the file without a source of its own, or it is known “per family”. <strong>Guess</strong> means the note calls it a guess or an unverified family story, or the only source is a tree someone else put online.</p>
+    <p>On a “Life and times” page and on the trades, an <strong>inference</strong> is what the time, the place and the work let us reasonably assume. It is always labelled, always says why, and is never shown as a fact.</p>
+    <h2>Adopted, birth and step</h2>
+    <p>Adoptive and birth parents are drawn as different lines on the tree. A step line is not a new fact: it means the person is the spouse of a parent and is not recorded as a parent.</p>
+    <h2>Places, pictures and film</h2>
+    <p>The map and the place chapters use only places named in the file. Other towns appear as general history and stay unattached unless a fact names them. Singapore is attached only as an unverified mention. Pictures and films show the places and the times. None of them is a picture of the family. <a href="#/credits">Picture credits</a>.</p>
+    <h2>What is still open</h2>
+    <p>The researchers' working notes, and every line this copy marks as not settled, are on <a href="#/questions">Open questions</a>. The records behind the facts are listed under <a href="#/sources">Sources</a>.</p>
+    <details class="for-researchers">
+      <summary>For researchers</summary>
+      <div>
+        <p>The browser reads <code>data/tree-public.ged</code> (GEDCOM 5.5.1) when the page loads. People, links, dates and places come from that file. The written entries come from <code>data/people-public.md</code>, the research notes from <code>data/open-questions-public.md</code>. Eras, trades and each life and times are plain JSON under <code>data/</code>.</p>
+        <p>A person is treated as living when a note starts with “Living”. A death, including <code>DEAT Y</code>, a note that says deceased, or a birth or baptism before 1900 shows the person in full. A surname the public file kept is shown. Confidence is read from the notes and citations: a cited source is confirmed, “per family” or no source is probable, an unverified story or a WikiTree-only citation is a guess.</p>
+        <p><code>PEDI adopted</code> and <code>PEDI birth</code> are drawn as different lines; a step line is inferred from a parent's spouse who is not recorded as a parent. Map places come from the gazetteer in <code>js/gedcom.js</code>.</p>
+        <p>Replacing the GEDCOM redraws the whole site. Run <code>node js/selfcheck.mjs</code> and <code>node scripts/validate.mjs</code> before publishing. <a href="README.md">The repository README</a> describes the files and how to update them.</p>
+      </div>
+    </details>
   </section>`;
 }
 
@@ -992,17 +1213,19 @@ function renderCredits() {
     const page = image.page || image.commons;
     const where = image.source ? `${esc(image.source)}. ` : "";
     const label = image.source ? "Source page" : "Commons page";
-    return `<li><strong>${esc(image.file)}</strong> — ${esc(image.title || "")}. ${esc(image.creator)}. ${where}${esc(image.license)}.${image.date ? ` ${esc(image.date)}.` : ""} <a href="${esc(page)}" rel="noopener noreferrer">${label}</a></li>`;
+    return `<li><strong>${esc(image.title || image.file)}</strong>. ${esc(image.creator)}. ${where}${esc(image.license)}.${image.date ? ` ${esc(image.date)}.` : ""} <a href="${esc(page)}" rel="noopener noreferrer">${label}</a> <span class="fine">${esc(image.file)}</span></li>`;
   }).join("");
   const audio = credits.audio;
   return `<section class="page-head">
     <p class="kicker">Pictures and sound</p>
     <h1>Credits</h1>
-    <p>Every picture is general history. None is a picture of this family. Photographs come from Wikimedia Commons; prints, drawings and early photographs from Wellcome Collection and the Rijksmuseum, all public domain or CC0. Films are embedded from British Pathé, British Movietone and Archives New Zealand on YouTube, and from the Internet Archive, and load only when played. Full notes are in <a href="assets/CREDITS.md">assets/CREDITS.md</a>.</p>
-    <h2>Sound</h2>
-    <p>${esc(audio.title)}, by ${esc(audio.creator)}. ${esc(audio.license)}. <a href="${esc(audio.commons)}" rel="noopener noreferrer">Source</a>. ${esc(audio.note)}</p>
+    <p>Every picture is general history. None is a picture of this family. Photographs come from Wikimedia Commons; prints, drawings and early photographs from Wellcome Collection and the Rijksmuseum, all public domain or openly licensed. Films are embedded from British Pathé, British Movietone and Archives New Zealand on YouTube, and from the Internet Archive, and load only when played. Full notes are in <a href="assets/CREDITS.md">assets/CREDITS.md</a>.</p>
+  </section>
+  <section class="credits">
+    ${audio ? `<h2>Sound</h2>
+    <p>${esc(audio.title)}, by ${esc(audio.creator)}. ${esc(audio.license)}. <a href="${esc(audio.commons)}" rel="noopener noreferrer">Source</a>. ${esc(audio.note)}</p>` : ""}
     <h2>Pictures</h2>
-    <ul class="open-list">${images}</ul>
+    <ul class="open-list credit-list">${images}</ul>
   </section>`;
 }
 
