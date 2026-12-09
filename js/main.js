@@ -4,7 +4,7 @@ import { NODE_H, fitTree, monogram, mountTree, nodeDetail, shortPlace, visibleId
 import { buildKinship } from "./kinship.js";
 import { DEPTH_LABELS, REGIONS, ancestorDepth, birthFact, birthPlaceOf, depthOf, fanHasAdoption, mountFan, regionOf, sectorPath } from "./fan.js";
 import { mapAreas, mountMap, peopleAt, unmountMap } from "./map.js";
-import { eraForYear, loadContent, lifespan, tradesFor } from "./content.js";
+import { eraForYear, fetchEarly, loadContent, lifespan, tradesFor } from "./content.js";
 import { filmScript, mountFilm, withImagined } from "./lifefilm.js";
 import { creditList, esc, figure, filmBlock, reel, setCredits, setSwitch, switchButton, thumbSrc, trackHeaderHeight, wireFilmPlayer, wireReels } from "./media.js";
 import { renderJourney, unwireJourney, wireJourney } from "./journey.js";
@@ -956,6 +956,7 @@ function renderHome() {
   }
   const generations = Math.max(0, ...depth.values());
   // Large landscape pictures only: the hero is screen-wide.
+  // index.html asks early for the first of these when the site opens on the home page.
   const heroReel = ["canterbury-cathedral-1890.jpg", "singapore-c1880-2.jpg", "lyttelton-nz.jpg", "christchurch-square-c1910.jpg"];
   const eraStrip = content.eras.map((era) => {
     const image = (era.images || [])[0];
@@ -2702,21 +2703,23 @@ async function boot() {
   shoreOn = sessionStorage.getItem("shore") === "on";
   main.innerHTML = `<p class="loading">Reading the archive…</p>`;
   try {
+    // The eras, trades and lives load alongside the record: they do not depend on it.
+    const contentReady = loadContent();
     const [gedcom, peopleMd, questions, creditFile] = await Promise.all([
-      fetch("data/tree-public.ged", { cache: "no-cache" }).then((response) => {
+      fetchEarly("data/tree-public.ged").then((response) => {
         if (!response.ok) throw new Error("GEDCOM");
         return response.text();
       }),
-      fetch("data/people-public.md", { cache: "no-cache" }).then((response) => response.text()),
-      fetch("data/open-questions-public.md", { cache: "no-cache" }).then((response) => response.text()),
-      fetch("assets/credits.json", { cache: "no-cache" }).then((response) => response.json()).catch(() => null),
+      fetchEarly("data/people-public.md").then((response) => response.text()),
+      fetchEarly("data/open-questions-public.md").then((response) => response.text()),
+      fetchEarly("assets/credits.json").then((response) => response.json()).catch(() => null),
     ]);
     archive = attachNarratives(buildArchive(gedcom), peopleMd);
     kinship = buildKinship(archive);
     questionsMd = questions;
     credits = creditFile;
     setCredits(creditFile);
-    content = await loadContent();
+    content = await contentReady;
     if (!archive.rootId) throw new Error("Elodie is not in the file.");
     render();
   } catch (error) {

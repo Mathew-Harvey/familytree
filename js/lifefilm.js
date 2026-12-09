@@ -236,14 +236,21 @@ export function placeKeys(place) {
   return { exact, region };
 }
 
+// A picture's places are read from its caption once: every film asks about every picture, many times.
+const placeCache = new WeakMap();
+
 function picturePlaces(meta) {
+  const hit = placeCache.get(meta);
+  if (hit) return hit;
   // "Not Devon; the trade she followed at Teignmouth" names where a picture is not.
   const text = pictureText(meta).replace(/\bNot [^.]*(?:\.|$)/g, " ");
   const nz = /new zealand|christchurch|lyttelton|dunedin|auckland/i.test(text);
-  return {
+  const where = {
     exact: new Set(PLACES.filter((entry) => entry.picture.test(text) && (nz ? entry.nz || !entry.notNZ : !entry.nz)).map((entry) => entry.key)),
     region: new Set(REGIONS.filter((entry) => entry.picture.test(text) && (nz ? entry.nz : !entry.nz)).map((entry) => entry.key)),
   };
+  if (meta && typeof meta === "object") placeCache.set(meta, where);
+  return where;
 }
 
 function hash(text) {

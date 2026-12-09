@@ -3,9 +3,21 @@
  * These files are written by hand (or by Grok). The GEDCOM stays the only source of people and dates.
  */
 
+/**
+ * A file that index.html already asked for while the scripts loaded, or a fresh request.
+ * Each early answer is taken once: a response body can be read only once.
+ */
+export function fetchEarly(url) {
+  const files = globalThis.earlyFiles;
+  const pending = files?.[url];
+  if (!pending) return fetch(url, { cache: "no-cache" });
+  delete files[url];
+  return pending.then((response) => response || fetch(url, { cache: "no-cache" }));
+}
+
 async function getJson(url) {
   try {
-    const response = await fetch(url, { cache: "no-cache" });
+    const response = await fetchEarly(url);
     if (!response.ok) return null;
     return await response.json();
   } catch {
@@ -14,15 +26,22 @@ async function getJson(url) {
 }
 
 export async function loadContent() {
-  const [erasFile, tradesFile, index, imaginedFile] = await Promise.all([
+  // index.html starts the lives too (the index, then each life it names); otherwise fetch them here.
+  const early = globalThis.earlyLives;
+  globalThis.earlyLives = null;
+  const livesList = (early || Promise.resolve(null)).then((list) => list || getJson("data/lives/index.json").then((index) => {
+    const ids = Array.isArray(index?.ids) ? index.ids : [];
+    return { ids, files: ids.map((id) => getJson(`data/lives/${encodeURIComponent(id)}.json`)) };
+  }));
+  const [erasFile, tradesFile, imaginedFile, list] = await Promise.all([
     getJson("data/eras.json"),
     getJson("data/trades.json"),
-    getJson("data/lives/index.json"),
     getJson("data/imagined.json"),
+    livesList,
   ]);
   const lives = new Map();
-  const ids = Array.isArray(index?.ids) ? index.ids : [];
-  const files = await Promise.all(ids.map((id) => getJson(`data/lives/${encodeURIComponent(id)}.json`)));
+  const ids = list?.ids || [];
+  const files = await Promise.all(list?.files || []);
   files.forEach((life, i) => {
     if (life && typeof life === "object") lives.set(`@${ids[i]}@`, life);
   });
