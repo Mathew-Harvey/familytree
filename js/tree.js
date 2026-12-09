@@ -351,6 +351,7 @@ function escapeHtml(value) {
 export function monogram(item) {
   const parts = String(item.displayName || "").split(/\s+/).filter(Boolean);
   if (!parts.length) return "·";
+  if (/^\[?unknown\]?$/i.test(parts[0]) || /^\[?unknown\]?$/i.test(item.givn || "")) return "?";
   const first = parts[0][0] || "";
   const last = parts.length > 1 ? parts[parts.length - 1][0] : "";
   return (first + last).toUpperCase();
@@ -433,16 +434,20 @@ export function mountTree(container, archive, mode, onSelect, options = {}) {
     if (item.living) classes.push("is-living");
     else classes.push("is-deceased");
     if (item.id === archive.rootId) classes.push("is-root");
+    // A parent the file knows only by surname reads as a gap, not as a person.
+    const unnamed = /^\[?unknown\]?$/i.test(item.givn || "");
+    if (unnamed) classes.push("is-unnamed");
     const qualifier = item.qualifier ? `<span class="tree-node-sub">${escapeHtml(item.qualifier)}</span>` : "";
     const birth = item.living ? null : item.publicFacts.find((fact) => fact.tag === "BIRT" && fact.date?.year);
     const born = birth ? ` data-born="${birth.date.year}"` : "";
     const mono = monogram(item);
     const kin = item.id === archive.rootId ? "" : options.kinship?.get(item.id) || "";
-    const detail = item.living ? [kin, item.sharedBirthplace ? `b. ${shortPlace(item.sharedBirthplace)}` : ""].filter(Boolean).join(" · ") : nodeDetail(item);
+    const detail = unnamed ? "Given name not recorded" : item.living ? [kin, item.sharedBirthplace ? `b. ${shortPlace(item.sharedBirthplace)}` : ""].filter(Boolean).join(" · ") : nodeDetail(item);
+    const shownName = unnamed ? item.surn || "Name not recorded" : item.displayName;
     foreign.innerHTML = `<a xmlns="http://www.w3.org/1999/xhtml" class="${classes.join(" ")}" href="#/person/${encodeURIComponent(item.id)}" data-id="${escapeHtml(item.id)}" data-gen="${item.gen}"${born} title="${escapeHtml(item.displayName)}, ${escapeHtml(item.years)}">
       <span class="tree-node-mono" aria-hidden="true">${escapeHtml(mono)}</span>
       <span class="tree-node-text">
-        <span class="tree-node-name">${escapeHtml(item.displayName)}</span>
+        <span class="tree-node-name">${escapeHtml(shownName)}</span>
         <span class="tree-node-meta">${escapeHtml(item.years)}</span>
         ${detail ? `<span class="tree-node-detail">${escapeHtml(detail)}</span>` : ""}
         ${qualifier}
