@@ -2,10 +2,16 @@
 // The living share one plane, "now", and keep their given names only: no year, no depth.
 // The dead recede by the year the file gives. Links are the file's FAM/PEDI links and
 // nothing else. The library is vendored and loaded on this route only.
-import { eraForYear } from "./content.js";
+//
+// Near the camera a light opens into a window onto that person's world: a credited
+// picture of their era or place, never a picture of them (unless a life file carries an
+// "imagined" portrait, which is labelled as imagined). The living get a plain disc with
+// their initial, as on the tree.
+import { eraForYear, tradesFor } from "./content.js";
 import { birthFact, birthPlaceOf, regionOf } from "./fan.js";
-import { esc } from "./media.js";
+import { creditFor, esc, filmBlock } from "./media.js";
 import { prefersReducedMotion } from "./panzoom.js";
+import { monogram, shortPlace } from "./tree.js";
 
 const LIB = "assets/vendor/3d-force-graph-1.80.3/3d-force-graph.min.js";
 const NOW = 2026;
@@ -79,7 +85,7 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
       <div class="hud-card hud-title">
         <h1>Deep time</h1>
         <p class="hud-count" id="sky-era">Every generation at once</p>
-        ${hudHelp ? hudHelp("Depth is time: each person sits at the year of their birth, so ten generations recede into the dark. The living share the near plane and keep their given names only. Drag to turn, scroll or pinch to move through the years, choose anyone to light their line to Elodie.") : ""}
+        ${hudHelp ? hudHelp("Each light is a person in the file, set at the year they were born, so ten generations recede into the dark. Fly closer and a light opens into a window onto their world: a picture of their time and place, not of them. The living share the near plane and keep their given names only. Drag to turn, scroll or pinch to move through the years, choose anyone to light their line to Elodie, or press Walk back for a tour.") : ""}
       </div>
       ${familySwitch ? familySwitch(selectedId) : ""}
       <div class="hud-card segmented hud-modes" role="group" aria-label="Move through time">
@@ -88,6 +94,8 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
         <button type="button" class="mode-btn" id="sky-all">All</button>
       </div>
     </div>
+    <div class="sky-ports" id="sky-ports" aria-hidden="true"></div>
+    <p class="sky-hint" id="sky-hint">Each light is someone in the file, set at the year they were born: the nearer, the more recent. Fly in and they open into their world, or press <b>Walk back</b> for a tour.</p>
     <div class="tree-hud sky-card" id="sky-card" hidden></div>
     <p class="sky-status" id="sky-status" role="status">Opening deep time…</p>
     <details class="sky-list">
@@ -117,6 +125,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
   let frame = 0;
   let alive = true;
   let current = "";
+  let walking = 0;
 
   // A plain list as well, for keyboards and screen readers, oldest first.
   const ordered = [...data.nodes].sort((a, b) => (a.person.living ? 1 : 0) - (b.person.living ? 1 : 0) || (a.year ?? 9999) - (b.year ?? 9999));
@@ -150,16 +159,89 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
   const lit = new Set();
   const litNodes = new Set();
 
+  // What a window shows, and the words beside it. Pictures are of the time and place only.
+  const hash = (text) => [...text].reduce((h, char) => (h * 31 + char.charCodeAt(0)) >>> 0, 7);
+  const sceneFor = (node) => {
+    const person = node.person;
+    if (person.living || node.estimated) return null;
+    const life = content.lives?.get(person.id);
+    const era = eraForYear(content, node.year);
+    const files = [...new Set([...(life?.images || []), ...(era?.images || [])])].filter(creditFor);
+    const imagined = life?.imagined?.file && creditFor(life.imagined.file) ? life.imagined : null;
+    if (!files.length && !imagined) return null;
+    const start = files.length ? hash(person.id) % files.length : 0;
+    return { imagined, files: [...files.slice(start), ...files.slice(0, start)], era, film: (era?.films || []).find((film) => film?.id) || null };
+  };
+  const kinFor = (id) => {
+    if (id === archive.rootId) return "The record starts here";
+    const kin = kinship.get(id) || "";
+    return kin && kinship.relativeToRoot?.has(id) ? `${kin} of Elodie` : kin;
+  };
+  const detailFor = (node) => {
+    const person = node.person;
+    if (person.living) return person.sharedBirthplace ? `Born in ${shortPlace(person.sharedBirthplace)}` : "";
+    const headline = content.lives?.get(person.id)?.headline;
+    if (headline) return headline;
+    const trade = tradesFor(content, person.id).recorded[0]?.title;
+    const born = shortPlace(birthPlaceOf(person) || "");
+    return [trade, born && `born in ${born}`].filter(Boolean).join(" · ");
+  };
+  const sentence = (text) => (text ? (/[.!?]$/.test(text.trim()) ? text.trim() : `${text.trim()}.`) : "");
+  const creditText = (file) => {
+    const meta = creditFor(file);
+    if (!meta) return "";
+    const who = meta.creator && meta.creator !== "Wellcome Collection" ? `${meta.creator}. ` : "";
+    return `${who}${meta.source ? `${meta.source}. ` : ""}${meta.license || ""}.`;
+  };
+
+  let cardReel = 0;
+  const sceneHtml = (node) => {
+    const scene = sceneFor(node);
+    if (!scene) return "";
+    const first = scene.imagined ? scene.imagined.file : scene.files[0];
+    const layers = scene.imagined ? [scene.imagined.file] : scene.files.slice(0, 3);
+    const meta = creditFor(first);
+    const what = scene.imagined
+      ? `Imagined. ${esc(scene.imagined.note || "An AI picture of how they might have looked; not a likeness.")}`
+      : `${esc(sentence(meta.caption || meta.title || ""))} A scene of their time and place, not a picture of them.`;
+    return `<figure class="sky-scene" data-palette="${esc(node.palette || "")}"${scene.imagined ? ' data-imagined="true"' : ""}>
+      <span class="sky-scene-disc">${layers.map((file, i) => `<img src="assets/images/${esc(file)}" alt="" decoding="async" class="${i === 0 ? "is-on" : ""}" data-title="${esc(creditFor(file)?.caption || creditFor(file)?.title || "")}" data-credit="${esc(creditText(file))}">`).join("")}<i class="sky-grain"></i></span>
+      <figcaption><span class="sky-scene-what">${what}</span> <span class="credit-line">${esc(creditText(first))}</span></figcaption>
+    </figure>`;
+  };
+
   const showCard = (id) => {
+    clearInterval(cardReel);
     const person = archive.byId.get(id);
     if (!person) {
       card.hidden = true;
       app.dataset.drawer = "closed";
       return;
     }
-    card.innerHTML = cardHtml(person);
+    const node = byId.get(id);
+    const scene = node ? sceneFor(node) : null;
+    card.innerHTML = cardHtml(person, {
+      scene: node ? sceneHtml(node) : "",
+      detail: node ? detailFor(node) : "",
+      film: scene?.film ? filmBlock(scene.film, { className: "film sky-film" }) : "",
+      era: scene?.era ? `${scene.era.years} · ${scene.era.title}` : "",
+    });
     card.hidden = false;
     app.dataset.drawer = "open";
+    // The card's window turns slowly through two or three pictures of the time.
+    const layers = [...card.querySelectorAll(".sky-scene-disc img")];
+    if (layers.length > 1 && !prefersReducedMotion()) {
+      let index = 0;
+      const what = card.querySelector(".sky-scene-what");
+      const credit = card.querySelector(".sky-scene .credit-line");
+      cardReel = setInterval(() => {
+        layers[index].classList.remove("is-on");
+        index = (index + 1) % layers.length;
+        layers[index].classList.add("is-on");
+        if (what) what.textContent = `${sentence(layers[index].dataset.title)} A scene of their time and place, not a picture of them.`;
+        if (credit) credit.textContent = layers[index].dataset.credit;
+      }, 5200);
+    }
   };
 
   const focus = (id, { fly = true } = {}) => {
@@ -204,6 +286,8 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
 
   const stop = () => {
     alive = false;
+    walking = 0;
+    clearInterval(cardReel);
     cancelAnimationFrame(frame);
     if (graph) {
       graph.pauseAnimation();
@@ -250,6 +334,108 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
       nameEls.set(id, el);
     }
   };
+  // Windows: the nearer a person, the wider their light opens, to a point.
+  const ports = document.querySelector("#sky-ports");
+  const portEls = new Map();
+  const PORT_R = 9;
+  const makePort = (node) => {
+    const person = node.person;
+    const scene = sceneFor(node);
+    const el = document.createElement("a");
+    el.className = `sky-port${person.living ? " is-living" : ""}${node.id === archive.rootId ? " is-root" : ""}${node.estimated ? " is-estimated" : ""}`;
+    el.href = `#/constellation/${encodeURIComponent(node.id)}`;
+    el.tabIndex = -1;
+    el.dataset.palette = node.palette || "";
+    if (scene?.imagined) el.dataset.imagined = "true";
+    const file = scene ? (scene.imagined ? scene.imagined.file : scene.files[0]) : "";
+    const second = person.living ? "Living" : node.estimated ? "No year in the file" : person.years;
+    const kin = kinFor(node.id);
+    const detail = detailFor(node);
+    el.innerHTML = `<span class="sky-port-disc" style="--delay:${-(hash(node.id) % 17)}s">${file ? `<img src="assets/images/${esc(file)}" alt="" decoding="async">` : `<b>${esc(monogram(person))}</b>`}<i class="sky-grain"></i></span>`
+      + `<span class="sky-port-tag"><b>${esc(person.displayName)}</b><span>${esc(second)}</span>${kin ? `<span class="sky-port-kin">${esc(kin)}</span>` : ""}${detail ? `<span class="sky-port-detail">${esc(detail)}</span>` : ""}</span>`;
+    if (file) el.title = scene.imagined ? "Imagined, not a likeness" : `${creditFor(file)?.caption || creditFor(file)?.title || ""}: a scene of their time, not a picture of them. ${creditText(file)}`;
+    ports.append(el);
+    return el;
+  };
+  let dir = null;
+  const syncPorts = (camera) => {
+    const w = stage.clientWidth;
+    const h = stage.clientHeight;
+    const phone = w <= 600;
+    dir ||= new camera.position.constructor();
+    camera.getWorldDirection(dir);
+    const focal = h / 2 / Math.tan((camera.fov * Math.PI) / 360);
+    const found = [];
+    for (const node of data.nodes) {
+      const x = node.x ?? 0;
+      const y = node.y ?? 0;
+      const z = node.z ?? node.fz;
+      const depth = (x - camera.position.x) * dir.x + (y - camera.position.y) * dir.y + (z - camera.position.z) * dir.z;
+      if (depth < 6) continue;
+      const chosen = node.id === current;
+      let r = (PORT_R * focal) / depth;
+      if (chosen) r = Math.max(r * 1.2, 44);
+      if (r < 12) continue;
+      r = Math.min(r, chosen ? 104 : 58) * (phone ? 0.72 : 1);
+      const point = graph.graph2ScreenCoords(x, y, z);
+      if (!Number.isFinite(point.x) || point.x < -r || point.y < -r || point.x > w + r || point.y > h + r) continue;
+      found.push({ node, r, x: point.x, y: point.y, depth, chosen });
+    }
+    // The chosen person first, then their line to Elodie, then the nearest.
+    const rank = (item) => (item.chosen ? 2 : litNodes.has(item.node.id) ? 1 : 0);
+    found.sort((a, b) => rank(b) - rank(a) || b.r - a.r);
+    const shown = [];
+    for (const item of found) {
+      if (shown.length >= (phone ? 5 : 9)) break;
+      if (shown.some((other) => Math.hypot(other.x - item.x, other.y - item.y) < (other.r + item.r) * 1.02)) continue;
+      shown.push(item);
+    }
+    // Labels only where they fit: none may cover another label or another window.
+    const boxes = shown.map((item) => ({ x1: item.x - item.r, x2: item.x + item.r, y1: item.y - item.r, y2: item.y + item.r }));
+    const overlaps = (box) => boxes.some((other) => box.x1 < other.x2 && box.x2 > other.x1 && box.y1 < other.y2 && box.y2 > other.y1);
+    let tags = 0;
+    for (const item of shown) {
+      item.left = item.x > w * 0.62;
+      item.tagged = false;
+      const wanted = item.chosen || (current ? litNodes.has(item.node.id) : true);
+      if (!wanted || item.r < (phone ? 20 : 26) || (!item.chosen && tags >= (phone ? 2 : 5))) continue;
+      const width = phone ? 150 : item.chosen ? 260 : 220;
+      const box = item.left
+        ? { x1: item.x - item.r - 10 - width, x2: item.x - item.r - 6, y1: item.y - 34, y2: item.y + 34 }
+        : { x1: item.x + item.r + 6, x2: item.x + item.r + 10 + width, y1: item.y - 34, y2: item.y + 34 };
+      if (!item.chosen && overlaps(box)) continue;
+      boxes.push(box);
+      item.tagged = true;
+      if (!item.chosen) tags += 1;
+    }
+    const keep = new Set(shown.map((item) => item.node.id));
+    for (const [id, el] of portEls) {
+      if (keep.has(id)) continue;
+      el.hidden = true;
+      if (portEls.size > 40) {
+        el.remove();
+        portEls.delete(id);
+      }
+    }
+    for (const item of shown) {
+      let el = portEls.get(item.node.id);
+      if (!el) {
+        el = makePort(item.node);
+        portEls.set(item.node.id, el);
+      }
+      el.hidden = false;
+      el.style.transform = `translate(${(item.x - item.r).toFixed(1)}px, ${(item.y - item.r).toFixed(1)}px)`;
+      el.style.setProperty("--d", `${(item.r * 2).toFixed(1)}px`);
+      const fade = Math.min(1, (item.r - 12) / 10);
+      const dim = current && !item.chosen && !litNodes.has(item.node.id) ? 0.45 : 1;
+      el.style.opacity = item.chosen ? "1" : (fade * dim).toFixed(2);
+      el.style.zIndex = String(Math.max(1, Math.round(2000 - item.depth)) + (item.chosen ? 3000 : item.tagged ? 2500 : 0));
+      el.classList.toggle("is-tagged", item.tagged);
+      el.classList.toggle("is-current", item.chosen);
+      el.classList.toggle("is-left", item.left);
+    }
+  };
+
   let lastEra = "";
   const tick = () => {
     if (!alive || !graph) return;
@@ -270,12 +456,15 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
         mark.style.transform = `translate(${point.x.toFixed(0)}px, ${point.y.toFixed(0)}px)`;
       }
     }
+    syncPorts(camera);
     syncNames();
     for (const [id, el] of nameEls) {
       const node = byId.get(id);
       const point = graph.graph2ScreenCoords(node.x ?? 0, node.y ?? 0, node.z ?? node.fz);
       const behind = camera.position.z < (node.z ?? node.fz);
-      el.hidden = behind || !Number.isFinite(point.x);
+      // A window with its own label says it already.
+      const port = portEls.get(id);
+      el.hidden = behind || !Number.isFinite(point.x) || Boolean(port && !port.hidden && port.classList.contains("is-tagged"));
       if (!el.hidden) el.style.transform = `translate(${(point.x + 10).toFixed(0)}px, ${(point.y - 8).toFixed(0)}px)`;
     }
     const year = Math.round(Math.min(NOW, NOW + camera.position.z / Z_PER_YEAR - 60));
@@ -325,10 +514,12 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
       .warmupTicks(140)
       .cooldownTicks(0)
       .onNodeClick((node) => {
+        stopWalk();
         history.replaceState(history.state, "", `#/constellation/${encodeURIComponent(node.id)}`);
         focus(node.id);
       })
       .onBackgroundClick(() => {
+        stopWalk();
         if (!current) return;
         history.replaceState(history.state, "", "#/constellation");
         focus("", { fly: false });
@@ -344,32 +535,61 @@ export function wireConstellation(selectedId, { archive, content, kinship, cardH
     status.textContent = `${error.message} The fan and the lifelines show the same people.`;
   });
 
-  // Fly from now down Elodie's line to the oldest name in the file.
+  // A tour: fly from now down Elodie's line, one ancestor an era, pausing on each so their
+  // window, label and the line back to Elodie can be read. Press again to stop.
+  const walkButton = document.querySelector("#sky-walk");
+  const stopWalk = () => {
+    walking = 0;
+    walkButton.textContent = "Walk back";
+    walkButton.setAttribute("aria-pressed", "false");
+  };
   const walkBack = async () => {
     if (!graph) return;
+    if (walking) return stopWalk();
     const line = data.nodes.filter((node) => rootLine.has(node.id) && !node.person.living && node.year).sort((a, b) => b.year - a.year);
-    if (prefersReducedMotion()) {
-      const oldest = line[line.length - 1];
-      if (oldest) focus(oldest.id);
-      return;
-    }
     const steps = [];
     for (const era of content.eras) {
       const inEra = line.find((node) => node.year >= era.from && node.year <= era.to);
       if (inEra) steps.push(inEra);
     }
-    for (const node of steps) {
-      if (!alive) return;
-      graph.cameraPosition({ x: node.x + 90, y: node.y + 40, z: node.fz + 190 }, node, 1500);
-      await new Promise((resolve) => setTimeout(resolve, 1700));
+    if (!steps.length) return;
+    if (prefersReducedMotion()) {
+      const oldest = steps[steps.length - 1];
+      history.replaceState(history.state, "", `#/constellation/${encodeURIComponent(oldest.id)}`);
+      focus(oldest.id);
+      return;
     }
-    const last = steps[steps.length - 1];
-    if (last && alive) {
-      history.replaceState(history.state, "", `#/constellation/${encodeURIComponent(last.id)}`);
-      focus(last.id, { fly: false });
+    const token = (walking = Date.now());
+    walkButton.setAttribute("aria-pressed", "true");
+    for (const [i, node] of steps.entries()) {
+      if (!alive || walking !== token) return;
+      walkButton.textContent = `Stop · ${i + 1} of ${steps.length}`;
+      history.replaceState(history.state, "", `#/constellation/${encodeURIComponent(node.id)}`);
+      focus(node.id, { fly: false });
+      graph.cameraPosition({ x: node.x + 60, y: node.y + 24, z: node.fz + 120 }, node, 1600);
+      await new Promise((resolve) => setTimeout(resolve, 5200));
     }
+    if (walking === token) stopWalk();
   };
-  document.querySelector("#sky-now").addEventListener("click", () => graph?.cameraPosition({ x: 0, y: -60, z: 300 }, { x: 0, y: 0, z: -320 }, prefersReducedMotion() ? 0 : 1400));
-  document.querySelector("#sky-all").addEventListener("click", () => graph?.zoomToFit(prefersReducedMotion() ? 0 : 1200, 40));
-  document.querySelector("#sky-walk").addEventListener("click", walkBack);
+  document.querySelector("#sky-now").addEventListener("click", () => {
+    stopWalk();
+    graph?.cameraPosition({ x: 0, y: -60, z: 300 }, { x: 0, y: 0, z: -320 }, prefersReducedMotion() ? 0 : 1400);
+  });
+  document.querySelector("#sky-all").addEventListener("click", () => {
+    stopWalk();
+    graph?.zoomToFit(prefersReducedMotion() ? 0 : 1200, 40);
+  });
+  walkButton.addEventListener("click", walkBack);
+  walkButton.setAttribute("aria-pressed", "false");
+
+  // The first-visit hint goes once the reader starts moving.
+  const hint = document.querySelector("#sky-hint");
+  if (sessionStorage.getItem("sky-hint") === "seen") hint.hidden = true;
+  const dismissHint = () => {
+    hint.hidden = true;
+    sessionStorage.setItem("sky-hint", "seen");
+  };
+  stage.addEventListener("pointerdown", dismissHint, { once: true });
+  stage.addEventListener("wheel", dismissHint, { once: true, passive: true });
+  walkButton.addEventListener("click", dismissHint, { once: true });
 }

@@ -449,10 +449,10 @@ function undatedDeaths() {
 }
 
 // The top bar has five places and a More menu. Several routes live under one of them:
-// the tree, the fan, the people, a person, the lifelines and deep time are all "Family".
+// the tree, the fan, the people, a person and the lifelines are all "Family". Deep time has its own place.
 const NAV_SECTION = {
   "": "home", home: "home",
-  tree: "family", fan: "family", people: "family", person: "family", lifelines: "family", constellation: "family",
+  tree: "family", fan: "family", people: "family", person: "family", lifelines: "family",
   world: "worlds", worlds: "worlds",
   story: "stories", stories: "stories",
   trade: "trades", trades: "trades",
@@ -473,7 +473,7 @@ function setNav(name) {
     if (link.closest(".nav-more-list")) moreCurrent = true;
     else topCurrent = true;
   });
-  // Deep time sits in More and under Family: when Family already shows where we are, More stays plain.
+  // Only one top-level item shows where we are: a current top item wins over More.
   if (topCurrent) moreCurrent = false;
   document.querySelectorAll("[data-sub], [data-foot]").forEach((link) => {
     if ((link.dataset.sub || link.dataset.foot) === name) link.setAttribute("aria-current", "page");
@@ -919,13 +919,21 @@ function familySwitch(current, selectedId = "", { hud = true } = {}) {
   return `<nav class="${hud ? "hud-card " : ""}family-switch" aria-label="Ways to see the family">${items.map(([id, label, href]) => `<a href="${href}" data-switch="${id}"${id === current ? ` aria-current="page"` : ""}>${label}</a>`).join("")}</nav>`;
 }
 
-function skyCardHtml(person) {
-  return `<article class="sky-person">
+/** Deep time's card: the window onto their world, who they are to Elodie, and where to go next. */
+function skyCardHtml(person, { scene = "", detail = "", film = "", era = "" } = {}) {
+  const id = encodeURIComponent(person.id);
+  return `<article class="sky-person${scene ? " has-scene" : ""}">
     <a class="drawer-back sky-close" href="#/constellation" aria-label="Close">✕</a>
-    <p class="kicker">${person.living ? "Living" : esc(person.years)}</p>
-    <h2>${esc(person.displayName)}</h2>
-    ${kinLine(person, "drawer-kinline")}
-    <p class="drawer-actions"><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record</a><a class="button button-quiet" href="#/tree/${encodeURIComponent(person.id)}">On the tree</a>${person.parents.length ? `<a class="button button-quiet" href="#/fan/${encodeURIComponent(person.id)}">Fan</a>` : ""}</p>
+    ${scene}
+    <div class="sky-person-text">
+      <p class="kicker">${person.living ? "Living" : esc(person.years)}</p>
+      <h2>${esc(person.displayName)}</h2>
+      ${kinLine(person, "drawer-kinline")}
+      ${detail ? `<p class="sky-detail">${esc(detail)}</p>` : ""}
+      ${era ? `<p class="sky-era-line">Born into ${esc(era)}</p>` : ""}
+    </div>
+    ${film ? `<details class="sky-film-wrap"><summary>Archive film of their time</summary>${film}</details>` : ""}
+    <p class="drawer-actions"><a class="button" href="#/person/${id}">Full record</a><a class="button button-quiet" href="#/tree/${id}">On the tree</a>${person.parents.length ? `<a class="button button-quiet" href="#/fan/${id}">Fan</a>` : ""}</p>
   </article>`;
 }
 
