@@ -619,4 +619,27 @@ Free sources only (FreeREG, FreeBMD, FreeCEN). Sources in the tree: S58 (Harvey 
 
 ### Jennie and Trevor (Mat, told 9 Dec 2026, confirmed)
 who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are living: given names only in the public copy. **Update (Mat, 9 Dec 2026, confirmed):** the family surname is recorded in tree.ged (private, living); Jennie is the girls' mother. Charlotte and Tori are now children of @F42@ (Trevor × Jennie); @F43@ removed. Dates unknown.
-- Emma and Matthew Pound (@F14@, @I28@) with Henry, Charlie and Jemima (@I29@-@I31@): checked, linked correctly (Matthew husband, Emma @I2@ wife, three children FAMC @F14@).
+- Emma and Matthew (@F14@; surname private), @I28@) with Henry, Charlie and Jemima (@I29@-@I31@): checked, linked correctly (Matthew husband, Emma @I2@ wife, three children FAMC @F14@).
+
+## Round 17 additions (9 Dec 2026, Perth time)
+
+- Married Ellen S Kemp, Dec quarter 1912, Swindon 5a/53 (FreeBMD, the only Griffiths x Kemp marriage 1905-1915). Children registered at Swindon, mother Kemp: Horace W (1913, 5a/24) and Marjorie T (1915, 5a/63). Died Dec quarter 1948, Swindon, age 61 (7c/473). Birth: Albert William Griffiths, Dec quarter 1886, Wincanton (5c/453), which fits the 1891 census Albert, 4, born Wincanton, in Swindon. Sources @S66@, @S67@ (https://www.freebmd.org.uk/cgi/search.pl ; https://www.freecen.org.uk/search_records/5906acb3e9379091b11de890/albert-griffiths-1891-wiltshire-swindon-1887-). Confidence: probable.
+
+## @I127@ Ellen Selina (Kemp) Griffiths (PROBABLE)
+- Born 15 Oct 1886 (1975 death index, Swindon, 23/2214); birth index Ellen Selina Kemp, Dec quarter 1886, Edmonton (3a/412). 1891 census, 11 Catherine Street, Swindon: Ellen S Kemp, 4, stepdaughter of Charles White, born Waltham Cross, Hertfordshire (https://www.freecen.org.uk/search_records/5906acdae9379091b11e01cc/ellen-s-kemp-1891-wiltshire-swindon-1887-). Confidence: probable.
+
+## @I128@ John Griffiths and @I129@ Alice (Albert's possible parents, GUESS)
+- 1891 census, 21 Rushy Platt, Swindon: John, 30, shoemaker, born Bristol; Alice, 31, born Bristol; Fred 8, Alice 6, Albert 4, Standley 1. Link to the 1912 groom rests on name, age and town only. Source @S67@. Confidence: guess, leaning probable.
+
+## @I130@ Tomozine (Kemp, later White) (Ellen's mother, PROBABLE)
+- Born about 1847, Swindon. Wife of Charles White in 1891 with Kemp stepchildren George C, John W and Ellen S; married Charles White Dec quarter 1889, Highworth 5a/25, as Tomozine Kemp. First husband (a Kemp) and maiden name unknown; George Cashshall Kemp (b. 1876) may carry her maiden name (guess). Sources @S66@, @S67@.
+
+## @I131@ Mary M Owen (Rhoda's adoptive mother, PROBABLE)
+- 1891 census, Green Lane, Bolbro, Llandyssil (Forden): Mary M Owen, widow, 44, born Llandyssil; Ellen, 15; Rhoda W Owen, adopted daughter, 1, born Seaforth, Lancashire (https://www.freecen.org.uk/search_records/6a94c5d3df811fa52adbfb82/rhoda-w-owen-1891-montgomeryshire-sir-drefaldwyn-llandyssil-1890-). Source @S68@. So Rhoda's birth parents are unknown; her birth was registered as Rhoda Ward Owen (West Derby, 1889).
+
+## Round 17 updates to existing people (Mat's side)
+- @I107@ Samuel Jenner: born about 1823, St Stephens (Hackington); probable. First marriage probable: Samuel Jenner x Eliza Weston, Jun quarter 1845, Canterbury 5/117 (FreeBMD page match). Third wife Grace E by 1871. Source @S69@.
+- @I108@ Eliza Jenner: maiden name probably Weston (see above). Baptism not identified.
+- @I111@/@I112@ William and Mary Denner: married 23 Aug 1825, Salcombe Regis; Mary's maiden name Farrant (FreeREG https://www.freereg.org.uk/search_records/6830d7eb8655745677c082f7): probable. Possible baptism of Mary, 20 Apr 1800, Salcombe Regis, daughter of John and Mary Farrant: guess.
+- @I114@ Susan Webber: possible baptism 6 Oct 1765, Sidmouth, daughter of John and Susanna Webber (https://www.freereg.org.uk/search_records/5fdf6a4df493fd31f4d7fb63): guess.
+- @I115@ Robert Hope: possible 1861 census entry, Beaumaris, Robert J Hope, widower, 31, bootmaker, born Caernarfon: guess.

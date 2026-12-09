@@ -311,6 +311,29 @@ https://heritage.christchurchcitylibraries.com/Cemeteries/interment.asp?id=14338
 7. **Robert Camburn (d. 1780)**: Whitstable registers not on FreeREG.
 8. **Trevor's surname, and whether Jennie is Charlotte's and Tori's mother** (ask Mat).
 
-## Leads noted while building the site (9 Dec 2026)
-- **Camburn before 1778**: a researcher's compilation of Lawson descendants (Kit Withers, "LAWSON clues for Kent (1838–1899)", kitwithers.substack.com) names Michael Camburn, who married Elizabeth Lawson at Herne Hill in 1780, and George Camburn (1769–1845), who married Mary Lawson in 1801, and notes the spelling Canburn. Could either household hold James Camburn, born 1778? Unverified: a compilation, not a register.
-- **Camburns at sea, 1915**: Royal Museums Greenwich crew list RSS/CL/1915/3392/16 for the Estafette (official number 80516) names Edward Camburn, master, 44, born Whitstable, previous ship Sunshine of Faversham, and W. Camburn, boy, 14, born Whitstable. Relationship to Wallace Camburn's line not established.
+## Round 17: chasing the edges (9 Dec 2026, Perth time)
+
+1. **Marjorie's parents: PROBABLE.** Albert William Griffiths x Ellen Selina Kemp, married Swindon, Dec quarter 1912 (FreeBMD 5a/53). Albert: born Wincanton 1886, died Swindon 1948 aged 61. Ellen: born 15 Oct 1886 (Edmonton district, Waltham Cross), died Swindon 1975. Brother of Marjorie: Horace W (Swindon 1913). New ids @I126@, @I127@, @F47@, sources @S66@, @S67@.
+2. **One more generation, Griffiths: GUESS.** 1891 Swindon: John Griffiths (shoemaker, born Bristol about 1861) and Alice (born Bristol about 1860) with son Albert, 4, born Wincanton. @I128@, @I129@, @F48@.
+3. **One more generation, Kemp: PROBABLE for the mother.** Ellen's mother Tomozine (born Swindon about 1847) remarried Charles White in 1889; Ellen's Kemp father is unnamed and probably died before 1889 (guess: a John William Kemp, 35, died Edmonton, Sep quarter 1886, 3a/167, is a candidate only). @I130@, @F49@.
+4. **Rhoda Owen was ADOPTED.** 1891 census: "adopted daughter" of the widow Mary M Owen at Llandyssil, born Seaforth, Lancashire; birth index Rhoda Ward Owen, West Derby 1889. Her birth parents are unknown; Ward may be her birth surname (guess). @I131@, @F50@ (PEDI adopted), @S68@.
+5. **Cyril Frederick Millington's parents: STUCK.** Not in FreeCEN or FreeREG Gloucestershire. FreeBMD shows several Millington families having children at Cirencester 1873-1886 (marriages William 1874 Q1 6a/543, John 1875 Q2 6a/627), so the index alone cannot pick his parents.
+6. **The 1891 Defynnog shepherd's household:** read in full; see the private note on Donald. Correction: the daughter there was 10 months old (born about 1890), not born 1881. Both candidate fathers are sons of the head (born Scotland about 1850), so he is probably the grandfather either way. Conflict flagged: the wife's age (57) does not fit a 10-month-old child. Still not decided which son.
+7. **Glenn and Stevens (Canada): no progress** on free sources this round (not re-tried beyond earlier Find a Grave work).
+
+**Mat's side: what moved**
+1. **Samuel Jenner: PROBABLE birth about 1823, St Stephens (Hackington), Canterbury** (1871 census, Chilham, with his Bekesbourne children). First marriage PROBABLE: Samuel Jenner x **Eliza Weston**, Canterbury, Jun quarter 1845 (5/117). Third wife Grace E. His baptism is not on FreeREG.
+2. **Denner: marriage found.** William Denner x Mary **Farrant**, Salcombe Regis, 23 Aug 1825: probable. Mary's baptism 1800 (daughter of John and Mary Farrant): guess.
+3. **Webber:** Susanna Webber baptised Sidmouth 6 Oct 1765, daughter of John and Susanna: guess.
+4. **Hope:** a widowed bootmaker Robert J Hope, born Caernarfon about 1830, in Beaumaris in 1861: guess for Annie's father.
+5. **Brian Bishop's parents: two candidate couples (GUESS, not added).** FreeBMD has no Bishop x Stevenson marriage in Kent. Bishop x Stevenson marriages 1912-1940: Frederick A Bishop x Louisa C Stevenson (Fareham, Jun quarter 1924, 2b/1344; children Edward A, Fareham 1925, and Frederick T, Southampton 1928, mother Stevenson) and Ernest R Bishop x Grace P Stevenson (West Ham, Dec quarter 1924, 4a/467). Either couple could have moved to Blean by 1936. The 1939 Register would settle it.
+6. **Stuck, no new free records:** William and Sarah Harvey (Womenswold); Rebecca Drayson's parents (only a 1814 Lyminge baptism, already noted); William Henry Holmes's parents; Nathan before Rebecca; Camburn before 1780; Radford before 1797 (William Radford baptisms around 1772 at Colyton and elsewhere: none linked).
+
+**FamilySearch searches for Mat (logged in; send back CSVs)**
+1. 1901 census, Albert Griffiths born about 1887 in Swindon: confirms his parents John and Alice and his middle name. https://www.familysearch.org/search/record/results?q.givenName=Albert&q.surname=Griffiths&q.birthLikeDate.from=1885&q.birthLikeDate.to=1888&q.birthLikePlace=Wincanton%2C%20Somerset%2C%20England&f.collectionId=1888129
+2. 1881 census, Tomozine Kemp in Swindon: names Ellen's father. https://www.familysearch.org/search/record/results?q.givenName=Tomozine&q.surname=Kemp&q.birthLikeDate.from=1845&q.birthLikeDate.to=1849&q.birthLikePlace=Swindon%2C%20Wiltshire%2C%20England&f.collectionId=1416598
+3. Samuel Jenner's baptism about 1823, St Stephen (Hackington), Canterbury: his parents. https://www.familysearch.org/search/record/results?q.givenName=Samuel&q.surname=Jenner&q.birthLikeDate.from=1821&q.birthLikeDate.to=1825&q.birthLikePlace=Hackington%2C%20Kent%2C%20England&f.collectionId=1473014
+4. Brian Bishop, born 24 Feb 1936, in the 1939 Register (pick the "England and Wales National Register, 1939" collection in the filters): shows which Bishop couple he lived with. https://www.familysearch.org/search/record/results?q.givenName=Brian&q.surname=Bishop&q.birthLikeDate.from=1936&q.birthLikeDate.to=1936&q.residencePlace=Kent%2C%20England
+5. Rhoda Winifred Ward, born 9 Aug 1889, Seaforth/Lancashire, birth or baptism: her birth parents. https://www.familysearch.org/search/record/results?q.givenName=Rhoda%20Winifred&q.surname=Ward&q.birthLikeDate.from=1889&q.birthLikeDate.to=1889&q.birthLikePlace=Lancashire%2C%20England&f.collectionId=1473014
+
+**Files:** people @I126@-@I131@, families @F47@-@F50@, sources @S66@-@S69@. Next free ids: I132, F51, S70.

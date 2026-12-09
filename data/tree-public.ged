@@ -1875,6 +1875,9 @@
 2 CONC rriage (before 1846) not found; a Samuel Walter Jenner, miller, married Eliza Foreman at Rochester in 1839 (FreeREG) but nothing links him to this Samuel, a gardener.
 1 SOUR @S59@
 1 SOUR @S62@
+1 NOTE ROUND 17 (9 Dec 2026): born about 1823 at St Stephens (Hackington), Canterbury: PROBABLE, from the 1871 census at River Place; and a third wife Grace E (34, born Bekesbourne). Firs
+2 CONC t marriage: PROBABLE, Samuel Jenner x Eliza Weston, Jun quarter 1845, Canterbury, vol 5 page 117 (FreeBMD; Eliza Weston is the only Eliza on that page). His baptism is not in FreeR
+2 CONC EG.
 0 @I108@ INDI
 1 NAME Eliza /Jenner/
 2 GIVN Eliza
@@ -1893,6 +1896,13 @@
 2 CONC so born about 1819); her daughter Eliza was baptised privately on 31 May 1854, so she probably died soon after childbirth (inference, guess). Maiden name and place of marriage not 
 2 CONC found (not in FreeBMD under Jenner x Samuel 1837-1846).
 1 SOUR @S59@
+1 NAME Eliza /Weston/
+2 GIVN Eliza
+2 SURN Weston
+2 TYPE birth
+1 NOTE ROUND 17 (9 Dec 2026): maiden name probably WESTON: FreeBMD marriage Samuel Jenner, Jun quarter 1845, Canterbury 5/117, where the only bride named Eliza on the page is Eliza Weston
+2 CONC  (probable; Fanny was born the next year). Her baptism (about 1819) not identified: FreeREG Kent has an Eliza Weston baptised 1818 at Headcorn Baptist and an Elizabeth Weston at Te
+2 CONC nterden 1818 (not linked).
 0 @I109@ INDI
 1 NAME William /Radford/
 2 GIVN William
@@ -1937,6 +1947,12 @@
 1 FAMS @F39@
 1 NOTE Mother of Elizabeth Denner, named Mary in the 1828 baptism at Salcombe Regis: probable. Maiden name unknown.
 1 SOUR @S60@
+1 NAME Mary /Farrant/
+2 GIVN Mary
+2 SURN Farrant
+2 TYPE birth
+1 SOUR @S69@
+1 NOTE ROUND 17: maiden name probably FARRANT (marriage William Denner x Mary Farrant, Salcombe Regis, 23 Aug 1825, FreeREG). Baptism candidate: Mary Farrant, 20 Apr 1800, Salcombe Regis, daughter of John and Mary (guess).
 0 @I113@ INDI
 1 NAME William /Radford/
 2 GIVN William
@@ -1958,6 +1974,7 @@
 1 FAMS @F40@
 1 NOTE Wife of William Radford (marriage Sidmouth 26 Jan 1797, FreeREG); the 1801 baptism names the mother Susanna: probable that Susan and Susanna are the same woman. Birth and death not found.
 1 SOUR @S60@
+1 NOTE ROUND 17: baptism candidate: Susanna Webber, 6 Oct 1765, Sidmouth, daughter of John and Susanna Webber (FreeREG, @S69@) Parents not added.
 0 @I115@ INDI
 1 NAME Robert /Hope/
 2 GIVN Robert
@@ -1967,6 +1984,7 @@
 1 FAMS @F41@
 1 NOTE Father of Ann Jane Hope (bapt. Beaumaris 12 Oct 1865), who is the probable Annie Hope of the Nathan marriage: PROBABLE. Robert Hope, shoemaker, of the Green, Beaumaris Birth and death not found.
 1 SOUR @S61@
+1 NOTE A widowed bootmaker in Beaumaris three years before the 1864 marriage fits, but nothing proves he is the same man. The FreeREG marriage transcription gives no ages, condition or fathers.
 0 @I116@ INDI
 1 NAME Elizabeth /Davey/
 2 GIVN Elizabeth
@@ -2011,6 +2029,13 @@
 1 CHIL @I66@
 1 NOTE Parents of Elizabeth Denner (bapt. Salcombe Regis 12 Oct 1828): probable. Marriage not searched.
 1 SOUR @S60@
+1 MARR
+2 DATE 23 AUG 1825
+2 PLAC Salcombe Regis, Devon, England
+2 SOUR @S69@
+1 NOTE ROUND 17 (9 Dec 2026): marriage found: William Denner x Mary Farrant, 23 Aug 1825, Salcombe Regis, both of the parish, bachelor and spinster; witnesses Henry Farrant and Mary Maund
+2 CONC er (FreeREG, @S69@). PROBABLE: Elizabeth was baptised to William and Mary Denner at Salcombe Regis in 1828. Possible baptism of Mary: Mary Farrant, 20 Apr 1800, Salcombe Regis, dau
+2 CONC ghter of John and Mary (guess).
 0 @F40@ FAM
 1 HUSB @I113@
 1 WIFE @I114@
@@ -2063,8 +2088,12 @@
 2 DATE 1983
 2 PLAC Shrewsbury, Shropshire, England
 2 SOUR @S63@
+1 FAMC @F50@
+2 PEDI adopted
 1 FAMS @F44@
 1 NOTE PROBABLE: birth date from the death index; probable birth Rhoda Ward Owen, Sep quarter 1889, West Derby.
+1 NOTE Round 17: 1891 census, Llandyssil (Forden): adopted daughter of the widow Mary M Owen, born Seaforth, Lancashire (probable). Birth parents unknown.
+1 SOUR @S68@
 0 @I122@ INDI
 1 NAME John C D /Millington/
 2 GIVN John C D
@@ -2090,8 +2119,11 @@
 2 DATE 1964
 2 PLAC Hay, Brecknockshire, Wales
 2 SOUR @S64@
+1 FAMC @F47@
 1 FAMS @F45@
 1 NOTE PROBABLE: death from the index (age 49); birth matched by age, first name and initial only.
+1 NOTE Round 17: parents probably Albert William Griffiths and Ellen Selina Kemp, married Swindon 1912 (FreeBMD).
+1 SOUR @S66@
 0 @F44@ FAM
 1 HUSB @I120@
 1 WIFE @I121@
@@ -2108,6 +2140,148 @@
 2 DATE 1935
 2 PLAC Hay, Brecknockshire, Wales
 2 SOUR @S64@
+0 @I126@ INDI
+1 NAME Albert William /Griffiths/
+2 GIVN Albert William
+2 SURN Griffiths
+1 SEX M
+1 BIRT
+2 DATE ABT 1886
+2 PLAC Wincanton, Somerset, England
+2 SOUR @S66@
+2 SOUR @S67@
+1 DEAT
+2 DATE BET OCT 1948 AND DEC 1948
+2 PLAC Swindon, Wiltshire, England
+2 SOUR @S66@
+1 FAMS @F47@
+1 FAMC @F48@
+1 NOTE Father of Marjorie T V Griffiths (@I123@): PROBABLE. FreeBMD: Albert W Griffiths married Ellen S Kemp, Dec quarter 1912, Swindon 5a/53 (only Griffiths x Kemp marriage 1905-1915); c
+2 CONC hildren registered at Swindon with mother Kemp: Horace W (1913) and Marjorie T (1915). Death: Albert W Griffiths, age 61, Dec quarter 1948, Swindon (born about 1887): probable. Bir
+2 CONC th: Albert William Griffiths, Dec quarter 1886, Wincanton (probable, fits the 1891 census Albert, 4, born Wincanton, living in Swindon). Horace W (b. 1913) is not added as a person
+2 CONC  (living status not checked).
+1 SOUR @S66@
+1 SOUR @S67@
+0 @I127@ INDI
+1 NAME Ellen Selina /Kemp/
+2 GIVN Ellen Selina
+2 SURN Kemp
+1 NAME Ellen Selina /Griffiths/
+2 GIVN Ellen Selina
+2 SURN Griffiths
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 15 OCT 1886
+2 PLAC Waltham Cross, Hertfordshire, England (Edmonton registration district)
+2 SOUR @S66@
+2 SOUR @S67@
+1 DEAT
+2 DATE BET OCT 1975 AND DEC 1975
+2 PLAC Swindon, Wiltshire, England
+2 SOUR @S66@
+1 FAMS @F47@
+1 FAMC @F49@
+1 NOTE Mother of Marjorie T V Griffiths: PROBABLE (Marjorie's birth index gives mother Kemp; marriage to Albert W Griffiths at Swindon 1912). Birth date 15 Oct 1886 from the 1975 death in
+2 CONC dex (Ellen Selina Griffiths, Swindon), which matches the birth index Ellen Selina Kemp, Dec quarter 1886, Edmonton (the Edmonton district took in Cheshunt and Waltham Cross). 1891 
+2 CONC census, Swindon: Ellen S Kemp, 4, stepdaughter of Charles White, born Waltham Cross: probable. Her father, a Kemp, is not named in any record found; he was probably dead by 1889, w
+2 CONC hen her mother remarried (inference, guess).
+1 SOUR @S66@
+1 SOUR @S67@
+0 @I128@ INDI
+1 NAME John /Griffiths/
+2 GIVN John
+2 SURN Griffiths
+1 SEX M
+1 OCCU Shoemaker
+1 BIRT
+2 DATE ABT 1861
+2 PLAC Bristol, Gloucestershire, England
+2 SOUR @S67@
+1 FAMS @F48@
+1 NOTE Possible father of Albert William Griffiths: GUESS, leaning probable. 1891 census, 21 Rushy Platt, Swindon: John Griffiths, 30, shoemaker, born Bristol, with son Albert, 4, born Wi
+2 CONC ncanton. The link rests on name, age and town; no record names the parents of the Albert W Griffiths who married in 1912. Death not searched.
+1 SOUR @S67@
+0 @I129@ INDI
+1 NAME Alice /Unknown/
+2 GIVN Alice
+1 NAME Alice /Griffiths/
+2 GIVN Alice
+2 SURN Griffiths
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE ABT 1860
+2 PLAC Bristol, Gloucestershire, England
+2 SOUR @S67@
+1 FAMS @F48@
+1 NOTE Possible mother of Albert William Griffiths: GUESS, leaning probable (1891 census, Swindon, wife of John Griffiths, 31, born Bristol). Maiden name unknown.
+1 SOUR @S67@
+0 @I130@ INDI
+1 NAME Tomozine /Unknown/
+2 GIVN Tomozine
+1 NAME Tomozine /Kemp/
+2 GIVN Tomozine
+2 SURN Kemp
+2 TYPE married
+1 NAME Tomozine /White/
+2 GIVN Tomozine
+2 SURN White
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE ABT 1847
+2 PLAC Swindon, Wiltshire, England
+2 SOUR @S67@
+1 FAMS @F49@
+1 NOTE Mother of Ellen Selina Kemp: PROBABLE. 1891 census, 11 Catherine Street, Swindon: Tomozine, 44, born Swindon, wife of Charles White, whose household includes Kemp stepchildren Geor
+2 CONC ge C (14), John W (12) and Ellen S (4); FreeBMD marriage Tomozine Kemp x Charles White, Dec quarter 1889, Highworth 5a/25. Her first husband (a Kemp, father of the children) and he
+2 CONC r maiden name are unknown; George Cashshall Kemp (born Highworth 1876) may carry her maiden name (guess). Death not searched.
+1 SOUR @S66@
+1 SOUR @S67@
+0 @I131@ INDI
+1 NAME Mary M /Owen/
+2 GIVN Mary M
+2 SURN Owen
+1 SEX F
+1 BIRT
+2 DATE ABT 1847
+2 PLAC Llandyssil, Montgomeryshire, Wales
+2 SOUR @S68@
+1 FAMS @F50@
+1 NOTE Adoptive mother of Rhoda W Owen (@I121@): PROBABLE. 1891 census, Green Lane, Bolbro, Llandyssil (Forden district): Mary M Owen, widow, 44, with daughter Ellen (15) and Rhoda W Owen
+2 CONC , adopted daughter, 1, born Seaforth, Lancashire. Rhoda later married in the same Forden district (1912). Her husband (an Owen, dead by 1891) is not named.
+1 SOUR @S68@
+0 @F47@ FAM
+1 HUSB @I126@
+1 WIFE @I127@
+1 CHIL @I123@
+1 MARR
+2 DATE BET OCT 1912 AND DEC 1912
+2 PLAC Swindon registration district, Wiltshire, England
+2 SOUR @S66@
+1 NOTE Parents of Marjorie T V Griffiths: PROBABLE (FreeBMD index pairing by page; children registered at Swindon with mother Kemp). Also a son Horace W, Jun quarter 1913, Swindon (not added).
+1 SOUR @S66@
+0 @F48@ FAM
+1 HUSB @I128@
+1 WIFE @I129@
+1 CHIL @I126@
+1 NOTE Possible parents of Albert William Griffiths: GUESS (1891 census only). Other children in 1891: Fred (8, born Bristol), Alice (6, born Wincanton), Standley (1, born Swindon). Marriage not found.
+1 SOUR @S67@
+0 @F49@ FAM
+1 WIFE @I130@
+1 CHIL @I127@
+1 NOTE Tomozine and her first husband (a Kemp, name unknown): parents of Ellen Selina Kemp, probable for the mother. Other Kemp children: George Cashshall (1876, Highworth) and John Willi
+2 CONC am (1878, Highworth), probable. Tomozine remarried Charles White in 1889.
+1 SOUR @S66@
+1 SOUR @S67@
+0 @F50@ FAM
+1 WIFE @I131@
+1 CHIL @I121@
+2 PEDI adopted
+1 NOTE Adoptive family of Rhoda W Owen (1891 census: "adopted daughter"). Her birth parents are unknown. Her birth index entry is Rhoda Ward Owen, Sep quarter 1889, West Derby (which incl
+2 CONC udes Seaforth); Ward may be a birth surname or a middle name (guess).
+1 SOUR @S68@
 0 @S2@ SOUR
 1 TITL The Press (Christchurch) death notice: REGAN, Mary, published 4 Nov 2026
 1 PUBL The Press, Christchurch, New Zealand, 4 November 2026
@@ -2266,4 +2440,33 @@
 2 CONC ther Kemp, 5a/63; death Marjorie T Millington, age 49, Sep quarter 1964, Hay, 8a/47
 1 PUBL https://www.freebmd.org.uk/
 1 NOTE Index entries only; searched 9 Dec 2026.
+0 @S66@ SOUR
+1 TITL FreeBMD, England and Wales indexes (Round 17, 9 Dec 2026): Griffiths x Kemp marriage Dec quarter 1912, Swindon 5a/53 (Albert W Griffiths and Ellen S Kemp, matched by page); Griffit
+2 CONC hs births mother Kemp, Swindon: Horace W (Jun quarter 1913, 5a/24) and Marjorie T (Sep quarter 1915, 5a/63); births Albert William Griffiths, Dec quarter 1886, Wincanton 5c/453, an
+2 CONC d Ellen Selina Kemp, Dec quarter 1886, Edmonton 3a/412; deaths Albert W Griffiths, age 61, Dec quarter 1948, Swindon 7c/473, and Ellen Selina Griffiths, born 15 Oct 1886, Dec quart
+2 CONC er 1975, Swindon 23/2214; marriage Tomozine Kemp x Charles White, Dec quarter 1889, Highworth 5a/25; births George Cashshall Kemp (Sep quarter 1876, Highworth 5a/28) and John Willi
+2 CONC am Kemp (Sep quarter 1878, Highworth 5a/5)
+1 PUBL https://www.freebmd.org.uk/cgi/search.pl
+1 NOTE Index entries only, searched 9 Dec 2026. Spouse pairings rest on the same district, volume and page. The 1912 search with spouse surname Kemp returned only this Griffiths marriage in 1905-1915.
+0 @S67@ SOUR
+1 TITL FreeCEN 1891 census, Swindon, Wiltshire (RG12/1583): (a) 21 Rushy Platt, St Mark: John Griffiths, 30, shoemaker, born Bristol; wife Alice, 31, born Bristol; children Fred 8 (Bristo
+2 CONC l), Alice 6 (Wincanton), Albert 4 (Wincanton), Standley 1 (Swindon). (b) 11 Catherine Street, St Mark: Charles White, 32, steam engine maker; wife Tomozine, 44, born Swindon; White
+2 CONC  daughters Edith A, Edna, Beatrice; stepsons George C Kemp 14 and John W Kemp 12 (born Swindon); grandson Samuel F Kemp 6; stepdaughter Ellen S Kemp 4, born Waltham Cross, Hertford
+2 CONC shire
+1 PUBL (a) https://www.freecen.org.uk/search_records/5906acb3e9379091b11de890/albert-griffiths-1891-wiltshire-swindon-1887- ; (b) https://www.freecen.org.uk/search_records/5906acdae9379091b11e01cc/ellen-s-kemp-1891-wiltshire-swindon-1887-
+1 NOTE Transcriptions read 9 Dec 2026. FreeCEN does not hold Wiltshire 1901 or a Swindon 1881 Kemp household.
+0 @S68@ SOUR
+1 TITL FreeCEN 1891 census, Llandyssil (Forden district), Montgomeryshire (RG12/4595), 2 Green Lane, Township of Bolbro: Mary M Owen, head, widow, 44, born Llandyssil; Ellen Owen, daughte
+2 CONC r, 15; Rhoda W Owen, adopted daughter, 1, born Seaforth, Lancashire
+1 PUBL https://www.freecen.org.uk/search_records/6a94c5d3df811fa52adbfb82/rhoda-w-owen-1891-montgomeryshire-sir-drefaldwyn-llandyssil-1890-
+1 NOTE Transcription read 9 Dec 2026.
+0 @S69@ SOUR
+1 TITL Round 17 Mat-side records (9 Dec 2026): (a) FreeBMD marriages Canterbury, Jun quarter 1845, vol 5 page 117: Samuel Jenner; brides on the same page Susanna Bayley, Ann Fitzgerald, J
+2 CONC ane Hatton and Eliza Weston (the only Eliza). (b) FreeCEN 1871, River Place, Chilham, Kent: Samuel Jenner, 48, market gardener, born St Stephens, Canterbury; wife Grace E, 34; Alic
+2 CONC e Ht 13, Chas Hy 11, Harry 9, Albert 5, born Bekesbourne. (c) FreeREG Salcombe Regis: William Denner x Mary Farrant, 23 Aug 1825, both of Salcombe Regis, bachelor and spinster, wit
+2 CONC nesses Henry Farrant and Mary Maunder. (d) FreeREG Sidmouth: Susanna Webber baptised 6 Oct 1765, daughter of John and Susanna Webber. (e) FreeREG Salcombe Regis: Mary Farrant bapti
+2 CONC sed 20 Apr 1800, daughter of John and Mary Farrant.
+1 PUBL (a) https://www.freebmd.org.uk/cgi/search.pl ; (b) https://www.freecen.org.uk/search_records/6020ae9cf493fd7a665c97c2/samuel-jenner-1871-kent-chilham-1823- ; (c) https://www.freere
+2 CONC g.org.uk/search_records/6830d7eb8655745677c082f7 ; (d) https://www.freereg.org.uk/search_records/5fdf6a4df493fd31f4d7fb63 ; (e) https://www.freereg.org.uk/search_records/6830d73186
+2 CONC 55745677c044df ; (f) https://www.freecen.org.uk/search_records/6a6fcd82f1465ab47c7b1e95/robert-j-hope-1861-anglesey-ynys-m-n-beaumaris-1830-
 0 TRLR
