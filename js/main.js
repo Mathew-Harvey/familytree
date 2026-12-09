@@ -2395,11 +2395,15 @@ function wireTree(selectedId) {
     // Cards can pan under the left edge, so each label sits in the gap above its row,
     // and hides once it would slide under the controls at the top.
     const lift = -(NODE_H / 2) * view.k - 14;
-    const top = (hudTop?.getBoundingClientRect().bottom ?? 0) - viewport.getBoundingClientRect().top + 6;
+    const origin = viewport.getBoundingClientRect().top;
+    const top = (hudTop?.getBoundingClientRect().bottom ?? 0) - origin + 6;
+    // ...and once it would slide under the Key at the foot.
+    const keyTop = app.querySelector(".tree-legend")?.getBoundingClientRect().top;
+    const foot = Math.min(height - 20, keyTop ? keyTop - origin - 22 : height);
     for (const label of railLabels) {
       const y = view.y + Number(label.dataset.y) * view.k + lift;
       label.style.transform = `translateY(${y.toFixed(1)}px)`;
-      label.hidden = y < Math.max(12, top) || y > height - 20;
+      label.hidden = y < Math.max(12, top) || y > foot;
     }
   };
   const close = () => {
