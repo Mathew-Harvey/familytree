@@ -1369,6 +1369,276 @@ Added for the Holmes, Nathan, Radford, Isaac Harvey, Glenn and Stevens entries. 
 - Source: https://commons.wikimedia.org/wiki/File%3ASt_Michaels%2C_Forden_-_geograph.org.uk_-_1163084.jpg
 - Credit line: From geograph.org.uk
 
+## Pictures for Sidmouth, the Devon coast, New Brunswick and the Welsh border
+
+Added so that the life films have a picture of the right place and time where the file names a place and year that had none. None shows a member of this family. Where a source gives only a range of years, the caption says so.
+
+### sidmouth-1796.jpg
+
+- Title: Sidmouth (The Copper Plate Magazine, Vol. III, Number LIV, Plate CVII)
+- Maker: J. Walker (publisher), The Copper Plate Magazine
+- Date on the file: Number LIV, Plate CVII (no date on record; about 1796)
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/in.ernet.dli.2015.43945
+- Credit line: The Copper Plate Magazine, Vol. 3 (London: J. Walker); Digital Library of India scan via Internet Archive (rights: "In Public Domain"). Poor bitonal scan, deskewed and softened
+
+### sidmouth-royal-baths-york-hotel-1820.jpg
+
+- Title: Royal Baths, York Hotel, Stocker & Longmore's New Baths, York Terrace, Sidmouth, Devon. Tinted aquatint.
+- Maker: John Wallis (publisher)
+- Date on the file: Sidmouth (The Royal Marine Library) : John Wallis, 20 June 1820.
+- Licence: Public Domain Mark 1.0 (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/a7ej4xx9
+- Credit line: Wellcome Collection (22805i)
+
+### sidmouth-chit-rock-storm-1827.jpg
+
+- Commons title: Sidmouth
+- Creator: Thomas Goff Lupton
+- Date on the file: between 1826 and 1828
+- Licence: CC0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Thomas_Goff_Lupton_-_Sidmouth_-_B1977.14.8327_-_Yale_Center_for_British_Art.jpg
+- Credit line: Yale Center for British Art, Paul Mellon Collection (B1977.14.8327), via Wikimedia Commons
+
+### sidmouth-from-chit-rocks-1830.jpg
+
+- Title: Sidmouth from Chit Rocks
+- Maker: Edmund Butcher (author); J. Wallis (publisher)
+- Date on the file: 1830
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/newguidedescript00butc
+- Credit line: Edmund Butcher, "A new guide, descriptive of the beauties of Sidmouth" (Exeter: J. Wallis, 1830); Library of Congress copy via Internet Archive ("The Library of Congress is unaware of any copyright restrictions for this item")
+
+### sidmouth-amyatt-place-1830.jpg
+
+- Title: Amyatt Place, Sidmouth
+- Maker: Edmund Butcher (author); J. Wallis (publisher)
+- Date on the file: 1830
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/newguidedescript00butc
+- Credit line: Edmund Butcher, "A new guide, descriptive of the beauties of Sidmouth" (Exeter: J. Wallis, 1830); Library of Congress copy via Internet Archive ("The Library of Congress is unaware of any copyright restrictions for this item")
+
+### sidmouth-from-mount-sid-1830.jpg
+
+- Title: From Mount Sid Cottage
+- Maker: Edmund Butcher (author); J. Wallis (publisher)
+- Date on the file: 1830
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/newguidedescript00butc
+- Credit line: Edmund Butcher, "A new guide, descriptive of the beauties of Sidmouth" (Exeter: J. Wallis, 1830); Library of Congress copy via Internet Archive ("The Library of Congress is unaware of any copyright restrictions for this item")
+
+### sidmouth-high-peak-1830.jpg
+
+- Title: The High Peak
+- Maker: Edmund Butcher (author); J. Wallis (publisher)
+- Date on the file: 1830
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/newguidedescript00butc
+- Credit line: Edmund Butcher, "A new guide, descriptive of the beauties of Sidmouth" (Exeter: J. Wallis, 1830); Library of Congress copy via Internet Archive ("The Library of Congress is unaware of any copyright restrictions for this item")
+
+### salcombe-regis-1830.jpg
+
+- Title: Salcombe
+- Maker: Edmund Butcher (author); J. Wallis (publisher)
+- Date on the file: 1830
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/newguidedescript00butc
+- Credit line: Edmund Butcher, "A new guide, descriptive of the beauties of Sidmouth" (Exeter: J. Wallis, 1830); Library of Congress copy via Internet Archive ("The Library of Congress is unaware of any copyright restrictions for this item")
+
+### sidmouth-from-the-cliffs-1832.jpg
+
+- Title: Sidmouth, from the Cliffs, towards Seaton
+- Maker: W. H. Bartlett (artist); P. Heath (engraver)
+- Date on the file: 1832
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/devonshirecornwa00britrich
+- Credit line: "Devonshire & Cornwall illustrated" by John Britton and E. W. Brayley (London: H. Fisher, R. Fisher & P. Jackson, 1832); University of California Libraries copy via Internet Archive (not in copyright)
+
+### sidmouth-york-hotel-library-1832.jpg
+
+- Title: The York Hotel, and Library, Sidmouth
+- Maker: W. H. Bartlett (artist); P. Heath (engraver)
+- Date on the file: 1832
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/devonshirecornwa00britrich
+- Credit line: "Devonshire & Cornwall illustrated" by John Britton and E. W. Brayley (London: H. Fisher, R. Fisher & P. Jackson, 1832); University of California Libraries copy via Internet Archive (not in copyright)
+
+### sidmouth-beach-1845.jpg
+
+- Commons title: Sidmouth
+- Creator: David Roberts
+- Date on the file: 1845
+- Licence: CC0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://commons.wikimedia.org/wiki/File:David_Roberts_-_Sidmouth_-_B1975.4.1370_-_Yale_Center_for_British_Art.jpg
+- Credit line: Yale Center for British Art, Paul Mellon Collection (B1975.4.1370), via Wikimedia Commons
+
+### sidmouth-river-sid-footbridge-c1885.jpg
+
+- Commons title: Sidmouth, Devon
+- Creator: Alfred Leyman
+- Date on the file: 1870 to 1900
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File:Sidmouth,_Devon_-_Alfred_Leyman_-_27_1934_3.png
+- Credit line: Royal Albert Memorial Museum & Art Gallery, Exeter (27/1934/3), via Wikimedia Commons
+
+### teignmouth-reading-rooms-1832.jpg
+
+- Title: The Public Reading-Rooms, & Cockram's Hotel, Teignmouth
+- Maker: T. Allom (artist); F. J. Havell (engraver)
+- Date on the file: 1832
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/devonshirecornwa00britrich
+- Credit line: "Devonshire & Cornwall illustrated" by John Britton and E. W. Brayley (London: H. Fisher, R. Fisher & P. Jackson, 1832); University of California Libraries copy via Internet Archive (not in copyright)
+
+### dawlish-baths-1832.jpg
+
+- Title: The Baths on the Beach, Dawlish, Devonshire
+- Maker: T. Allom (artist); J. Thomas (engraver)
+- Date on the file: 1832
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/devonshirecornwa00britrich
+- Credit line: "Devonshire & Cornwall illustrated" by John Britton and E. W. Brayley (London: H. Fisher, R. Fisher & P. Jackson, 1832); University of California Libraries copy via Internet Archive (not in copyright)
+
+### nb-grand-falls-saint-john-river-1815.jpg
+
+- Title: The Great Falls on the River St. John, New Brunswick
+- Maker: Joseph Bouchette (artist); W. J. Bennett (engraver)
+- Date on the file: 1815
+- Licence: Public domain
+- Holding institution: Internet Archive
+- Source page: https://archive.org/details/topographicaldes00bouc
+- Credit line: Joseph Bouchette, "A topographical description of the province of Lower Canada" (London: W. Faden, 1815); Smithsonian Libraries copy via Internet Archive ("Not in copyright. The BHL knows of no copyright restrictions on this item.")
+
+### nb-belleisle-bay-1963.jpg
+
+- Commons title: Camp Pascobac Canoe
+- Creator: WayneRay
+- Date on the file: 1963
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File:Camp_Pascobac_Canoe.jpg
+- Credit line: Windfield Photographic Collection, via Wikimedia Commons (cropped to the landscape)
+
+### saint-john-nb-railway-yard-1971.jpg
+
+- Commons title: Roger Puta caught CN RS18 3680 arriving in and then prepared to leave in the opposite direction from Saint John, NB in October 1971 -- 3 Photos
+- Creator: Roger Puta (photographer); uploaded by Marty Bernard
+- Date on the file: October 1971 (per title); posted 2017-07-02
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File:Roger_Puta_caught_CN_RS18_3680_arriving_in_and_then_prepared_to_leave_in_the_opposite_direction_from_Saint_John,_NB_in_October_1971_--_3_Photos_(35535930642).jpg
+- Credit line: Roger Puta photograph, Marty Bernard on Flickr, via Wikimedia Commons
+
+### nb-salmon-river-redbank-2008.jpg
+
+- Commons title: Salmon River, Redbank New Brunswick
+- Creator: James Mann
+- Date on the file: 2008-09-13 19:09
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Salmon_River,_Redbank_New_Brunswick_(8202876875).jpg
+- Credit line: James Mann from Moncton, New Brunswick, Canada, via Flickr and Wikimedia Commons
+
+### chipman-nb-railway-trestle-2010.jpg
+
+- Commons title: Chipman New Brunswick Trail Tressil
+- Creator: James Mann
+- Date on the file: 2010-05-14 19:06
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Chipman_New_Brunswick_Trail_Tressil_(8456886226).jpg
+- Credit line: James Mann from Moncton, New Brunswick, Canada, via Flickr and Wikimedia Commons
+
+### nb-grand-lake-generating-station-2010.jpg
+
+- Commons title: Grand Lake Generating Station, 2010
+- Creator: Timepages
+- Date on the file: 2010-05-29
+- Licence: CC0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Grand_Lake_Generating_Station,_2010.jpg
+- Credit line: Timepages (own work), via Wikimedia Commons
+
+### hay-on-wye-1823.jpg
+
+- Commons title: Hay, Brecknockshire
+- Creator: David Cox (artist); G. Hunt (engraver)
+- Date on the file: 1823
+- Licence: CC0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Hay,_Brecknockshire_(1132426).jpg
+- Credit line: National Library of Wales, via Wikimedia Commons
+
+### shrewsbury-holy-cross-hospital-c1855.jpg
+
+- Title: Hospital of the Holy Cross, Shrewsbury, Shropshire. Coloured lithograph by F. Bedford after S. Pountney Smith.
+- Maker: Francis Bedford (lithographer) after S. Pountney Smith; Day & Son
+- Date on the file: [London] : Day & Son, lithrs. to the Queen (no date; print inscribed "Founded A.D. 1853")
+- Licence: Public Domain Mark 1.0 (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/vyf5zcxx
+- Credit line: Wellcome Collection (22804i)
+
+### shrewsbury-the-square-1890s.jpg
+
+- Commons title: The square, Shrewsbury, England
+- Creator: Photochrom Print Collection (Detroit Publishing Co.)
+- Date on the file: between 1890 and 1900
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File:The_square,_Shrewsbury,_England-LCCN2002708096.jpg
+- Credit line: Library of Congress Prints and Photographs Division, Photochrom Print Collection (LCCN 2002708096), via Wikimedia Commons
+
+### shrewsbury-flower-show-1939.jpg
+
+- Commons title: Shrewsbury Flower Show
+- Creator: Geoff Charles
+- Date on the file: 1939
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Shrewsbury_Flower_Show_(1463788).jpg
+- Credit line: Geoff Charles Collection, National Library of Wales, via Wikimedia Commons
+
+### welshpool-snow-1941.jpg
+
+- Commons title: Freezing conditions at Welshpool in the severe weather around Christmas 1940
+- Creator: Geoff Charles
+- Date on the file: 1 January 1941
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Freezing_conditions_at_Welshpool_in_the_severe_weather_around_Christmas_1940_(1455961).jpg
+- Credit line: Geoff Charles Collection, National Library of Wales, via Wikimedia Commons
+
+### forden-kerry-hill-sheep-1944.jpg
+
+- Commons title: Kerry Hill sheep belonging to Mr Sheppard of Forden and Mr R.W. Venables of Kerry
+- Creator: Geoff Charles
+- Date on the file: 2 December 1944
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Kerry_Hill_sheep_belonging_to_Mr_Sheppard_of_Forden_and_Mr_R.W._Venables_of_Kerry_(1467747).jpg
+- Credit line: Geoff Charles Collection, National Library of Wales, via Wikimedia Commons
+
+### forden-corndon-hill-1951.jpg
+
+- Commons title: Corndon Hill from A490 between Forden and Chirbury, 1951
+- Creator: Ben Brooksbank
+- Date on the file: 1951-08-06
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/)
+- Source: https://commons.wikimedia.org/wiki/File:Corndon_Hill_from_A490_between_Forden_and_Chirbury,_1951_-_geograph.org.uk_-_4235063.jpg
+- Credit line: Ben Brooksbank, Geograph Britain and Ireland (4235063), via Wikimedia Commons
+
+### swindon-new-swindon-institution-1854.jpg
+
+- Title: New Swindon Institution and market, Swindon, Yorkshire. Wood engraving by W.E. Hodgkin, 1854, after E. Roberts.
+- Maker: W. E. Hodgkin (engraver) after Edward Roberts
+- Date on the file: [London] : The builder, 1 July 1854.
+- Licence: Public Domain Mark 1.0 (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/mandcnc7
+- Credit line: Wellcome Collection (22880i); the catalogue title says "Yorkshire" in error
+
 ## The share card and app icons
 
 `assets/brand/share.jpg`, the picture shown when a link to the site is shared, is made from `canterbury-cathedral-1890.jpg` (above: public domain), cropped, toned and lettered. The icons in `assets/brand/` are the site's own mark.

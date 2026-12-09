@@ -1187,7 +1187,7 @@ What the site's film says, from the record:
 - My son Charles was born in East Teignmouth, Devon, about 1865. _(probable)_
 - I'm Elodie's 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-lighthouse.jpg`: The lighthouse at Teignmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-rooms-1832.jpg`: The public reading rooms and Cockram's Hotel, Teignmouth, Devon, 1832. T. Allom (artist); F. J. Havell (engraver). Internet Archive. Public domain.
 
 **Prompt**
 
@@ -1220,7 +1220,7 @@ What the site's film says, from the record:
 - My son Charles was born in East Teignmouth, Devon, about 1865. _(probable)_
 - I'm Elodie's 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-lighthouse.jpg`: The lighthouse at Teignmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-ness-rocks.jpg`: Rocks along the coast at the Ness, Teignmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -1253,11 +1253,11 @@ What the site's film says, from the record:
 - My world: the Reform Act, 1832.
 - I'm Elodie's 5× great-grandmother.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-rooms-1832.jpg`: The public reading rooms and Cockram's Hotel, Teignmouth, Devon, 1832. T. Allom (artist); F. J. Havell (engraver). Internet Archive. Public domain.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A south Devon town by the sea: red earth, green hills, around 1836. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. A basket of fish beside her. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind, around 1836. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. A basket of fish beside her. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -1286,7 +1286,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-dartmoor-cottage-1861.jpg`: A moorland cottage on Dartmoor, Devon, 1861. Palmer, William. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/sidmouth-amyatt-place-1830.jpg`: Amyatt Place and the church tower, Sidmouth, Devon, 1830. Edmund Butcher (author); J. Wallis (publisher). Internet Archive. Public domain.
 
 **Prompt**
 
@@ -1319,7 +1319,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-dartmoor-cottage-1861.jpg`: A moorland cottage on Dartmoor, Devon, 1861. Palmer, William. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-1830.jpg`: High Peak, the red cliff west of Sidmouth, Devon, 1830. Edmund Butcher (author); J. Wallis (publisher). Internet Archive. Public domain.
 
 **Prompt**
 
@@ -1985,7 +1985,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1846. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A small-town street in Ontario, Canada, around 1846. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2604,7 +2604,7 @@ What the site's film says, from the record:
 - I probably died in Sidmouth, Devon, on 12 May 1861, aged about 60. _(probable)_
 - I'm Elodie's 5× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-dartmoor-cottage-1861.jpg`: A moorland cottage on Dartmoor, Devon, 1861. Palmer, William. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: Sidmouth, Devon, from the cliffs, about 1796. J. Walker (publisher), The Copper Plate Magazine. Internet Archive. Public domain.
 
 **Prompt**
 
@@ -2637,7 +2637,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 5× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-library-1832.jpg`: The York Hotel and library on the seafront, Sidmouth, Devon, 1832. W. H. Bartlett (artist); P. Heath (engraver). Internet Archive. Public domain.
 
 **Prompt**
 
@@ -2670,7 +2670,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 5× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-library-1832.jpg`: The York Hotel and library on the seafront, Sidmouth, Devon, 1832. W. H. Bartlett (artist); P. Heath (engraver). Internet Archive. Public domain.
 
 **Prompt**
 
@@ -2703,7 +2703,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 5× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-1830.jpg`: High Peak, the red cliff west of Sidmouth, Devon, 1830. Edmund Butcher (author); J. Wallis (publisher). Internet Archive. Public domain.
 
 **Prompt**
 
@@ -2736,7 +2736,7 @@ What the site's film says, from the record:
 - I probably died in Sidmouth, Devon, on 3 April 1846, in my seventies. _(probable)_
 - I'm Elodie's 6× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-dartmoor-cottage-1861.jpg`: A moorland cottage on Dartmoor, Devon, 1861. Palmer, William. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: Sidmouth, Devon, from the cliffs, about 1796. J. Walker (publisher), The Copper Plate Magazine. Internet Archive. Public domain.
 
 **Prompt**
 
@@ -2769,7 +2769,7 @@ What the site's film says, from the record:
 - My world: the 1810s.
 - I'm Elodie's 6× great-grandmother.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: Sidmouth, Devon, from the cliffs, about 1796. J. Walker (publisher), The Copper Plate Magazine. Internet Archive. Public domain.
 
 **Prompt**
 
@@ -3198,7 +3198,7 @@ What the site's film says, from the record:
 - My daughter Ellen Selina was born in Waltham Cross, Hertfordshire, on 15 October 1886.
 - I'm Elodie's birth 4× great-grandmother.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/swindon-new-swindon-institution-1854.jpg`: The Mechanics' Institution and market, New Swindon, Wiltshire, 1854. W. E. Hodgkin (engraver) after Edward Roberts. Wellcome Collection. Public Domain Mark 1.0.
 
 **Prompt**
 

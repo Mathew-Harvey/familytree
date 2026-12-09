@@ -48,7 +48,8 @@ const PLACES = [
   { key: "vancouver", place: /vancouver/i, picture: /vancouver/i },
   { key: "windsor-ontario", place: /windsor,? ontario/i, picture: /windsor,? ontario/i },
   { key: "kingston", place: /kingston/i, picture: /kingston/i },
-  { key: "saint-john", place: /saint john/i, picture: /saint john/i },
+  // "The Saint John River" runs the length of the province: only the city is Saint John.
+  { key: "saint-john", place: /saint john(?! river)/i, picture: /saint john(?! river)/i },
   { key: "fredericton", place: /fredericton/i, picture: /fredericton/i },
   { key: "chipman", place: /chipman/i, picture: /chipman/i },
   { key: "swindon", place: /swindon/i, picture: /swindon/i },
@@ -59,6 +60,10 @@ const PLACES = [
   { key: "swanage", place: /swanage/i, picture: /swanage/i },
   { key: "beaumaris", place: /beaumaris|anglesey/i, picture: /beaumaris|anglesey/i },
   { key: "forden", place: /forden/i, picture: /forden/i },
+  // Welshpool is Forden's market town, four miles off: its street may stand for Forden, captioned as Welshpool.
+  { key: "welshpool", place: /welshpool|forden/i, picture: /welshpool/i, home: /welshpool/i },
+  // Dawlish is the next town up the coast from Teignmouth, three miles off; captioned as Dawlish.
+  { key: "dawlish", place: /dawlish|teignmouth/i, picture: /dawlish/i, home: /dawlish/i },
   { key: "stayner", place: /stayner/i, picture: /stayner/i },
   { key: "womenswold", place: /womenswold/i, picture: /womenswold/i },
   { key: "barham", place: /barham/i, picture: /barham/i },
@@ -79,10 +84,12 @@ const PLACES = [
 const REGIONS = [
   { key: "kent-country", place: /womenswold|barham|lyminge|tunstall|bekesbourne|woodnesborough|eastry|\bash\b|blean|harbledown|bridge registration/i, picture: /hop|haymakers|threshing|farm on the english coast|farmhouse kitchen|\boast\b/i },
   { key: "kent-coast", place: /whitstable|seasalter|blean registration|margate|dover|herne|faversham/i, picture: /whitstable|oyster|dredg|margate|dover|smuggl|lifeboat|collier|sailor/i },
-  { key: "devon", place: /devon|teignmouth|sidmouth|newton abbot|totnes|salcombe|exeter|torquay|east teignmouth|dartmoor/i, picture: /teignmouth|sidmouth|totnes|torquay|exeter|newton abbot|dartmoor/i },
-  { key: "new-brunswick", place: /chipman|saint john|new brunswick|queens county|fredericton|quispamsis|nova scotia/i, picture: /new brunswick|nova scotia|halifax|st lawrence|emigrants/i },
+  { key: "devon", place: /devon|teignmouth|sidmouth|newton abbot|totnes|salcombe|exeter|torquay|east teignmouth|dartmoor/i, picture: /teignmouth|sidmouth|dawlish|totnes|torquay|exeter|newton abbot|dartmoor/i },
+  { key: "new-brunswick", place: /chipman|saint john|new brunswick|queens county|fredericton|quispamsis/i, picture: /new brunswick|st lawrence|emigrants/i },
+  // Nova Scotia is its own province: a picture of New Brunswick is not where they were born.
+  { key: "nova-scotia", place: /nova scotia|halifax/i, picture: /nova scotia|halifax/i },
   { key: "nz", place: NZ, picture: /new zealand|christchurch|lyttelton|dunedin|auckland/i, nz: true },
-  { key: "welsh-border", place: /wales|\bhay\b|brecknock|forden|montgomery|shrewsbury|shropshire|anglesey|beaumaris/i, picture: /wales|welsh|hay[- ]on[- ]wye|brecon|shrewsbury|anglesey|beaumaris|snowdon|montgomery/i },
+  { key: "welsh-border", place: /wales|\bhay\b|brecknock|forden|montgomery|shrewsbury|shropshire|anglesey|beaumaris/i, picture: /wales|welsh|hay[- ]on[- ]wye|brecon|shrewsbury|anglesey|beaumaris|snowdon|montgomery|forden/i },
   { key: "west-country", place: /swindon|wiltshire|bristol|gloucester|cirencester|somerset|wincanton|dorset|swanage/i, picture: /swindon|wiltshire|bristol|gloucester|cirencester|somerset|wincanton|dorset|swanage|poole/i },
   { key: "home-counties", place: /london|hertford|waltham|epsom|surrey|greenwich|middlesex/i, picture: /london|hertford|waltham|epsom|surrey|dorking|guildford|greenwich|thames/i },
   // Broad: a county or a country. A picture that names only these fits anyone who lived
@@ -233,7 +240,9 @@ export function placeKeys(place) {
   const nz = NZ.test(place);
   const exact = PLACES.filter((entry) => entry.place.test(place) && (nz ? entry.nz : !entry.nz)).map((entry) => entry.key);
   const region = REGIONS.filter((entry) => entry.place.test(place) && (nz ? entry.nz : !entry.nz)).map((entry) => entry.key);
-  return { exact, region };
+  // A neighbouring town's key, lent to a place nearby: its pictures come after the place's own.
+  const borrowed = PLACES.filter((entry) => entry.home && exact.includes(entry.key) && !entry.home.test(place)).map((entry) => entry.key);
+  return { exact, region, borrowed };
 }
 
 // A picture's places are read from its caption once: every film asks about every picture, many times.
@@ -294,6 +303,7 @@ function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys
     const forLife = Boolean(life?.images?.includes(meta.file));
     const forTrade = Boolean(beat.trades?.some((trade) => trade.images?.includes(meta.file)));
     const exact = own.exact.some((key) => where.exact.has(key));
+    const home = own.exact.some((key) => where.exact.has(key) && !own.borrowed?.includes(key));
     // A district outranks a county or country: only a picture that names no district is judged by those.
     const narrow = [...where.region].filter((key) => !BROAD.has(key));
     const nearest = REGIONS.find((entry) => entry.broad && where.region.has(entry.key));
@@ -313,7 +323,7 @@ function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys
       if (beat.kind === "world" && Math.abs(year - beat.year) > 25) return null;
     } else if (strict && !(inEra || forLife || forTrade)) return null;
     let score = 0;
-    if (exact) score += beat.kind === "work" ? 2 : 5;
+    if (exact) score += beat.kind === "work" ? 2 : home ? 5 : 3.5;
     else if (region) score += 2.2;
     else if (broad) score += FACT_BEATS.has(beat.kind) ? 0.4 : 1.4;
     else if (narrow.length) score -= 1.5;
@@ -339,7 +349,7 @@ function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys
     }
     if (strict && score < 2) return null;
     if (!strict && score < -1) return null;
-    return { meta, score: score + (hash(`${seed}${meta.file}`) % 100) / 1000, modern };
+    return { meta, score: score + (hash(`${seed}${meta.file}`) % 100) / 1000, modern, exact };
   };
   // Among pictures nearly as good as the best, each person gets their own, so siblings' films differ.
   const best = (list) => {
@@ -385,7 +395,8 @@ const SCENES = [
   { test: /beaumaris|anglesey/i, land: "mountains", water: "sea", town: "village", label: "Anglesey, across the water from the mountains" },
   { test: /singapore|katong/i, land: "low", water: "sea", town: "town", palms: true, label: "Singapore by the sea" },
   { test: /saint john|quispamsis|kings county/i, land: "forest", water: "river", town: "village", label: "the Saint John River country, New Brunswick" },
-  { test: /chipman|queens county|fredericton|new brunswick|nova scotia/i, land: "forest", water: "river", town: "village", label: "the woods and rivers of New Brunswick" },
+  { test: /nova scotia|halifax/i, land: "forest", water: "sea", town: "village", label: "Nova Scotia" },
+  { test: /chipman|queens county|fredericton|new brunswick/i, land: "forest", water: "river", town: "village", label: "the woods and rivers of New Brunswick" },
   { test: /stayner|simcoe/i, land: "flat", water: "", town: "village", label: "farm country in Simcoe County, Ontario" },
   { test: /windsor,? ontario/i, land: "flat", water: "river", town: "town", label: "Windsor, Ontario, on the Detroit River" },
   { test: /kingston/i, land: "flat", water: "sea", town: "town", label: "Kingston, on Lake Ontario" },
@@ -1090,8 +1101,13 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
   // In the order they happened; the birth (or the first thing known) still comes first.
   const firstBeat = plan[0];
   plan.sort((a, b) => (a === firstBeat ? -1 : b === firstBeat ? 1 : a.year - b.year));
-  for (let i = 0; i < 3; i += 1) {
+  // The facts choose their pictures first, so a world shot never takes the picture of the
+  // place a birth or marriage happened; the film still plays in the order they happened.
+  const order = [0, 1, 2].sort((a, b) => Number(!FACT_BEATS.has(plan[a].kind)) - Number(!FACT_BEATS.has(plan[b].kind)) || a - b);
+  let decided = 0;
+  for (const i of order) {
     const beat = plan[i];
+    decided += 1;
     beat.keys = placeKeys(beat.kind === "world" ? anyPlace : beat.place);
     // A world or work shot is pictured where they were nearest that year, as far as the file shows.
     if (!FACT_BEATS.has(beat.kind)) {
@@ -1100,11 +1116,12 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
     }
     const era = eraForYear(content, beat.year) || eraForYear(content, firstYear);
     let picked = choosePicture(beat, { pictures, life, era, used, seed: `${person.id}${i}`, span, personKeys, content });
-    if (picked?.again && (againCount >= 1 || shots.length < 2)) picked = null;
+    // A picture is shown twice in one film only for a fact in its own named place, once.
+    if (picked?.again && (againCount >= 1 || decided < 3 || !picked.exact || !FACT_BEATS.has(beat.kind))) picked = null;
     if (!picked) {
       // No picture of this place and time: a painted stand-in, labelled as one.
       const scene = sceneFor(beat.kind === "world" ? placeNear(beat.year) : beat.place, beat.year, `${person.id}${i}`, beat.kind);
-      shots.push({
+      shots[i] = {
         kind: beat.kind,
         year: beat.year,
         file: scene.file,
@@ -1120,7 +1137,7 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
         credit: "A stand-in. No photograph of this place and time is in the archive yet.",
         commons: "",
         license: "",
-      });
+      };
       continue;
     }
     if (picked.again) againCount += 1;
@@ -1128,7 +1145,7 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
     const pictureYearValue = pictureYear(picked.meta);
     let caption = String(picked.meta.caption || picked.meta.title || "").replace(/\.$/, "");
     if (picked.modern && pictureYearValue && !caption.includes(String(pictureYearValue))) caption += `, photographed ${pictureYearValue}`;
-    shots.push({
+    shots[i] = {
       kind: beat.kind,
       year: beat.year,
       file: picked.meta.file,
@@ -1143,7 +1160,7 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
       credit: creditOf(picked.meta),
       commons: picked.meta.commons || "",
       license: picked.meta.license || "",
-    });
+    };
   }
   if (!shots.length) return null;
   // A child who died young is not given an imagined grown-up figure, or words of their own.
