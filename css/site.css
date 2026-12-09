@@ -714,6 +714,8 @@ main .record-head { font-size: 1.125rem; font-weight: 560; margin: var(--sp-5) 0
 .record-kin { display: grid; gap: var(--sp-3); }
 .record-kin > div > .record-label { margin: 0 0 2px; }
 .record-kin ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px var(--sp-4); }
+/* On a touch screen each relative is a finger-sized target, not a line of text. */
+@media (pointer: coarse) { .record-kin li > a { display: inline-block; padding-block: 0.6rem; } .record-kin ul { row-gap: 0; } }
 .record-kin .fine { margin: var(--sp-1) 0 0; }
 .record-world { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--rule-soft); }
 .world-chips { list-style: none; margin: var(--sp-2) 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--sp-2); }
@@ -2156,6 +2158,11 @@ figcaption .credit-line { display: block; margin-top: 0.15rem; font-size: 0.72re
   color: #fff;
 }
 .lf-band span { font-variant-numeric: lining-nums tabular-nums; }
+.lf-band { container-type: inline-size; }
+.lf-band-short { display: none; }
+@container (max-width: 3.5rem) { .lf-band-full { display: none; } .lf-band-short { display: inline; } }
+@container (max-width: 1.55rem) { .lf-band-short { display: none; } }
+.lf-world.is-nudged { transform: translateX(0.8rem); }
 .lf-band-colour { background: var(--p-colour); }
 .lf-band-kodachrome { background: var(--p-kodachrome); }
 .lf-band-silver { background: var(--p-silver); }
@@ -2317,7 +2324,7 @@ figcaption .credit-line { display: block; margin-top: 0.15rem; font-size: 0.72re
 .tl-meta { font-family: var(--sans); font-size: 0.82rem; color: var(--faded); }
 .tl-tag { font-family: var(--sans); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sea); }
 .tl-world .tl-title { font-style: italic; font-weight: 400; color: var(--ink-soft); }
-.tl-chapter { font-family: var(--sans); font-size: 0.82rem; }
+.tl-chapter { display: inline-block; font-family: var(--sans); font-size: 0.82rem; padding-block: 0.65rem; margin-block: -0.65rem; }
 .tl-empty { padding: 1rem 0 1rem 5.6rem; color: var(--faded); }
 
 /* Map */
@@ -3766,7 +3773,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .film-tool:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
 .film-honest { font: 0.74rem/1.45 var(--font-ui); opacity: 0.78; max-width: 44ch; }
 .film-transcript { font: 0.8rem/1.45 var(--font-ui); text-align: left; width: 100%; }
-.film-transcript summary { cursor: pointer; text-align: center; color: var(--seal); }
+.film-transcript summary { cursor: pointer; text-align: center; color: var(--seal); padding-block: 0.7rem; }
 .film-transcript ol { margin: 0.5rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
 .film-transcript q { font-family: var(--font-display); font-size: 0.95rem; }
 .film-transcript .fine { display: block; }
@@ -3898,7 +3905,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .meet-who { display: grid; gap: 1px; min-width: 0; }
 .meet-who strong { font: 600 var(--fs-sm) / 1.25 var(--font-ui); }
 .meet-who span { font: 500 var(--fs-xs) / 1.3 var(--font-ui); color: rgb(244 234 217 / 0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.meet-more a { color: #e2b77c; font: 600 var(--fs-sm) / 1.4 var(--font-ui); text-decoration: none; }
+.meet-more a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; color: #e2b77c; font: 600 var(--fs-sm) / 1.4 var(--font-ui); text-decoration: none; }
 .meet-more a:hover { text-decoration: underline; }
 .meet-film { justify-self: center; }
 .meet-film .film-screen { --film-d: clamp(17rem, 34vw, 28rem); color: rgb(244 234 217 / 0.86); }
@@ -4202,3 +4209,33 @@ html:has(.film-dialog[open]), html:has(body.nav-open) { overflow: hidden; }
     background: linear-gradient(90deg, rgba(var(--scrim-ink), 0.7) 0, rgba(var(--scrim-ink), 0.55) 54%, rgba(var(--scrim-ink), 0.15) 64%, rgba(var(--scrim-ink), 0.25) 100%);
   }
 }
+
+/* People on a phone: chips wrap rather than cut off, kinship wraps rather than trails away, and on the
+   narrowest phones each filter takes its own row so its choice can be read whole. */
+@media (max-width: 600px) {
+  .wall-chips { flex-wrap: wrap; overflow: visible; }
+  .wall-chip { max-width: 100%; white-space: normal; line-height: 1.25; text-overflow: clip; }
+  .wall-kin { white-space: normal; text-wrap: balance; }
+}
+@media (max-width: 360px) {
+  .wall-filters select { flex: 1 1 100%; }
+  /* The header's name stays on one line; the menu icon keeps its width. */
+  .brand { gap: var(--sp-2); }
+  .brand-title { font-size: 1rem; white-space: nowrap; }
+  .brand-mark { width: 28px; height: 28px; }
+  #nav-toggle { padding: 0 0.75rem; }
+}
+.nav-toggle-icon { flex: none; }
+
+/* The fan's key strip, when it is wider than the screen, fades at its right edge: a hint that it scrolls. */
+@media (max-width: 900px), (max-height: 500px) and (orientation: landscape) {
+  .fan-key-strip { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.4rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.4rem), transparent); }
+  .fan-key-strip::-webkit-scrollbar { display: none; }
+  .fan-key-strip .legend { padding-right: 2.2rem; }
+}
+/* Rings and zoom are two different things: where they share a row, a little air and a rule between them. */
+@media (max-width: 900px), (max-height: 500px) and (orientation: landscape) {
+  .hud-rings { margin-right: 0.45rem; position: relative; }
+  .hud-rings::after { content: ""; position: absolute; right: -0.4rem; top: 20%; bottom: 20%; border-right: 1px solid rgba(255, 240, 220, 0.18); }
+}
+@media (min-width: 901px) and (min-height: 501px) { .tree-hud-side .hud-rings { margin-bottom: 0.3rem; } }

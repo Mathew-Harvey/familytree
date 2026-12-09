@@ -94,12 +94,18 @@ export function renderLifelines(archive, content) {
     .map((person) => ({ person, only: recordedOnly(person) }))
     .filter((row) => row.only)
     .sort((a, b) => a.only.first - b.only.first);
-  const bands = content.eras.map((era) => `<span class="lf-band lf-band-${esc(era.palette)}" style="${pos(era.from, era.to + 1)}" title="${esc(era.title)}, ${esc(era.years)}"><span>${esc(era.years)}</span></span>`).join("");
+  // Each band says its years in full where it is wide enough, its first year where it is not, and nothing where even that would not fit.
+  const bands = content.eras.map((era) => `<span class="lf-band lf-band-${esc(era.palette)}" style="${pos(era.from, era.to + 1)}" title="${esc(era.title)}, ${esc(era.years)}"><span class="lf-band-full">${esc(era.years)}</span><span class="lf-band-short" aria-hidden="true">${esc(String(era.from))}</span></span>`).join("");
   const grid = [];
   for (let year = 1680; year <= END; year += 10) grid.push(`<span class="lf-line ${year % 50 === 0 ? "is-major" : ""}" style="left:${pct(year).toFixed(3)}%"></span>`);
   const labels = [];
   for (let year = 1700; year < END; year += 50) labels.push(`<span class="lf-label" style="left:${pct(year).toFixed(3)}%">${year}</span>`);
-  const ticks = WORLD_TICKS.map(([year, label], index) => `<span class="lf-world" style="left:${pct(year).toFixed(3)}%" title="${year}: ${esc(label)}">${index + 1}</span>`).join("");
+  // Two events a few years apart would sit on top of each other: the later one steps aside, and its dashed line stays true.
+  const ticks = WORLD_TICKS.map(([year, label], index) => {
+    const before = WORLD_TICKS[index - 1]?.[0];
+    const nudge = before !== undefined && year - before < 20 ? " is-nudged" : "";
+    return `<span class="lf-world${nudge}" style="left:${pct(year).toFixed(3)}%" title="${year}: ${esc(label)}">${index + 1}</span>`;
+  }).join("");
   const tickLines = WORLD_TICKS.map(([year]) => `<span class="lf-world-line" style="left:${pct(year).toFixed(3)}%"></span>`).join("");
   const living = archive.people.filter((person) => person.living).map((person) => person.displayName);
   return `<section class="page-head">

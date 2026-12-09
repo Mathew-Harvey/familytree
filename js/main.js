@@ -79,7 +79,9 @@ function linkPeopleIds(html, keep) {
       let count = 1;
       while (count < words.length && /^[A-Z]/.test(words[count])) count += 1;
       const rest = words.slice(count).join(" ");
-      return link(words.slice(0, count).join(" ")) + (rest ? ` ${rest}` : "");
+      // Someone who may be living keeps their given name only, whatever the note wrote after the id.
+      const label = person.living ? esc(person.displayName) : words.slice(0, count).join(" ");
+      return link(label) + (rest ? ` ${rest}` : "");
     }
     return link(esc(person.displayName)) + after;
   });
