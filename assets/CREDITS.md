@@ -248,6 +248,61 @@ The file stored here is a JPEG made from the Wikimedia Commons thumbnail (at mos
 - Source: https://commons.wikimedia.org/wiki/File%3AWhitstable_MAP28_2400.jpg
 - Credit line: http://locodriver.co.uk/Railway_Encyclopedia/Part255/Part11/Part03/MAP28.jpg
 
+
+### whitstable-dredging-1891.jpg
+
+- Commons title: FMIB 34350 Whitstable England Typical dredging boat at work.jpeg
+- Creator: Bashford Dean
+- Date on the file: 1891
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AFMIB_34350_Whitstable_England_Typical_dredging_boat_at_work.jpeg
+- Credit line: Dean, Bashford (1893) Report on the European methods of oyster-culture, Bulletin of the United States Fish Commission, vol. 11, 1891, Washington, D.C.: Government Printing Office
+
+### teignmouth-beach.jpg
+
+- Commons title: The beach, Teignmouth, England-LCCN2002708159.jpg
+- Creator: Photochrom Print Collection
+- Date on the file: between 1890 and 1900
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AThe_beach%2C_Teignmouth%2C_England-LCCN2002708159.jpg
+- Credit line: Library of Congress Catalog: https://lccn.loc.gov/2002708159
+
+### teignmouth-ness.jpg
+
+- Commons title: View from the Ness, Teignmouth, England-LCCN2002708156.jpg
+- Creator: Photochrom Print Collection
+- Date on the file: between 1890 and 1900
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AView_from_the_Ness%2C_Teignmouth%2C_England-LCCN2002708156.jpg
+- Credit line: Library of Congress Catalog: http://lccn.loc.gov/2002708156
+
+### seasalter-church.jpg
+
+- Commons title: The Church of Saint Alphege at Seasalter - geograph.org.uk - 438765.jpg
+- Creator: Paul Plumb
+- Date on the file: 2004-01
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AThe_Church_of_Saint_Alphege_at_Seasalter_-_geograph.org.uk_-_438765.jpg
+- Credit line: From geograph.org.uk
+
+### blean-church.jpg
+
+- Commons title: The church of St Cosmus and St Damian, Blean - geograph.org.uk - 752048.jpg
+- Creator: Nick Smith
+- Date on the file: 2008-03-30
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AThe_church_of_St_Cosmus_and_St_Damian%2C_Blean_-_geograph.org.uk_-_752048.jpg
+- Credit line: From geograph.org.uk
+
+### harbledown-church.jpg
+
+- Commons title: St. Nicholas' church, Harbledown - geograph.org.uk - 1075924.jpg
+- Creator: pam fray
+- Date on the file: 2008-12-10
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ASt._Nicholas%27_church%2C_Harbledown_-_geograph.org.uk_-_1075924.jpg
+- Credit line: From geograph.org.uk
+
 ## Sound
 
 ### shore.mp3

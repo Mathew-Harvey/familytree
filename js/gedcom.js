@@ -26,7 +26,7 @@ const FACT_LABEL = {
   EDUC: "Education",
   CHR: "Christening",
   BAPM: "Baptism",
-  MARR: "Marriage",
+  MARR: "Married",
 };
 
 /** Places we know how to put on a map. Matching is against the place string in the file. */
@@ -37,6 +37,55 @@ const GAZETTEER = [
     label: "Memorial Park Cemetery, Christchurch",
     lat: -43.5292,
     lng: 172.6877,
+  },
+  {
+    id: "whitstable-cemetery",
+    test: /whitstable cemetery/i,
+    label: "Whitstable Cemetery, Kent",
+    lat: 51.3518,
+    lng: 1.0312,
+  },
+  {
+    id: "st-cosmus",
+    test: /st cosmus|st damian/i,
+    label: "St Cosmus and St Damian, Blean",
+    lat: 51.3078,
+    lng: 1.0436,
+  },
+  {
+    id: "seasalter",
+    test: /seasalter/i,
+    label: "Seasalter, Kent",
+    lat: 51.3447,
+    lng: 0.9975,
+  },
+  {
+    id: "harbledown",
+    test: /harbledown/i,
+    label: "Harbledown, Kent",
+    lat: 51.284,
+    lng: 1.054,
+  },
+  {
+    id: "eastry",
+    test: /eastry/i,
+    label: "Eastry registration district, Kent",
+    lat: 51.2465,
+    lng: 1.3078,
+  },
+  {
+    id: "bridge",
+    test: /bridge registration district/i,
+    label: "Bridge registration district, Kent",
+    lat: 51.2454,
+    lng: 1.1265,
+  },
+  {
+    id: "blean",
+    test: /blean registration district|^blean,/i,
+    label: "Blean, Kent",
+    lat: 51.306,
+    lng: 1.07,
   },
   {
     id: "whitstable",
@@ -66,6 +115,13 @@ const GAZETTEER = [
     lat: 52.55,
     lng: -1.46,
     countryOnly: true,
+  },
+  {
+    id: "ash",
+    test: /^paramour street, ash$/i,
+    label: "Paramour Street, Ash, Kent",
+    lat: 51.278,
+    lng: 1.279,
   },
 ];
 
@@ -111,17 +167,31 @@ function notesOf(node) {
 
 function parseDate(raw) {
   if (!raw) return null;
-  const text = raw.trim();
+  const original = raw.trim();
+  let text = original;
+  let qualifier = "";
+  const prefix = text.match(/^(ABT|ABOUT|BEF|BEFORE|AFT|AFTER|EST|CAL)\s+(.+)$/i);
+  if (prefix) {
+    const word = prefix[1].toUpperCase();
+    qualifier = word === "ABT" || word === "ABOUT" ? "about"
+      : word === "BEF" || word === "BEFORE" ? "before"
+      : word === "AFT" || word === "AFTER" ? "after"
+      : word.toLowerCase();
+    text = prefix[2].trim();
+  }
   const match = text.match(/^(?:(\d{1,2})\s+)?(?:([A-Z]{3})\s+)?(\d{3,4})$/);
-  if (!match) return { raw: text, sort: null, display: text, year: null };
+  if (!match) return { raw: original, sort: null, display: original, year: null };
   const day = match[1] ? Number(match[1]) : null;
-  const month = match[2] ? MONTHS[match[2]] : null;
+  const monthToken = match[2] || "";
+  const month = monthToken ? MONTHS[monthToken] : null;
+  if (monthToken && !month) return { raw: original, sort: null, display: original, year: null };
   const year = Number(match[3]);
   const sort = year * 10000 + (month || 1) * 100 + (day || 1);
   let display = String(year);
   if (month && day) display = `${day} ${MONTH_NAME[month]} ${year}`;
   else if (month) display = `${MONTH_NAME[month]} ${year}`;
-  return { raw: text, sort, display, year, month, day };
+  if (qualifier) display = `${qualifier} ${display}`;
+  return { raw: original, sort, display, year, month, day, qualifier };
 }
 
 function urlsIn(text) {
@@ -174,10 +244,30 @@ function readName(node) {
   };
 }
 
+function statedLevel(text) {
+  if (!text) return null;
+  const confidence = text.match(/confidence:\s*(confirmed|probable|guess)/i);
+  if (confidence) return confidence[1].toLowerCase();
+  const labelled = text.match(/\b(?:year|day and month):\s*(confirmed|probable|guess)/i);
+  if (labelled) return labelled[1].toLowerCase();
+  const trailing = text.match(/(?:^|[.;]\s+)(?:(not)\s+)?(confirmed|probable|guess)\s*\.?\s*$/i);
+  if (trailing && !trailing[1]) return trailing[2].toLowerCase();
+  return null;
+}
+
 function confidenceFor(fact, person) {
   const own = [fact.note, ...(fact.citations || []).map((item) => `${item.note || ""} ${item.page || ""}`)].join("\n");
+  const stated = statedLevel(own);
+  if (stated) {
+    const because = {
+      confirmed: "The note states the confidence as confirmed.",
+      probable: "The note states the confidence as probable.",
+      guess: "The note states the confidence as a guess.",
+    }[stated];
+    return { level: stated, because };
+  }
   const low = own.toLowerCase();
-  if (/confirmed/.test(low)) {
+  if (/\bconfirmed\b/.test(low) && !/\bnot confirmed\b/.test(low)) {
     return { level: "confirmed", because: "The note on this fact says confirmed." };
   }
   if (/not verif|family stor|none of these is verif/.test(low)) {
@@ -190,6 +280,14 @@ function confidenceFor(fact, person) {
     return {
       level: "probable",
       because: "The note says this is known per family, and no date is recorded.",
+    };
+  }
+  const wikiOnly = fact.citations?.length
+    && fact.citations.every((item) => /wikitree/i.test(`${item.title || ""} ${item.publ || ""}`));
+  if (wikiOnly) {
+    return {
+      level: "guess",
+      because: "The only source cited is a user-contributed WikiTree page, and the note does not call it confirmed.",
     };
   }
   if (fact.citations && fact.citations.length) {
@@ -211,6 +309,13 @@ function confidenceFor(fact, person) {
 function notePresentation(note) {
   const low = note.toLowerCase();
   if (/^\s*living\b/.test(low)) return null;
+  const stated = statedLevel(note);
+  if (stated) {
+    return {
+      level: stated,
+      because: `The note states the confidence as ${stated}.`,
+    };
+  }
   if (/not verif|family stor|none of these is verif/.test(low)) {
     return {
       level: "guess",
@@ -252,7 +357,10 @@ function yearsLabel(person) {
   if (person.living) return "Living";
   const birth = person.facts.find((fact) => fact.tag === "BIRT" && fact.date);
   const death = person.facts.find((fact) => fact.tag === "DEAT" && fact.date);
-  if (birth?.date?.year && death?.date?.year) return `${birth.date.year}–${death.date.year}`;
+  if (birth?.date?.year && death?.date?.year) {
+    const start = birth.date.qualifier ? birth.date.display : String(birth.date.year);
+    return `${start}–${death.date.year}`;
+  }
   if (death?.date) return `died ${death.date.display}`;
   if (birth?.date) return `born ${birth.date.display}`;
   if (person.notes.some((note) => /deceased/i.test(note))) return "Deceased · date not recorded";
@@ -318,6 +426,7 @@ export function buildArchive(gedcomText) {
         siblings: [],
       });
     } else if (record.tag === "FAM" && record.xref) {
+      const marriage = kids(record, "MARR")[0];
       families.push({
         id: record.xref,
         husb: firstValue(record, "HUSB"),
@@ -326,6 +435,15 @@ export function buildArchive(gedcomText) {
           id: node.value,
           pedi: (firstValue(node, "PEDI") || "").toLowerCase(),
         })),
+        marriage: marriage ? {
+          tag: "MARR",
+          type: "",
+          value: "",
+          date: parseDate(firstValue(marriage, "DATE")),
+          place: firstValue(marriage, "PLAC"),
+          note: [...notesOf(marriage), ...notesOf(record)].filter(Boolean).join("\n"),
+          citations: kids(marriage, "SOUR").map((source) => readCitation(source, sources)),
+        } : null,
       });
     }
   }
@@ -388,12 +506,24 @@ export function buildArchive(gedcomText) {
     }
   }
 
+  for (const family of families) {
+    if (!family.marriage) continue;
+    for (const id of [family.husb, family.wife]) {
+      const person = id && byId.get(id);
+      if (!person) continue;
+      person.facts.push({ ...family.marriage });
+    }
+  }
+
   for (const person of people) {
     const blob = person.notes.join("\n");
     const hasDeath = person.facts.some((fact) => fact.tag === "DEAT" && (fact.date || fact.place));
+    const birthYear = person.facts.find((fact) => fact.tag === "BIRT" && fact.date?.year)?.date.year;
+    const longDead = birthYear != null && birthYear < 1900;
     if (/\bLiving\b/.test(blob)) person.living = true;
-    else if (/\bDeceased\b/.test(blob)) person.living = false;
-    else person.living = !hasDeath;
+    else if (/\bdeceased\b/i.test(blob)) person.living = false;
+    else if (hasDeath || longDead) person.living = false;
+    else person.living = true;
 
     if (person.living) {
       person.displayName = person.givn || "Unnamed";
@@ -428,6 +558,13 @@ export function buildArchive(gedcomText) {
   for (const person of people) nameCount.set(person.displayName, (nameCount.get(person.displayName) || 0) + 1);
   for (const person of people) {
     if ((nameCount.get(person.displayName) || 0) < 2) continue;
+    if (!person.living) {
+      const year = person.facts.find((fact) => fact.tag === "BIRT")?.date?.year;
+      if (year) {
+        person.qualifier = `born ${year}`;
+        continue;
+      }
+    }
     person.qualifier = person.sex === "M" ? "recorded as male" : person.sex === "F" ? "recorded as female" : person.id;
   }
 
@@ -552,6 +689,16 @@ export function geography(archive) {
         points,
       });
     }
+    if (person.notes.some((note) => /paramour street,\s*ash/i.test(note))) {
+      addHit("ash", {
+        personId: person.id,
+        name: person.displayName,
+        fact: "Named in a note",
+        date: "1917",
+        place: "Paramour Street, Ash",
+        confidence: "probable",
+      });
+    }
     if (person.notes.some((note) => /singapore/i.test(note))) {
       const id = "singapore";
       if (!markers.has(id)) {
@@ -608,12 +755,22 @@ export function parsePeopleMarkdown(markdown) {
   return { preamble: first, sections };
 }
 
+function matchSection(person, sections) {
+  const exact = sections.find((item) => item.name === person.displayName || item.name === person.givn);
+  if (exact) return exact;
+  if (person.surn) {
+    const named = sections.find((item) => item.name.includes(person.givn) && item.name.includes(person.surn));
+    if (named) return named;
+  }
+  if (person.living || !person.displayName) return null;
+  return sections.find((item) => item.lines.join("\n").includes(person.displayName)) || null;
+}
+
 export function attachNarratives(archive, markdown) {
   const parsed = parsePeopleMarkdown(markdown);
   archive.peoplePreamble = parsed.preamble;
   for (const person of archive.people) {
-    const section = parsed.sections.find((item) => item.name === person.displayName)
-      || parsed.sections.find((item) => item.name === person.givn);
+    const section = matchSection(person, parsed.sections);
     person.narrative = section
       ? { heading: section.heading, caption: section.caption, body: section.lines.join("\n").trim() }
       : null;

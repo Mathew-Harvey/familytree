@@ -14,6 +14,8 @@ let shore = null;
 let shoreOn = false;
 
 const WORLD_EVENTS = [
+  { sort: 18370701, year: "1837", title: "Civil registration begins in England and Wales", text: "1 July 1837. Births, marriages, and deaths start to be indexed by quarter. Many dates in this archive are those index entries. The index is not a parish register.", chapter: "blean" },
+  { sort: 18710402, year: "1871", title: "Census of England and Wales", text: "Taken on 2 April 1871. A Whitstable household in this archive is listed in it. The census is a national count, not a family diary.", chapter: "whitstable" },
   { sort: 19060210, year: "1906", title: "HMS Dreadnought is launched", text: "The ship that reset the naval race. World history in the year a birth in this archive is also recorded. They are not the same event." },
   { sort: 19140728, year: "1914", title: "The First World War begins", text: "Britain entered the war in August 1914. World history, not a service record." },
   { sort: 19181111, year: "1918", title: "The Armistice", text: "11 November 1918. The influenza pandemic was moving through the same years." },
@@ -163,15 +165,17 @@ function worldLinks(person) {
   if (person.living) return "";
   const geo = geography(archive);
   const links = [];
+  const seenChapters = new Set();
   for (const marker of geo.markers) {
     if (!marker.hits.some((hit) => hit.personId === person.id)) continue;
-    const chapter = CHAPTERS.find((item) => item.placeId === marker.id);
-    if (!chapter) continue;
+    const chapter = CHAPTERS.find((item) => item.placeId === marker.id || item.placeIds?.includes(marker.id));
+    if (!chapter || seenChapters.has(chapter.id)) continue;
+    seenChapters.add(chapter.id);
     const tone = marker.unverified ? "Unverified story" : marker.countryOnly ? "Country only" : "Recorded place";
     links.push(`<a class="text-link" href="#/world/${chapter.id}">${esc(chapter.title)} <span class="fine">${tone}</span></a>`);
   }
   if (!links.length) {
-    return `<p class="fine">No place is recorded for ${esc(person.displayName)}. Place chapters are not attached by marriage or by guess.</p>`;
+    return `<p class="fine">No place in the file for ${esc(person.displayName)} matches a chapter.</p>`;
   }
   return `<p class="world-links"><span class="rel-label">Their world</span> ${links.join("")}</p>
     <p class="fine">Those chapters are general history of the place. They are not a claim about a house, a job, or a day.</p>`;
@@ -270,16 +274,18 @@ function filmBlock(film) {
 
 function recordedNames(chapter) {
   const geo = geography(archive);
-  const marker = geo.markers.find((item) => item.id === chapter.placeId);
-  if (!marker) {
+  const ids = [chapter.placeId, ...(chapter.placeIds || [])].filter(Boolean);
+  const markers = geo.markers.filter((item) => ids.includes(item.id));
+  if (!markers.length) {
     if (chapter.kind === "atlas") return `<p class="place-flag">Nobody in this archive is recorded in ${esc(chapter.title)}. This is general history.</p>`;
     return `<p class="place-flag">No current fact in the file points at this chapter.</p>`;
   }
-  const names = marker.hits.map((hit) => `${personLink(hit.personId)} <span class="fine">${esc(hit.fact)}${hit.date ? `, ${esc(hit.date)}` : ""} · ${esc(hit.confidence)}</span>`).join("<br>");
-  if (marker.unverified) {
+  const hits = markers.flatMap((marker) => marker.hits);
+  const names = hits.map((hit) => `${personLink(hit.personId)} <span class="fine">${esc(hit.fact)}${hit.date ? `, ${esc(hit.date)}` : ""} · ${esc(hit.confidence)}</span>`).join("<br>");
+  if (markers.every((marker) => marker.unverified)) {
     return `<p class="place-flag place-flag-guess">Named only in an unverified note. ${names}</p>`;
   }
-  if (marker.countryOnly) {
+  if (markers.every((marker) => marker.countryOnly)) {
     return `<p class="place-flag">The file gives the country and no town. ${names}</p>`;
   }
   return `<p class="place-flag">Recorded in the file. ${names}</p>`;
@@ -388,7 +394,7 @@ function renderHome() {
       <h2>The century, as the pictures age</h2>
       <p>Move the years. Early plates stay brown. Later photographs are allowed their colour. This is a way of looking. It does not date a person.</p>
       <label class="slider-label" for="era-slider">Tone <span id="era-readout">1900</span></label>
-      <input id="era-slider" type="range" min="1900" max="2000" value="1900" step="10">
+      <input id="era-slider" type="range" min="1890" max="2000" value="1900" step="10">
     </div>
     <figure class="era-frame">
       <img id="era-photo" src="assets/images/${slides[0][0]}" alt="${esc(slides[0][1])}">
@@ -406,11 +412,11 @@ function renderHome() {
   <section class="how">
     <h2>How to read it</h2>
     <ol>
-      <li><strong>Confirmed</strong> means the line cites a source, or the note itself says confirmed.</li>
-      <li><strong>Probable</strong> means the line is in the file, without a source of its own, or it is “per family”.</li>
-      <li><strong>Guess</strong> means the file calls it a family story and says it is not verified.</li>
+      <li><strong>Confirmed</strong> means the note says confirmed, or the line cites a record and does not call itself a guess.</li>
+      <li><strong>Probable</strong> means the note says probable, or the line is in the file without a source of its own.</li>
+      <li><strong>Guess</strong> means the note says guess, or the only citation is a user-contributed tree, or the file calls it an unverified family story.</li>
     </ol>
-    <p class="fine">Living people stay as the file has them: a given name, and the word Living. Replacing <code>data/tree-public.ged</code> redraws the site.</p>
+    <p class="fine">Living people stay as the file has them: a given name, and the word Living. Someone born before 1900 is shown in full, even when a death date has not been found. Replacing <code>data/tree-public.ged</code> redraws the site.</p>
   </section>`;
 }
 
@@ -433,7 +439,7 @@ function renderPeople() {
 }
 
 function renderTree(selectedId) {
-  const mode = sessionStorage.getItem("tree-mode") || "full";
+  const mode = sessionStorage.getItem("tree-mode") || "direct";
   const selected = selectedId ? p(selectedId) : null;
   return `<section class="page-head tree-head">
     <p class="kicker">Rooted at Elodie</p>
@@ -480,7 +486,7 @@ function renderTimeline() {
         <button type="button" class="filter-btn" data-filter="world">World</button>
       </div>
       <label class="slider-label" for="year-slider">Show up to <span id="year-readout">2026</span></label>
-      <input id="year-slider" type="range" min="1900" max="2026" value="2026" step="1">
+      <input id="year-slider" type="range" min="1670" max="2026" value="2026" step="1">
     </div>
   </section>
   <div class="timeline" id="timeline"></div>
@@ -503,7 +509,7 @@ function renderMapPage() {
     <p class="kicker">Only the places in the file</p>
     <h1>Map</h1>
     <p>Markers are places named on a fact, plus Singapore, which appears only in an unverified note and has no line. A line joins two places recorded for the same deceased person, in the order of those facts. It is not a route. The archive does not name Canada or Australia, so no path runs through them.</p>
-    <label class="check-line"><input type="checkbox" id="atlas-toggle"> Show atlas places <span class="fine">Totnes, Newton Abbot, Exeter, Torbay, Epsom, Dunedin, Vancouver. General history. Not family places.</span></label>
+    <label class="check-line"><input type="checkbox" id="atlas-toggle"> Show atlas places <span class="fine">Totnes, Newton Abbot, Exeter, Torbay, Teignmouth, Epsom, Dunedin, Vancouver. General history. Not family places.</span></label>
   </section>
   <div id="map-canvas" class="map-canvas" role="region" aria-label="Map of recorded places"></div>
   <p id="map-error" class="fine" hidden></p>
@@ -520,6 +526,7 @@ function ATLAS_LINKS() {
     ["newton-abbot", "Newton Abbot"],
     ["exeter", "Exeter"],
     ["torbay", "Torbay"],
+    ["teignmouth", "Teignmouth"],
     ["epsom", "Epsom"],
     ["dunedin", "Dunedin"],
     ["vancouver", "Vancouver"],
@@ -682,6 +689,7 @@ function wireEra() {
   const readout = document.querySelector("#era-readout");
   const panel = document.querySelector(".era-panel");
   const slides = [
+    [1890, "whitstable-dredging-1891.jpg", "A Whitstable oyster dredger at work, 1891", "sepia"],
     [1900, "canterbury-cathedral-1890.jpg", "Canterbury Cathedral, 1890", "sepia"],
     [1920, "whitstable-harbour-station-c1920.jpg", "Whitstable Harbour station, about 1920", "sepia"],
     [1950, "christchurch-square-c1910.jpg", "Cathedral Square, Christchurch, about 1910", "warm"],
@@ -714,7 +722,7 @@ function wireSearch() {
 function wireTree(selectedId) {
   const world = document.querySelector("#tree-world");
   const viewport = document.querySelector("#tree-viewport");
-  const mode = sessionStorage.getItem("tree-mode") || "full";
+  const mode = sessionStorage.getItem("tree-mode") || "direct";
   const layout = mountTree(world, archive, mode, (id) => {
     if (location.hash !== `#/tree/${id}`) location.hash = `#/tree/${id}`;
   });

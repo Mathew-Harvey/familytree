@@ -323,6 +323,78 @@
       "sourceCredit": "http://locodriver.co.uk/Railway_Encyclopedia/Part255/Part11/Part03/MAP28.jpg",
       "width": 1600,
       "height": 840
+    },
+    {
+      "file": "whitstable-dredging-1891.jpg",
+      "title": "FMIB 34350 Whitstable England Typical dredging boat at work.jpeg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "creator": "Bashford Dean",
+      "date": "1891",
+      "commons": "https://commons.wikimedia.org/wiki/File%3AFMIB_34350_Whitstable_England_Typical_dredging_boat_at_work.jpeg",
+      "sourceCredit": "Dean, Bashford (1893) Report on the European methods of oyster-culture, Bulletin of the United States Fish Commission, vol. 11, 1891, Washington, D.C.: Government Printing Office",
+      "width": 715,
+      "height": 578
+    },
+    {
+      "file": "teignmouth-beach.jpg",
+      "title": "The beach, Teignmouth, England-LCCN2002708159.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "creator": "Photochrom Print Collection",
+      "date": "between 1890 and 1900",
+      "commons": "https://commons.wikimedia.org/wiki/File%3AThe_beach%2C_Teignmouth%2C_England-LCCN2002708159.jpg",
+      "sourceCredit": "Library of Congress Catalog: https://lccn.loc.gov/2002708159",
+      "width": 1600,
+      "height": 1204
+    },
+    {
+      "file": "teignmouth-ness.jpg",
+      "title": "View from the Ness, Teignmouth, England-LCCN2002708156.jpg",
+      "license": "Public domain",
+      "licenseUrl": "",
+      "creator": "Photochrom Print Collection",
+      "date": "between 1890 and 1900",
+      "commons": "https://commons.wikimedia.org/wiki/File%3AView_from_the_Ness%2C_Teignmouth%2C_England-LCCN2002708156.jpg",
+      "sourceCredit": "Library of Congress Catalog: http://lccn.loc.gov/2002708156",
+      "width": 1600,
+      "height": 1198
+    },
+    {
+      "file": "seasalter-church.jpg",
+      "title": "The Church of Saint Alphege at Seasalter - geograph.org.uk - 438765.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "creator": "Paul Plumb",
+      "date": "2004-01",
+      "commons": "https://commons.wikimedia.org/wiki/File%3AThe_Church_of_Saint_Alphege_at_Seasalter_-_geograph.org.uk_-_438765.jpg",
+      "sourceCredit": "From geograph.org.uk",
+      "width": 640,
+      "height": 538
+    },
+    {
+      "file": "blean-church.jpg",
+      "title": "The church of St Cosmus and St Damian, Blean - geograph.org.uk - 752048.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "creator": "Nick Smith",
+      "date": "2008-03-30",
+      "commons": "https://commons.wikimedia.org/wiki/File%3AThe_church_of_St_Cosmus_and_St_Damian%2C_Blean_-_geograph.org.uk_-_752048.jpg",
+      "sourceCredit": "From geograph.org.uk",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "file": "harbledown-church.jpg",
+      "title": "St. Nicholas' church, Harbledown - geograph.org.uk - 1075924.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "creator": "pam fray",
+      "date": "2008-12-10",
+      "commons": "https://commons.wikimedia.org/wiki/File%3ASt._Nicholas%27_church%2C_Harbledown_-_geograph.org.uk_-_1075924.jpg",
+      "sourceCredit": "From geograph.org.uk",
+      "width": 640,
+      "height": 480
     }
   ],
   "audio": {

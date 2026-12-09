@@ -165,17 +165,52 @@
 1 FAMC @F4@
 1 NOTE Living
 0 @I17@ INDI
-1 NAME Thomas //
-2 GIVN Thomas
+1 NAME Thomas Philip /Harvey/
+2 GIVN Thomas Philip
+2 SURN Harvey
 1 SEX M
+1 BIRT
+2 DATE 1882
+2 PLAC Bridge registration district (east of Canterbury), Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Jun quarter 1882, Thomas Philip Harvey, Bridge, vol 2a page 789. It is the only Thomas Philip Harvey birth in the index for 1880-1884. Fits 'age 42' at his 
+4 CONC 1925 death and the 1883 on his Find a Grave memorial. Parents not found (the index shows no mother's maiden name before Sep 1911). Confidence: probable.
+1 DEAT
+2 DATE 6 FEB 1925
+2 PLAC Eastry registration district, Kent, England (death registered); buried Whitstable
+2 SOUR @S3@
+3 NOTE FreeBMD death Mar quarter 1925, Thomas P Harvey, age 42, Eastry, vol 2a page 1471.
+2 SOUR @S14@
+3 NOTE Find a Grave: Thomas Philip Harvey, born 1883, died 6 Feb 1925 aged 42, buried Whitstable Cemetery plot 2 grave S-87 ('death date listed may be the interment date'). Two 
+4 CONC independent indexes agree on early 1925, age 42, and the middle name Philip. Confidence: confirmed that a Thomas Philip Harvey died then; probable that he is Wallace's fa
+4 CONC ther.
+1 BURI
+2 PLAC Whitstable Cemetery, Whitstable, Kent, England (plot 2, grave S-87)
+2 SOUR @S14@
 1 FAMS @F7@
-1 NOTE Living (no confirmed death; details withheld)
+1 NOTE Father of Wallace Harvey (b. 1906); probable (marriage Sep quarter 1905 to Julia Camburn, about 8 months before Wallace's birth; the Canterbury Cathedral Archives catalog
+2 CONC ue says Wallace's father died before the family returned to Whitstable in 1927). Confidence: probable.
+1 NOTE RESOLVED IN PART (previously a conflict): the two independent indexes (FreeBMD, Find a Grave) both put his death in early 1925, and he is buried at Whitstable, so the 192
+2 CONC 7 in the Canterbury Cathedral Archives text most likely dates the family's return to Whitstable, not his death. The wording 'after the death of Wallace's father' is still
+2 CONC  unexplained; not proven.
+1 NOTE Family details: the family lived in Whitstable (1906), then moved to a farm at Paramour Street, Ash, in 1917 (CCA-U467). Parents of Thomas Philip are NOT f
+2 CONC ound: see the open questions (no free census for the Bridge district 1881-1911 was reachable; name-pattern lead only).
 0 @I18@ INDI
-1 NAME Julia //
+1 NAME Julia /Camburn/
 2 GIVN Julia
+2 SURN Camburn
 1 SEX F
+1 BIRT
+2 DATE 1876
+2 PLAC Blean registration district (Whitstable), Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Mar quarter 1876, Julia Camburn, Blean, vol 2a page 807. It is the only Julia Camburn birth in the index for 1870-1895, and it falls about 8-9 months after 
+4 CONC the marriage of Wallace Camburn (Jun quarter 1875, Blean). Confidence: probable.
+1 FAMC @F17@
 1 FAMS @F7@
-1 NOTE Living (no confirmed death; details withheld)
+1 NOTE Mother of Wallace Harvey (b. 1906). FreeBMD Sep quarter 1905, Blean, vol 2a page 1964: Julia Camburn married Thomas Philip Harvey. The Canterbury Cathedral Archives catal
+2 CONC ogue (CCA-U467) says Wallace Harvey worked for his grandfather Wallace Camburn, a builder and undertaker, and that his uncles sold him the business in 1945. Parentage (Wa
+2 CONC llace Camburn and Fanny Kemp): probable. Death unknown; she was an adult in 1905, so presumed deceased. Confidence: probable.
 0 @F1@ FAM
 1 HUSB @I3@
 1 WIFE @I4@
@@ -207,6 +242,11 @@
 1 HUSB @I17@
 1 WIFE @I18@
 1 CHIL @I14@
+1 MARR
+2 DATE SEP 1905
+2 PLAC Blean, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD marriage Sep quarter 1905, Blean, vol 2a page 1964: Thomas Philip Harvey and Julia Camburn. Probable.
 0 @I19@ INDI
 1 NAME Skye //
 2 GIVN Skye
@@ -373,6 +413,301 @@
 1 WIFE @I38@
 1 CHIL @I5@
 1 CHIL @I36@
+0 @I39@ INDI
+1 NAME Wallace /Camburn/
+2 GIVN Wallace
+2 SURN Camburn
+1 SEX M
+1 BIRT
+2 DATE 1852
+2 PLAC Whitstable, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Sep quarter 1852, Wallace Camburn, Blean, vol 2a page 476 (the only Wallace Camburn birth in the index 1837-1880).
+2 SOUR @S13@
+3 NOTE 1871 census: age 18, born Whitstable, son of William and Elizabeth Camburn (so born between 3 Apr 1852 and 2 Apr 1853). Find a Grave gives 1853. Confidence: confirmed (ce
+4 CONC nsus and index agree; the Find a Grave year is one year out).
+1 DEAT
+2 DATE 28 MAY 1943
+2 PLAC Whitstable (registered Bridge district), Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD death Jun quarter 1943, Wallace Camburn, age 90, Bridge, vol 2a page 1410.
+2 SOUR @S14@
+3 NOTE Find a Grave: died 28 May 1943 aged 90 (the date may be the interment date). Confidence: confirmed.
+1 BURI
+2 PLAC Whitstable Cemetery, Whitstable, Kent, England (plot 3, grave A-83)
+2 SOUR @S14@
+1 OCCU Carpenter (1871); builder and undertaker
+2 SOUR @S13@
+2 SOUR @S6@
+1 FAMS @F17@
+1 FAMC @F18@
+1 NOTE Maternal grandfather of Wallace Harvey (CCA-U467: 'his grandfather Wallace Camburn, a builder and undertaker'). Julia as his daughter: probable. Parents William Camburn a
+2 CONC nd Elizabeth (nee Carr): the 1871 census lists him as their son (confirmed), and the William there is probably William Camburn (1807-1890) of Whitstable (probable).
+0 @I40@ INDI
+1 NAME Fanny /Kemp/
+2 GIVN Fanny
+2 SURN Kemp
+1 NAME Fanny /Camburn/
+2 GIVN Fanny
+2 SURN Camburn
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE ABT 1854
+2 SOUR @S14@
+3 NOTE Find a Grave: born 1854, died aged 76 (so born between about Q4 1853 and Q3 1854). Candidate birth registration: Fanny Kemp, Dec quarter 1853, Blean, vol 2a page 488 (Fre
+4 CONC eBMD; the given name is read from the grouped entry). Not confirmed. Confidence: guess for the exact birth; probable for 'about 1854'.
+1 DEAT
+2 DATE 9 SEP 1930
+2 PLAC Whitstable (registered Blean district), Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD death Sep quarter 1930, Fanny Camburn, age 76, Blean, vol 2a page 1046.
+2 SOUR @S14@
+3 NOTE Find a Grave: Fanny Kemp Camburn, died 9 Sep 1930 aged 76 (the date may be the interment date). Confidence: confirmed (two indexes agree).
+1 BURI
+2 PLAC Whitstable Cemetery, Whitstable, Kent, England (plot 3, grave A-82)
+2 SOUR @S14@
+1 FAMS @F17@
+1 NOTE Wife of Wallace Camburn (m. 1875): Find a Grave lists her as 'Fanny Kemp Camburn', spouse Wallace Camburn, m. 1875. In FreeBMD the 1875 page lists two couples (Boughton /
+2 CONC  Kemp and Camburn / Woodland), so the index alone cannot say whether Wallace's bride was Fanny Kemp or Frances Sarah Woodland; the Find a Grave memorial settles it to Fan
+2 CONC ny Kemp (probable). Mother of Julia: probable. Her parents are not found. Kemp is an old Whitstable family name (see the Camburn line: the Kemps of Whitstable).
+0 @I41@ INDI
+1 NAME William /Camburn/
+2 GIVN William
+2 SURN Camburn
+1 SEX M
+1 BIRT
+2 DATE 14 APR 1807
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+3 NOTE WikiTree Camburn-121: born 14 Apr 1807 Whitstable (no baptism entry cited). The year agrees with the 1871 census (age 63) and the GRO death age (83). Year: probable; day 
+4 CONC and month: guess.
+1 DEAT
+2 DATE MAY 1890
+2 PLAC Whitstable, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD death Jun quarter 1890, William Camburn, age 83, Blean, vol 2a page 466.
+2 SOUR @S14@
+3 NOTE Find a Grave: died 31 May 1890 (date may be the interment date); WikiTree gives 28 May 1890. CONFLICT between 28 and 31 May: the month is consistent; not resolved.
+1 BURI
+2 PLAC Whitstable Cemetery, Whitstable, Kent, England (grave J-7)
+2 SOUR @S14@
+1 OCCU Mariner
+2 SOUR @S13@
+1 FAMS @F18@
+1 FAMC @F19@
+1 NOTE Father of Wallace Camburn: the 1871 census household (William 63, mariner, with wife Elizabeth 63 and son Wallace 18) is confirmed. That this William is the William (1807
+2 CONC -1890) buried at Whitstable is probable (same age, same town, wife Elizabeth). Confidence: probable.
+1 NOTE CONFLICT (his parents): WikiTree Camburn-121 makes him the son of James Camburn (1778-1844) and Elizabeth Kemp (1781-1856). WikiTree Camburn-157 lists a 'William Camburn 
+2 CONC (1808- )' as a son of William Camburn (1783-1871) and Sarah Harris (married Swalecliffe 18 Dec 1806; FreeREG confirms that marriage). Both fit a birth in 1807. A Whitstab
+2 CONC le baptism entry for 1807 naming the father would settle it. Parent links below are at confidence guess.
+0 @I42@ INDI
+1 NAME Elizabeth /Carr/
+2 GIVN Elizabeth
+2 SURN Carr
+1 NAME Elizabeth /Camburn/
+2 GIVN Elizabeth
+2 SURN Camburn
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE ABT 1808
+2 PLAC Whitstable, Kent, England
+2 SOUR @S13@
+3 NOTE 1871 census: Elizabeth Camburn, wife, 63, born Whitstable. Confidence: confirmed (age and place); maiden name below.
+1 DEAT
+2 DATE 1886
+2 PLAC Whitstable (registered Blean district), Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD death Jun quarter 1886, Elizabeth Camburn, age 78, Blean, vol 2a page 461. Candidate only (another Elizabeth Camburn, age 78, died Sep quarter 1893, Blean page 54
+4 CONC 2). WikiTree Carr-16181 also gives 1886. Confidence: probable.
+1 FAMS @F18@
+1 NOTE Wife of William Camburn (1807-1890) and mother of Wallace (1871 census, confirmed). Maiden name Carr: from WikiTree only (Carr-16181, no source cited); WikiTree names a s
+2 CONC on Thomas Carr Camburn. Confidence: guess for the surname.
+0 @I43@ INDI
+1 NAME James /Camburn/
+2 GIVN James
+2 SURN Camburn
+1 SEX M
+1 BIRT
+2 DATE 25 OCT 1778
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 DEAT
+2 DATE 3 SEP 1844
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 FAMS @F19@
+1 FAMC @F20@
+1 NOTE WikiTree Camburn-10 (cites Kent extracted parish records and the Tyler Index to Parish Registers). Married Elizabeth Kemp in 1801 at Whitstable (WikiTree). Not seen in a 
+2 CONC primary record. Confidence: guess. Brother William (1783-1871, WikiTree Camburn-157) and sister Mary (1776-1838) are not added.
+0 @I44@ INDI
+1 NAME Elizabeth /Kemp/
+2 GIVN Elizabeth
+2 SURN Kemp
+1 SEX F
+1 BIRT
+2 DATE 18 MAR 1781
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 DEAT
+2 DATE 22 MAY 1856
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 FAMS @F19@
+1 NOTE WikiTree Kemp-10282. Wife of James Camburn (1778-1844), married 1801 (WikiTree). Her father is shown only as an unnamed WikiTree profile. Note James's mother was also an 
+2 CONC Elizabeth Kemp (b. 1747): two women of that name, probably cousins. Confidence: guess.
+0 @I45@ INDI
+1 NAME James /Camburn/
+2 GIVN James
+2 SURN Camburn
+1 SEX M
+1 BIRT
+2 DATE 30 JUN 1745
+2 PLAC Blean, Kent, England
+2 SOUR @S16@
+1 DEAT
+2 DATE 5 FEB 1797
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 FAMS @F20@
+1 FAMC @F21@
+1 NOTE WikiTree Camburn-11. Married Elizabeth Kemp, 27 Apr 1775, Whitstable (WikiTree). Siblings Robert (1738-1784) and William (1741-) listed by WikiTree, not added. Confidence
+2 CONC : guess.
+0 @I46@ INDI
+1 NAME Elizabeth /Kemp/
+2 GIVN Elizabeth
+2 SURN Kemp
+1 SEX F
+1 BIRT
+2 DATE 30 DEC 1747
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 DEAT
+2 DATE 9 NOV 1816
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 FAMS @F20@
+1 NOTE WikiTree Kemp-1152. Daughter of Michael Kemp (1724-1788, Whitstable) and Mary Chandler (about 1718-about 1782, Harbledown) per WikiTree (those two are not added). Confide
+2 CONC nce: guess.
+0 @I47@ INDI
+1 NAME Robert /Camburn/
+2 GIVN Robert
+2 SURN Camburn
+1 SEX M
+1 BIRT
+2 DATE 13 JUL 1692
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 DEAT
+2 DATE 13 FEB 1780
+2 PLAC Blean, Kent, England
+2 SOUR @S15@
+1 BURI
+2 DATE 13 FEB 1780
+2 PLAC St Cosmus and St Damian, Blean, Kent, England
+2 SOUR @S15@
+1 FAMS @F21@
+1 FAMC @F22@
+1 NOTE WikiTree Camburn-12 (died 13 Feb 1780, Seasalter). FreeREG has the burial of a Robert Camburn at Blean on 13 Feb 1780, which agrees with that date: probable for the death
+2 CONC . Birth 1692 and the marriage (Ann Baker, 29 Nov 1727, Seasalter) rest on WikiTree only: guess. Earliest Camburn in this tree with a primary record: this burial.
+0 @I48@ INDI
+1 NAME Ann /Baker/
+2 GIVN Ann
+2 SURN Baker
+1 SEX F
+1 BIRT
+2 DATE ABT 1700
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 DEAT
+2 DATE 16 NOV 1750
+2 PLAC Blean, Kent, England
+2 SOUR @S16@
+1 FAMS @F21@
+1 NOTE WikiTree Baker-8207; married Robert Camburn 29 Nov 1727 at Seasalter (WikiTree). Parents shown only as placeholders (Richard Baker, about 1680, and an unnamed Ann). Confi
+2 CONC dence: guess.
+0 @I49@ INDI
+1 NAME Robert /Camburn/
+2 GIVN Robert
+2 SURN Camburn
+1 SEX M
+1 BIRT
+2 DATE 1673
+2 PLAC Harbledown, Kent, England
+2 SOUR @S16@
+1 DEAT
+2 DATE 11 OCT 1734
+2 PLAC Harbledown, Kent, England
+2 SOUR @S16@
+1 FAMS @F22@
+1 NOTE WikiTree Camburn-13. CONFLICT/DOUBT: WikiTree makes him the father of Robert (b. 1692, Whitstable), which would put his age at 19 and the mother's (Mary Davy, b. 1677) at
+2 CONC  15 at the birth, and the family at Harbledown while the son was born at Whitstable. Treated as an unreliable link. Confidence: guess.
+0 @I50@ INDI
+1 NAME Mary /Davy/
+2 GIVN Mary
+2 SURN Davy
+1 SEX F
+1 BIRT
+2 DATE 1677
+2 PLAC Harbledown, Kent, England
+2 SOUR @S16@
+1 DEAT
+2 DATE 8 SEP 1707
+2 PLAC Harbledown, Kent, England
+2 SOUR @S16@
+1 FAMS @F22@
+1 NOTE WikiTree Davy-1766. Wife of Robert Camburn (1673-1734) per WikiTree. See the age doubt on his entry. Confidence: guess.
+0 @F17@ FAM
+1 HUSB @I39@
+1 WIFE @I40@
+1 CHIL @I18@
+1 MARR
+2 DATE JUN 1875
+2 PLAC Blean, Kent, England
+2 SOUR @S3@
+2 SOUR @S14@
+1 NOTE FreeBMD marriage Jun quarter 1875, Blean, vol 2a page 1115: Wallace Camburn (the same page also lists Fanny Kemp, John Boughton and Frances Sarah Woodland, so the pairing
+2 CONC  in the index alone is ambiguous). Find a Grave: Wallace Camburn and Fanny Kemp Camburn, m. 1875. Confidence: probable. Other children of this couple are not identified: 1876
+2 CONC -1895 Blean births to Camburn (e.g. Theodore 1876, John 1876, Edward James 1878, Frank 1880) cannot be assigned without a mother's maiden name (index shows it only from S
+2 CONC ep 1911). The 1945 'uncles' in CCA-U467 are presumably Julia's brothers.
+0 @F18@ FAM
+1 HUSB @I41@
+1 WIFE @I42@
+1 CHIL @I39@
+1 NOTE Parents of Wallace Camburn (1871 census household). Marriage date and place unknown. Confidence: probable.
+0 @F19@ FAM
+1 HUSB @I43@
+1 WIFE @I44@
+1 CHIL @I41@
+1 MARR
+2 DATE 1801
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 NOTE Link to William (1807-1890) is a guess: CONFLICT with WikiTree Camburn-157 (see William's entry).
+0 @F20@ FAM
+1 HUSB @I45@
+1 WIFE @I46@
+1 CHIL @I43@
+1 MARR
+2 DATE 27 APR 1775
+2 PLAC Whitstable, Kent, England
+2 SOUR @S16@
+1 NOTE WikiTree only. Confidence: guess.
+0 @F21@ FAM
+1 HUSB @I47@
+1 WIFE @I48@
+1 CHIL @I45@
+1 MARR
+2 DATE 29 NOV 1727
+2 PLAC Seasalter, Kent, England
+2 SOUR @S16@
+1 NOTE WikiTree only. Confidence: guess.
+0 @F22@ FAM
+1 HUSB @I49@
+1 WIFE @I50@
+1 CHIL @I47@
+1 NOTE WikiTree only; doubtful (ages at the birth would be 19 and 15). Confidence: guess.
 0 @S2@ SOUR
 1 TITL The Press (Christchurch) death notice: REGAN, Mary, published 4 Nov 2026
 1 PUBL The Press, Christchurch, New Zealand, 4 November 2026
@@ -393,6 +728,21 @@
 0 @S10@ SOUR
 1 TITL Find a Grave memorial 146318699: Brian Anthony Bishop (1936-2010)
 1 PUBL https://www.findagrave.com/memorial/146318699/brian-anthony-bishop
+0 @S3@ SOUR
+1 TITL FreeBMD, England and Wales civil registration index (births, marriages, deaths)
+1 PUBL https://www.freebmd.org.uk/
+0 @S13@ SOUR
+1 TITL FreeCEN, 1871 census, Whitstable, Kent (RG10/974), household of William Camburn
+1 PUBL https://www.freecen.org.uk/search_records/6207859ff493fd7746a5a3c7/wallace-camburn-1871-kent-whitstable-1853-
+0 @S14@ SOUR
+1 TITL Find a Grave, Whitstable Cemetery memorials: Thomas Philip Harvey 237731528; Wallace Camburn 237731811; Fanny Kemp Camburn 237731810; William Camburn 237740138
+1 PUBL https://www.findagrave.com/memorial/237731811/wallace-camburn
+0 @S15@ SOUR
+1 TITL FreeREG, Kent parish registers: burial of Robert Camburn, Blean, 13 Feb 1780; marriage of William Camburn and Sarah Harris, Swalecliffe, 18 Dec 1806
+1 PUBL https://www.freereg.org.uk/search_records/6059b878f493fd8306c43e9a/robert-camburn-burial-kent-blean-1780-02-13
+0 @S16@ SOUR
+1 TITL WikiTree (secondary, user-contributed trees) - Camburn-121, Camburn-10, Camburn-11, Camburn-12, Camburn-13
+1 PUBL https://www.wikitree.com/wiki/Camburn-121
 0 @S7@ SOUR
 1 TITL Times Higher Education, Honorary degrees, 4 Aug 1995
 1 PUBL https://www.timeshighereducation.com/features/honorary-degrees/94846.article

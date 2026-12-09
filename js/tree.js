@@ -6,7 +6,7 @@
 import { generationLabel } from "./gedcom.js";
 
 export const NODE_W = 176;
-export const NODE_H = 86;
+export const NODE_H = 102;
 const INNER = 14;
 const BLOCK_GAP = 48;
 const ROW_GAP = 112;
@@ -186,6 +186,30 @@ export function layoutTree(archive, mode = "full") {
       }
       if (!centers.length) continue;
       const average = centers.reduce((sum, value) => sum + value, 0) / centers.length;
+      block.x = average - blockWidth(block.members.length) / 2;
+    }
+    const row = rows.get(gen).slice().sort((a, b) => a.x - b.x || a.key.localeCompare(b.key));
+    let cursor = 0;
+    for (const block of row) {
+      if (block.x < cursor) block.x = cursor;
+      cursor = block.x + blockWidth(block.members.length) + BLOCK_GAP;
+    }
+  }
+
+  // Children get pushed aside by their own generation. Follow them back up the chain
+  // so a long ancestor line stays above the people who descend from it.
+  for (const gen of [...rows.keys()].sort((a, b) => a - b)) {
+    for (const block of rows.get(gen)) {
+      const childCenters = [];
+      for (const id of block.members) {
+        for (const child of person(archive, id).children) {
+          const other = blockOf.get(child.id);
+          if (!other || other === block || other.gen >= block.gen) continue;
+          childCenters.push(center(other));
+        }
+      }
+      if (!childCenters.length) continue;
+      const average = childCenters.reduce((sum, value) => sum + value, 0) / childCenters.length;
       block.x = average - blockWidth(block.members.length) / 2;
     }
     const row = rows.get(gen).slice().sort((a, b) => a.x - b.x || a.key.localeCompare(b.key));
@@ -402,7 +426,7 @@ export function fitTree(viewport, layout, rootId) {
   const pad = 28;
   const height = viewport.clientHeight || 640;
   // Show every generation, centred on Elodie. The chart is wide, so sideways pan reaches the other branches.
-  const scale = Math.min(1, Math.max(0.38, (height - pad) / layout.height));
+  const scale = Math.min(1, Math.max(0.2, (height - pad) / layout.height));
   return {
     k: scale,
     x: viewport.clientWidth / 2 - (root.x + root.w / 2) * scale,
