@@ -379,7 +379,7 @@ function meetHtml() {
     const file = thumb(script);
     return `<li><button type="button" class="meet-pick" data-meet="${esc(person.id)}" aria-pressed="false" style="--i:${i}">
       <span class="meet-face" data-palette="${esc(script.shots[0].palette)}">${file ? `<img ${thumbSrc(file)} alt="" loading="lazy" decoding="async">` : ""}</span>
-      <span class="meet-who"><strong>${esc(person.givn || person.displayName)}</strong><span>${esc(script.title.year)} · ${esc(script.kin)}</span></span>
+      <span class="meet-who"><strong>${esc(person.givn || person.displayName)}</strong><span>${esc(script.title.year)} · ${esc(String(script.kin).replace(/ of Elodie$/, ""))}</span></span>
     </button></li>`;
   }).join("");
   return `<section class="meet" aria-labelledby="meet-title">
