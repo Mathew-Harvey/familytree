@@ -1,0 +1,41 @@
+{
+  "id": "@I40@",
+  "name": "Fanny Kemp",
+  "headline": "A Kemp of Whitstable, one of the oldest dredging names, who married the carpenter",
+  "eras": ["victorian", "edwardian", "wars"],
+  "trades": ["builder-undertaker"],
+  "known": [
+    { "text": "Born about 1854.", "source": "Age at death", "confidence": "guess" },
+    { "text": "Married Wallace Camburn in 1875, Blean district. The FreeBMD page lists two couples, so the pairing rests on Find a Grave naming her 'Fanny Kemp Camburn, spouse Wallace Camburn, m. 1875'.", "source": "FreeBMD vol 2a p 1115; Find a Grave 237731810", "confidence": "probable" },
+    { "text": "Died 9 September 1930, aged 76, Whitstable, registered Blean; buried Whitstable Cemetery, plot 3, grave A-82.", "source": "FreeBMD vol 2a p 1046; Find a Grave", "confidence": "confirmed" },
+    { "text": "Her parents have not been found.", "source": "Open questions", "confidence": "confirmed" }
+  ],
+  "inferred": [
+    { "claim": "She came from one of the free-dredger families of the town.", "basis": "Collard in 1902 named Kemp among the surnames traceable for centuries in the Oyster Company's enrolment books. Two earlier Elizabeth Kemps married into the Camburn line. This is a pattern, not a proof.", "confidence": "possible" },
+    { "claim": "She ran the house and very probably the books for a builder and undertaker's business for fifty years.", "basis": "Wives of small tradesmen commonly kept accounts, answered the door to the bereaved and laid out the dead with the undertaker.", "confidence": "likely" },
+    { "claim": "She had children besides Julia, including the sons who later ran the firm.", "basis": "The catalogue speaks of Wallace Harvey's uncles selling the business in 1945.", "confidence": "likely" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Whitstable, a winter night about 1890",
+    "text": [
+      "A knock at eleven. A dredger's wife from Island Wall; her husband has died of the fever that is in the harbour. Fanny lights the lamp, puts the kettle on, and wakes Wallace. By morning the measurements are taken and the elm boards are on the bench.",
+      "In the day she will walk up to the cemetery with the sexton to see about the ground, and in the evening write the account in the ledger in her neat school hand."
+    ],
+    "note": "Imagined. The scene is built from the trade her husband is recorded in, not from any document about her."
+  },
+  "world": [
+    { "year": 1854, "text": "Born about the year the Crimean War began." },
+    { "year": 1870, "text": "The first Education Act." },
+    { "year": 1875, "text": "Marries." },
+    { "year": 1876, "text": "Julia born." },
+    { "year": 1918, "text": "Women over 30 vote for the first time. She is 64." },
+    { "year": 1930, "text": "Dies, aged 76." }
+  ],
+  "quotes": [
+    { "text": "It is not surprising that we can trace some of the family names such as Reeves, Kemp, and Ougham... back for centuries in the Inrollment Books preserved by the present Whitstable Oyster Fishery Company.", "source": "A. O. Collard, The Oyster and Dredgers of Whitstable, 1902", "year": 1902 }
+  ],
+  "images": ["oyster-saloon.jpg", "village-wedding.jpg", "whitstable-harbour-station-c1920.jpg"],
+  "films": [
+    { "kind": "youtube", "id": "fGs_WaxLMao", "title": "1890s street scenes", "source": "British Pathé", "caption": "England in her middle years." }
+  ]
+}

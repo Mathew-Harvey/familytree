@@ -1,0 +1,580 @@
+{
+  "$schema": "./schema/eras.schema.json",
+  "about": "The walk back through time. Each era is a stop on the journey from Elodie backwards to the 1690s. Everything here is general history of the places the archive names. A person is listed under an era only because their recorded dates overlap it. Grok: edit this file freely; keep ids stable, keep every film an id that embeds, and keep images listed in assets/credits.json.",
+  "eras": [
+    {
+      "id": "now",
+      "title": "Elodie's world",
+      "years": "2010–2026",
+      "from": 2010,
+      "to": 2026,
+      "palette": "colour",
+      "place": "Christchurch and the wider world",
+      "lede": "Where the record starts. A child, two parents, two grandparents on each side, and a tree that climbs away from her into the past.",
+      "text": [
+        "The living people in this record are shown by given name only. That is a rule of the site, not a gap in the family's memory. Everything they know about each other is theirs to keep.",
+        "Two deaths in this era are in the file: Brian Bishop in Christchurch in August 2010, a fortnight before the first Canterbury earthquake, and Mary Regan, also in Christchurch, in October 2026. The city they died in was shaken, rebuilt, and is still being rebuilt.",
+        "Every other stop on this walk is the world before Elodie. It gets older, slower, darker and quieter as you go."
+      ],
+      "senses": {
+        "sound": "Traffic, phones, the nor'wester in the trees.",
+        "light": "Electric, everywhere, all night.",
+        "news": "Arrives in seconds."
+      },
+      "images": [
+        "christchurch-square-c1910.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "68lIwmNdgjo",
+          "title": "Christchurch (1974)",
+          "source": "Archives New Zealand",
+          "caption": "The city a generation before the earthquakes, as the government film unit saw it."
+        }
+      ],
+      "worldEvents": [
+        "The Christchurch earthquakes of 2010 and 2011",
+        "A pandemic in 2020"
+      ]
+    },
+    {
+      "id": "late-century",
+      "title": "The late twentieth century",
+      "years": "1965–2009",
+      "from": 1965,
+      "to": 2009,
+      "palette": "colour",
+      "place": "Christchurch, New Zealand and Kent, England",
+      "lede": "Two grandfathers in two hemispheres: a chef teaching at a polytechnic in Christchurch, and a retired builder writing the history of Whitstable.",
+      "text": [
+        "Brian Bishop's cemetery record gives his trade as Chef Lecturer. In Christchurch that most plausibly means the Christchurch Technical Institute, renamed Christchurch Polytechnic in the 1980s, which taught professional cookery. The family says he came from the air force. That order of events, service cook to teaching chef, was a common path for men of his generation. It is an inference, and it is marked as one on his page.",
+        "Wallace Harvey, in Whitstable, spent these decades turning a lifetime in the building and undertaking trade into books: the French prisoners of war, the Seasalter smugglers, the merchant ships. The University of Kent at Canterbury, chartered in 1965, gave him an honorary M.A. in 1995. He died in the Kent and Canterbury Hospital in November 2000, aged 94.",
+        "Between the two men lies a migration the file records only by its endpoints: a family born in England and buried in New Zealand."
+      ],
+      "senses": {
+        "sound": "Colour television, the first home computers, the last steam.",
+        "light": "Fluorescent tubes in the teaching kitchen, sodium lamps on the street.",
+        "news": "The nine o'clock news, the morning paper."
+      },
+      "images": [
+        "whitstable-harbour-1999.jpg",
+        "christchurch-tram-shelter-c1910.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "UsD5ogGRv5E",
+          "title": "Around Christchurch (1967)",
+          "source": "British Pathé",
+          "caption": "The Garden City in the year Brian Bishop's generation was settling into careers."
+        },
+        {
+          "kind": "youtube",
+          "id": "FxTs8kSCKtI",
+          "title": "Notes on a New Zealand City (1971)",
+          "source": "Archives New Zealand",
+          "caption": "Christchurch filmed for the National Film Unit."
+        },
+        {
+          "kind": "youtube",
+          "id": "0K_BKcljhdI",
+          "title": "Kent from the air (1965–1975)",
+          "source": "British Pathé",
+          "caption": "The county Wallace Harvey wrote about, seen from above."
+        },
+        {
+          "kind": "youtube",
+          "id": "_yE-wA24xJ8",
+          "title": "Decimalisation (1970)",
+          "source": "British Pathé",
+          "caption": "Britain changes its money. The shilling Wallace Camburn was paid in disappears."
+        },
+        {
+          "kind": "youtube",
+          "id": "xJw-tylhIEw",
+          "title": "Old age pensioners (1970s)",
+          "source": "British Pathé",
+          "caption": "Retirement in Britain in the decade Wallace Harvey turned seventy."
+        }
+      ],
+      "worldEvents": [
+        "Singapore independent, 1965",
+        "Moon landing, 1969",
+        "Britain joins the EEC, 1973",
+        "New Zealand's first television generation"
+      ]
+    },
+    {
+      "id": "postwar",
+      "title": "Service and emigration",
+      "years": "1945–1964",
+      "from": 1945,
+      "to": 1964,
+      "palette": "kodachrome",
+      "place": "RAF stations in Britain, the Pacific and the Far East; Whitstable",
+      "lede": "National Service, cookhouses, the H-bomb tests, Singapore under the RAF, and the ten-pound passage to a new country.",
+      "text": [
+        "Brian Bishop was born in February 1936. Every British man born then was liable for National Service at eighteen, so 1954 to 1956 is the window in which he would have been called up. The family says he was a cook in the air force and that he was present at British nuclear tests. Britain's hydrogen bomb trials, Operation Grapple, were run from Christmas Island in 1957 and 1958, and the airfield there was run by the RAF. An RAF cook at Grapple is a coherent story. No service record has been seen, so it is written here as the family's story, not as fact.",
+        "The family also lived in Singapore 'when the children were young'. The RAF kept large stations there, at Changi, Tengah and Seletar, until 1971, with married quarters and schools for families. That fits a serviceman's posting in the 1960s. Again, no record, so no year is given.",
+        "In Whitstable, the family building and undertaking business that had started with Wallace Camburn was sold by Wallace Harvey's uncles in 1945. The oyster trade was a shadow of its Victorian self. The North Sea flood of 31 January 1953 put the harbour streets under water.",
+        "Across these years a flow of British families went to New Zealand on assisted passages. The file does not say how or when the Bishops went. It says only that they died in Christchurch."
+      ],
+      "senses": {
+        "sound": "Jet engines, the wireless, the clatter of a service cookhouse.",
+        "light": "Bare bulbs in Nissen huts; the white glare of a Pacific atoll.",
+        "news": "The BBC Home Service; cinema newsreels like the ones below."
+      },
+      "images": [
+        "singapore-harbour-junks.jpg",
+        "whitstable-harbour-1999.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "ThzqxycrNLk",
+          "title": "Grub à la carte (1957)",
+          "source": "British Pathé",
+          "caption": "RAF cooks at work in the 1950s. A trade, not a portrait of Brian Bishop."
+        },
+        {
+          "kind": "youtube",
+          "id": "Plb-V5U1SHI",
+          "title": "Catering course school (1952)",
+          "source": "British Pathé",
+          "caption": "Service catering was taught formally. This is the kind of training a cook of the period went through."
+        },
+        {
+          "kind": "youtube",
+          "id": "4AlUJUWoIzY",
+          "title": "Britain's H-bomb (1957)",
+          "source": "British Pathé",
+          "caption": "Operation Grapple, Christmas Island. The family says Brian was at the tests. The record does not yet say which."
+        },
+        {
+          "kind": "youtube",
+          "id": "Hd65-W0xAjo",
+          "title": "Ready for the big bang (1956)",
+          "source": "British Pathé",
+          "caption": "Building the Christmas Island base."
+        },
+        {
+          "kind": "youtube",
+          "id": "YqaxuRZQmgI",
+          "title": "Singapore (1950s)",
+          "source": "British Pathé",
+          "caption": "The colony in the years before independence."
+        },
+        {
+          "kind": "youtube",
+          "id": "5G71QRZCzq4",
+          "title": "East coast gale disaster (1953)",
+          "source": "British Pathé",
+          "caption": "The North Sea flood. Whitstable's harbour streets were among those swamped."
+        },
+        {
+          "kind": "youtube",
+          "id": "M5LL8xM85lA",
+          "title": "Elizabeth is Queen (1953)",
+          "source": "British Pathé",
+          "caption": "The Coronation, watched on new televisions."
+        },
+        {
+          "kind": "youtube",
+          "id": "p8PVvm71DPk",
+          "title": "Christchurch, Garden City (1952)",
+          "source": "Archives New Zealand",
+          "caption": "The city the family would make home."
+        },
+        {
+          "kind": "youtube",
+          "id": "a42UnqSKMyo",
+          "title": "Housing in New Zealand (1946)",
+          "source": "Archives New Zealand",
+          "caption": "The state houses and new suburbs that received post-war migrants."
+        },
+        {
+          "kind": "youtube",
+          "id": "QJhxDe3UW-o",
+          "title": "Kitchen gadgets (1950)",
+          "source": "British Pathé",
+          "caption": "The domestic kitchen a professional cook came home to."
+        }
+      ],
+      "worldEvents": [
+        "National Service, 1949–1960",
+        "Operation Grapple, 1957–58",
+        "Malayan Emergency, 1948–60",
+        "North Sea flood, 1953",
+        "Coronation, 1953"
+      ]
+    },
+    {
+      "id": "wars",
+      "title": "Two wars and the years between",
+      "years": "1914–1944",
+      "from": 1914,
+      "to": 1944,
+      "palette": "silver",
+      "place": "Whitstable, Ash near Sandwich, Canterbury",
+      "lede": "A farm at Paramour Street, a father dead at 42, a return to the family firm, and a town in the front line of the air war.",
+      "text": [
+        "In 1917, with the war on and food short, Thomas Philip Harvey moved his family from Whitstable to a farm at Paramour Street, Ash, in the flat country near Sandwich. The Women's Land Army was being formed that year and every acre was being pushed to grow more. Wallace Harvey was eleven. He would have walked to the village school, or been sent to Sandwich.",
+        "Thomas Philip died in February 1925, aged 42, his death registered in the Eastry district that covered Ash. He was buried in Whitstable Cemetery. By 1927 the family was back in Whitstable, and Wallace, now 21, was in the building and undertaking business his grandfather had founded. Wallace Camburn, the founder, was still alive and in his seventies.",
+        "Brian Bishop was born in February 1936, the year of the Jarrow march and the first BBC television service. He was three when the war began, nine when it ended, a wartime child who grew up on ration books.",
+        "On the night of 31 May 1942 Canterbury's centre burned in a Baedeker raid. Whitstable, under the bomber route to London, was in the front line through the whole war. Wallace Camburn died in Whitstable in May 1943, aged 90, having seen the oyster town become a seaside town and the sailing smacks give way to motor boats. In 1945 his sons sold the business."
+      ],
+      "senses": {
+        "sound": "Sirens, aircraft overhead, the Home Service, the clatter of a hand-cranked hearse becoming a motor one.",
+        "light": "Gas giving way to electric; then the blackout.",
+        "news": "Wireless, the Whitstable Times, newsreels at the picture house."
+      },
+      "images": [
+        "whitstable-harbour-station-c1920.jpg",
+        "hop-picking-2.jpg",
+        "canterbury-west-gate-1904.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "hghhXhvHLbQ",
+          "title": "Women's Land Army (1917)",
+          "source": "British Pathé",
+          "caption": "The year the Harveys moved to a farm at Ash."
+        },
+        {
+          "kind": "youtube",
+          "id": "EY_VfFUd3VE",
+          "title": "Farm life (1922)",
+          "source": "British Pathé",
+          "caption": "An English farm between the wars."
+        },
+        {
+          "kind": "youtube",
+          "id": "wvJErlM29kQ",
+          "title": "Two minutes in Kent (1924)",
+          "source": "British Pathé",
+          "caption": "The county in the year before Thomas Philip Harvey died."
+        },
+        {
+          "kind": "youtube",
+          "id": "P1N70BwUBck",
+          "title": "Funeral of a councillor (1920s)",
+          "source": "British Pathé",
+          "caption": "An undertaker's work in the 1920s: horses, bearers, top hats. The Camburn-Harvey firm did this in Whitstable."
+        },
+        {
+          "kind": "youtube",
+          "id": "x6sjDqUzOGE",
+          "title": "Whitstable oyster season (1938)",
+          "source": "British Pathé",
+          "caption": "The town itself, on film, the year before the war."
+        },
+        {
+          "kind": "youtube",
+          "id": "2kKRrSXSDmg",
+          "title": "Whitstable Sea Cadets (1938)",
+          "source": "British Pathé",
+          "caption": "Whitstable boys drilling by the sea."
+        },
+        {
+          "kind": "youtube",
+          "id": "q-jfrdGFj6g",
+          "title": "Harvesting hops in Kent (1930)",
+          "source": "British Pathé",
+          "caption": "September in Kent. Whole families from the towns went hopping."
+        },
+        {
+          "kind": "youtube",
+          "id": "rzoHyM-Wq4g",
+          "title": "Canterbury bombed (1942)",
+          "source": "British Pathé",
+          "caption": "The Baedeker raid on the cathedral city."
+        },
+        {
+          "kind": "youtube",
+          "id": "KXmpK2PgqXM",
+          "title": "Life in the Blitz (1940)",
+          "source": "British Pathé",
+          "caption": "What the Home Front looked like."
+        },
+        {
+          "kind": "youtube",
+          "id": "D-3C89jRNT0",
+          "title": "The General Strike (1926)",
+          "source": "British Pathé",
+          "caption": "Britain in the year before the Harveys came back to Whitstable."
+        },
+        {
+          "kind": "youtube",
+          "id": "bH7AxAOfeIk",
+          "title": "Television comes to Alexandra Palace (1938)",
+          "source": "British Pathé",
+          "caption": "The new medium, born the same years as Brian Bishop."
+        }
+      ],
+      "worldEvents": [
+        "First World War, 1914–18",
+        "Influenza, 1918–19",
+        "General Strike, 1926",
+        "Last Crab and Winkle passenger train, 1931",
+        "Second World War, 1939–45",
+        "Canterbury raid, 1942"
+      ]
+    },
+    {
+      "id": "edwardian",
+      "title": "The builder and undertaker's town",
+      "years": "1875–1913",
+      "from": 1875,
+      "to": 1913,
+      "palette": "sepia",
+      "place": "Whitstable, Kent",
+      "lede": "Wallace Camburn's workshop makes houses and coffins. Julia marries Thomas Philip. A boy called Wallace is born in 1906.",
+      "text": [
+        "Wallace Camburn, a carpenter of 18 in the 1871 census, married Fanny Kemp in 1875 and set up as a builder and undertaker. In a small town the same joiner's shop made window frames, staircases and coffins, and the man who built your house buried you. His daughter Julia was born in 1876.",
+        "The 1898 Medical Officer of Health's report on Whitstable (quoted on the Whitstable stop of this walk) describes a town of about 6,000 with influenza and measles in the spring, a water company laying mains, and a sailor with enteric fever off a ship in the harbour. The oyster company employed about 120 men, and 300 dredgers and flatsmen worked 80 smacks.",
+        "Julia Camburn married Thomas Philip Harvey in the autumn of 1905, in the Blean district. Wallace Harvey was born in Whitstable about eight months later, in 1906. The Whitstable of his childhood had the Crab and Winkle railway, gaslight, the oyster season starting on Partridge Day, and the beginnings of a summer trade in visitors to Tankerton."
+      ],
+      "senses": {
+        "sound": "Hammers and saws in the yard, the harbour railway, hymns at the cemetery.",
+        "light": "Gas in the street and the shop; oil lamps and candles in the cottage.",
+        "news": "The Whitstable Times from 1865; the telegraph at the post office."
+      },
+      "images": [
+        "wheelwrights.jpg",
+        "whitstable-dredging-1891.jpg",
+        "undertaker-etching-2.jpg",
+        "village-wedding.jpg",
+        "canterbury-cathedral-1890.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "KwCqHZ-Lq5c",
+          "title": "Whitstable Regatta (1910s)",
+          "source": "British Pathé",
+          "caption": "The town on a summer day in Wallace Harvey's childhood. The earliest moving picture of Whitstable found."
+        },
+        {
+          "kind": "youtube",
+          "id": "p_99Em8Y7f0",
+          "title": "Edwardian summer (1905–1910)",
+          "source": "British Pathé",
+          "caption": "Britain in the years around Wallace Harvey's birth."
+        },
+        {
+          "kind": "youtube",
+          "id": "fGs_WaxLMao",
+          "title": "1890s street scenes",
+          "source": "British Pathé",
+          "caption": "Among the earliest film of English streets. Horses, bicycles, long skirts."
+        },
+        {
+          "kind": "youtube",
+          "id": "29ZN59-bS_s",
+          "title": "London street scene (about 1910)",
+          "source": "British Pathé",
+          "caption": "The city at the end of the Crab and Winkle and the Thames hoys."
+        },
+        {
+          "kind": "youtube",
+          "id": "t9yiG3EUz_A",
+          "title": "Queen Victoria's funeral (1901)",
+          "source": "British Pathé",
+          "caption": "The end of the century Wallace Camburn had lived through."
+        },
+        {
+          "kind": "youtube",
+          "id": "1csfUZfechY",
+          "title": "Building a house (1940s)",
+          "source": "British Pathé",
+          "caption": "Later film, but the trade hardly changed: brick, lime mortar, timber joists cut by hand."
+        },
+        {
+          "kind": "youtube",
+          "id": "Hs5WBTAzo6s",
+          "title": "The village blacksmith (1947)",
+          "source": "British Pathé",
+          "caption": "A craft trade of the kind the Camburn yard sat beside."
+        }
+      ],
+      "worldEvents": [
+        "Education Act, 1880: school to age ten",
+        "Whitstable Oyster Fishery Company Act, 1896",
+        "Queen Victoria dies, 1901",
+        "HMS Dreadnought launched, 1906"
+      ]
+    },
+    {
+      "id": "victorian",
+      "title": "The mariner's household",
+      "years": "1837–1874",
+      "from": 1837,
+      "to": 1874,
+      "palette": "sepia",
+      "place": "Whitstable, Kent",
+      "lede": "William Camburn, mariner, and Elizabeth, at 12 Sydenham Street. Colliers, hoys and oyster smacks fill the harbour. The railway brings Canterbury within half an hour.",
+      "text": [
+        "The 1871 census finds William Camburn, 63, mariner, at 12 Sydenham Street, Whitstable, with his wife Elizabeth, 63, and their son Wallace, 18, carpenter. 'Mariner' in Whitstable meant the coastal trade: colliers bringing coal from the Tyne to the harbour that opened in 1832, hoys to London, and the oyster smacks. Whitstable men were also the pioneers of helmet diving, salvaging wrecks in the estuary.",
+        "The harbour and the Canterbury and Whitstable Railway, the Crab and Winkle, opened in 1830 and 1832. By mid-century the town shipped coal inland and oysters to London. Collard's 1902 history counted a fleet of 80 smacks and a company of free dredgers whose family names, Kemp among them, went back centuries in its enrolment books.",
+        "Civil registration began in 1837, which is why so many dates in this archive are quarter-year index entries from the Blean district. Elizabeth Carr, as WikiTree names her, was born about 1808 in Whitstable and died there in 1886. William died in May 1890, aged 83, and lies in Whitstable Cemetery, grave J-7.",
+        "Wallace Camburn had turned to carpentry rather than the sea by 18. The trade was waiting: the town was growing, and the dead needed burying."
+      ],
+      "senses": {
+        "sound": "Blocks and halyards, the coal cranes, the first locomotive whistle.",
+        "light": "Candles and oil; gas from the 1850s in the better streets.",
+        "news": "The Kentish Gazette by carrier; the telegraph from 1850s; the Whitstable Times from 1865."
+      },
+      "images": [
+        "sailor-woodcut.jpg",
+        "rijks-collier-ship.jpg",
+        "greenwich-thames-sunset.jpg",
+        "rijks-canterbury-street.jpg",
+        "rijks-london-street.jpg",
+        "oyster-saloon.jpg"
+      ],
+      "films": [
+        {
+          "kind": "youtube",
+          "id": "N9xzDovYm2U",
+          "title": "Majestic with her swelling sails (1931)",
+          "source": "British Pathé",
+          "caption": "Later film of Thames sailing barges. The rig and the work are what a Victorian mariner knew."
+        },
+        {
+          "kind": "youtube",
+          "id": "SwvfpWXlMto",
+          "title": "Sailing barges race (1963)",
+          "source": "British Pathé",
+          "caption": "The last working sail on the estuary William Camburn worked."
+        },
+        {
+          "kind": "youtube",
+          "id": "R2kbwrwpghM",
+          "title": "Oyster fishing (1948)",
+          "source": "British Pathé",
+          "caption": "Dredging under sail, filmed long after it was the whole town's living."
+        },
+        {
+          "kind": "youtube",
+          "id": "XUeCoSRQNoE",
+          "title": "Going down! Divers (1939)",
+          "source": "British Pathé",
+          "caption": "Helmet diving, which Whitstable men pioneered in the 1830s."
+        }
+      ],
+      "worldEvents": [
+        "Civil registration, 1837",
+        "Whitstable harbour opens, 1832",
+        "Great Exhibition, 1851",
+        "Census, 1871"
+      ]
+    },
+    {
+      "id": "georgian",
+      "title": "Smugglers, dredgers and the French wars",
+      "years": "1775–1836",
+      "from": 1775,
+      "to": 1836,
+      "palette": "engraving",
+      "place": "Whitstable and Blean, Kent",
+      "lede": "Two James Camburns, two Elizabeth Kemps. Brandy comes ashore at Seasalter. The Company of Free Fishers and Dredgers is incorporated. The first railway arrives.",
+      "text": [
+        "James Camburn married Elizabeth Kemp at Whitstable in April 1775; their son James married another Elizabeth Kemp in 1801. The Kemps were one of the old free-dredger families whose names run back centuries in the Oyster Company's enrolment books. These lines come from WikiTree and are marked guess until a parish register is seen.",
+        "Hasted, writing in 1790, counted upwards of seventy oyster boats at Whitstable, six colliers and two hoys, and said the town lived by 'fishing and oyster dredging, the coal trade, the passage hoys to and from London… and above all the illicit trade of smuggling'. In 1793 the dredgers were incorporated by Act of Parliament as the Company of Free Fishers and Dredgers of Whitstable. Wallace Harvey's own book on the Seasalter Company told the story of the smuggling fraternity that worked the marsh to the west.",
+        "Between 1793 and 1815 Britain was at war with France almost continuously. French prisoners were held in Kent, and the Royal Navy pressed seamen from the coastal trade. Wallace Harvey's first book was about the French prisoners of war at Whitstable.",
+        "In 1830 the Canterbury and Whitstable Railway opened, hauled partly by stationary engines and partly by the locomotive Invicta. In 1832 the new harbour opened. The James who died in 1844 saw both. William Camburn, born 1807, was a young mariner when the first steam train ran to the shore."
+      ],
+      "senses": {
+        "sound": "Surf, gulls, church bells; no engine of any kind until 1830.",
+        "light": "Rushlights and tallow candles. Dark at dusk.",
+        "news": "The Kentish Post from Canterbury, days old, read aloud in the inn."
+      },
+      "images": [
+        "smugglers.jpg",
+        "rijks-dover-coast-1851.jpg",
+        "trades-etching-1.jpg",
+        "rijks-carpenter-1830.jpg",
+        "lifeboat-launch.jpg",
+        "greenwich-pensioners.jpg",
+        "hop-picking-1.jpg"
+      ],
+      "films": [],
+      "worldEvents": [
+        "American War, 1775–83",
+        "Oyster Company Act, 1793",
+        "French wars, 1793–1815",
+        "Canterbury & Whitstable Railway, 1830",
+        "Reform Act, 1832"
+      ]
+    },
+    {
+      "id": "early-georgian",
+      "title": "A parish by the sea",
+      "years": "1727–1774",
+      "from": 1727,
+      "to": 1774,
+      "palette": "engraving",
+      "place": "Seasalter, Whitstable and Blean, Kent",
+      "lede": "Robert Camburn marries Ann Baker at Seasalter church in 1727. Their son James is born at Blean in 1745. Oysters go to London by hoy.",
+      "text": [
+        "Robert Camburn and Ann Baker married at Seasalter on 29 November 1727, the little church on the marsh west of Whitstable. Their son James was born at Blean in June 1745, the year of the Jacobite rising. Ann died in 1750; Robert lived to 1780 and a Robert Camburn was buried at Blean on 13 February that year, which is the one record in this stretch of the tree that comes from a parish register rather than a user tree.",
+        "A pamphlet of 1737, written for the oyster dredgers of Kent and Essex, complained that Dutch boats were dredging the English grounds and that 'great numbers of dredgers, servants' depended on the trade. In 1734 there were twenty-two boats in the Whitstable fishery. Oysters went up to Billingsgate by hoy. The men worked the flats by tide and season, as their descendants did for another two centuries.",
+        "Houses were timber-framed and weatherboarded, roofed in tile or thatch. Most people never travelled further than Canterbury, six miles away. Smallpox came through every few years. A woman like Ann Baker bore her children at home with a neighbour or midwife, and about one child in four did not see a fifth birthday."
+      ],
+      "senses": {
+        "sound": "Wind, water, the church bell at Seasalter, oars.",
+        "light": "Daylight and firelight.",
+        "news": "By word of mouth from Canterbury market."
+      },
+      "images": [
+        "seasalter-church.jpg",
+        "threshing-flails.jpg",
+        "rijks-farm-family-interior-1821.jpg",
+        "hogarth-sheerness.jpg",
+        "rijks-oyster-on-beach-1646.jpg"
+      ],
+      "films": [],
+      "worldEvents": [
+        "George II, 1727",
+        "Jacobite rising, 1745",
+        "Seven Years' War, 1756–63"
+      ]
+    },
+    {
+      "id": "stuart",
+      "title": "The oldest names",
+      "years": "1673–1726",
+      "from": 1673,
+      "to": 1726,
+      "palette": "engraving",
+      "place": "Harbledown and Whitstable, Kent",
+      "lede": "Robert Camburn, Mary Davy, and a Robert born at Whitstable in 1692, three years after a king fled through Kent.",
+      "text": [
+        "The tree on WikiTree reaches back to a Robert Camburn born in 1673 at Harbledown, the pilgrims' village on the hill above Canterbury, and Mary Davy, born 1677. It makes them the parents of the Robert born at Whitstable in July 1692. The archive doubts it: that would make Robert nineteen and Mary fifteen at the birth. The doubt stays on the page.",
+        "In December 1688 James II, fleeing London, was caught by fishermen at Faversham, ten miles west along the coast, and held at the Queen's Arms before being allowed to go. The Rijksmuseum print of that scene is the nearest picture there is of the Kentish shore in the decade Robert was born.",
+        "This was a world of the parish: baptism, marriage and burial in one register, work on the water or the land, bread and small beer, oysters eaten by the poor. The oyster beds were 'common ground' and the families who worked them handed their rights from father to son. Nobody wrote the Camburns down except the parish clerk, and his book has not been read for this archive yet."
+      ],
+      "senses": {
+        "sound": "Wind, water, the church bell. Silence after dark.",
+        "light": "Firelight, rushlight, moon.",
+        "news": "Months old, by sea or on the Canterbury road."
+      },
+      "images": [
+        "harbledown-church.jpg",
+        "rijks-james-ii-faversham-1689.jpg",
+        "rijks-william-iii-fishermans-hut-1689.jpg",
+        "rijks-carpenter-1694.jpg",
+        "sandwich-grammar-school.jpg"
+      ],
+      "films": [],
+      "worldEvents": [
+        "Glorious Revolution, 1688–89",
+        "James II arrested at Faversham, December 1688",
+        "Great Storm of 1703",
+        "Act of Union, 1707"
+      ]
+    }
+  ]
+}

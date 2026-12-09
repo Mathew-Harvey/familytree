@@ -1,0 +1,36 @@
+{
+  "id": "@I15@",
+  "name": "Florence Harvey",
+  "headline": "Wife of Wallace Harvey; mother of five; died 1993",
+  "eras": ["wars", "postwar", "late-century"],
+  "trades": ["builder-undertaker"],
+  "known": [
+    { "text": "Died 1993.", "source": "Archaeologia Cantiana 122, obituary of her husband", "confidence": "confirmed" },
+    { "text": "Mother of David, Phil, Rosemary, Dot and Liz.", "source": "GEDCOM", "confidence": "confirmed" }
+  ],
+  "inferred": [
+    { "claim": "She married Wallace in the 1930s and raised five children in Whitstable through the war.", "basis": "Her husband's return to Whitstable in 1927, the ages of the children's generation, and the family's presence in the town. No marriage index entry is in the public file.", "confidence": "likely" },
+    { "claim": "She lived the undertaker's wife's life until the firm was sold in 1945, then the historian's wife's.", "basis": "Her husband's recorded trades and the dates of each.", "confidence": "likely" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Whitstable, 1 June 1942",
+    "text": [
+      "The night before, the sky over Canterbury glowed red for hours; the whole coast watched it. In the morning the telephone in the shop rings all day: relatives in the city, the undertakers' association, a hearse wanted. Five children to get to school and the shop to mind."
+    ],
+    "note": "Imagined. The raid is history; the household's day is not recorded."
+  },
+  "world": [
+    { "year": 1942, "text": "Canterbury bombed." },
+    { "year": 1945, "text": "The family firm sold." },
+    { "year": 1953, "text": "The North Sea flood." },
+    { "year": 1993, "text": "Dies." }
+  ],
+  "quotes": [
+    { "text": "Altogether the district discarded its war-time atmosphere and appearance more quickly than most people would have deemed possible.", "source": "Medical Officer of Health, Whitstable, annual report for 1945 (archive.org b30274400)", "year": 1945 }
+  ],
+  "images": ["whitstable-harbour-1999.jpg", "canterbury-west-gate-1904.jpg"],
+  "films": [
+    { "kind": "youtube", "id": "rzoHyM-Wq4g", "title": "Canterbury bombed (1942)", "source": "British Pathé", "caption": "The raid seen from the coast." },
+    { "kind": "youtube", "id": "b8OHxdH7q6I", "title": "Seaside day (1954)", "source": "British Pathé", "caption": "The English seaside in the years her children grew up." }
+  ]
+}

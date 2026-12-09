@@ -1,0 +1,42 @@
+{
+  "id": "@I18@",
+  "name": "Julia Camburn",
+  "headline": "The undertaker's daughter who carried the firm from one generation to the next",
+  "eras": ["edwardian", "wars", "postwar"],
+  "trades": ["builder-undertaker", "farmer"],
+  "known": [
+    { "text": "Born 1876, registered January to March in the Blean district, which covered Whitstable.", "source": "FreeBMD, vol 2a p 807", "confidence": "probable" },
+    { "text": "Daughter of Wallace Camburn, builder and undertaker, and Fanny Kemp.", "source": "CCA-U467 catalogue (names Wallace Camburn as her son's grandfather)", "confidence": "probable" },
+    { "text": "Married Thomas Philip Harvey, July to September 1905, Blean district.", "source": "FreeBMD, vol 2a p 1964", "confidence": "probable" },
+    { "text": "Her son Wallace was born in Whitstable in 1906.", "source": "CCA-U467 catalogue", "confidence": "confirmed" },
+    { "text": "Widowed in February 1925. No death record for her has been found.", "source": "FreeBMD; open questions", "confidence": "confirmed" }
+  ],
+  "inferred": [
+    { "claim": "She was 29 at her marriage, old for a first marriage in that time and place, and her son was born about eight months later.", "basis": "Birth registered early 1876, marriage registered autumn 1905, son born 1906.", "confidence": "likely" },
+    { "claim": "She grew up above or behind the shop, among coffins and timber, and knew the business from childhood.", "basis": "Small-town builders and undertakers lived on the premises. Her father founded the firm around the year she was born.", "confidence": "likely" },
+    { "claim": "After 1925 she brought her son back into her father's firm, which her brothers were then running.", "basis": "The catalogue says the family returned to Whitstable in 1927 and that the uncles sold the business in 1945.", "confidence": "likely" },
+    { "claim": "She lived into the 1940s or beyond.", "basis": "No death is indexed under her married name in the file's searches to date. The absence is noted, not resolved.", "confidence": "possible" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Whitstable, September 1905",
+    "text": [
+      "A wedding at the end of the oyster close season. The bride is 29 and has kept her father's books for ten years. The groom is 23 and from the villages beyond Canterbury.",
+      "The firm's men have the day off. The reception is in the house behind the yard. Her mother Fanny, 51, has cooked for two days. By the following summer there is a baby, named Wallace for her father."
+    ],
+    "note": "Imagined. The ages and the trade are from the record; the day is not."
+  },
+  "world": [
+    { "year": 1876, "text": "Born the year the telephone was patented." },
+    { "year": 1880, "text": "School made compulsory to the age of ten." },
+    { "year": 1901, "text": "Queen Victoria dies." },
+    { "year": 1905, "text": "Marries." },
+    { "year": 1917, "text": "Moves to the farm at Ash." },
+    { "year": 1925, "text": "Widowed." },
+    { "year": 1943, "text": "Her father dies, aged 90." }
+  ],
+  "quotes": [],
+  "images": ["village-wedding.jpg", "undertaker-etching-2.jpg", "whitstable-harbour-station-c1920.jpg"],
+  "films": [
+    { "kind": "youtube", "id": "p_99Em8Y7f0", "title": "Edwardian summer (1905–1910)", "source": "British Pathé", "caption": "The years of her marriage and her son's birth." }
+  ]
+}

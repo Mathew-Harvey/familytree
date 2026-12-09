@@ -1,0 +1,78 @@
+# Working on this site with Grok (or anyone else)
+
+This file is the contract between the research side (Grok, pushing findings on feature branches) and the site. Keep to it and a branch merges cleanly; the checks in `.github/workflows/check.yml` run on every push and pull request.
+
+## What the site reads
+
+| File | What it is | Who edits it |
+| --- | --- | --- |
+| `data/tree-public.ged` | The redacted GEDCOM 5.5.1. **The only source of people, links, dates and places.** | Research. Generated from the private tree by `make_public.py`; never hand-edit a living person back in. |
+| `data/people-public.md` | One written entry per person. Headings are the given name, or the full name for the dead. | Research. |
+| `data/open-questions-public.md` | What is not settled. | Research. |
+| `data/eras.json` | The nine stops of the walk back through time. | Either side. |
+| `data/trades.json` | The occupations: a working day, pay, risks, who held them. | Either side. |
+| `data/lives/<id>.json` | Per-person "Life and times": known facts, labelled inferences, an imagined scene, dated world events, quotes, pictures, films. | Either side. |
+| `data/lives/index.json` | The list of life files. Add the id when you add a file. | Whoever adds a life. |
+| `js/worlds.js` | Place chapters (Whitstable, Canterbury, Christchurch, Singapore and the rest). | Site. Propose text changes in a PR; the structure is code. |
+| `assets/images/` + `assets/credits.json` + `assets/CREDITS.md` | Every picture and its licence. | Whoever adds a picture. |
+
+The browser reads all of these at load time. There is no build step. Push a data change and the site shows it.
+
+## The rules that keep the site honest
+
+1. **Nobody is added in code.** If a person is not in the GEDCOM, they are not on the site. Add them to the private tree, regenerate the public GEDCOM, push that.
+2. **Living people are given name only.** The parser enforces it. A life file for a living person fails validation.
+3. **Three words for facts: confirmed, probable, guess.** They are read from the GEDCOM notes and citations (see README). Use the same three words in `known[]` of a life file.
+4. **Inferences are never facts.** Anything you reason from the time, the place or the trade goes in `inferred[]`, with a `basis` that says why, and a confidence of `likely`, `possible` or `family story`. The site labels every one. To move a line from `inferred` to `known`, you need a source, and the GEDCOM should carry it too.
+5. **Pictures must be free.** Public domain, Public Domain Mark, CC0, CC BY or CC BY-SA, with the source page in `credits.json`. Wellcome Collection (IIIF), the Rijksmuseum (via Europeana), Wikimedia Commons, the Library of Congress and Archives New Zealand are good sources. Resize to at most 1600 px on the long side.
+6. **Films are embedded, never copied.** Give a YouTube id (British Pathé, British Movietone, Archives New Zealand, AP Archive, Huntley Film Archives all publish there) or an archive.org identifier. Check the id embeds: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=<id>&format=json` returns 200 for a live video.
+7. **Say what a picture is not.** A photograph of a town is never described as a photograph of this family.
+
+## How to add things
+
+### A new fact about a person
+Edit the private tree, regenerate `data/tree-public.ged` and `data/people-public.md`, and update `known[]` in `data/lives/<id>.json` if there is one. Run the checks.
+
+### A new person's life and times
+Copy an existing file in `data/lives/`, name it by the GEDCOM id without `@` (`I41.json` for `@I41@`), add the id to `data/lives/index.json`. Fill `known[]` only from records. Put everything else in `inferred[]`. Write the `vignette` last, from those two lists only, and keep its `note` saying it is imagined.
+
+### A new trade
+Add an object to `data/trades.json`. `recordedFor` is for people whose OCCU line or note names the trade. `inferredFor` is for people where the trade is an inference; say why in their life file.
+
+### A new era, or changing one
+Edit `data/eras.json`. Eras are listed newest first, must not overlap, and each has a palette: `colour`, `kodachrome`, `silver`, `sepia` or `engraving`. The palette drives the picture treatment, the page colour and the ambience.
+
+### A new picture
+Put the JPEG in `assets/images/`, add an entry to `assets/credits.json` (file, title, caption, creator, license, licenseUrl, source, page, width, height) and a matching section to `assets/CREDITS.md`. The validator fails on a picture without a credit, or a credit without a picture.
+
+### A new place chapter
+Add a chapter object in `js/worlds.js` and, if a GEDCOM place string should attach to it, add a gazetteer entry in `js/gedcom.js`. This is code, so open a pull request rather than pushing to `main`.
+
+## Branches and merging
+
+- Work on a branch named `grok/<topic>` (or `research/<topic>`). Push it. Open a pull request against `main`.
+- The check workflow runs `node js/selfcheck.mjs` and `node scripts/validate.mjs`. Green means the data is consistent with the site; it does not mean the history is right.
+- Keep data changes and code changes in separate pull requests where you can. Data merges are routine. Code merges get a look.
+- If `selfcheck.mjs` fails on counts (`people 50`, `families 22`, `sources 12`), update those numbers in the same pull request as the GEDCOM change; they are there to catch an accidental drop of a person.
+- `main` deploys to GitHub Pages. If the deploy workflow fails with "Ensure GitHub Pages has been enabled", set **Settings → Pages → Source** to **GitHub Actions** once; the workflow now also tries to enable it itself.
+
+## Run the checks locally
+
+```bash
+node js/selfcheck.mjs
+node scripts/validate.mjs
+```
+
+To look at the site: `python3 -m http.server 8765` in the repository folder, then open `http://localhost:8765/`.
+
+## Research leads the site would use
+
+Things that would turn an inference into a fact, in rough order of value:
+
+- The 1807 Whitstable baptism of William Camburn (settles which James was his father).
+- Parish registers for Whitstable, Seasalter, Blean and Harbledown before 1837 (every date before William is currently from WikiTree).
+- Thomas Philip Harvey's parents (Bridge district, 1882) and his occupation in the 1911 census.
+- Julia Camburn's death.
+- Brian Bishop's RAF service record (trade, stations, Christmas Island, Singapore), and a Christchurch Polytechnic staff listing.
+- When and how the Bishops came to New Zealand (passenger lists, electoral rolls).
+- The Wallace Harvey collection, CCA-U467: a catalogue of its contents, and any account books of the Camburn firm.

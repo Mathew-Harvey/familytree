@@ -1,0 +1,51 @@
+{
+  "id": "@I39@",
+  "name": "Wallace Camburn",
+  "headline": "From the mariner's son of 1852 to the builder and undertaker who buried Whitstable for sixty years",
+  "eras": ["victorian", "edwardian", "wars"],
+  "trades": ["carpenter", "builder-undertaker"],
+  "known": [
+    { "text": "Born 1852, Whitstable, registered in the Blean district.", "source": "FreeBMD, vol 2a p 476", "confidence": "confirmed" },
+    { "text": "In the 1871 census, aged 18, a carpenter, living at 12 Sydenham Street, Whitstable, with his parents William, mariner, and Elizabeth.", "source": "1871 census, FreeCEN", "confidence": "confirmed" },
+    { "text": "Married Fanny Kemp, 1875, Blean district.", "source": "FreeBMD, vol 2a p 1115; Find a Grave", "confidence": "probable" },
+    { "text": "Builder and undertaker.", "source": "CCA-U467 catalogue", "confidence": "confirmed" },
+    { "text": "Died 28 May 1943, aged 90, registered in the Bridge district; buried Whitstable Cemetery, plot 3, grave A-83, beside Fanny in A-82.", "source": "FreeBMD; Find a Grave 237731811", "confidence": "confirmed" }
+  ],
+  "inferred": [
+    { "claim": "He chose the land over the sea.", "basis": "His father was a mariner. By 18 he was a carpenter, in a town where most boys followed their fathers onto the water.", "confidence": "likely" },
+    { "claim": "He served an apprenticeship from about 14, so from about 1866.", "basis": "A carpenter at 18 in 1871 was most of the way through a standard five- to seven-year apprenticeship.", "confidence": "likely" },
+    { "claim": "He set up on his own account around his marriage in 1875, and added undertaking as the natural extension of a joiner's shop.", "basis": "The pairing was standard in small towns. His daughter's generation knew him only as 'builder and undertaker'.", "confidence": "likely" },
+    { "claim": "He buried his wife's and his own parents, and many of the town's mariners and dredgers, and in 1925 his own son-in-law.", "basis": "He was the town's undertaker for perhaps fifty years, in a town of under 10,000 people. The Camburn graves in the cemetery's numbered plots are consistent with a family that managed them.", "confidence": "likely" },
+    { "claim": "He retired, or handed the firm to his sons, between the wars.", "basis": "He was 70 in 1922. The catalogue says the uncles, his sons, sold the business in 1945.", "confidence": "likely" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Sydenham Street, April 1871",
+    "text": [
+      "The census man comes down the street with his book. The household is written in: William Camburn, 63, mariner; Elizabeth, 63; Wallace, 18, carpenter. Three lines in a ledger that are the first firm record of the family.",
+      "Wallace is at work by seven in a joiner's shop near the harbour, where a new row of cottages is going up for the men of the coal trade. His father is between voyages and mends a net in the yard. The town smells of tar, oysters and coal smoke."
+    ],
+    "note": "Imagined around the one document, the 1871 census return, that names the three of them together."
+  },
+  "world": [
+    { "year": 1852, "text": "Born. The Duke of Wellington dies the same year." },
+    { "year": 1865, "text": "The Whitstable Times begins." },
+    { "year": 1871, "text": "Census. Bank holidays introduced." },
+    { "year": 1875, "text": "Marries Fanny Kemp." },
+    { "year": 1896, "text": "The Whitstable Oyster Fishery Company Act." },
+    { "year": 1901, "text": "Victoria dies. He is 49." },
+    { "year": 1914, "text": "War. He is 62." },
+    { "year": 1931, "text": "The last Crab and Winkle passenger train." },
+    { "year": 1940, "text": "Whitstable in the front line of the air war. He is 88." },
+    { "year": 1943, "text": "Dies, aged 90." }
+  ],
+  "quotes": [
+    { "text": "By innumerable indications at sea, and marks on land, by the experience gained by years of apprenticeship and manly toil, following in the footsteps of ancestors during centuries past, the oyster fishermen attain a perfect acquaintance with the ground or flats hidden beneath the waves.", "source": "A. O. Collard, The Oyster and Dredgers of Whitstable, 1902", "year": 1902 },
+    { "text": "In the early part of the year there was a great prevalence of Influenza, also of Measles and German Measles... three cases only of infectious diseases were reported viz. one of Continued and two of Enteric Fever, of the latter one occurred to a Sailor belonging to a vessel.", "source": "Medical Officer of Health, Whitstable, annual report for 1898 (archive.org b30274217)", "year": 1898 }
+  ],
+  "images": ["muybridge-carpenter-sawing.jpg", "wheelwrights.jpg", "undertaker-etching-1.jpg", "whitstable-dredging-1891.jpg", "whitstable-map.jpg"],
+  "films": [
+    { "kind": "youtube", "id": "fGs_WaxLMao", "title": "1890s street scenes", "source": "British Pathé", "caption": "England when he was in his forties." },
+    { "kind": "youtube", "id": "P1N70BwUBck", "title": "Funeral of a councillor (1920s)", "source": "British Pathé", "caption": "An undertaker's work." },
+    { "kind": "youtube", "id": "KwCqHZ-Lq5c", "title": "Whitstable Regatta (1910s)", "source": "British Pathé", "caption": "His town." }
+  ]
+}

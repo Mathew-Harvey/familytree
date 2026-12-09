@@ -1,0 +1,165 @@
+{
+  "about": "The jobs the archive records, and what each one was like to do. 'recordedFor' lists person ids whose OCCU line or notes name the trade; 'inferredFor' lists people where the trade is a labelled inference. Grok: add a trade when a new OCCU appears in the GEDCOM; keep ids stable.",
+  "trades": [
+    {
+      "id": "mariner",
+      "title": "Mariner",
+      "era": "1820s–1880s",
+      "recordedFor": ["@I41@"],
+      "inferredFor": [],
+      "summary": "William Camburn's census occupation in 1871, at 63. In Whitstable a mariner worked the coastal trade: colliers carrying coal from the Tyne into the new harbour, hoys to London, oyster smacks on the flats.",
+      "day": [
+        "Up before light to catch the tide. Whitstable's harbour dried at low water, so everything moved by the tide table, not the clock.",
+        "On a collier, a week or more each way to the Tyne and back under sail, sleeping forward in the fo'c'sle, eating ship's biscuit, salt beef and whatever the cook could boil.",
+        "On an oyster smack, four men working a fleet of five or six dredges, square with the tide, culling the catch on deck with cold hands. Collard's 1902 history says winter dredging was 'both dangerous and hard, requiring all the pluck and endurance' the Whitstable men were credited with.",
+        "Home to a weatherboard cottage. Sydenham Street, where the Camburns were in 1871, is a short walk from the harbour."
+      ],
+      "risks": "Drowning, hernia, rheumatism, and a hard old age. Pensions did not exist. A mariner who reached 83, as William did, was unusual.",
+      "pay": "A Thames collier's able seaman earned roughly £3 to £4 a month in the 1850s; an oyster dredger's share depended on the season.",
+      "sources": ["1871 census (FreeCEN)", "A. O. Collard, The Oyster and Dredgers of Whitstable, 1902 (archive.org: oysterdredgersof00collrich)", "Hasted, History of Kent, 1790, quoted by Collard"],
+      "images": ["sailor-woodcut.jpg", "rijks-collier-ship.jpg", "whitstable-dredging-1891.jpg", "whitstable-oyster-yawl.jpg"],
+      "films": [
+        { "kind": "youtube", "id": "N9xzDovYm2U", "title": "Majestic with her swelling sails (1931)", "source": "British Pathé", "caption": "Thames sailing barges under way." },
+        { "kind": "youtube", "id": "R2kbwrwpghM", "title": "Oyster fishing (1948)", "source": "British Pathé", "caption": "Dredging under sail." },
+        { "kind": "youtube", "id": "st6v5oASpxg", "title": "Oysters at Whitstable", "source": "British Movietone", "caption": "The Whitstable fishery on newsreel." }
+      ]
+    },
+    {
+      "id": "carpenter",
+      "title": "Carpenter and joiner",
+      "era": "1860s–1990s",
+      "recordedFor": ["@I39@", "@I14@"],
+      "inferredFor": [],
+      "summary": "Wallace Camburn was a carpenter at 18 in 1871. His grandson Wallace Harvey was a carpenter too. The trade ran in the family for a century and more.",
+      "day": [
+        "Apprenticed at 14 for five to seven years, learning to sharpen, saw, plane, mortise and dovetail by hand. Machinery came to small yards only slowly; a bandsaw and a planer by 1900 if the firm did well.",
+        "A builder's carpenter framed roofs, hung doors and laid floors on site in all weathers, then came back to the shop in the evening to make sashes and staircases.",
+        "The same shop, with the same tools, made coffins. Elm or oak boards, pitched inside, lined, and fitted with handles from a catalogue. That is why so many small-town carpenters were also undertakers.",
+        "Six days a week, ten hours a day in the 1870s; eight by the 1920s. Sunday off."
+      ],
+      "risks": "Cut hands, falls from scaffolds, dust in the lungs. A slow trade in winter and in bad years.",
+      "pay": "A Kent journeyman carpenter earned about 5d to 6d an hour in the 1870s, roughly 28 shillings a week; around 1s 6d an hour by the 1920s.",
+      "sources": ["1871 census (FreeCEN)", "Canterbury Cathedral Archives CCA-U467 catalogue", "Kent Archaeological Society obituary of Wallace Harvey"],
+      "images": ["muybridge-carpenter-sawing.jpg", "muybridge-carpenter-planing.jpg", "rijks-carpenter-1830.jpg", "rijks-carpenter-1694.jpg", "wheelwrights.jpg"],
+      "films": [
+        { "kind": "youtube", "id": "Nwwdpa3YWsY", "title": "Boat building (1950)", "source": "British Pathé", "caption": "Timber work by hand and eye." },
+        { "kind": "youtube", "id": "NGkCrORQ0MM", "title": "Soothing woodcarving (1961)", "source": "British Pathé", "caption": "Chisels and gouges." },
+        { "kind": "youtube", "id": "lkFew7oPAu8", "title": "Builders at work (1947)", "source": "British Pathé", "caption": "A building site of the kind the Harveys ran." }
+      ]
+    },
+    {
+      "id": "builder-undertaker",
+      "title": "Builder and undertaker",
+      "era": "1875–1945",
+      "recordedFor": ["@I39@", "@I14@"],
+      "inferredFor": ["@I17@"],
+      "summary": "The family firm. Wallace Camburn founded it; Wallace Harvey came back to it in 1927 after his father's death; the uncles sold it in 1945. In a town of 7,000 the builder who put up your terrace also measured you for your coffin.",
+      "day": [
+        "Mornings on site or in the yard. A small builder employed a few men and a boy, took on a terrace of cottages or a shop front at a time, and did repairs for the landlords of the town.",
+        "A death in the town meant a knock at the door at any hour. The undertaker measured the body, had a coffin made overnight, laid out the dead at home, and arranged the horses, the bearers and the church. Whitstable Cemetery, opened on the inland side of town, took most burials after the churchyards filled.",
+        "Top hat and frock coat for a funeral; cord trousers and a bowler on site. The same hands for both.",
+        "Accounts kept in a ledger. The firm's books, if they survive, would be in the Wallace Harvey collection at Canterbury Cathedral Archives."
+      ],
+      "risks": "Debt. Builders were paid on completion and went under in slumps. Infectious disease, from laying out the dead in the days of typhoid and tuberculosis.",
+      "pay": "A master builder in a small town was a tradesman of standing: the Camburns owned graves in the cemetery's numbered plots, which not every family could afford.",
+      "sources": ["Canterbury Cathedral Archives CCA-U467 catalogue: 'his grandfather Wallace Camburn, a builder and undertaker'", "Find a Grave memorials 237731811, 237731810, 237731528, 237740138"],
+      "images": ["undertaker-etching-1.jpg", "undertaker-etching-2.jpg", "village-wedding.jpg", "whitstable-map.jpg"],
+      "films": [
+        { "kind": "youtube", "id": "P1N70BwUBck", "title": "Funeral of Councillor W. Westcott (1920s)", "source": "British Pathé", "caption": "A town funeral in the years Wallace Harvey joined the firm." },
+        { "kind": "youtube", "id": "1csfUZfechY", "title": "Building a house (1940s)", "source": "British Pathé", "caption": "Brick, mortar, joists." }
+      ]
+    },
+    {
+      "id": "farmer",
+      "title": "Farming at Ash, 1917",
+      "era": "1917–1927",
+      "recordedFor": [],
+      "inferredFor": ["@I17@", "@I18@", "@I14@"],
+      "summary": "The Canterbury Cathedral Archives catalogue says the family moved to a farm at Paramour Street, Ash, in 1917. Whether Thomas Philip farmed it himself, or managed it, or simply lived there, the file does not say. This entry is what farming in that place and year was like.",
+      "day": [
+        "Ash lies in the flat, rich land between Canterbury and Sandwich: wheat, barley, potatoes, orchards and hops, with sheep on the marsh toward the sea.",
+        "1917 was the hungry year of the war. German submarines were sinking the grain ships; the government ordered every farm to plough more and sent the new Women's Land Army and soldiers to help. Horses did the ploughing; a tractor was a rarity.",
+        "A farm day began at five with the horses and the cows. Children walked to the village school and worked at harvest. In September the hop gardens filled with families from the towns.",
+        "Thomas Philip was 35 when they moved and 42 when he died there in 1925. The cause is not in the file."
+      ],
+      "risks": "Weather, prices, and the collapse of farm incomes after 1921 when wartime guarantees were withdrawn. Many small farmers were ruined in the early 1920s.",
+      "pay": "Farm labourers in Kent earned about 25 shillings a week in 1917, rising to a guaranteed minimum of 30s in 1918 and falling back after 1921.",
+      "sources": ["Canterbury Cathedral Archives CCA-U467 catalogue", "FreeBMD death index, Eastry district, March quarter 1925"],
+      "images": ["hop-picking-1.jpg", "hop-picking-2.jpg", "threshing-flails.jpg", "rijks-farm-english-coast-1901.jpg"],
+      "films": [
+        { "kind": "youtube", "id": "hghhXhvHLbQ", "title": "Women's Land Army (1917)", "source": "British Pathé", "caption": "The year of the move." },
+        { "kind": "youtube", "id": "EY_VfFUd3VE", "title": "Farm life (1922)", "source": "British Pathé", "caption": "Horses, hand tools, long days." },
+        { "kind": "youtube", "id": "q-jfrdGFj6g", "title": "Harvesting hops in Kent (1930)", "source": "British Pathé", "caption": "September in east Kent." }
+      ]
+    },
+    {
+      "id": "service-cook",
+      "title": "Cook in the Royal Air Force",
+      "era": "1954–1960s",
+      "recordedFor": [],
+      "inferredFor": ["@I5@"],
+      "summary": "A family story, not yet a record: Brian Bishop was a cook or chef in the air force. Born in 1936, he was due for National Service at eighteen, in 1954. Many conscripts who chose to sign on as regulars did so in a trade, and catering was one of the largest RAF trades.",
+      "day": [
+        "Reveille at six. Breakfast for several hundred airmen out by seven: porridge, fried bread, tea from an urn. The RAF fed its people better than the other services, and knew it.",
+        "Training at the RAF School of Cookery, which in the 1950s was at Halton in Buckinghamshire. Trade tests moved a cook up the ranks: Aircraftman to Senior Aircraftman to Corporal.",
+        "Overseas postings came with the trade. On Christmas Island, during Operation Grapple in 1957 and 1958, the RAF ran the airfield and fed thousands of servicemen in tented and hutted camps in the heat. In Singapore, at Changi, Tengah or Seletar, a cook with a family lived in married quarters with an amah and a monsoon drain outside the door.",
+        "The family says Brian was present at the nuclear tests and later lived in Singapore when the children were young. Both fit an RAF cook's career of the period. Neither is confirmed by a service record."
+      ],
+      "risks": "Burns and scalds. For the Grapple veterans, a lifelong argument with the government about radiation. The family links Brian's bowel cancer to it. No medical or service record in this archive says so.",
+      "pay": "A National Serviceman got 28 shillings a week in 1954; a regular Senior Aircraftman cook about £6 a week by 1960, with board and lodging.",
+      "sources": ["GEDCOM note on Brian Bishop (family stories, unverified)", "Christchurch City Council cemeteries database (occupation: Chef Lecturer)"],
+      "images": ["singapore-harbour-junks.jpg", "singapore-c1880-2.jpg"],
+      "films": [
+        { "kind": "youtube", "id": "ThzqxycrNLk", "title": "Grub à la carte (1957)", "source": "British Pathé", "caption": "RAF cooks." },
+        { "kind": "youtube", "id": "Plb-V5U1SHI", "title": "Catering course school (1952)", "source": "British Pathé", "caption": "Service catering training." },
+        { "kind": "youtube", "id": "TI_-0AlEeMU", "title": "Army cooks (1960)", "source": "British Pathé", "caption": "A service kitchen at work." },
+        { "kind": "youtube", "id": "4AlUJUWoIzY", "title": "Britain's H-bomb (1957)", "source": "British Pathé", "caption": "Operation Grapple." },
+        { "kind": "youtube", "id": "JrLib_pSB4U", "title": "Singapore naval base opened (1938)", "source": "British Pathé", "caption": "The British military presence in Singapore." },
+        { "kind": "youtube", "id": "lNYnxDEIJPk", "title": "Feeding the troops in Malaya", "source": "British Pathé", "caption": "Service cooking in the Far East." }
+      ]
+    },
+    {
+      "id": "chef-lecturer",
+      "title": "Chef lecturer",
+      "era": "1970s–1990s",
+      "recordedFor": ["@I5@"],
+      "inferredFor": [],
+      "summary": "The one occupation for Brian Bishop that is in a record: the Christchurch City Council cemetery database gives 'Chef Lecturer'. In Christchurch that almost certainly means teaching professional cookery at the Christchurch Technical Institute, which became Christchurch Polytechnic and is now Ara.",
+      "day": [
+        "A teaching kitchen of twenty students in whites, a demonstration bench, and a training restaurant that served the public at lunchtime. Stocks, sauces, butchery, pastry, in the classical French order of the City and Guilds syllabus that New Zealand inherited from Britain.",
+        "Term time followed the academic year. A chef who had spent twenty years on his feet in service kitchens traded split shifts for a timetable.",
+        "The students went on to the hotels of Christchurch and the ski fields, and later to the restaurants that made New Zealand food its own thing in the 1990s."
+      ],
+      "risks": "Few, after the service years. The trade's long-term damage, to feet, back and lungs, was already done.",
+      "pay": "A polytechnic tutor in New Zealand in the 1980s earned a salary comparable to a secondary teacher's.",
+      "sources": ["Christchurch City Council cemeteries database, interment 143387"],
+      "images": ["christchurch-tram-shelter-c1910.jpg"],
+      "films": [
+        { "kind": "youtube", "id": "Supgbx1MCg8", "title": "Chef at work (1957)", "source": "British Pathé", "caption": "Professional cookery of the period." },
+        { "kind": "youtube", "id": "UsD5ogGRv5E", "title": "Around Christchurch (1967)", "source": "British Pathé", "caption": "The city." }
+      ]
+    },
+    {
+      "id": "historian",
+      "title": "Local historian and author",
+      "era": "1948–2000",
+      "recordedFor": ["@I14@"],
+      "inferredFor": [],
+      "summary": "Wallace Harvey joined the Kent Archaeological Society in 1948, founded the Whitstable Historical Society, helped create Whitstable Museum, and published five books between 1971 and 1993. The University of Kent made him an honorary Master of Arts in 1995.",
+      "day": [
+        "Evenings and retirement spent in the Kent Archives at Maidstone and the Cathedral Archives at Canterbury, reading Oyster Company books, customs letters and parish registers by hand, before any of it was online.",
+        "Interviews with old Whitstable men who remembered the sailing barges and the last of the smuggling families.",
+        "Writing by hand or on a typewriter; books printed locally and sold in the town. His papers went to the Cathedral Archives as collection U467.",
+        "He wrote about the French prisoners of war, Thomas Clark the Canterbury composer, the Seasalter Company of smugglers, a Seasalter claim on Robinson Crusoe, and the merchant ships of Whitstable. Every one of those subjects is on this walk back through time."
+      ],
+      "risks": "None but eyesight. He died at 94.",
+      "pay": "Local history pays in reputation. The honorary degree was the town's thanks.",
+      "sources": ["Kent Archaeological Society obituary", "Times Higher Education, 4 August 1995", "Canterbury Cathedral Archives CCA-U467"],
+      "images": ["canterbury-beaney.jpg", "whitstable-oyster-yawl.jpg", "smugglers.jpg"],
+      "films": [
+        { "kind": "youtube", "id": "x6sjDqUzOGE", "title": "Whitstable oyster season (1938)", "source": "British Pathé", "caption": "The town he recorded." },
+        { "kind": "youtube", "id": "pVSgQMgV9h0", "title": "Maundy money at Canterbury (1965)", "source": "British Pathé", "caption": "Canterbury in the year its university was chartered." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "@I46@",
+  "name": "Elizabeth Kemp (1747–1816)",
+  "headline": "Daughter, says WikiTree, of Michael Kemp of Whitstable and Mary Chandler of Harbledown",
+  "eras": ["early-georgian", "georgian"],
+  "trades": [],
+  "known": [
+    { "text": "Born 30 December 1747, Whitstable; died 9 November 1816, Whitstable; married James Camburn 27 April 1775.", "source": "WikiTree Kemp-1152", "confidence": "guess" },
+    { "text": "WikiTree names her parents as Michael Kemp (1724–1788) and Mary Chandler (about 1718–about 1782). They are not added to this file.", "source": "WikiTree", "confidence": "guess" }
+  ],
+  "inferred": [
+    { "claim": "She was 27 at her marriage, which was ordinary for the time: English women of the 1770s married at 24 to 26 on average.", "basis": "Dates on WikiTree against demographic averages.", "confidence": "likely" },
+    { "claim": "She was widowed at 49 and lived nearly twenty years more, through the whole of the French wars.", "basis": "Her husband's death in 1797 and hers in 1816.", "confidence": "likely" },
+    { "claim": "She could not read.", "basis": "Perhaps half of Kentish women of her generation signed the marriage register with a mark. No signature has been seen.", "confidence": "possible" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Whitstable, 1805",
+    "text": [
+      "Word of Trafalgar comes up from Dover with the mail. The widow Camburn, 57, hears it at the well. Her sons are of an age to be pressed, and every ship in the harbour is short of hands."
+    ],
+    "note": "Imagined. Dates from a user-contributed tree."
+  },
+  "world": [
+    { "year": 1747, "text": "Born under George II." },
+    { "year": 1775, "text": "Marries." },
+    { "year": 1793, "text": "War with France." },
+    { "year": 1805, "text": "Trafalgar." },
+    { "year": 1816, "text": "Dies in the 'year without a summer' after the Tambora eruption." }
+  ],
+  "quotes": [],
+  "images": ["rijks-oyster-on-beach-1646.jpg", "seasalter-church.jpg", "rijks-farm-family-interior-1821.jpg"],
+  "films": []
+}

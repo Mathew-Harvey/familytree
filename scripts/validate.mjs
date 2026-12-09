@@ -1,0 +1,142 @@
+#!/usr/bin/env node
+/**
+ * Validates the editable content layer against the GEDCOM and the credits file.
+ * Run: node scripts/validate.mjs
+ * Exits 1 on any error. Warnings do not fail the run.
+ */
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { attachNarratives, buildArchive } from "../js/gedcom.js";
+
+const root = new URL("../", import.meta.url);
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const json = (path) => JSON.parse(read(path));
+
+const errors = [];
+const warnings = [];
+const fail = (message) => errors.push(message);
+const warn = (message) => warnings.push(message);
+
+const archive = attachNarratives(buildArchive(read("data/tree-public.ged")), read("data/people-public.md"));
+const credits = json("assets/credits.json");
+const imageFiles = new Set(credits.images.map((image) => image.file));
+const onDisk = new Set(readdirSync(new URL("assets/images/", root)));
+for (const file of imageFiles) if (!onDisk.has(file)) fail(`credits.json lists ${file} but assets/images/ does not have it`);
+for (const file of onDisk) if (!imageFiles.has(file) && /\.(jpe?g|png|webp)$/i.test(file)) fail(`assets/images/${file} has no entry in credits.json`);
+for (const image of credits.images) {
+  for (const key of ["file", "license", "creator", "width", "height"]) if (image[key] === undefined || image[key] === "") fail(`credits.json ${image.file}: missing ${key}`);
+  if (!image.page && !image.commons) fail(`credits.json ${image.file}: needs a source page (page or commons)`);
+}
+
+const PALETTES = new Set(["colour", "kodachrome", "silver", "sepia", "engraving"]);
+const FILM_KINDS = new Set(["youtube", "archive"]);
+const CONFIDENCE = new Set(["confirmed", "probable", "guess"]);
+const INFERENCE = new Set(["likely", "possible", "family story"]);
+
+function checkFilms(films, where) {
+  if (films === undefined) return;
+  if (!Array.isArray(films)) return fail(`${where}: films must be an array`);
+  films.forEach((film, index) => {
+    const at = `${where} films[${index}]`;
+    if (!FILM_KINDS.has(film.kind)) fail(`${at}: kind must be youtube or archive`);
+    if (film.kind === "youtube" && !/^[A-Za-z0-9_-]{11}$/.test(film.id || "")) fail(`${at}: a YouTube id is 11 characters (got ${JSON.stringify(film.id)})`);
+    if (film.kind === "archive" && !/^[A-Za-z0-9_.-]+$/.test(film.id || "")) fail(`${at}: bad archive.org identifier`);
+    for (const key of ["title", "source", "caption"]) if (!film[key]) fail(`${at}: missing ${key}`);
+  });
+}
+
+function checkImages(images, where) {
+  if (images === undefined) return;
+  if (!Array.isArray(images)) return fail(`${where}: images must be an array`);
+  for (const file of images) if (!imageFiles.has(file)) fail(`${where}: image ${file} is not in assets/credits.json`);
+}
+
+function checkPeople(ids, where) {
+  for (const id of ids || []) {
+    if (!archive.byId.has(id)) fail(`${where}: ${id} is not in the GEDCOM`);
+    else if (archive.byId.get(id).living) fail(`${where}: ${id} is living; living people get no content`);
+  }
+}
+
+// Eras
+const eras = json("data/eras.json").eras;
+if (!Array.isArray(eras) || !eras.length) fail("data/eras.json: eras must be a non-empty array");
+const eraIds = new Set();
+let previousFrom = Infinity;
+for (const era of eras || []) {
+  const where = `eras.${era.id}`;
+  if (!era.id || eraIds.has(era.id)) fail(`${where}: duplicate or missing id`);
+  eraIds.add(era.id);
+  if (!PALETTES.has(era.palette)) fail(`${where}: palette must be one of ${[...PALETTES].join(", ")}`);
+  if (!(Number.isInteger(era.from) && Number.isInteger(era.to) && era.from <= era.to)) fail(`${where}: from/to must be integers with from <= to`);
+  if (era.from > previousFrom) fail(`${where}: eras must be listed newest first`);
+  previousFrom = era.from;
+  for (const key of ["title", "years", "place", "lede"]) if (!era[key]) fail(`${where}: missing ${key}`);
+  if (!Array.isArray(era.text) || !era.text.length) fail(`${where}: text must be a non-empty array of paragraphs`);
+  checkImages(era.images, where);
+  checkFilms(era.films, where);
+  if (!era.images?.length) warn(`${where}: no images, the backdrop will be plain`);
+}
+for (let i = 0; i < (eras || []).length - 1; i++) {
+  if (eras[i].from !== eras[i + 1].to + 1) warn(`eras ${eras[i + 1].id} and ${eras[i].id} leave a gap or overlap between ${eras[i + 1].to} and ${eras[i].from}`);
+}
+
+// Trades
+const trades = json("data/trades.json").trades;
+const tradeIds = new Set();
+for (const trade of trades || []) {
+  const where = `trades.${trade.id}`;
+  if (!trade.id || tradeIds.has(trade.id)) fail(`${where}: duplicate or missing id`);
+  tradeIds.add(trade.id);
+  for (const key of ["title", "era", "summary", "pay", "risks"]) if (!trade[key]) fail(`${where}: missing ${key}`);
+  if (!Array.isArray(trade.day) || trade.day.length < 2) fail(`${where}: day needs at least two entries`);
+  checkPeople(trade.recordedFor, `${where}.recordedFor`);
+  checkPeople(trade.inferredFor, `${where}.inferredFor`);
+  checkImages(trade.images, where);
+  checkFilms(trade.films, where);
+  for (const id of trade.recordedFor || []) {
+    const person = archive.byId.get(id);
+    if (person && !person.publicFacts.some((fact) => fact.tag === "OCCU") && !person.notes.join(" ").toLowerCase().includes(trade.title.split(" ")[0].toLowerCase())) {
+      warn(`${where}: ${person.displayName} is listed as recorded but has no OCCU line; check the source`);
+    }
+  }
+}
+
+// Lives
+const index = json("data/lives/index.json");
+const liveFiles = readdirSync(new URL("data/lives/", root)).filter((file) => /^I\d+\.json$/.test(file)).map((file) => file.replace(/\.json$/, ""));
+for (const id of index.ids) if (!liveFiles.includes(id)) fail(`data/lives/index.json lists ${id} but ${id}.json is missing`);
+for (const id of liveFiles) if (!index.ids.includes(id)) fail(`data/lives/${id}.json is not listed in data/lives/index.json`);
+for (const id of index.ids) {
+  if (!existsSync(new URL(`data/lives/${id}.json`, root))) continue;
+  const life = json(`data/lives/${id}.json`);
+  const where = `lives/${id}`;
+  if (life.id !== `@${id}@`) fail(`${where}: id must be "@${id}@"`);
+  const person = archive.byId.get(`@${id}@`);
+  if (!person) fail(`${where}: @${id}@ is not in the GEDCOM`);
+  else if (person.living) fail(`${where}: @${id}@ is living; no life file is allowed`);
+  else if (life.name && !life.name.startsWith(person.displayName.split(" (")[0])) warn(`${where}: name "${life.name}" does not start with the GEDCOM name "${person.displayName}"`);
+  for (const key of ["headline"]) if (!life[key]) fail(`${where}: missing ${key}`);
+  for (const era of life.eras || []) if (!eraIds.has(era)) fail(`${where}: era ${era} is not in data/eras.json`);
+  for (const trade of life.trades || []) if (!tradeIds.has(trade)) fail(`${where}: trade ${trade} is not in data/trades.json`);
+  (life.known || []).forEach((item, i) => {
+    if (!item.text) fail(`${where}: known[${i}] missing text`);
+    if (!item.source) fail(`${where}: known[${i}] needs a source`);
+    if (!CONFIDENCE.has(item.confidence)) fail(`${where}: known[${i}] confidence must be confirmed, probable or guess`);
+  });
+  (life.inferred || []).forEach((item, i) => {
+    if (!item.claim) fail(`${where}: inferred[${i}] missing claim`);
+    if (!item.basis) fail(`${where}: inferred[${i}] needs a basis (say why)`);
+    if (!INFERENCE.has(item.confidence)) fail(`${where}: inferred[${i}] confidence must be likely, possible or family story`);
+  });
+  if (life.vignette && (!life.vignette.title || !Array.isArray(life.vignette.text))) fail(`${where}: vignette needs title and text[]`);
+  if (life.vignette && !life.vignette.note) warn(`${where}: vignette has no note saying it is imagined`);
+  (life.world || []).forEach((item, i) => { if (!Number.isInteger(item.year) || !item.text) fail(`${where}: world[${i}] needs year and text`); });
+  (life.quotes || []).forEach((item, i) => { if (!item.text || !item.source) fail(`${where}: quotes[${i}] needs text and source`); });
+  checkImages(life.images, where);
+  checkFilms(life.films, where);
+}
+
+for (const message of warnings) console.warn("WARN", message);
+for (const message of errors) console.error("FAIL", message);
+console.log(`${errors.length} errors, ${warnings.length} warnings. ${eras.length} eras, ${trades.length} trades, ${index.ids.length} lives, ${credits.images.length} credited pictures.`);
+process.exit(errors.length ? 1 : 0);

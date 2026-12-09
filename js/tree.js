@@ -372,6 +372,8 @@ export function mountTree(container, archive, mode, onSelect) {
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("d", curve(link));
     path.setAttribute("class", `link link-${link.kind}${link.pedi ? ` link-${link.pedi}` : ""}`);
+    path.setAttribute("data-from", link.fromId || "");
+    path.setAttribute("data-to", link.toId || "");
     svg.appendChild(path);
     if (link.pedi === "adopted") {
       const core = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -401,7 +403,9 @@ export function mountTree(container, archive, mode, onSelect) {
     else classes.push("is-deceased");
     if (item.id === archive.rootId) classes.push("is-root");
     const qualifier = item.qualifier ? `<span class="tree-node-sub">${escapeHtml(item.qualifier)}</span>` : "";
-    foreign.innerHTML = `<a xmlns="http://www.w3.org/1999/xhtml" class="${classes.join(" ")}" href="#/person/${encodeURIComponent(item.id)}" data-id="${escapeHtml(item.id)}">
+    const birth = item.living ? null : item.publicFacts.find((fact) => fact.tag === "BIRT" && fact.date?.year);
+    const born = birth ? ` data-born="${birth.date.year}"` : "";
+    foreign.innerHTML = `<a xmlns="http://www.w3.org/1999/xhtml" class="${classes.join(" ")}" href="#/person/${encodeURIComponent(item.id)}" data-id="${escapeHtml(item.id)}"${born}>
       <span class="tree-node-name">${escapeHtml(item.displayName)}</span>
       ${qualifier}
       <span class="tree-node-meta">${escapeHtml(item.years)}</span>

@@ -1,0 +1,39 @@
+{
+  "id": "@I47@",
+  "name": "Robert Camburn (1692–1780)",
+  "headline": "Born at Whitstable under William III; buried at Blean in the reign of George III, the one parish-register fact in the old tree",
+  "eras": ["stuart", "early-georgian", "georgian"],
+  "trades": [],
+  "known": [
+    { "text": "Born 13 July 1692, Whitstable.", "source": "WikiTree Camburn-12", "confidence": "guess" },
+    { "text": "Married Ann Baker, 29 November 1727, Seasalter.", "source": "WikiTree", "confidence": "guess" },
+    { "text": "Died 13 February 1780. FreeREG has the burial of a Robert Camburn at Blean, St Cosmus and St Damian, on 13 February 1780.", "source": "WikiTree; FreeREG Blean burials", "confidence": "confirmed" }
+  ],
+  "inferred": [
+    { "claim": "He lived to 87, an exceptional age for a man born in the 1690s.", "basis": "If the birth and burial are the same man. Fewer than one in ten of his birth cohort reached 80.", "confidence": "likely" },
+    { "claim": "He married late, at 35, and his wife was about 27.", "basis": "Dates on WikiTree. Late marriage was common for men who had to establish themselves first.", "confidence": "likely" },
+    { "claim": "He worked the water or the land between Seasalter, Whitstable and Blean, and never travelled further than Canterbury.", "basis": "Every place in his record is within six miles of every other. No occupation is recorded.", "confidence": "likely" },
+    { "claim": "He outlived his wife by thirty years and did not remarry, or remarried unrecorded.", "basis": "Ann died in 1750. No second marriage is in the file.", "confidence": "possible" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Seasalter, 29 November 1727",
+    "text": [
+      "A November wedding on the marsh, with the sea a field away and the wind off it. The church is small and old and the parson comes over from Whitstable. The groom is 35 and has waited; the bride is from the town. Afterwards they walk back along the shore with the tide out and the oyster flats grey to the horizon."
+    ],
+    "note": "Imagined. Only the burial at Blean in 1780 is from a parish register; the rest is from a user-contributed tree."
+  },
+  "world": [
+    { "year": 1692, "text": "Born. The Battle of La Hogue the same year." },
+    { "year": 1703, "text": "The Great Storm wrecks the fleet in the Downs." },
+    { "year": 1714, "text": "George I." },
+    { "year": 1727, "text": "Marries, in the first year of George II." },
+    { "year": 1737, "text": "The Kent and Essex dredgers petition Parliament." },
+    { "year": 1745, "text": "His son James born; the Jacobite rising." },
+    { "year": 1780, "text": "Buried at Blean, aged 87." }
+  ],
+  "quotes": [
+    { "text": "In Kent and Essex are many very ancient oyster fisheries... from whence great quantities of oysters are carried to London.", "source": "A representation of the state of the oyster fisheries, pamphlet, 1737 (archive.org)", "year": 1737 }
+  ],
+  "images": ["seasalter-church.jpg", "blean-church.jpg", "rijks-carpenter-1694.jpg", "rijks-william-iii-fishermans-hut-1689.jpg"],
+  "films": []
+}

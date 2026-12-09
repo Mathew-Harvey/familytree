@@ -1,0 +1,48 @@
+{
+  "id": "@I5@",
+  "name": "Brian Bishop",
+  "headline": "Service cook, chef lecturer, and a family story about Singapore and the bomb",
+  "eras": ["wars", "postwar", "late-century", "now"],
+  "trades": ["service-cook", "chef-lecturer"],
+  "known": [
+    { "text": "Born 24 February 1936.", "source": "Find a Grave 146318699", "confidence": "confirmed" },
+    { "text": "Occupation in the cemetery record: Chef Lecturer.", "source": "Christchurch City Council cemeteries database, interment 143387", "confidence": "confirmed" },
+    { "text": "Died 16 August 2010, Christchurch, New Zealand; buried 18 August 2010, Memorial Park Cemetery.", "source": "Christchurch City Council cemeteries database; confirmed by family", "confidence": "confirmed" },
+    { "text": "Family stories, not verified by any record found so far: a cook or chef in the air force, probably the RAF; later a chef lecturer at a polytechnic; the family lived in Singapore for a while when the children were young; present at British nuclear tests; died of bowel cancer, which the family links to radiation.", "source": "GEDCOM note", "confidence": "guess" }
+  ],
+  "inferred": [
+    { "claim": "He was liable for National Service at 18, in February 1954, and the air force story most plausibly begins there.", "basis": "Every fit British man born in 1936 was called up at 18 under the National Service Acts. Many who liked a trade signed on as regulars.", "confidence": "likely" },
+    { "claim": "The nuclear tests the family remembers are most plausibly Operation Grapple on Christmas Island, 1957 to 1958.", "basis": "Those were the British hydrogen bomb tests, run from an RAF-operated airfield, with thousands of servicemen including cooks. He would have been 21 to 22. Earlier tests at Monte Bello and Maralinga were mainly Army and Navy.", "confidence": "family story" },
+    { "claim": "Singapore 'when the children were young' points to an RAF posting in the 1960s, to Changi, Tengah or Seletar.", "basis": "The RAF kept major stations in Singapore until 1971 with married quarters and schools. His children were born in the 1960s.", "confidence": "family story" },
+    { "claim": "'Chef Lecturer' means the Christchurch Technical Institute, later Christchurch Polytechnic.", "basis": "It was the city's institution for trade training, including professional cookery. A service-trained chef was a natural recruit as a tutor.", "confidence": "likely" },
+    { "claim": "The family emigrated to New Zealand after his service, probably in the late 1960s or 1970s.", "basis": "Mary Regan was born in England; both died in Christchurch. The RAF left Singapore in 1971, a common moment for service families to leave the forces and emigrate. No passenger list or record has been seen.", "confidence": "possible" },
+    { "claim": "The cancer the family links to radiation cannot be confirmed or denied by this archive.", "basis": "British nuclear test veterans have argued their case for decades, with mixed findings. The cause of death is not in any public record here.", "confidence": "family story" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the family's story: Christmas Island, 1957",
+    "text": [
+      "Four in the morning and already hot. The cookhouse at Port Camp has fed eight hundred men breakfast before the tannoy orders everyone onto the beach, backs to the sea, eyes shut, hands over faces. There is a flash you can see through your hands. Then the heat on the back of the neck, and the sound.",
+      "By seven he is back at the ovens. Lunch is for the same eight hundred."
+    ],
+    "note": "Imagined from a family story the archive calls unverified. No service record places him at any test. The procedure described is from published veterans' accounts of Grapple."
+  },
+  "world": [
+    { "year": 1936, "text": "Born. The BBC begins television; the Jarrow march." },
+    { "year": 1939, "text": "War. He is three." },
+    { "year": 1945, "text": "Peace, and rationing continues. He is nine." },
+    { "year": 1954, "text": "Eighteen: the National Service call-up year." },
+    { "year": 1957, "text": "Operation Grapple begins at Christmas Island." },
+    { "year": 1965, "text": "Singapore becomes independent; the RAF stays until 1971." },
+    { "year": 1971, "text": "The RAF leaves Singapore." },
+    { "year": 2010, "text": "Dies in Christchurch, 16 August, nineteen days before the Darfield earthquake." }
+  ],
+  "quotes": [],
+  "images": ["singapore-harbour-junks.jpg", "singapore-c1880-2.jpg", "christchurch-square-c1910.jpg"],
+  "films": [
+    { "kind": "youtube", "id": "ThzqxycrNLk", "title": "Grub à la carte (1957)", "source": "British Pathé", "caption": "RAF cooks in the year of Grapple. Not a film of him." },
+    { "kind": "youtube", "id": "4AlUJUWoIzY", "title": "Britain's H-bomb (1957)", "source": "British Pathé", "caption": "The test series the family story most plausibly describes." },
+    { "kind": "youtube", "id": "YqaxuRZQmgI", "title": "Singapore (1950s)", "source": "British Pathé", "caption": "The city the family remembers living in." },
+    { "kind": "youtube", "id": "UsD5ogGRv5E", "title": "Around Christchurch (1967)", "source": "British Pathé", "caption": "The city where he taught and died." },
+    { "kind": "youtube", "id": "Supgbx1MCg8", "title": "Chef at work (1957)", "source": "British Pathé", "caption": "The trade in his record." }
+  ]
+}

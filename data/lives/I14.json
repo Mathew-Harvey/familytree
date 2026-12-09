@@ -1,0 +1,52 @@
+{
+  "id": "@I14@",
+  "name": "Wallace Harvey",
+  "headline": "Carpenter, builder, undertaker, and the man who wrote Whitstable's history",
+  "eras": ["edwardian", "wars", "postwar", "late-century"],
+  "trades": ["carpenter", "builder-undertaker", "farmer", "historian"],
+  "known": [
+    { "text": "Born 1906 in Whitstable, the son of Thomas Philip Harvey and Julia Camburn, who had married in the autumn of 1905.", "source": "CCA-U467 catalogue; FreeBMD", "confidence": "confirmed" },
+    { "text": "Moved with his family to a farm at Paramour Street, Ash, in 1917.", "source": "CCA-U467 catalogue", "confidence": "confirmed" },
+    { "text": "His father died in February 1925, aged 42. The family returned to Whitstable in 1927 and Wallace joined the building and undertaking business founded by his grandfather Wallace Camburn.", "source": "CCA-U467 catalogue; FreeBMD; Find a Grave", "confidence": "confirmed" },
+    { "text": "The business was sold by his uncles in 1945.", "source": "CCA-U467 catalogue", "confidence": "confirmed" },
+    { "text": "Member of the Kent Archaeological Society from 1948; founder member and Life President of the Whitstable Historical Society; helped create Whitstable Museum.", "source": "Kent Archaeological Society obituary", "confidence": "confirmed" },
+    { "text": "Author of Whitstable and the French Prisoners of War (1971), Thomas Clark of Canterbury 1775–1859 (1983), The Seasalter Company: a Smuggling Fraternity (1983), Seasalter and the Mystery of Robinson Crusoe (1989) and The Merchant Ships of Whitstable (1993).", "source": "Kent Archaeological Society obituary", "confidence": "confirmed" },
+    { "text": "Honorary M.A., University of Kent at Canterbury, 1995.", "source": "Times Higher Education, 4 August 1995", "confidence": "confirmed" },
+    { "text": "Died 2 November 2000 at the Kent and Canterbury Hospital, aged 94. His wife Florence had died in 1993.", "source": "Kent Archaeological Society obituary; Archaeologia Cantiana 122", "confidence": "confirmed" }
+  ],
+  "inferred": [
+    { "claim": "He left school at 14, around 1920, and was apprenticed to the trade.", "basis": "The school leaving age was 14 from 1918. A boy who joined a family building firm at 21 had almost always served a trade apprenticeship first, and his obituary calls him a carpenter.", "confidence": "likely" },
+    { "claim": "The years at Ash, from 11 to 19, were on a working farm in wartime and the slump that followed.", "basis": "The catalogue says a farm at Paramour Street. Farming incomes collapsed after 1921 when wartime price guarantees ended. The family's return to Whitstable within two years of the father's death fits a farm given up.", "confidence": "likely" },
+    { "claim": "He was not called up in the Second World War, or served locally.", "basis": "He was 33 in 1939. Undertaking was a reserved occupation in wartime, and Whitstable, in the front line of the air war, needed its undertakers. No service record is in the file.", "confidence": "possible" },
+    { "claim": "He spent the second half of his life, after the firm was sold in 1945, on history.", "basis": "He joined the Kent Archaeological Society three years after the sale, and all five books were published after he turned 65.", "confidence": "likely" },
+    { "claim": "Family memory of a Cambridge doctorate is a misremembering of the honorary Kent M.A.", "basis": "The 1995 degree is sourced. No Cambridge record exists in the file. Both accounts are kept on his page.", "confidence": "possible" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Whitstable, autumn 1930",
+    "text": [
+      "He is 24. The yard behind the shop smells of elm sawdust and pitch. A coffin is on the trestles, half lined, for a funeral at the cemetery on Thursday. His grandfather Wallace Camburn, 78, comes down to look at the joints and says nothing, which is approval.",
+      "At ten he walks to a job in Tankerton, where the firm is putting a bay window into a bungalow for a London couple. The last passenger train on the Crab and Winkle will run in three months; everyone says so, and nobody quite believes it.",
+      "In the evening he reads. The town is full of old men who remember the sailing barges and the Seasalter marsh, and he has begun writing down what they say."
+    ],
+    "note": "Imagined. Built from the trades in his record, the dates of the firm, and the town's history. No diary exists in the archive."
+  },
+  "world": [
+    { "year": 1906, "text": "HMS Dreadnought launched. The year of his birth." },
+    { "year": 1917, "text": "The hungry year of the war. The family moves to a farm at Ash." },
+    { "year": 1925, "text": "His father dies. Baird demonstrates television in London." },
+    { "year": 1931, "text": "The last passenger train on the Canterbury and Whitstable Railway." },
+    { "year": 1942, "text": "Canterbury bombed, 31 May." },
+    { "year": 1953, "text": "The North Sea flood puts Whitstable's harbour streets under water." },
+    { "year": 1965, "text": "The University of Kent at Canterbury is chartered." },
+    { "year": 1995, "text": "The university makes him an honorary Master of Arts." }
+  ],
+  "quotes": [
+    { "text": "A large proportion of the inhabitants are engaged in the Oyster and other Fisheries; many are employed in Sailing Vessels and Barges with the work at the Harbour incidental thereto; others as Shipwrights and in the Building Trade; the male population, leading for the most part an out-door life, is generally healthy.", "source": "Medical Officer of Health, Whitstable Urban District, annual report for 1909 (archive.org b30274291)", "year": 1909 }
+  ],
+  "images": ["whitstable-harbour-station-c1920.jpg", "undertaker-etching-1.jpg", "canterbury-beaney.jpg", "whitstable-oyster-yawl.jpg"],
+  "films": [
+    { "kind": "youtube", "id": "KwCqHZ-Lq5c", "title": "Whitstable Regatta (1910s)", "source": "British Pathé", "caption": "His home town when he was a small boy." },
+    { "kind": "youtube", "id": "x6sjDqUzOGE", "title": "Whitstable oyster season (1938)", "source": "British Pathé", "caption": "The town in his thirties." },
+    { "kind": "youtube", "id": "aeeZ0K53WKQ", "title": "Kent (1946)", "source": "British Pathé", "caption": "The county the year after the firm was sold." }
+  ]
+}

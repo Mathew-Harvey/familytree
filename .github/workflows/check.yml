@@ -1,0 +1,24 @@
+name: Check the archive and the content
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Parser, redaction and tree layout
+        run: node js/selfcheck.mjs
+      - name: Eras, trades, lives and credits
+        run: node scripts/validate.mjs
+      - name: Every JSON file parses
+        run: |
+          for f in $(git ls-files '*.json'); do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" || { echo "Bad JSON: $f"; exit 1; }; done
+      - name: Every module parses
+        run: for f in js/*.js js/*.mjs scripts/*.mjs; do node --check "$f"; done

@@ -1,0 +1,47 @@
+{
+  "id": "@I41@",
+  "name": "William Camburn",
+  "headline": "Mariner of Whitstable, 83 years from the age of sail to the age of steam",
+  "eras": ["georgian", "victorian"],
+  "trades": ["mariner"],
+  "known": [
+    { "text": "Born 14 April 1807, Whitstable.", "source": "WikiTree Camburn-121; age in the 1871 census", "confidence": "probable" },
+    { "text": "In the 1871 census: William Camburn, 63, mariner, 12 Sydenham Street, Whitstable, with wife Elizabeth, 63, and son Wallace, 18, carpenter.", "source": "1871 census, FreeCEN", "confidence": "confirmed" },
+    { "text": "Occupation: mariner.", "source": "1871 census", "confidence": "confirmed" },
+    { "text": "Died May 1890, Whitstable, aged 83; buried Whitstable Cemetery, grave J-7. Find a Grave says 31 May, WikiTree 28 May.", "source": "FreeBMD vol 2a p 466; Find a Grave 237740138", "confidence": "confirmed" },
+    { "text": "His parents are disputed: one WikiTree tree makes him the son of James Camburn and Elizabeth Kemp; another the son of James's brother William and Sarah Harris. Only the 1807 baptism can settle it.", "source": "WikiTree Camburn-121, Camburn-157; FreeREG Swalecliffe", "confidence": "guess" }
+  ],
+  "inferred": [
+    { "claim": "He went to sea as a boy, about 1820, in the coastal trade.", "basis": "Whitstable boys went to sea at 12 to 14. 'Mariner' in the census, rather than 'fisherman' or 'dredger', usually meant merchant vessels: colliers, hoys and barges.", "confidence": "likely" },
+    { "claim": "He worked the coal trade between the Tyne and Whitstable's new harbour.", "basis": "The harbour opened in 1832, when he was 25, specifically for colliers feeding the Canterbury railway. Whitstable's own fleet of colliers was the town's chief merchant trade in his working life.", "confidence": "possible" },
+    { "claim": "He was at sea for the Napoleonic aftermath, the great gales of the 1830s, and the coming of steam, and retired as the oyster trade reached its Victorian peak.", "basis": "Dates of his life against the history of the estuary trade.", "confidence": "likely" },
+    { "claim": "He may have been pressed, or feared it, as a boy: the Navy pressed merchant seamen until 1815.", "basis": "He was eight when the wars ended. Older Whitstable men of his childhood had been pressed.", "confidence": "possible" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: the harbour, March 1832",
+    "text": [
+      "The new harbour opens. A brig loaded with Tyne coal warps in on the tide and the first wagons of the Canterbury railway wait on the quay. William is 25, able seaman in a Whitstable collier, home for two days.",
+      "Up the hill the Invicta locomotive, two years old and already too weak for the gradient, has been replaced by a rope from a stationary engine. He will be dead before the line carries its last passenger."
+    ],
+    "note": "Imagined. The harbour opening, the railway and his trade are history; his presence that day is not recorded."
+  },
+  "world": [
+    { "year": 1807, "text": "Born. The slave trade is abolished in the British Empire the same year." },
+    { "year": 1815, "text": "Waterloo. The French wars end." },
+    { "year": 1830, "text": "The Canterbury and Whitstable Railway opens." },
+    { "year": 1832, "text": "Whitstable harbour opens." },
+    { "year": 1837, "text": "Civil registration begins. Victoria becomes queen." },
+    { "year": 1851, "text": "The Great Exhibition." },
+    { "year": 1871, "text": "The census that records him." },
+    { "year": 1890, "text": "Dies, aged 83." }
+  ],
+  "quotes": [
+    { "text": "In 1734 there were twenty-two boats engaged in the oyster fishery, but... in 1790 there were upwards of seventy, besides six colliers and two hoys for passengers and goods.", "source": "Hasted, 1790, quoted in Collard, 1902", "year": 1790 },
+    { "text": "The dredger, who works along a few miles of the coast, frequently encounters as much peril in his lively smack, as those who have to face it in deeper water and larger boats.", "source": "A. O. Collard, The Oyster and Dredgers of Whitstable, 1902", "year": 1902 }
+  ],
+  "images": ["sailor-woodcut.jpg", "rijks-collier-ship.jpg", "greenwich-thames-sunset.jpg", "lifeboat-launch.jpg", "greenwich-pensioners.jpg"],
+  "films": [
+    { "kind": "youtube", "id": "N9xzDovYm2U", "title": "Majestic with her swelling sails (1931)", "source": "British Pathé", "caption": "Sailing barges on the estuary he worked." },
+    { "kind": "youtube", "id": "XUeCoSRQNoE", "title": "Going down! Divers (1939)", "source": "British Pathé", "caption": "Whitstable men pioneered helmet diving in his lifetime." }
+  ]
+}

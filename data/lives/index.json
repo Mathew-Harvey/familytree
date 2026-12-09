@@ -1,0 +1,23 @@
+{
+  "about": "List of life files in this folder. Grok: add the id (without @) when you add a file. scripts/validate.mjs checks this list against the folder.",
+  "ids": [
+    "I14",
+    "I15",
+    "I17",
+    "I18",
+    "I39",
+    "I40",
+    "I41",
+    "I42",
+    "I43",
+    "I44",
+    "I45",
+    "I46",
+    "I47",
+    "I48",
+    "I49",
+    "I5",
+    "I50",
+    "I6"
+  ]
+}

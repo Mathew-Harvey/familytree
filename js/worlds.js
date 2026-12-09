@@ -15,6 +15,20 @@ export const CHAPTERS = [
     placeId: "whitstable",
     placeIds: ["whitstable", "whitstable-cemetery", "ash"],
     intro: "Whitstable is a small town on the north Kent coast, where the estuary widens toward the Thames. For two centuries and more it lived by oysters, the harbour, and, later, the summer visitors. This chapter is that town, from the old fishery to the mid-twentieth century. It is not a diary of anyone in the archive.",
+    film: {
+      kind: "youtube",
+      id: "x6sjDqUzOGE",
+      title: "Whitstable Oyster Season (1938)",
+      source: "British Pathé",
+      caption: "British Pathé at Whitstable for the opening of the oyster season in 1938: the smacks, the dredges, the sorting sheds. The town at work, the year before the war. Nobody in it is identified as a member of this family.",
+    },
+    film2: {
+      kind: "youtube",
+      id: "KwCqHZ-Lq5c",
+      title: "Whitstable Regatta (1910s)",
+      source: "British Pathé",
+      caption: "The earliest moving picture of Whitstable found for this site: a regatta day in the 1910s. A crowd on the beach, boats under sail. It is the town, not a family outing.",
+    },
     sections: [
       {
         theme: "Work",
@@ -64,7 +78,7 @@ export const CHAPTERS = [
       {
         theme: "The tools of the time",
         heading: "Light, paper, wireless",
-        text: "Gaslight gave way to electricity. A local paper carried the town’s news. Businesses had the telephone before most houses did. By the 1930s a wireless set was ordinary. None of those objects is recorded at a particular address in this archive. No embeddable film of Whitstable was found that could be included here. The still photographs are the moving part of this chapter.",
+        text: "Gaslight gave way to electricity. A local paper carried the town’s news. Businesses had the telephone before most houses did. By the 1930s a wireless set was ordinary. None of those objects is recorded at a particular address in this archive. The two British Pathé films on this page, the 1910s regatta and the 1938 oyster season, are the town moving; more film of the trades is on the Trades pages and on the walk back through time.",
       },
     ],
   },

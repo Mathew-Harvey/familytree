@@ -2,6 +2,13 @@ import { attachNarratives, buildArchive, geography } from "./gedcom.js";
 import { CHAPTERS, chapterById } from "./worlds.js";
 import { fitTree, mountTree } from "./tree.js";
 import { mountMap } from "./map.js";
+import { eraForYear, loadContent, lifespan } from "./content.js";
+import { esc, figure, filmBlock, reel, setCredits, wireFilmPlayer, wireReels } from "./media.js";
+import { renderJourney, unwireJourney, wireJourney } from "./journey.js";
+import { renderTrade, renderTrades } from "./trades.js";
+import { renderLifelines } from "./lifelines.js";
+import { lifeHtml } from "./lifeandtimes.js";
+import { pauseAmbience, resumeAmbience } from "./ambience.js";
 
 const main = document.querySelector("#content");
 const navToggle = document.querySelector("#nav-toggle");
@@ -9,6 +16,8 @@ const siteNav = document.querySelector("#site-nav");
 
 let archive = null;
 let credits = null;
+let content = { eras: [], trades: [], lives: new Map(), erasById: new Map(), tradesById: new Map() };
+let stopReels = null;
 let questionsMd = "";
 let shore = null;
 let shoreOn = false;
@@ -40,12 +49,6 @@ const WORLD_EVENTS = [
   { sort: 20110222, year: "2011", title: "The Christchurch earthquake", text: "22 February 2011. Buildings fell, including the cathedral tower. City history.", chapter: "christchurch" },
   { sort: 20200311, year: "2020", title: "Covid-19 is called a pandemic", text: "The World Health Organization’s description, 11 March 2020. World history." },
 ];
-
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  }[char]));
-}
 
 function inline(text) {
   let html = esc(text);
@@ -103,7 +106,7 @@ function personLink(id) {
 
 function badge(level) {
   if (!level) return "";
-  return `<span class="badge badge-${level}">${esc(level)}</span>`;
+  return `<span class="badge badge-${esc(level)}">${esc(level)}</span>`;
 }
 
 function factHtml(fact) {
@@ -245,31 +248,10 @@ function personArticle(person, { compact = false } = {}) {
     ${worldLinks(person)}
     ${facts || notes ? `<section><h2>Facts</h2><div class="facts">${facts}${notes}</div></section>` : ""}
     ${compact ? "" : narrative}
+    ${compact ? "" : lifeHtml(person, content, { badge })}
     ${compact ? "" : open}
     ${more}
   </article>`;
-}
-
-function figure(file, alt, caption) {
-  if (!file) return "";
-  const meta = credits?.images?.find((image) => image.file === file);
-  const dims = meta ? `width="${meta.width}" height="${meta.height}"` : "";
-  const credit = meta ? `<span class="credit-line">${esc(meta.creator)}. ${esc(meta.license)}.</span>` : "";
-  return `<figure class="plate">
-    <img src="assets/images/${esc(file)}" alt="${esc(alt || "")}" ${dims} loading="lazy" decoding="async">
-    <figcaption>${esc(caption || "")} ${credit}</figcaption>
-  </figure>`;
-}
-
-function filmBlock(film) {
-  if (!film) return "";
-  const attr = film.kind === "youtube"
-    ? `data-youtube="${esc(film.id)}"`
-    : `data-archive="${esc(film.id)}"`;
-  return `<figure class="film">
-    <button type="button" class="film-play" ${attr} data-title="${esc(film.title)}">Play film · ${esc(film.title)}</button>
-    <figcaption><strong>${esc(film.source)}.</strong> ${esc(film.caption)}</figcaption>
-  </figure>`;
 }
 
 function recordedNames(chapter) {
@@ -347,7 +329,7 @@ function undatedDeaths() {
 }
 
 function setNav(name) {
-  const map = { world: "worlds", story: "stories", person: "people", home: "home" };
+  const map = { world: "worlds", story: "stories", person: "people", home: "home", trade: "trades" };
   const current = map[name] || name;
   document.querySelectorAll("[data-nav]").forEach((link) => {
     if (link.dataset.nav === current) link.setAttribute("aria-current", "page");
@@ -367,47 +349,44 @@ function renderHome() {
   const living = archive.people.filter((person) => person.living).length;
   const deceased = archive.people.length - living;
   const sourced = archive.people.reduce((sum, person) => sum + person.publicFacts.filter((fact) => fact.confidence === "confirmed").length, 0);
-  const slides = [
-    ["canterbury-cathedral-1890.jpg", "Canterbury Cathedral, 1890", "sepia"],
-    ["whitstable-harbour-station-c1920.jpg", "Whitstable Harbour station, about 1920", "sepia"],
-    ["christchurch-square-c1910.jpg", "Cathedral Square, Christchurch, about 1910", "warm"],
-    ["whitstable-harbour-1999.jpg", "Whitstable Harbour, 1999", "colour"],
-  ];
-  return `<section class="hero">
-    <p class="eyebrow">For Elodie</p>
-    <h1>Where you come from</h1>
-    <p class="lede">This is a record of your family, made only from the redacted archive set aside for you. Where a date or a place is missing, it is missing here too. Where a story is only a story, it is marked as one.</p>
-    <div class="hero-actions">
-      <a class="button" href="#/tree">Open the tree</a>
-      <a class="button button-quiet" href="#/stories">Two stories</a>
+  const spans = archive.people.map(lifespan).filter(Boolean);
+  const earliest = spans.length ? Math.min(...spans.map((span) => span.start)) : null;
+  const heroReel = ["whitstable-dredging-1891.jpg", "singapore-c1880-2.jpg", "canterbury-cathedral-1890.jpg", "rijks-james-ii-faversham-1689.jpg", "whitstable-harbour-1999.jpg"];
+  const eraStrip = content.eras.map((era) => `<a class="era-stop era-stop-${esc(era.palette)}" href="#/journey/${esc(era.id)}">
+      <span class="era-stop-years">${esc(era.years)}</span>
+      <span class="era-stop-title">${esc(era.title)}</span>
+    </a>`).join("");
+  const tradeStrip = content.trades.slice(0, 7).map((trade) => `<a class="chip" href="#/trade/${esc(trade.id)}">${esc(trade.title)}</a>`).join("");
+  return `<section class="hero hero-reel">
+    <div class="hero-backdrop">${reelHtml(heroReel)}</div>
+    <div class="hero-copy">
+      <p class="eyebrow">For Elodie</p>
+      <h1>Where you come from</h1>
+      <p class="lede">A record of your family made only from the archive set aside for you, and around it, as far as pictures and film can take it, the world each of them lived in: the oyster town, the carpenter's yard, the service cookhouse, the garden city. Where a date is missing, it is missing here. Where a story is only a story, it says so.</p>
+      <div class="hero-actions">
+        <a class="button" href="#/journey">Walk back through time</a>
+        <a class="button button-quiet" href="#/tree">Open the tree</a>
+        <a class="button button-quiet" href="#/lifelines">Lifelines</a>
+      </div>
     </div>
   </section>
   <section class="stat-row" aria-label="What the archive holds">
     <p class="stat"><strong>${archive.people.length}</strong><span>people in the file</span></p>
-    <p class="stat"><strong>${living}</strong><span>living, by given name only</span></p>
-    <p class="stat"><strong>${deceased}</strong><span>with a death in the file</span></p>
+    <p class="stat"><strong>${deceased}</strong><span>with dates and places shown</span></p>
+    <p class="stat"><strong>${earliest ?? "—"}</strong><span>the earliest year named</span></p>
     <p class="stat"><strong>${sourced}</strong><span>facts marked confirmed</span></p>
   </section>
-  <section class="era-panel" data-tone="sepia">
-    <div class="era-copy">
-      <p class="kicker">Sepia to colour</p>
-      <h2>The century, as the pictures age</h2>
-      <p>Move the years. Early plates stay brown. Later photographs are allowed their colour. This is a way of looking. It does not date a person.</p>
-      <label class="slider-label" for="era-slider">Tone <span id="era-readout">1900</span></label>
-      <input id="era-slider" type="range" min="1890" max="2000" value="1900" step="10">
-    </div>
-    <figure class="era-frame">
-      <img id="era-photo" src="assets/images/${slides[0][0]}" alt="${esc(slides[0][1])}">
-      <figcaption id="era-caption">${esc(slides[0][1])}. General history, not a family photograph.</figcaption>
-    </figure>
+  <section class="era-strip-wrap">
+    <p class="kicker">Nine stops, from now to the 1670s</p>
+    <div class="era-strip">${eraStrip}</div>
   </section>
   <section class="card-grid">
-    <a class="card" href="#/tree"><h2>The tree</h2><p>Elodie at the foot. Every side in the file climbs from there. Adopted, birth, and step are drawn differently.</p></a>
-    <a class="card" href="#/timeline"><h2>Timeline</h2><p>Family dates on one side. World history on the other. They share a century. They are not the same list.</p></a>
-    <a class="card" href="#/map"><h2>Map</h2><p>Places the file actually names, and lines only between those places. Canada and Australia are not named, so they are not a route.</p></a>
-    <a class="card" href="#/worlds"><h2>Their world</h2><p>Photographs, film, and the life of a town. Labelled as general history, every time.</p></a>
-    <a class="card" href="#/story/wallace"><h2>Wallace Harvey</h2><p>Whitstable’s historian. An honorary Kent degree in the record. A Cambridge doctorate in family memory. The conflict stays visible.</p></a>
-    <a class="card" href="#/story/brian"><h2>Brian Bishop</h2><p>A sourced death in Christchurch, and family stories the file itself calls unverified.</p></a>
+    <a class="card" href="#/journey"><h2>The walk back</h2><p>Scroll from Elodie's Christchurch to a Kentish parish under William III. Colour fades to sepia to engraving. Every era says who in the family was alive, with film of the time.</p></a>
+    <a class="card" href="#/trades"><h2>The trades</h2><p>Mariner, carpenter, builder and undertaker, farmer at Ash, RAF cook, chef lecturer, historian. What a day was like, what it paid, what it risked.</p></a>
+    <a class="card" href="#/tree"><h2>The tree</h2><p>Elodie at the foot. Nodes are tinted by the era of a birth. Choose anyone and their line to Elodie lights up.</p></a>
+    <a class="card" href="#/lifelines"><h2>Lifelines</h2><p>Every dated life on one chart, 1670 to 2030, coloured by how sure the dates are.</p></a>
+    <a class="card" href="#/worlds"><h2>Places</h2><p>Whitstable, Canterbury, Christchurch, Singapore and the villages: photographs, film and the life of each town.</p></a>
+    <a class="card" href="#/story/wallace"><h2>Two stories</h2><p>Wallace Harvey, Whitstable's historian, and Brian Bishop, the chef with a family story about Singapore and the bomb.</p></a>
   </section>
   <section class="how">
     <h2>How to read it</h2>
@@ -415,9 +394,14 @@ function renderHome() {
       <li><strong>Confirmed</strong> means the note says confirmed, or the line cites a record and does not call itself a guess.</li>
       <li><strong>Probable</strong> means the note says probable, or the line is in the file without a source of its own.</li>
       <li><strong>Guess</strong> means the note says guess, or the only citation is a user-contributed tree, or the file calls it an unverified family story.</li>
+      <li><strong>Inference</strong>, on the "Life and times" of a person and on the trades, is what the time, place and trade let us reasonably assume. It is always labelled, always says why, and is never shown as a fact.</li>
     </ol>
-    <p class="fine">Living people stay as the file has them: a given name, and the word Living. Someone born before 1900 is shown in full, even when a death date has not been found. Replacing <code>data/tree-public.ged</code> redraws the site.</p>
+    <p class="fine">Living people stay as the file has them: a given name, and the word Living. Replacing <code>data/tree-public.ged</code> redraws the site. The trades in the file so far: ${tradeStrip}</p>
   </section>`;
+}
+
+function reelHtml(files) {
+  return reel(files);
 }
 
 function renderPeople() {
@@ -444,7 +428,7 @@ function renderTree(selectedId) {
   return `<section class="page-head tree-head">
     <p class="kicker">Rooted at Elodie</p>
     <h1>The tree</h1>
-    <p>Elodie is at the foot. Parents stand above her, and their parents above them. A solid line is a parent as recorded. A green line is the birth link the file marks, and a double line is the adoptive one. A dashed line is a step relationship: spouse of a parent, not recorded as a parent. Living people are given names only. Drag the chart, or scroll while the pointer is over it, to reach the branches off to either side.</p>
+    <p>Elodie is at the foot. Parents stand above her, and their parents above them. A solid line is a parent as recorded. A green line is the birth link the file marks, and a double line is the adoptive one. A dashed line is a step relationship: spouse of a parent, not recorded as a parent. Living people are given names only. Each card is tinted by the era of the birth it records, from full colour down to the engraved brown of the 1600s. Choose anyone and the line between them and Elodie lights up. Drag the chart, or scroll while the pointer is over it, to reach the branches off to either side.</p>
   </section>
   <div class="tree-toolbar">
     <div class="segmented" role="group" aria-label="Who to show">
@@ -629,15 +613,20 @@ function renderAbout() {
 
 function renderCredits() {
   if (!credits) return `<section class="page-head"><h1>Credits</h1><p>The credits file did not load.</p></section>`;
-  const images = credits.images.map((image) => `<li><strong>${esc(image.file)}</strong> — ${esc(image.creator)}. ${esc(image.license)}.${image.date ? ` ${esc(image.date)}.` : ""} <a href="${esc(image.commons)}" rel="noopener noreferrer">Commons page</a></li>`).join("");
+  const images = credits.images.map((image) => {
+    const page = image.page || image.commons;
+    const where = image.source ? `${esc(image.source)}. ` : "";
+    const label = image.source ? "Source page" : "Commons page";
+    return `<li><strong>${esc(image.file)}</strong> — ${esc(image.title || "")}. ${esc(image.creator)}. ${where}${esc(image.license)}.${image.date ? ` ${esc(image.date)}.` : ""} <a href="${esc(page)}" rel="noopener noreferrer">${label}</a></li>`;
+  }).join("");
   const audio = credits.audio;
   return `<section class="page-head">
     <p class="kicker">Pictures and sound</p>
     <h1>Credits</h1>
-    <p>Every photograph is general history. None is a picture of this family. Full notes are in <a href="assets/CREDITS.md">assets/CREDITS.md</a>.</p>
+    <p>Every picture is general history. None is a picture of this family. Photographs come from Wikimedia Commons; prints, drawings and early photographs from Wellcome Collection and the Rijksmuseum, all public domain or CC0. Films are embedded from British Pathé, British Movietone and Archives New Zealand on YouTube, and from the Internet Archive, and load only when played. Full notes are in <a href="assets/CREDITS.md">assets/CREDITS.md</a>.</p>
     <h2>Sound</h2>
     <p>${esc(audio.title)}, by ${esc(audio.creator)}. ${esc(audio.license)}. <a href="${esc(audio.commons)}" rel="noopener noreferrer">Source</a>. ${esc(audio.note)}</p>
-    <h2>Photographs</h2>
+    <h2>Pictures</h2>
     <ul class="open-list">${images}</ul>
   </section>`;
 }
@@ -660,13 +649,25 @@ function render() {
   else if (name === "sources") html = renderSources();
   else if (name === "about") html = renderAbout();
   else if (name === "credits") html = renderCredits();
+  else if (name === "journey") html = renderJourney(archive, content, personLink);
+  else if (name === "trades") html = renderTrades(archive, content, personLink);
+  else if (name === "trade") html = renderTrade(arg, archive, content, personLink, badge) || missing();
+  else if (name === "lifelines") html = renderLifelines(archive, content);
   else html = missing();
+  if (name !== "journey") unwireJourney();
+  if (stopReels) {
+    stopReels();
+    stopReels = null;
+  }
   main.innerHTML = html;
   const heading = main.querySelector("h1");
   if (heading) heading.setAttribute("tabindex", "-1");
   wire(name, arg);
   if (name !== "world") pauseShore();
   else if (shoreOn) playShore();
+  if (name === "journey") resumeAmbience();
+  else pauseAmbience();
+  if (name !== "home") window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function missing() {
@@ -674,38 +675,14 @@ function missing() {
 }
 
 function wire(name, arg) {
-  if (name === "home") wireEra();
+  if (name === "home") stopReels = wireReels(main, { interval: 6000 });
   if (name === "people") wireSearch();
   if (name === "tree") wireTree(arg);
   if (name === "timeline") wireTimeline();
   if (name === "map") wireMap();
   if (name === "world") wireChapter();
-}
-
-function wireEra() {
-  const slider = document.querySelector("#era-slider");
-  const photo = document.querySelector("#era-photo");
-  const caption = document.querySelector("#era-caption");
-  const readout = document.querySelector("#era-readout");
-  const panel = document.querySelector(".era-panel");
-  const slides = [
-    [1890, "whitstable-dredging-1891.jpg", "A Whitstable oyster dredger at work, 1891", "sepia"],
-    [1900, "canterbury-cathedral-1890.jpg", "Canterbury Cathedral, 1890", "sepia"],
-    [1920, "whitstable-harbour-station-c1920.jpg", "Whitstable Harbour station, about 1920", "sepia"],
-    [1950, "christchurch-square-c1910.jpg", "Cathedral Square, Christchurch, about 1910", "warm"],
-    [1990, "whitstable-harbour-1999.jpg", "Whitstable Harbour, 1999", "colour"],
-  ];
-  const apply = () => {
-    const year = Number(slider.value);
-    readout.textContent = String(year);
-    const slide = [...slides].reverse().find((item) => year >= item[0]) || slides[0];
-    photo.src = `assets/images/${slide[1]}`;
-    photo.alt = slide[2];
-    caption.textContent = `${slide[2]}. General history, not a family photograph.`;
-    panel.dataset.tone = year >= 1990 ? "colour" : year >= 1950 ? "warm" : "sepia";
-  };
-  slider.addEventListener("input", apply);
-  apply();
+  if (name === "journey") wireJourney(arg);
+  if (name === "trade" || name === "person" || name === "story") stopReels = wireReels(main);
 }
 
 function wireSearch() {
@@ -726,6 +703,54 @@ function wireTree(selectedId) {
   const layout = mountTree(world, archive, mode, (id) => {
     if (location.hash !== `#/tree/${id}`) location.hash = `#/tree/${id}`;
   });
+  world.querySelectorAll(".tree-node[data-born]").forEach((anchor) => {
+    const era = eraForYear(content, Number(anchor.dataset.born));
+    if (era) anchor.dataset.palette = era.palette;
+  });
+  const ancestorsOf = (id) => {
+    const set = new Set();
+    const stack = [id];
+    while (stack.length) {
+      const current = p(stack.pop());
+      if (!current) continue;
+      for (const parent of current.parents) {
+        if (!set.has(parent.id)) {
+          set.add(parent.id);
+          stack.push(parent.id);
+        }
+      }
+    }
+    return set;
+  };
+  const descendantsOf = (id) => {
+    const set = new Set();
+    const stack = [id];
+    while (stack.length) {
+      const current = p(stack.pop());
+      if (!current) continue;
+      for (const child of current.children) {
+        if (!set.has(child.id)) {
+          set.add(child.id);
+          stack.push(child.id);
+        }
+      }
+    }
+    return set;
+  };
+  const rootLine = ancestorsOf(archive.rootId);
+  rootLine.add(archive.rootId);
+  const highlightKin = (id) => {
+    const kin = ancestorsOf(id);
+    kin.add(id);
+    for (const below of descendantsOf(id)) if (rootLine.has(below)) kin.add(below);
+    world.classList.add("has-focus");
+    world.querySelectorAll(".tree-node").forEach((anchor) => anchor.classList.toggle("is-kin", kin.has(anchor.dataset.id)));
+    world.querySelectorAll(".link").forEach((path) => {
+      const from = (path.dataset.from || "").split("+");
+      const to = path.dataset.to || "";
+      path.classList.toggle("is-kin", kin.has(to) && from.some((item) => kin.has(item)));
+    });
+  };
   const view = fitTree(viewport, layout, archive.rootId);
   const state = { ...view };
   const apply = () => {
@@ -748,6 +773,7 @@ function wireTree(selectedId) {
     viewport.querySelectorAll(".tree-node").forEach((anchor) => {
       anchor.classList.toggle("is-selected", anchor.dataset.id === id);
     });
+    highlightKin(id);
   };
   apply();
   if (selectedId) focusNode(selectedId);
@@ -928,22 +954,9 @@ function pauseShore() {
   shore?.pause();
 }
 
-document.addEventListener("click", (event) => {
-  const button = event.target.closest(".film-play");
-  if (!button) return;
+wireFilmPlayer(() => {
   pauseShore();
-  const frame = document.createElement("iframe");
-  frame.className = "film-frame";
-  frame.title = button.dataset.title || "Archive film";
-  frame.allowFullscreen = true;
-  if (button.dataset.youtube) {
-    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(button.dataset.youtube)}?rel=0`;
-    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  } else if (button.dataset.archive) {
-    frame.src = `https://archive.org/embed/${encodeURIComponent(button.dataset.archive)}`;
-    frame.allow = "fullscreen";
-  }
-  button.replaceWith(frame);
+  pauseAmbience();
 });
 
 navToggle?.addEventListener("click", () => {
@@ -971,6 +984,8 @@ async function boot() {
     archive = attachNarratives(buildArchive(gedcom), peopleMd);
     questionsMd = questions;
     credits = creditFile;
+    setCredits(creditFile);
+    content = await loadContent();
     if (!archive.rootId) throw new Error("Elodie is not in the file.");
     render();
   } catch (error) {

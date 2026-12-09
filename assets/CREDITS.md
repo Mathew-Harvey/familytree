@@ -314,3 +314,393 @@ The file stored here is a JPEG made from the Wikimedia Commons thumbnail (at mos
 - Note: The Commons recording is about 21 seconds. This copy was re-encoded to MP3 (mono, 22 kHz) for the web. It is offered under the same CC BY-SA 4.0 licence.
 
 Shore sound is off until a visitor turns it on. It plays only on the place chapters.
+
+
+## Prints, drawings and photographs from Wellcome Collection and the Rijksmuseum
+
+These were added for the “walk back through time”. Wellcome Collection images were fetched through its IIIF image service (`https://iiif.wellcomecollection.org/image/<id>/full/1600,/0/default.jpg`). Rijksmuseum images were found through the Europeana API and fetched from the Rijksmuseum’s own image host. All are Public Domain Mark or CC0. The file stored here is a JPEG of at most 1600 pixels on the long side. None is a picture of anyone in this family.
+
+### kent-canterbury-hospital-1810.jpg
+
+- Title: The Kent and Canterbury Hospital, Canterbury. Line engraving by Lester, 1810, after R. Dighton.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/a26dxq5n/images?id=L0007221
+
+### kent-canterbury-hospital-road.jpg
+
+- Title: The main road outside the Kent and Canterbury Hospital, Canterbury. Line engraving by G. Dawe after C. Dillon.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/pw926ywk/images?id=L0006873
+
+### undertaker-etching-1.jpg
+
+- Title: An undertaker's visit. Etching by Richard Newton, 17--.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/zf6aex82/images?id=V0042217
+
+### undertaker-etching-2.jpg
+
+- Title: An undertaker visiting a sick man in the hope of gaining a new client. Coloured etching after R. Newton.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/xzuvuqj2/images?id=V0011180
+
+### muybridge-carpenter-planing.jpg
+
+- Title: A carpenter planing. Collotype after Eadweard Muybridge, 1887.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/dj8hzqe6/images?id=V0048690
+
+### muybridge-carpenter-sawing.jpg
+
+- Title: A carpenter sawing. Collotype after Eadweard Muybridge, 1887.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/k68r58cs/images?id=V0048691
+
+### sailor-woodcut.jpg
+
+- Title: A sailor sitting on a barrel and smoking. Reproduction of a woodcut, early 19th century.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/rn7apder/images?id=V0019079
+
+### trades-etching-1.jpg
+
+- Title: Men engaged in many trades and professions. Coloured etching.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/khhspev2/images?id=V0039768
+
+### trades-etching-2.jpg
+
+- Title: Men engaged in many trades and professions. Coloured etching.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/khhspev2/images?id=V0039770
+
+### oyster-saloon.jpg
+
+- Title: A man buys an oyster from a woman behind the counter in a London oyster saloon. Etching by George Cruikshank, 1839.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/s7vyg3kf/images?id=V0039505
+
+### margate-pier.jpg
+
+- Title: Margate Pier, Margate, Kent, England: ships and boats in the harbour. Steel engraving by J. Newman.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/fmns9wqq/images?id=V0013934
+
+### singapore-c1880-1.jpg
+
+- Title: Singapore: view towards Singapore from the beach at Tanjong Katong at sunset. Watercolour by J. Taylor, 1879.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/wpn6qcsc/images?id=V0037488
+
+### singapore-c1880-2.jpg
+
+- Title: Singapore: sunset over the harbour. Watercolour by J. Taylor, 1879.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/xh96865n/images?id=V0037490
+
+### singapore-c1880-3.jpg
+
+- Title: Singapore: a Chinese soup seller. Photograph by J. Taylor, c. 1880.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/u9uhffhg/images?id=V0037508
+
+### lyttelton-nz.jpg
+
+- Title: Lyttelton, New Zealand: the port and town from Sumner Road. Albumen print.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/b73arzqz/images?id=V0038494
+
+### hop-picking-1.jpg
+
+- Title: Hops being cut down and harvested: six scenes. Sepia aquatint by W.H. Pyne, ca. 1804.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/crffa8cp/images?id=V0019377
+
+### hop-picking-2.jpg
+
+- Title: Hop pickers at work. Colour line block by Leighton Brothers after A. Hunt, 185-.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/j99kj5pn/images?id=L0051312
+
+### wheelwrights.jpg
+
+- Title: Men are working with mallets to fit the pieces together to make wheels. Engraving by Bénard after L.J. Goussier.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/rrcm7kw7/images?id=V0040994
+
+### smugglers.jpg
+
+- Title: A smuggler shown at different stages and points of his chosen profession. Coloured etching (?).
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/fnpdpvzy/images?id=V0039480
+
+### greenwich-pensioners.jpg
+
+- Title: A Greenwich Pensioner with a wooden leg, standing in a landscape, the domes of Greenwich Hospital behind. Coloured aquatint, 1813.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/x9sgc693/images?id=V0013368
+
+### village-wedding.jpg
+
+- Title: A horse-drawn carriage has arrived at a church in a poor part of a town: a newly wed couple walk down the steps towards it as the coachman holds the door open and spectators stand by. Lithograph by C. Motte after V. Adam.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/z968z3sn/images?id=V0040984
+
+### influenza-1918.jpg
+
+- Title: Drawings concerning 1918 influenza pandemic
+- Maker: Wellcome Collection
+- Licence: Attribution 4.0 International (CC BY 4.0) (http://creativecommons.org/licenses/by/4.0/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/tgv4pppz/images?id=L0041260
+
+### threshing-flails.jpg
+
+- Title: Two men threshing a crop with long-handled flails. Woodcut.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/zycxhphx/images?id=V0039595
+
+### chatham-dreadnought-breaking.jpg
+
+- Title: H.M.S. Dreadnought, a hospital ship, being broken up for salvage at Chatham Naval Dockyard, Kent. Wood engraving, 1875.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/kkj68fc5/images?id=V0013353
+
+### greenwich-thames-sunset.jpg
+
+- Title: Royal Naval Hospital Greenwich, viewed at sunset from afar with many ships, fishermen in the foreground. Lithograph by J. D. Harding after himself.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/gvxjaneh/images?id=V0013311
+
+### sandwich-grammar-school.jpg
+
+- Title: Grammar School, Sandwich, Kent. Etching.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/sc298up5/images?id=V0014463
+
+### lifeboat-launch.jpg
+
+- Title: A boat is being tossed around off shore as men and horses with a life-boat prepare to launch a rescue attempt. Wood engraving after E. Duncan.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/nuppg295/images?id=V0039390
+
+### hogarth-sheerness.jpg
+
+- Title: William Hogarth embarking on a boat in the Thames near Sheerness, accompanied by four friends. Etching by R. Livesay after S. Scott and W. Hogarth.
+- Maker: Wellcome Collection
+- Licence: Public Domain Mark (https://creativecommons.org/share-your-work/public-domain/pdm/)
+- Holding institution: Wellcome Collection
+- Source page: https://wellcomecollection.org/works/dzqz5hbc/images?id=V0049281
+
+### rijks-carpenter-1830.jpg
+
+- Title: Timmerman
+- Maker: Kellen, David van der (1804-1879)
+- Date: 1830
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-P-1911-5435
+
+### rijks-carpenter-1694.jpg
+
+- Title: Timmerman
+- Maker: Luyken, Jan
+- Date: 1694
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-P-OB-44-459
+
+### rijks-dover-1927.jpg
+
+- Title: Gezicht op Dover
+- Maker: Sudre, Claudine
+- Date: 1927
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F03618
+
+### rijks-dover-coast-1851.jpg
+
+- Title: Gezicht op de kust van Dover
+- Maker: Sudre, Claudine
+- Date: 1851
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F03613
+
+### rijks-margate-beach.jpg
+
+- Title: Gezicht op Margate Beach
+- Maker: Blanchard, Valentine
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F04662
+
+### rijks-london-street.jpg
+
+- Title: Straat in Londen
+- Maker: London Stereoscopic Company, The
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F20136
+
+### rijks-farm-english-coast-1901.jpg
+
+- Title: Boerderij gelegen aan de Engelse kust
+- Maker: Fontein Fz., Frits Freerks
+- Date: 1901
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-2001-17-12-59
+
+### rijks-farm-family-interior-1821.jpg
+
+- Title: Interieur met boerenfamilie
+- Maker: Josi, Christiaan
+- Date: 1821
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-P-OB-47-803
+
+### rijks-oyster-on-beach-1646.jpg
+
+- Title: Oester op een strand
+- Maker: Langlois, François
+- Date: 1646
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-P-OB-4925
+
+### rijks-dunedin-octagon.jpg
+
+- Title: Twee fotoreproducties van tekeningen, voorstellende twee gezichten op Dunedin
+- Maker: Anonymous
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1034-4
+
+### rijks-william-iii-fishermans-hut-1689.jpg
+
+- Title: Willem III slaapt de eerste twee dagen in een vissershutje bij de Engelse kust, 1688
+- Maker: Pickaert, Pieter
+- Date: 1689
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/NG-1087-24
+
+### rijks-collier-ship.jpg
+
+- Title: Kolenschip 'Werfa' naast een oceaanstomer, vermoedelijk in de haven van Sydney
+- Maker: Anonymous
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F01103-BK
+
+### rijks-james-ii-faversham-1689.jpg
+
+- Title: De vluchtende koning Jacobus II wordt in Faversham gearresteerd, 1689
+- Maker: Pickaert, Pieter
+- Date: 1689
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/NG-1087-11
+
+### rijks-canterbury-street.jpg
+
+- Title: Straatbeeld in Canterbury
+- Maker: Wood, John Muir
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F80288
+
+### rijks-singapore-harbour-1.jpg
+
+- Title: Haven van Singapore
+- Maker: Anonymous
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-37
+
+### rijks-singapore-harbour-2.jpg
+
+- Title: Binnenhaven van Singapore
+- Maker: Anonymous
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-39
+
+### rijks-singapore-harbour-3.jpg
+
+- Title: Kampong in Singapore, gezien vanaf het water
+- Maker: Anonymous
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-41
+
+### rijks-london-boardmen.jpg
+
+- Title: Sandwichman op straat in Londen
+- Maker: Thomson, John
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F25490-A
+
+### rijks-street-locksmith.jpg
+
+- Title: Slotenmaker op straat in Londen
+- Maker: Thomson, John
+- Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
+- Holding institution: Rijksmuseum, Amsterdam (via Europeana)
+- Source page: https://www.rijksmuseum.nl/en/collection/RP-F-F25491-B

@@ -1,0 +1,43 @@
+{
+  "id": "@I17@",
+  "name": "Thomas Philip Harvey",
+  "headline": "A father who died at 42, between a Whitstable terrace and a farm at Ash",
+  "eras": ["edwardian", "wars"],
+  "trades": ["farmer", "builder-undertaker"],
+  "known": [
+    { "text": "Born 1882, registered April to June in the Bridge district, east of Canterbury.", "source": "FreeBMD, vol 2a p 789", "confidence": "probable" },
+    { "text": "Married Julia Camburn, July to September 1905, Blean district.", "source": "FreeBMD, vol 2a p 1964", "confidence": "probable" },
+    { "text": "The family lived in Whitstable in 1906 and moved to a farm at Paramour Street, Ash, in 1917.", "source": "CCA-U467 catalogue", "confidence": "confirmed" },
+    { "text": "Died 6 February 1925, aged 42; death registered in the Eastry district; buried Whitstable Cemetery, plot 2, grave S-87.", "source": "FreeBMD; Find a Grave 237731528", "confidence": "confirmed" },
+    { "text": "His parents have not been found.", "source": "Open questions", "confidence": "confirmed" }
+  ],
+  "inferred": [
+    { "claim": "He was born in one of the villages east of Canterbury, Bridge, Bekesbourne, Littlebourne, Patrixbourne or their neighbours.", "basis": "The Bridge registration district covered those parishes. The index gives no parish.", "confidence": "likely" },
+    { "claim": "He worked in or alongside the Camburn building and undertaking firm after his marriage.", "basis": "He married the founder's daughter and lived in Whitstable for twelve years; his son went into the firm. No occupation is in the file for him.", "confidence": "possible" },
+    { "claim": "The move to Ash in 1917 was a wartime decision, when farming was pushed hard and a man of 35 with a family might take a tenancy or a bailiff's post.", "basis": "1917 was the year of the Corn Production Act and the Women's Land Army. Many tradesmen took up farming during the food crisis.", "confidence": "possible" },
+    { "claim": "He died at Ash, not in Whitstable.", "basis": "His death was registered at Eastry, the district that covered Ash. The burial in Whitstable means the family brought him home.", "confidence": "likely" },
+    { "claim": "The 1927 date for the family's return, in the Cathedral Archives catalogue, is the date the farm was given up, two years after his death.", "basis": "Two independent indexes put his death in 1925. A widow with a son of 19 would have needed time to wind up a tenancy.", "confidence": "likely" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Paramour Street, Ash, February 1925",
+    "text": [
+      "The ground is frozen and the orchards bare. The man of the house has been ill, and the doctor from Sandwich has been twice. His son Wallace, 18, is doing the work of the farm with one labourer.",
+      "When he dies on the sixth of the month, Julia sends to Whitstable. Her father's firm sends the hearse the eleven miles across the flat country past Wingham and Littlebourne, and he is buried in the cemetery on the hill above the town where he was married twenty years before."
+    ],
+    "note": "Imagined. The illness, the doctor and the hearse are inferences from his age, the place of registration and the family trade."
+  },
+  "world": [
+    { "year": 1882, "text": "Born the year the Married Women's Property Act passed." },
+    { "year": 1905, "text": "Marries Julia. The year of the first Whitstable Regatta film." },
+    { "year": 1914, "text": "War. Kent becomes a garrison county." },
+    { "year": 1917, "text": "The family moves to a farm at Ash." },
+    { "year": 1921, "text": "Farm prices collapse as wartime guarantees end." },
+    { "year": 1925, "text": "Dies, aged 42." }
+  ],
+  "quotes": [],
+  "images": ["hop-picking-2.jpg", "rijks-farm-english-coast-1901.jpg", "whitstable-map.jpg"],
+  "films": [
+    { "kind": "youtube", "id": "hghhXhvHLbQ", "title": "Women's Land Army (1917)", "source": "British Pathé", "caption": "The year of the move to Ash." },
+    { "kind": "youtube", "id": "wvJErlM29kQ", "title": "Two minutes in Kent (1924)", "source": "British Pathé", "caption": "Kent the year before he died." }
+  ]
+}

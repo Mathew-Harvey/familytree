@@ -1,0 +1,29 @@
+{
+  "id": "@I50@",
+  "name": "Mary Davy",
+  "headline": "Born 1677, died 1707, at Harbledown, on WikiTree's word",
+  "eras": ["stuart"],
+  "trades": [],
+  "known": [
+    { "text": "Born 1677, Harbledown; died 8 September 1707, Harbledown. Wife of Robert Camburn (1673–1734).", "source": "WikiTree Davy-1766", "confidence": "guess" },
+    { "text": "If she was the mother of Robert born 1692, she was 15. The archive doubts it.", "source": "GEDCOM note", "confidence": "guess" }
+  ],
+  "inferred": [
+    { "claim": "She died at 30, in an age when childbirth killed about one mother in a hundred deliveries and a woman might have eight.", "basis": "Her age and the period's mortality. The cause is not recorded.", "confidence": "possible" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Harbledown, September 1707",
+    "text": [
+      "A burial in the churchyard of St Michael's on the hill, the hops being picked in the gardens below. The clerk writes 'Mary wife of Robert Camburn' and the date, and that line, if it exists, has not yet been read."
+    ],
+    "note": "Imagined. Dates from a user-contributed tree."
+  },
+  "world": [
+    { "year": 1677, "text": "Born under Charles II." },
+    { "year": 1688, "text": "The Glorious Revolution." },
+    { "year": 1707, "text": "Dies. The Act of Union." }
+  ],
+  "quotes": [],
+  "images": ["harbledown-church.jpg", "rijks-william-iii-fishermans-hut-1689.jpg"],
+  "films": []
+}

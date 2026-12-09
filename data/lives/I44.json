@@ -1,0 +1,32 @@
+{
+  "id": "@I44@",
+  "name": "Elizabeth Kemp (1781–1856)",
+  "headline": "The second Elizabeth Kemp to marry a James Camburn",
+  "eras": ["georgian", "victorian"],
+  "trades": [],
+  "known": [
+    { "text": "Born 18 March 1781, Whitstable; died 22 May 1856, Whitstable; married James Camburn in 1801.", "source": "WikiTree Kemp-10282", "confidence": "guess" },
+    { "text": "Her mother-in-law was also an Elizabeth Kemp, born 1747. Two women of the same name in consecutive generations are a warning sign for a confused tree.", "source": "GEDCOM note", "confidence": "guess" }
+  ],
+  "inferred": [
+    { "claim": "She was a free dredger's daughter.", "basis": "Kemp is one of the names Collard traced for centuries in the Oyster Company's books. Not proven for her.", "confidence": "possible" },
+    { "claim": "She bore children through the war years and buried some of them.", "basis": "Infant mortality in coastal Kent around 1800 was roughly one in five. No children other than William are in this file.", "confidence": "likely" },
+    { "claim": "She lived to see the railway, the harbour, the census and the registrar.", "basis": "A life from 1781 to 1856 spans all four.", "confidence": "likely" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Whitstable, 1 September, about 1810",
+    "text": [
+      "Partridge Day, the opening of the oyster season. The smacks go out at dawn and the whole town is on the beach when they come in. The women cull and pack; the hoy for Billingsgate sails on the evening tide."
+    ],
+    "note": "Imagined. Her dates are from a user-contributed tree."
+  },
+  "world": [
+    { "year": 1781, "text": "Born in the year of Yorktown." },
+    { "year": 1801, "text": "Marries. The first census." },
+    { "year": 1837, "text": "Civil registration." },
+    { "year": 1856, "text": "Dies, aged 75, as the Crimean War ends." }
+  ],
+  "quotes": [],
+  "images": ["oyster-saloon.jpg", "rijks-oyster-on-beach-1646.jpg", "whitstable-dredging-1891.jpg"],
+  "films": []
+}

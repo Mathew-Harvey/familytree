@@ -1,0 +1,31 @@
+{
+  "id": "@I48@",
+  "name": "Ann Baker",
+  "headline": "Married at Seasalter in 1727, buried at Blean in 1750",
+  "eras": ["early-georgian"],
+  "trades": [],
+  "known": [
+    { "text": "Born about 1700, Whitstable; married Robert Camburn 29 November 1727 at Seasalter; died 16 November 1750, Blean.", "source": "WikiTree Baker-8207", "confidence": "guess" },
+    { "text": "Her parents appear on WikiTree only as placeholders: Richard Baker, about 1680, and an unnamed Ann.", "source": "WikiTree", "confidence": "guess" }
+  ],
+  "inferred": [
+    { "claim": "She bore her children at home, between 1728 and the early 1740s, with a neighbour or the parish midwife.", "basis": "Universal practice for her class and period. Her son James was born in 1745 when she was about 45, so she had a long childbearing span.", "confidence": "likely" },
+    { "claim": "She died at about 50, five years after her last recorded child.", "basis": "WikiTree dates. The cause is unrecorded; 1750 was not a notable epidemic year in Kent.", "confidence": "likely" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Blean, June 1745",
+    "text": [
+      "A birth in a timber-framed house with the shutters closed and the fire lit in midsummer, as the midwife insists. The mother is 45 and this is probably her last. The baby is James. Outside, haymaking; in Scotland, a prince has landed."
+    ],
+    "note": "Imagined. Dates from a user-contributed tree."
+  },
+  "world": [
+    { "year": 1700, "text": "Born about the turn of the century." },
+    { "year": 1727, "text": "Marries at Seasalter." },
+    { "year": 1745, "text": "James born; the Jacobite rising." },
+    { "year": 1750, "text": "Dies at Blean." }
+  ],
+  "quotes": [],
+  "images": ["seasalter-church.jpg", "rijks-farm-family-interior-1821.jpg"],
+  "films": []
+}

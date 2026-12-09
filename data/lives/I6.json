@@ -1,0 +1,25 @@
+{
+  "id": "@I6@",
+  "name": "Mary Regan",
+  "headline": "Born in England, died in Christchurch in 2026",
+  "eras": ["postwar", "late-century", "now"],
+  "trades": [],
+  "known": [
+    { "text": "Born in England; no town or date in the public file.", "source": "GEDCOM", "confidence": "probable" },
+    { "text": "Married Brian Bishop; later married Ted.", "source": "GEDCOM", "confidence": "confirmed" },
+    { "text": "Died 31 October 2026, Christchurch, New Zealand. Private cremation.", "source": "The Press death notice, 4 November 2026; confirmed by family", "confidence": "confirmed" }
+  ],
+  "inferred": [
+    { "claim": "She shared the Singapore years and the move to New Zealand that the family remembers for Brian.", "basis": "She was his wife and the mother of the children who were 'young' in Singapore. The file records nothing of her own about either.", "confidence": "family story" }
+  ],
+  "vignette": null,
+  "world": [
+    { "year": 2010, "text": "Widowed; the Canterbury earthquakes begin weeks later." },
+    { "year": 2026, "text": "Dies in Christchurch." }
+  ],
+  "quotes": [],
+  "images": ["christchurch-tram-shelter-c1910.jpg"],
+  "films": [
+    { "kind": "youtube", "id": "68lIwmNdgjo", "title": "Christchurch (1974)", "source": "Archives New Zealand", "caption": "The city in the decade the family most plausibly arrived." }
+  ]
+}

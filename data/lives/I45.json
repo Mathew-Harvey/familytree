@@ -1,0 +1,36 @@
+{
+  "id": "@I45@",
+  "name": "James Camburn (1745–1797)",
+  "headline": "Born at Blean in the year of the Jacobite rising; died at Whitstable in the year of the Nore mutiny",
+  "eras": ["early-georgian", "georgian"],
+  "trades": [],
+  "known": [
+    { "text": "Born 30 June 1745, Blean; died 5 February 1797, Whitstable; married Elizabeth Kemp 27 April 1775, Whitstable.", "source": "WikiTree Camburn-11", "confidence": "guess" },
+    { "text": "WikiTree lists brothers Robert (1738–1784) and William (1741–), not added to this file.", "source": "WikiTree", "confidence": "guess" }
+  ],
+  "inferred": [
+    { "claim": "He grew up in the farming parish of Blean and moved down to the coast to marry and work.", "basis": "Birth at Blean, marriage and death at Whitstable, which was then a hamlet within Blean's wider neighbourhood.", "confidence": "possible" },
+    { "claim": "He worked in the oyster fishery or the coal and hoy trade.", "basis": "No occupation recorded. By 1790 Hasted counted seventy oyster boats, six colliers and two hoys in the town.", "confidence": "possible" },
+    { "claim": "He saw the Company of Free Fishers and Dredgers incorporated in 1793, which fixed who could and could not work the beds.", "basis": "He was alive and in Whitstable at the date of the Act.", "confidence": "likely" },
+    { "claim": "He died in the year the fleet at the Nore, off Sheerness, mutinied, within sight of the Kent shore.", "basis": "Dates: February 1797; the mutiny was May to June 1797.", "confidence": "likely" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Whitstable, April 1775",
+    "text": [
+      "A wedding in the spring, in a church with no heating, before a parson who will also bury most of the congregation. The news from Boston, where the first shots of the American war were fired that month, will not reach Kent for six weeks."
+    ],
+    "note": "Imagined. Dates from a user-contributed tree."
+  },
+  "world": [
+    { "year": 1745, "text": "Born in the year of the Jacobite rising." },
+    { "year": 1759, "text": "The year of victories; Quebec falls." },
+    { "year": 1775, "text": "Marries, in the month the American war begins." },
+    { "year": 1793, "text": "War with France. The Oyster Company incorporated." },
+    { "year": 1797, "text": "Dies, aged 51." }
+  ],
+  "quotes": [
+    { "text": "In the Counties of Kent, Essex, Suffolk, Norfolk, Lincoln... great Numbers of Dredgers, Servants, and others depend on the Oyster trade.", "source": "A representation of the state of the oyster fisheries, pamphlet, 1737 (archive.org)", "year": 1737 }
+  ],
+  "images": ["blean-church.jpg", "threshing-flails.jpg", "hogarth-sheerness.jpg", "trades-etching-1.jpg"],
+  "films": []
+}

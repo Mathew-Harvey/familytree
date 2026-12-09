@@ -10,7 +10,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AWhitstable_Harbour_station_around_1920.jpg",
       "sourceCredit": "http://locodriver.co.uk/Railway_Encyclopedia/Part255/Part11/Part03/img19.gif",
       "width": 604,
-      "height": 334
+      "height": 334,
+      "caption": "Whitstable Harbour station, about 1920",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "whitstable-oyster-yawl.jpg",
@@ -22,7 +24,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3A%22Favourite%22_-_Whitstable%27s_last_oyster_yawl_-_geograph.org.uk_-_153794.jpg",
       "sourceCredit": "From geograph.org.uk",
       "width": 640,
-      "height": 480
+      "height": 480,
+      "caption": "Favourite, Whitstable's last wooden oyster yawl, 2006",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "whitstable-harbour-1999.jpg",
@@ -34,7 +38,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AWhitstable_Harbour_-_geograph.org.uk_-_107088.jpg",
       "sourceCredit": "From geograph.org.uk",
       "width": 428,
-      "height": 640
+      "height": 640,
+      "caption": "Whitstable Harbour, May 1999",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "canterbury-cathedral-1890.jpg",
@@ -46,7 +52,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3ACanterbury_Cathedral%2C_N.W._LCCN96513053.jpg",
       "sourceCredit": "Library of Congress Catalog: https://lccn.loc.gov/96513053 Image download: https://cdn.loc.gov/service/pnp/ppmsca/52300/52359v.jpg Original url: https://www.loc.gov/pictures/item/96513053/",
       "width": 1600,
-      "height": 1198
+      "height": 1198,
+      "caption": "Canterbury Cathedral from the north west, 1890",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "canterbury-west-gate-1904.jpg",
@@ -58,7 +66,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3A1904-12-03_front_West_Gate_Canterbury.jpg",
       "sourceCredit": "Scan of original postcard in my possession",
       "width": 1600,
-      "height": 1030
+      "height": 1030,
+      "caption": "The West Gate, Canterbury, 1904",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "canterbury-beaney.jpg",
@@ -70,7 +80,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3ABeaney_Institute_1899-1918_002.jpg",
       "sourceCredit": "Self-scanned",
       "width": 1600,
-      "height": 2238
+      "height": 2238,
+      "caption": "The Beaney Institute, Canterbury, about 1900",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "canterbury-palace-c1900.jpg",
@@ -82,7 +94,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AArchbishop%27s_Palace%2C_Canterbury_Cathedral_Precincts.jpg",
       "sourceCredit": "Postcard",
       "width": 1600,
-      "height": 1060
+      "height": 1060,
+      "caption": "The Archbishop's Palace, Canterbury, about 1900",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "christchurch-square-c1910.jpg",
@@ -94,7 +108,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3ACathedral_Square%2C_Christchurch%2C_ca_1910.jpg",
       "sourceCredit": "http://find.natlib.govt.nz/primo_library/libweb/action/display.do?ct=display&doc=nlnz_tapuhi894923&indx=6&vl(freeText0)",
       "width": 1600,
-      "height": 1192
+      "height": 1192,
+      "caption": "Cathedral Square, Christchurch, about 1910",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "christchurch-stagecoach-1905.jpg",
@@ -106,7 +122,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AA_stagecoach_in_Cathedral_Square%2C_Christchurch.jpg",
       "sourceCredit": "https://discoverywall.nz/album/7/70",
       "width": 1200,
-      "height": 614
+      "height": 614,
+      "caption": "A stagecoach in Christchurch, 1905",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "christchurch-tram-shelter-c1910.jpg",
@@ -118,7 +136,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3ATram_shelter%2C_Cathedral_Square%2C_Christchurch%2C_ca_1910.jpeg",
       "sourceCredit": "http://mp.natlib.govt.nz/detail/?id=31330&recordNum=21&f=tapuhigroupref%24PA-Group-00103&s=da&l=en",
       "width": 680,
-      "height": 512
+      "height": 512,
+      "caption": "Tram shelter, Cathedral Square, Christchurch, about 1910",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "singapore-harbour-junks.jpg",
@@ -130,7 +150,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AChinese_schepen_%28tongkans%29_in_haven_van_Singapore%2C_RP-F-F01149-FY.jpg",
       "sourceCredit": "http://hdl.handle.net/10934/RM0001.COLLECT.267892",
       "width": 1600,
-      "height": 1198
+      "height": 1198,
+      "caption": "Junks in Singapore harbour",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "totnes-fore-street.jpg",
@@ -142,7 +164,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AFore_Street%2C_Totnes%2C_England-LCCN2002708188.jpg",
       "sourceCredit": "Library of Congress Catalog: http://lccn.loc.gov/2002708188",
       "width": 1600,
-      "height": 1180
+      "height": 1180,
+      "caption": "Fore Street, Totnes",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "totnes-general-view.jpg",
@@ -154,7 +178,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AGeneral_view%2C_Totnes%2C_England-LCCN2002708186.jpg",
       "sourceCredit": "Library of Congress Catalog: http://lccn.loc.gov/2002708186",
       "width": 1600,
-      "height": 1208
+      "height": 1208,
+      "caption": "Totnes, general view",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "totnes-landing.jpg",
@@ -166,19 +192,23 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3ALanding_place%2C_Totnes%2C_England-LCCN2002708187.jpg",
       "sourceCredit": "Library of Congress Catalog: http://lccn.loc.gov/2002708187",
       "width": 1600,
-      "height": 1186
+      "height": 1186,
+      "caption": "The landing, Totnes",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "exeter-high-street-c1895.jpg",
       "title": "High Street, Exeter, England, ca. 1895.jpg",
       "license": "Public domain",
       "licenseUrl": "",
-      "creator": "Photoglob AG Z\u00fcrich, Switzerland",
+      "creator": "Photoglob AG Zürich, Switzerland",
       "date": "between circa 1890 and circa 1900",
       "commons": "https://commons.wikimedia.org/wiki/File%3AHigh_Street%2C_Exeter%2C_England%2C_ca._1895.jpg",
       "sourceCredit": "This image is available from the United States Library of Congress's Prints and Photographs division under the digital ID ppmsc.08363.This tag does not indicate the copyright status of the attached work. A normal copyright tag is still requ",
       "width": 1600,
-      "height": 1164
+      "height": 1164,
+      "caption": "High Street, Exeter, about 1895",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "exeter-cathedral-1890.jpg",
@@ -190,7 +220,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AExeter._Cathedral_Front_LCCN2017659193.jpg",
       "sourceCredit": "Library of Congress Catalog: https://lccn.loc.gov/2017659193 Image download: https://cdn.loc.gov/service/pnp/ppmsca/52300/52377v.jpg Original url: https://www.loc.gov/pictures/item/2017659193/",
       "width": 1600,
-      "height": 1176
+      "height": 1176,
+      "caption": "Exeter Cathedral, 1890",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "torquay-from-hill.jpg",
@@ -202,7 +234,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AFrom_the_hill%2C_Torquay%2C_England-LCCN2002708168.jpg",
       "sourceCredit": "Library of Congress Catalog: http://lccn.loc.gov/2002708168",
       "width": 1600,
-      "height": 1192
+      "height": 1192,
+      "caption": "Torquay from the hill",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "torquay-harbour.jpg",
@@ -214,7 +248,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AHaven_van_Torquay_Torquay_harbour_%28titel_op_object%29%2C_RP-F-F80257.jpg",
       "sourceCredit": "http://hdl.handle.net/10934/RM0001.COLLECT.350006",
       "width": 1600,
-      "height": 1316
+      "height": 1316,
+      "caption": "Torquay harbour",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "epsom-town-station.jpg",
@@ -226,19 +262,23 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AEpsom_Town_station_%28postcard%29.jpg",
       "sourceCredit": "Old postcard",
       "width": 1576,
-      "height": 1028
+      "height": 1028,
+      "caption": "Epsom Town station",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "epsom-derby-1913.jpg",
-      "title": "Derby d'Epsom 1913, Craganour et Aboyeur se g\u00eanent - btv1b6925431w.jpg",
+      "title": "Derby d'Epsom 1913, Craganour et Aboyeur se gênent - btv1b6925431w.jpg",
       "license": "Public domain",
       "licenseUrl": "",
       "creator": "Agence Rol",
       "date": "1913",
       "commons": "https://commons.wikimedia.org/wiki/File%3ADerby_d%27Epsom_1913%2C_Craganour_et_Aboyeur_se_g%C3%AAnent_-_btv1b6925431w.jpg",
-      "sourceCredit": "Biblioth\u00e8que nationale de France",
+      "sourceCredit": "Bibliothèque nationale de France",
       "width": 1600,
-      "height": 1168
+      "height": 1168,
+      "caption": "The Derby at Epsom, 1913",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "dunedin-union-steamship-1900.jpg",
@@ -250,7 +290,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AUnion_Steam_Ship_Company_of_New_Zealand_head_office_Dunedin.jpg",
       "sourceCredit": "http://collections.tepapa.govt.nz/Object/17027",
       "width": 1600,
-      "height": 1234
+      "height": 1234,
+      "caption": "Union Steam Ship Company, Dunedin, about 1900",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "dunedin-port-chalmers-1890s.jpg",
@@ -262,7 +304,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3APort_Chalmers_1890s_SLNSW_FL1051480.jpg",
       "sourceCredit": "State Library of New South Wales, PXA 472 (v.2)",
       "width": 1600,
-      "height": 1054
+      "height": 1054,
+      "caption": "Port Chalmers, Dunedin, 1890s",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "vancouver-streetcar.jpg",
@@ -274,7 +318,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AA_streetcar_passes_Hamilton_and_Hastings_in_old_Vancouver.jpg",
       "sourceCredit": "https://www.flickr.com/photos/entheos_fog/4292723438/",
       "width": 822,
-      "height": 510
+      "height": 510,
+      "caption": "A streetcar in Vancouver, 1905",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "vancouver-empress.jpg",
@@ -286,7 +332,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3ARMS_Empress_of_Japan_leaving_Vancouver_circa_1900s.jpg",
       "sourceCredit": "This image is available from the City of Vancouver Archives under the reference number S-3-4 This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing.",
       "width": 1600,
-      "height": 1278
+      "height": 1278,
+      "caption": "The Empress at Vancouver",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "vancouver-warspite-1900.jpg",
@@ -298,19 +346,23 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AHMS_Warspite_in_Vancouver_Harbour_1900.jpg",
       "sourceCredit": "This image is available from the City of Vancouver Archives under the reference number CVA 371-2045 This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing.",
       "width": 1600,
-      "height": 1782
+      "height": 1782,
+      "caption": "HMS Warspite at Vancouver, 1900",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "newton-abbot-tower-c1895.jpg",
-      "title": "Flickr - \u2026trialsanderrors - The Tower, Newton Abbot, Devon, England, ca. 1895.jpg",
+      "title": "Flickr - …trialsanderrors - The Tower, Newton Abbot, Devon, England, ca. 1895.jpg",
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-      "creator": "\u2026trialsanderrors",
+      "creator": "…trialsanderrors",
       "date": "1895",
       "commons": "https://commons.wikimedia.org/wiki/File%3AFlickr_-_%E2%80%A6trialsanderrors_-_The_Tower%2C_Newton_Abbot%2C_Devon%2C_England%2C_ca._1895.jpg",
       "sourceCredit": "The Tower, Newton Abbot, Devon, England, ca. 1895",
       "width": 1600,
-      "height": 1184
+      "height": 1184,
+      "caption": "St Leonard's Tower, Newton Abbot, about 1895",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "whitstable-map.jpg",
@@ -322,7 +374,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AWhitstable_MAP28_2400.jpg",
       "sourceCredit": "http://locodriver.co.uk/Railway_Encyclopedia/Part255/Part11/Part03/MAP28.jpg",
       "width": 1600,
-      "height": 840
+      "height": 840,
+      "caption": "Plan of Whitstable Harbour and the railway, 1938",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "whitstable-dredging-1891.jpg",
@@ -334,7 +388,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AFMIB_34350_Whitstable_England_Typical_dredging_boat_at_work.jpeg",
       "sourceCredit": "Dean, Bashford (1893) Report on the European methods of oyster-culture, Bulletin of the United States Fish Commission, vol. 11, 1891, Washington, D.C.: Government Printing Office",
       "width": 715,
-      "height": 578
+      "height": 578,
+      "caption": "A Whitstable oyster dredger at work, drawn in 1891",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "teignmouth-beach.jpg",
@@ -346,7 +402,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AThe_beach%2C_Teignmouth%2C_England-LCCN2002708159.jpg",
       "sourceCredit": "Library of Congress Catalog: https://lccn.loc.gov/2002708159",
       "width": 1600,
-      "height": 1204
+      "height": 1204,
+      "caption": "Teignmouth beach",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "teignmouth-ness.jpg",
@@ -358,7 +416,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AView_from_the_Ness%2C_Teignmouth%2C_England-LCCN2002708156.jpg",
       "sourceCredit": "Library of Congress Catalog: http://lccn.loc.gov/2002708156",
       "width": 1600,
-      "height": 1198
+      "height": 1198,
+      "caption": "The Ness, Teignmouth",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "seasalter-church.jpg",
@@ -370,7 +430,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AThe_Church_of_Saint_Alphege_at_Seasalter_-_geograph.org.uk_-_438765.jpg",
       "sourceCredit": "From geograph.org.uk",
       "width": 640,
-      "height": 538
+      "height": 538,
+      "caption": "St Alphege, Seasalter",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "blean-church.jpg",
@@ -382,7 +444,9 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3AThe_church_of_St_Cosmus_and_St_Damian%2C_Blean_-_geograph.org.uk_-_752048.jpg",
       "sourceCredit": "From geograph.org.uk",
       "width": 640,
-      "height": 480
+      "height": 480,
+      "caption": "St Cosmus and St Damian, Blean",
+      "source": "Wikimedia Commons"
     },
     {
       "file": "harbledown-church.jpg",
@@ -394,7 +458,667 @@
       "commons": "https://commons.wikimedia.org/wiki/File%3ASt._Nicholas%27_church%2C_Harbledown_-_geograph.org.uk_-_1075924.jpg",
       "sourceCredit": "From geograph.org.uk",
       "width": 640,
-      "height": 480
+      "height": 480,
+      "caption": "St Michael's, Harbledown",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "kent-canterbury-hospital-1810.jpg",
+      "title": "The Kent and Canterbury Hospital, Canterbury. Line engraving by Lester, 1810, after R. Dighton.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/a26dxq5n/images?id=L0007221",
+      "commons": "https://wellcomecollection.org/works/a26dxq5n/images?id=L0007221",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 928
+    },
+    {
+      "file": "kent-canterbury-hospital-road.jpg",
+      "title": "The main road outside the Kent and Canterbury Hospital, Canterbury. Line engraving by G. Dawe after C. Dillon.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/pw926ywk/images?id=L0006873",
+      "commons": "https://wellcomecollection.org/works/pw926ywk/images?id=L0006873",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1111
+    },
+    {
+      "file": "undertaker-etching-1.jpg",
+      "title": "An undertaker's visit. Etching by Richard Newton, 17--.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/zf6aex82/images?id=V0042217",
+      "commons": "https://wellcomecollection.org/works/zf6aex82/images?id=V0042217",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1185
+    },
+    {
+      "file": "undertaker-etching-2.jpg",
+      "title": "An undertaker visiting a sick man in the hope of gaining a new client. Coloured etching after R. Newton.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/xzuvuqj2/images?id=V0011180",
+      "commons": "https://wellcomecollection.org/works/xzuvuqj2/images?id=V0011180",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1203
+    },
+    {
+      "file": "muybridge-carpenter-planing.jpg",
+      "title": "A carpenter planing. Collotype after Eadweard Muybridge, 1887.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/dj8hzqe6/images?id=V0048690",
+      "commons": "https://wellcomecollection.org/works/dj8hzqe6/images?id=V0048690",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1083
+    },
+    {
+      "file": "muybridge-carpenter-sawing.jpg",
+      "title": "A carpenter sawing. Collotype after Eadweard Muybridge, 1887.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/k68r58cs/images?id=V0048691",
+      "commons": "https://wellcomecollection.org/works/k68r58cs/images?id=V0048691",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1106
+    },
+    {
+      "file": "sailor-woodcut.jpg",
+      "title": "A sailor sitting on a barrel and smoking. Reproduction of a woodcut, early 19th century.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/rn7apder/images?id=V0019079",
+      "commons": "https://wellcomecollection.org/works/rn7apder/images?id=V0019079",
+      "sourceCredit": "",
+      "width": 1300,
+      "height": 1600
+    },
+    {
+      "file": "trades-etching-1.jpg",
+      "title": "Men engaged in many trades and professions. Coloured etching.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/khhspev2/images?id=V0039768",
+      "commons": "https://wellcomecollection.org/works/khhspev2/images?id=V0039768",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1232
+    },
+    {
+      "file": "trades-etching-2.jpg",
+      "title": "Men engaged in many trades and professions. Coloured etching.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/khhspev2/images?id=V0039770",
+      "commons": "https://wellcomecollection.org/works/khhspev2/images?id=V0039770",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1176
+    },
+    {
+      "file": "oyster-saloon.jpg",
+      "title": "A man buys an oyster from a woman behind the counter in a London oyster saloon. Etching by George Cruikshank, 1839.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/s7vyg3kf/images?id=V0039505",
+      "commons": "https://wellcomecollection.org/works/s7vyg3kf/images?id=V0039505",
+      "sourceCredit": "",
+      "width": 1249,
+      "height": 1600
+    },
+    {
+      "file": "margate-pier.jpg",
+      "title": "Margate Pier, Margate, Kent, England: ships and boats in the harbour. Steel engraving by J. Newman.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/fmns9wqq/images?id=V0013934",
+      "commons": "https://wellcomecollection.org/works/fmns9wqq/images?id=V0013934",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1068
+    },
+    {
+      "file": "singapore-c1880-1.jpg",
+      "title": "Singapore: view towards Singapore from the beach at Tanjong Katong at sunset. Watercolour by J. Taylor, 1879.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/wpn6qcsc/images?id=V0037488",
+      "commons": "https://wellcomecollection.org/works/wpn6qcsc/images?id=V0037488",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1155
+    },
+    {
+      "file": "singapore-c1880-2.jpg",
+      "title": "Singapore: sunset over the harbour. Watercolour by J. Taylor, 1879.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/xh96865n/images?id=V0037490",
+      "commons": "https://wellcomecollection.org/works/xh96865n/images?id=V0037490",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1118
+    },
+    {
+      "file": "singapore-c1880-3.jpg",
+      "title": "Singapore: a Chinese soup seller. Photograph by J. Taylor, c. 1880.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/u9uhffhg/images?id=V0037508",
+      "commons": "https://wellcomecollection.org/works/u9uhffhg/images?id=V0037508",
+      "sourceCredit": "",
+      "width": 1188,
+      "height": 1600
+    },
+    {
+      "file": "lyttelton-nz.jpg",
+      "title": "Lyttelton, New Zealand: the port and town from Sumner Road. Albumen print.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/b73arzqz/images?id=V0038494",
+      "commons": "https://wellcomecollection.org/works/b73arzqz/images?id=V0038494",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1094
+    },
+    {
+      "file": "hop-picking-1.jpg",
+      "title": "Hops being cut down and harvested: six scenes. Sepia aquatint by W.H. Pyne, ca. 1804.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/crffa8cp/images?id=V0019377",
+      "commons": "https://wellcomecollection.org/works/crffa8cp/images?id=V0019377",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1269
+    },
+    {
+      "file": "hop-picking-2.jpg",
+      "title": "Hop pickers at work. Colour line block by Leighton Brothers after A. Hunt, 185-.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/j99kj5pn/images?id=L0051312",
+      "commons": "https://wellcomecollection.org/works/j99kj5pn/images?id=L0051312",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1250
+    },
+    {
+      "file": "wheelwrights.jpg",
+      "title": "Men are working with mallets to fit the pieces together to make wheels. Engraving by Bénard after L.J. Goussier.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/rrcm7kw7/images?id=V0040994",
+      "commons": "https://wellcomecollection.org/works/rrcm7kw7/images?id=V0040994",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 884
+    },
+    {
+      "file": "smugglers.jpg",
+      "title": "A smuggler shown at different stages and points of his chosen profession. Coloured etching (?).",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/fnpdpvzy/images?id=V0039480",
+      "commons": "https://wellcomecollection.org/works/fnpdpvzy/images?id=V0039480",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1221
+    },
+    {
+      "file": "greenwich-pensioners.jpg",
+      "title": "A Greenwich Pensioner with a wooden leg, standing in a landscape, the domes of Greenwich Hospital behind. Coloured aquatint, 1813.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/x9sgc693/images?id=V0013368",
+      "commons": "https://wellcomecollection.org/works/x9sgc693/images?id=V0013368",
+      "sourceCredit": "",
+      "width": 1328,
+      "height": 1600
+    },
+    {
+      "file": "village-wedding.jpg",
+      "title": "A horse-drawn carriage has arrived at a church in a poor part of a town: a newly wed couple walk down the steps towards it as the coachman holds the door open and spectators stand by. Lithograph by C. Motte after V. Adam.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/z968z3sn/images?id=V0040984",
+      "commons": "https://wellcomecollection.org/works/z968z3sn/images?id=V0040984",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1231
+    },
+    {
+      "file": "influenza-1918.jpg",
+      "title": "Drawings concerning 1918 influenza pandemic",
+      "license": "Attribution 4.0 International (CC BY 4.0)",
+      "licenseUrl": "http://creativecommons.org/licenses/by/4.0/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/tgv4pppz/images?id=L0041260",
+      "commons": "https://wellcomecollection.org/works/tgv4pppz/images?id=L0041260",
+      "sourceCredit": "",
+      "width": 1062,
+      "height": 1600
+    },
+    {
+      "file": "threshing-flails.jpg",
+      "title": "Two men threshing a crop with long-handled flails. Woodcut.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/zycxhphx/images?id=V0039595",
+      "commons": "https://wellcomecollection.org/works/zycxhphx/images?id=V0039595",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1356
+    },
+    {
+      "file": "chatham-dreadnought-breaking.jpg",
+      "title": "H.M.S. Dreadnought, a hospital ship, being broken up for salvage at Chatham Naval Dockyard, Kent. Wood engraving, 1875.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/kkj68fc5/images?id=V0013353",
+      "commons": "https://wellcomecollection.org/works/kkj68fc5/images?id=V0013353",
+      "sourceCredit": "",
+      "width": 1473,
+      "height": 1600
+    },
+    {
+      "file": "greenwich-thames-sunset.jpg",
+      "title": "Royal Naval Hospital Greenwich, viewed at sunset from afar with many ships, fishermen in the foreground. Lithograph by J. D. Harding after himself.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/gvxjaneh/images?id=V0013311",
+      "commons": "https://wellcomecollection.org/works/gvxjaneh/images?id=V0013311",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1187
+    },
+    {
+      "file": "sandwich-grammar-school.jpg",
+      "title": "Grammar School, Sandwich, Kent. Etching.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/sc298up5/images?id=V0014463",
+      "commons": "https://wellcomecollection.org/works/sc298up5/images?id=V0014463",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1265
+    },
+    {
+      "file": "lifeboat-launch.jpg",
+      "title": "A boat is being tossed around off shore as men and horses with a life-boat prepare to launch a rescue attempt. Wood engraving after E. Duncan.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/nuppg295/images?id=V0039390",
+      "commons": "https://wellcomecollection.org/works/nuppg295/images?id=V0039390",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 869
+    },
+    {
+      "file": "hogarth-sheerness.jpg",
+      "title": "William Hogarth embarking on a boat in the Thames near Sheerness, accompanied by four friends. Etching by R. Livesay after S. Scott and W. Hogarth.",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "https://creativecommons.org/share-your-work/public-domain/pdm/",
+      "creator": "Wellcome Collection",
+      "date": "",
+      "source": "Wellcome Collection",
+      "page": "https://wellcomecollection.org/works/dzqz5hbc/images?id=V0049281",
+      "commons": "https://wellcomecollection.org/works/dzqz5hbc/images?id=V0049281",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1144
+    },
+    {
+      "file": "rijks-carpenter-1830.jpg",
+      "title": "Timmerman",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Kellen, David van der (1804-1879)",
+      "date": "1830",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-P-1911-5435",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-P-1911-5435",
+      "sourceCredit": "Een timmerman met zaag  in zijn werkplaats. Op de werkbank en aan de muur nijptang, hamer, passer en ander  gereedschap. In ovaal.",
+      "width": 1106,
+      "height": 1600
+    },
+    {
+      "file": "rijks-carpenter-1694.jpg",
+      "title": "Timmerman",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Luyken, Jan",
+      "date": "1694",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-P-OB-44-459",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-P-OB-44-459",
+      "sourceCredit": "",
+      "width": 997,
+      "height": 1600
+    },
+    {
+      "file": "rijks-dover-1927.jpg",
+      "title": "Gezicht op Dover",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Sudre, Claudine",
+      "date": "1927",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F03618",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F03618",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1263
+    },
+    {
+      "file": "rijks-dover-coast-1851.jpg",
+      "title": "Gezicht op de kust van Dover",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Sudre, Claudine",
+      "date": "1851",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F03613",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F03613",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1262
+    },
+    {
+      "file": "rijks-margate-beach.jpg",
+      "title": "Gezicht op Margate Beach",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Blanchard, Valentine",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F04662",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F04662",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 812
+    },
+    {
+      "file": "rijks-london-street.jpg",
+      "title": "Straat in Londen",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "London Stereoscopic Company, The",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F20136",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F20136",
+      "sourceCredit": "",
+      "width": 1105,
+      "height": 1600
+    },
+    {
+      "file": "rijks-farm-english-coast-1901.jpg",
+      "title": "Boerderij gelegen aan de Engelse kust",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Fontein Fz., Frits Freerks",
+      "date": "1901",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-17-12-59",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-17-12-59",
+      "sourceCredit": "Foto uit album 'Photographieën\".",
+      "width": 1600,
+      "height": 1222
+    },
+    {
+      "file": "rijks-farm-family-interior-1821.jpg",
+      "title": "Interieur met boerenfamilie",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Josi, Christiaan",
+      "date": "1821",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-P-OB-47-803",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-P-OB-47-803",
+      "sourceCredit": "Interieur van een boerderij met allerlei huisraad en een bedstee. Een vrouw heeft een kind op schoot en geeft dit te eten. Achter haar staat haar man, hij heeft een mes in zijn hand. Rechts komt een kind aangelopen met een mand in de hand.",
+      "width": 1600,
+      "height": 1062
+    },
+    {
+      "file": "rijks-oyster-on-beach-1646.jpg",
+      "title": "Oester op een strand",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Langlois, François",
+      "date": "1646",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-P-OB-4925",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-P-OB-4925",
+      "sourceCredit": "Voorstelling van een half geopende oester op een strand. Regen valt op de parel die in de oester ligt. Rechts drie mannen. Dit blad is onderdeel van de embleemserie 'Leven van Maria in emblemen'. De eerste staat van deze serie behelst naast een titelpagina en 26 emblemen ook drie bladen met lofzangen op Maria in boekdruk zonder afbeelding.",
+      "width": 1600,
+      "height": 1333
+    },
+    {
+      "file": "rijks-dunedin-octagon.jpg",
+      "title": "Twee fotoreproducties van tekeningen, voorstellende twee gezichten op Dunedin",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Anonymous",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1034-4",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1034-4",
+      "sourceCredit": "Boven een gezicht op The Octagon, onder een gezicht op Dunedin.",
+      "width": 1600,
+      "height": 1123
+    },
+    {
+      "file": "rijks-william-iii-fishermans-hut-1689.jpg",
+      "title": "Willem III slaapt de eerste twee dagen in een vissershutje bij de Engelse kust, 1688",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Pickaert, Pieter",
+      "date": "1689",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/NG-1087-24",
+      "commons": "https://www.rijksmuseum.nl/en/collection/NG-1087-24",
+      "sourceCredit": "Prins Willem III slaapt de eerste twee dagen na zijn aankomst in Engeland in een eenvoudig vissershutje, 15-16 november 1688. Plaat E in de serie 'Engelants schouwtoneel' over de Glorious Revolution 1688-1689 (tweede deel). Met onderschriften in het Nederlands en Frans.",
+      "width": 1600,
+      "height": 1081
+    },
+    {
+      "file": "rijks-collier-ship.jpg",
+      "title": "Kolenschip 'Werfa' naast een oceaanstomer, vermoedelijk in de haven van Sydney",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Anonymous",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F01103-BK",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F01103-BK",
+      "sourceCredit": "Onderdeel van Reisalbum met foto's van bezienswaardigheden in Sydney.",
+      "width": 1185,
+      "height": 1600
+    },
+    {
+      "file": "rijks-james-ii-faversham-1689.jpg",
+      "title": "De vluchtende koning Jacobus II wordt in Faversham gearresteerd, 1689",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Pickaert, Pieter",
+      "date": "1689",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/NG-1087-11",
+      "commons": "https://www.rijksmuseum.nl/en/collection/NG-1087-11",
+      "sourceCredit": "De vluchtende Engelse koning Jacobus II wordt in Faversham door zeelieden herkend, mishandeld en gearresteerd, 20 december 1688. Plaat L in de serie 'Engelants schouwtoneel' over de Glorious Revolution en gebeurtenissen uit de voorafgaande jaren 1685-1689 (eerste deel). Met onderschriften in het Nederlands en Frans.",
+      "width": 1600,
+      "height": 1081
+    },
+    {
+      "file": "rijks-canterbury-street.jpg",
+      "title": "Straatbeeld in Canterbury",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Wood, John Muir",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F80288",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F80288",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 991
+    },
+    {
+      "file": "rijks-singapore-harbour-1.jpg",
+      "title": "Haven van Singapore",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Anonymous",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-37",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-37",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1219
+    },
+    {
+      "file": "rijks-singapore-harbour-2.jpg",
+      "title": "Binnenhaven van Singapore",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Anonymous",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-39",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-39",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1243
+    },
+    {
+      "file": "rijks-singapore-harbour-3.jpg",
+      "title": "Kampong in Singapore, gezien vanaf het water",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Anonymous",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-41",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-41",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1291
+    },
+    {
+      "file": "rijks-london-boardmen.jpg",
+      "title": "Sandwichman op straat in Londen",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Thomson, John",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F25490-A",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F25490-A",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1023
+    },
+    {
+      "file": "rijks-street-locksmith.jpg",
+      "title": "Slotenmaker op straat in Londen",
+      "license": "Public Domain Mark 1.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "creator": "Thomson, John",
+      "date": "",
+      "source": "Rijksmuseum, Amsterdam (via Europeana)",
+      "page": "https://www.rijksmuseum.nl/en/collection/RP-F-F25491-B",
+      "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F25491-B",
+      "sourceCredit": "",
+      "width": 1600,
+      "height": 1028
     }
   ],
   "audio": {

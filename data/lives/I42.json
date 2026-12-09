@@ -1,0 +1,37 @@
+{
+  "id": "@I42@",
+  "name": "Elizabeth Carr",
+  "headline": "Born in Whitstable about 1808; wife of a mariner; mother of the undertaker",
+  "eras": ["georgian", "victorian"],
+  "trades": [],
+  "known": [
+    { "text": "Born about 1808, Whitstable.", "source": "1871 census, aged 63", "confidence": "confirmed" },
+    { "text": "Wife of William Camburn and mother of Wallace, in the 1871 census.", "source": "1871 census, FreeCEN", "confidence": "confirmed" },
+    { "text": "Died 1886, aged 78, registered Blean district.", "source": "FreeBMD vol 2a p 461", "confidence": "probable" },
+    { "text": "The maiden name Carr comes from WikiTree only, with no source cited. WikiTree also names a son Thomas Carr Camburn.", "source": "WikiTree Carr-16181", "confidence": "guess" }
+  ],
+  "inferred": [
+    { "claim": "She was a mariner's wife, which meant running the household alone for weeks at a time.", "basis": "Her husband's recorded trade. Colliers to the Tyne were away a fortnight or more.", "confidence": "likely" },
+    { "claim": "Wallace, born when she was about 44, was her youngest child.", "basis": "Her age at his birth, and the census showing only him at home in 1871.", "confidence": "likely" },
+    { "claim": "She could probably read; her son certainly could.", "basis": "Literacy in Kent coastal towns was high by 1830s standards, and her son became a tradesman who kept books.", "confidence": "possible" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: Sydenham Street, a winter evening about 1860",
+    "text": [
+      "The wind has been in the north-east for three days and the collier is overdue. She keeps the lamp in the window and the boy, eight years old, at his letters by the fire. Every wife in the street is doing the same.",
+      "When the brig comes up on the morning tide there is coal in the hold and her husband on the deck, and the town goes back to work."
+    ],
+    "note": "Imagined. The only documents are a census line and two index entries."
+  },
+  "world": [
+    { "year": 1808, "text": "Born about the year of the Peninsular War's start." },
+    { "year": 1832, "text": "Whitstable harbour opens." },
+    { "year": 1837, "text": "Civil registration begins." },
+    { "year": 1852, "text": "Wallace born." },
+    { "year": 1871, "text": "Census." },
+    { "year": 1886, "text": "Dies, aged 78." }
+  ],
+  "quotes": [],
+  "images": ["rijks-farm-family-interior-1821.jpg", "oyster-saloon.jpg", "whitstable-dredging-1891.jpg"],
+  "films": []
+}

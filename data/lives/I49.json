@@ -1,0 +1,31 @@
+{
+  "id": "@I49@",
+  "name": "Robert Camburn (1673–1734)",
+  "headline": "The oldest name in the tree, placed at Harbledown by WikiTree, and doubted by this archive",
+  "eras": ["stuart", "early-georgian"],
+  "trades": [],
+  "known": [
+    { "text": "Born 1673, Harbledown; died 11 October 1734, Harbledown.", "source": "WikiTree Camburn-13", "confidence": "guess" },
+    { "text": "WikiTree makes him the father of Robert born 1692 at Whitstable. That would put him at 19 and Mary Davy at 15 at the birth. The archive records this as a conflict.", "source": "GEDCOM note", "confidence": "guess" }
+  ],
+  "inferred": [
+    { "claim": "If he was real and at Harbledown, he lived in a village of farms, the old leper hospital of St Nicholas and the London road into Canterbury.", "basis": "The place named on WikiTree against its known history.", "confidence": "possible" },
+    { "claim": "The link to the 1692 Robert is more likely wrong than right.", "basis": "The ages. A Robert Camburn baptised at Whitstable in 1692 could have had a different father of the same name, or the Harbledown Robert may be a cousin.", "confidence": "likely" }
+  ],
+  "vignette": {
+    "title": "A day, imagined from the record: the Canterbury road at Harbledown, December 1688",
+    "text": [
+      "Riders go through toward Faversham with news that the King has been taken by fishermen there. The village turns out to watch. Whether a boy called Robert Camburn, 15, was among them, nobody can say."
+    ],
+    "note": "Imagined. Everything about this man is from a user-contributed tree and is doubted."
+  },
+  "world": [
+    { "year": 1673, "text": "Born under Charles II." },
+    { "year": 1688, "text": "James II flees; caught at Faversham." },
+    { "year": 1707, "text": "Act of Union. Mary Davy dies." },
+    { "year": 1734, "text": "Dies at Harbledown." }
+  ],
+  "quotes": [],
+  "images": ["harbledown-church.jpg", "rijks-james-ii-faversham-1689.jpg"],
+  "films": []
+}

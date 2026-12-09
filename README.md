@@ -43,6 +43,20 @@ Wallace Harvey’s honorary M.A. (University of Kent at Canterbury, 1995) is the
 
 Brian Bishop’s death, burial, and the cemetery occupation “Chef Lecturer” stay with their sources. The air force, Singapore, the nuclear tests, and the cause of death stay in the unverified note.
 
+## The walk back through time
+
+Beyond the record, the site is a "multimedia walk back through time": nine eras from Elodie's Christchurch to a Kentish parish in the 1670s, the trades people did, a lifelines chart, and for each deceased person a "Life and times" page. All of that content lives in plain JSON under `data/` so that research can update it without touching code:
+
+| File | Holds |
+| --- | --- |
+| `data/eras.json` | The eras: years, palette (`colour`, `kodachrome`, `silver`, `sepia`, `engraving`), text, senses, world events, pictures and films. |
+| `data/trades.json` | Each occupation: a working day, pay, risks, sources, pictures and films, and who held it (recorded or inferred). |
+| `data/lives/<id>.json` | Per person: `known` (sourced, with confirmed/probable/guess), `inferred` (with a basis and likely/possible/family story), an imagined `vignette`, `world` events, `quotes`, pictures, films. |
+
+The site never shows an inference as a fact: every inferred line is labelled and says why. See `GROK.md` for the full contract and `scripts/validate.mjs` for the checks.
+
+Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via IIIF) and the Rijksmuseum (CC0, via Europeana); films are embedded from British Pathé, British Movietone and Archives New Zealand on YouTube and from the Internet Archive, and load only when played. Ambience on the journey page is generated in the browser with the Web Audio API from noise and tones; it is a mood, not a recording.
+
 ## How the site is structured
 
 | Path | Role |
@@ -51,14 +65,24 @@ Brian Bishop’s death, burial, and the cemetery occupation “Chef Lecturer” 
 | `css/site.css` | Layout, type, and the sepia-to-colour treatment. |
 | `js/gedcom.js` | GEDCOM parser, names, confidence, relationships, map places. |
 | `js/tree.js` | Zoomable tree. Elodie is at the bottom; ancestors stand above her. |
-| `js/main.js` | Pages: record, people, timeline, stories, questions. |
-| `js/worlds.js` | “Their world” chapters. General history, not biographies. |
+| `js/main.js` | Pages: record, people, timeline, stories, questions; routing. |
+| `js/journey.js` | The walk back through time: scroll-driven eras, picture reels, film grids. |
+| `js/trades.js` | The trades index and trade pages. |
+| `js/lifelines.js` | The lifelines chart, 1670 to 2030. |
+| `js/lifeandtimes.js` | The "Life and times" section on a person page. |
+| `js/content.js` | Loads `data/eras.json`, `data/trades.json` and `data/lives/`. |
+| `js/media.js` | Pictures, credits, reels and film embeds. |
+| `js/ambience.js` | Procedural ambience (Web Audio). Off until asked for. |
+| `js/worlds.js` | Place chapters. General history, not biographies. |
 | `js/map.js` | Leaflet map and OpenStreetMap tiles. |
 | `js/selfcheck.mjs` | Node check that the parser and the layout match this file. Run `node js/selfcheck.mjs`. |
+| `scripts/validate.mjs` | Checks eras, trades, lives and credits against the GEDCOM and the images folder. |
+| `GROK.md` | The contract for research contributions: files, rules, branches. |
 | `assets/images/` | Photographs stored with the site. |
 | `assets/audio/shore.mp3` | Optional shore sound. Off until someone turns it on. |
 | `assets/CREDITS.md` | Source, licence, and URL for every picture and the sound. |
-| `.github/workflows/pages.yml` | GitHub Pages deploy. |
+| `.github/workflows/pages.yml` | GitHub Pages deploy from `main` (runs the checks first). |
+| `.github/workflows/check.yml` | The same checks on every branch push and pull request. |
 
 ### The tree
 
@@ -90,12 +114,13 @@ The workflow publishes on every push to `main`.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 
-The first run appears under **Actions** as “Deploy GitHub Pages”. The site URL is on that run, and under Settings → Pages. No Jekyll build is used (`.nojekyll` is in the repo). Paths are relative, so the site works at a project URL such as `https://<user>.github.io/familytree/`.
+The workflow also calls `actions/configure-pages` with `enablement: true`, which usually creates the Pages site by itself; if the deploy step still fails with “Ensure GitHub Pages has been enabled”, do the step above once. The first run appears under **Actions** as “Deploy GitHub Pages”. The site URL is on that run, and under Settings → Pages. No Jekyll build is used (`.nojekyll` is in the repo). Paths are relative, so the site works at a project URL such as `https://<user>.github.io/familytree/`.
 
 ## Checks
 
 ```bash
 node js/selfcheck.mjs
+node scripts/validate.mjs
 ```
 
 That reads `data/tree-public.ged` and fails if a living person keeps a surname, if adoptive and birth links disappear, or if the tree nodes overlap.
