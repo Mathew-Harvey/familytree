@@ -15,7 +15,7 @@ function assert(condition, message) {
 }
 
 assert(archive.people.length === 121, `people ${archive.people.length}`);
-assert(archive.families.length === 44, `families ${archive.families.length}`);
+assert(archive.families.length === 43, `families ${archive.families.length}`);
 assert(archive.sources.length === 48, `sources ${archive.sources.length}`);
 assert(!archive.warnings.length, archive.warnings.join("; "));
 

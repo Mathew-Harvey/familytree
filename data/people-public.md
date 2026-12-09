@@ -618,5 +618,5 @@ Free sources only (FreeREG, FreeBMD, FreeCEN). Sources in the tree: S58 (Harvey 
 - FreeREG Kent has only the 13 Feb 1780 Blean burial (no age). Whitstable registers are not on FreeREG. Anything earlier remains WikiTree-only (guess).
 
 ### Jennie and Trevor (Mat, told 9 Dec 2026, confirmed)
-who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are living: given names only in the public copy. Recorded as Trevor's daughters (@F43@); whether Jennie is their mother is left open. Trevor's surname and all dates unknown.
+who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are living: given names only in the public copy. **Update (Mat, 9 Dec 2026, confirmed):** the family surname is recorded in tree.ged (private, living); Jennie is the girls' mother. Charlotte and Tori are now children of @F42@ (Trevor × Jennie); @F43@ removed. Dates unknown.
 - Emma and Matthew Pound (@F14@, @I28@) with Henry, Charlie and Jemima (@I29@-@I31@): checked, linked correctly (Matthew husband, Emma @I2@ wife, three children FAMC @F14@).
