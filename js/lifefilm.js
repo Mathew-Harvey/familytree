@@ -1396,7 +1396,14 @@ function fitText(ctx, text, font, size, maxWidth, maxLines, minSize) {
     if (lines.length <= maxLines) return { lines, size: s };
   }
   ctx.font = font(minSize);
-  const lines = wrap(ctx, text, maxWidth).slice(0, maxLines);
+  const all = wrap(ctx, text, maxWidth);
+  const lines = all.slice(0, maxLines);
+  // Cut short: say so, rather than end mid-sentence.
+  if (all.length > maxLines && lines.length) {
+    let last = lines[lines.length - 1];
+    while (last.includes(" ") && ctx.measureText(`${last}…`).width > maxWidth) last = last.replace(/\s+\S+$/, "");
+    lines[lines.length - 1] = `${last.replace(/[,;:.]$/, "")}…`;
+  }
   return { lines, size: minSize };
 }
 
@@ -1748,7 +1755,7 @@ function drawCameo(ctx, costume, cx, cy, r, alpha, rim) {
  * Draw one frame at time t (seconds). `assets` holds the toned pictures.
  * Everything a frame needs is in the script, so a recording is the same film.
  */
-function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true, poster = false } = {}) {
+function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true, poster = false, textScale = 1 } = {}) {
   const plan = timeline(script.shots.length);
   const first = script.shots[0];
   ctx.save();
@@ -1868,23 +1875,30 @@ function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true
   if (shotIndex >= 0) {
     const shot = script.shots[shotIndex];
     const span = plan.shots[shotIndex];
-    const topBand = ctx.createLinearGradient(0, 0, 0, h * 0.24);
+    // On a small screen the picture's caption and credit are drawn larger, so they can be read,
+    // with a line more each, and the shade behind them reaches as far as they do.
+    const roomy = circle && textScale > 1.1;
+    const bandH = h * (roomy ? 0.3 : 0.24);
+    const topBand = ctx.createLinearGradient(0, 0, 0, bandH);
     const topLift = clamp(((assets.get(shot.file)?.brightness ?? 0.45) - 0.38) * 0.9, 0, 0.25);
     topBand.addColorStop(0, `rgba(8,6,4,${0.62 + topLift})`);
+    if (roomy) topBand.addColorStop(0.55, `rgba(8,6,4,${0.4 + topLift})`);
     topBand.addColorStop(1, "rgba(8,6,4,0)");
     ctx.fillStyle = topBand;
-    ctx.fillRect(0, 0, w, h * 0.24);
+    ctx.fillRect(0, 0, w, bandH);
     const capAlpha = fade(t, span.from + 0.2, span.from + 0.6, (shotIndex === script.shots.length - 1 ? plan.end[0] : span.to) - 0.5, shotIndex === script.shots.length - 1 ? plan.end[0] : span.to);
     ctx.globalAlpha = capAlpha;
     ctx.textAlign = "center";
     ctx.fillStyle = "rgba(255,248,236,0.92)";
-    const cap = fitText(ctx, shot.caption, (s) => UI(s, 500), Math.round(w * 0.026), w * (circle ? 0.56 : 0.8), 2, Math.round(w * 0.018));
+    const cap = fitText(ctx, shot.caption, (s) => UI(s, 500), Math.round(w * 0.026 * textScale), w * (circle ? 0.54 : 0.8), roomy ? 3 : 2, Math.round(w * 0.018 * textScale));
     ctx.font = UI(cap.size, 500);
-    cap.lines.forEach((line, i) => ctx.fillText(line, w / 2, h * 0.1 + i * cap.size * 1.25));
+    // Lower in the circle when larger, where the disc is wide enough for the line.
+    const capTop = h * (0.1 + (circle ? (textScale - 1) * 0.05 : 0));
+    cap.lines.forEach((line, i) => ctx.fillText(line, w / 2, capTop + i * cap.size * 1.25));
     ctx.fillStyle = "rgba(255,248,236,0.66)";
-    const credit = fitText(ctx, shot.credit, (s) => UI(s, 400), Math.round(w * 0.02), w * (circle ? 0.5 : 0.8), 1, Math.round(w * 0.015));
+    const credit = fitText(ctx, shot.credit, (s) => UI(s, 400), Math.round(w * 0.02 * textScale), w * (circle ? 0.5 + (textScale - 1) * 0.15 : 0.8), roomy ? 2 : 1, Math.round(w * 0.015 * textScale));
     ctx.font = UI(credit.size, 400);
-    ctx.fillText(credit.lines[0], w / 2, h * 0.1 + cap.lines.length * cap.size * 1.25 + credit.size * 0.3);
+    credit.lines.forEach((line, i) => ctx.fillText(line, w / 2, capTop + cap.lines.length * cap.size * 1.25 + credit.size * (0.3 + i * 1.25)));
     ctx.globalAlpha = 1;
 
     // What they say: hello first, then this beat's line.
@@ -2104,9 +2118,11 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
   let endResolve = null;
   let ended = new Promise((resolve) => { endResolve = resolve; });
   let size = 0;
+  let textScale = 1;
 
   const resize = () => {
     const d = Math.round(el.querySelector(".film-disc").clientWidth || 320);
+    textScale = Math.max(1, Math.min(1.4, 420 / d));
     const ratio = Math.min(2, window.devicePixelRatio || 1);
     const px = Math.min(1080, Math.round(d * ratio));
     if (px === size) return;
@@ -2117,7 +2133,7 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
   const draw = () => {
     if (!size || !alive) return;
     const poster = el.dataset.state === "ready" || el.dataset.state === "loading";
-    drawFrame(ctx, size, size, t, script, assets, { reduce, poster });
+    drawFrame(ctx, size, size, t, script, assets, { reduce, poster, textScale });
     bar.style.strokeDashoffset = poster ? "100" : String(100 - Math.min(100, (t / FILM_SECONDS) * 100));
   };
   const observer = typeof ResizeObserver === "function" ? new ResizeObserver(resize) : null;
