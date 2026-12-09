@@ -1271,7 +1271,7 @@ function renderTree(selectedId) {
         <li class="legend-note">Cards are tinted by the era of the recorded birth, colour down to engraving.</li>
       </ul>
     </details>
-    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person">
+    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person"${selected ? "" : " inert"}>
       <div class="drawer-bar" id="drawer-bar">
         <span class="sheet-handle" aria-hidden="true"></span>
         <a class="drawer-back" href="#/tree" id="drawer-close" aria-label="Close">✕</a>
@@ -1896,7 +1896,7 @@ function renderFan(focusArg, selectedArg) {
       <button type="button" class="hud-btn hud-btn-text" id="zoom-fit" title="Fit the fan">Fit</button>
     </div>
     <div class="tree-hud fan-key-strip" id="fan-legend" aria-live="polite"></div>
-    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person">
+    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person"${selected ? "" : " inert"}>
       <div class="drawer-bar" id="drawer-bar">
         <span class="sheet-handle" aria-hidden="true"></span>
         <a class="drawer-back" href="#/fan/${encodeURIComponent(focus.id)}" id="drawer-close" aria-label="Close">✕</a>
@@ -2042,14 +2042,14 @@ function wireFan(focusArg, selectedArg) {
     world.querySelectorAll(".is-selected").forEach((node) => node.classList.remove("is-selected"));
     updateSwitch(current);
     if (!current) {
-      app.dataset.drawer = "closed";
+      setDrawer(app, false);
       return;
     }
     nodeFor(current)?.classList.add("is-selected");
     const wasOpen = app.dataset.drawer === "open";
     drawerBody.innerHTML = drawerHtml(p(current), { view: "fan", focusId: focus.id });
     drawerBody.scrollTop = 0;
-    app.dataset.drawer = "open";
+    setDrawer(app, true);
     if (!wasOpen) app.dataset.sheet = "half";
     // Wait a frame for the drawer to take its place, then keep the person in view.
     requestAnimationFrame(() => requestAnimationFrame(() => reveal(current)));
@@ -2107,6 +2107,23 @@ function claimLinks(app) {
     history.replaceState(history.state, "", href);
     activeView.show(next);
   });
+}
+
+/**
+ * Open or close the person drawer. A closed drawer is inert once it has slid away, so Tab
+ * does not land on its hidden links; focus inside it goes back to the canvas.
+ */
+function setDrawer(app, open) {
+  app.dataset.drawer = open ? "open" : "closed";
+  const drawer = app.querySelector(".tree-drawer");
+  if (!drawer) return;
+  clearTimeout(drawer.inertTimer);
+  if (open) {
+    drawer.inert = false;
+    return;
+  }
+  if (drawer.contains(document.activeElement)) app.querySelector(".tree-viewport")?.focus({ preventScroll: true });
+  drawer.inertTimer = setTimeout(() => { if (app.dataset.drawer !== "open") drawer.inert = true; }, 480);
 }
 
 /** Phones held upright and small tablets show the drawer as a bottom sheet; a phone on its side keeps the side drawer. */
@@ -2347,14 +2364,14 @@ function wireTree(selectedId) {
     current = id || "";
     updateSwitch(current);
     if (!current) {
-      app.dataset.drawer = "closed";
+      setDrawer(app, false);
       clearKin();
       return;
     }
     const wasOpen = app.dataset.drawer === "open";
     if (changed || !drawerBody.innerHTML) drawerBody.innerHTML = drawerHtml(p(current), { view: "tree" });
     drawerBody.scrollTop = 0;
-    app.dataset.drawer = "open";
+    setDrawer(app, true);
     if (!wasOpen) app.dataset.sheet = "half";
     highlightKin(current);
     if (fly) requestAnimationFrame(() => flyTo(current));

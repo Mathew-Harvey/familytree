@@ -2733,7 +2733,7 @@ body.in-tree #nav-toggle { color: #f4eee4; border-color: rgba(255, 255, 255, 0.2
   outline: none;
 }
 .hud-search input::placeholder { color: rgba(244, 238, 228, 0.5); }
-.hud-search:focus-within { border-color: #d9a66c; }
+.hud-search:focus-within { border-color: #d9a66c; box-shadow: 0 0 0 2px #d9a66c, 0 12px 30px rgba(0, 0, 0, 0.35); }
 .hud-results {
   position: absolute;
   left: 0;
