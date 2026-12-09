@@ -13,6 +13,7 @@ This file is the contract between the research side (Grok, pushing findings on f
 | `data/trades.json` | The occupations: a working day, pay, risks, who held them. | Either side. |
 | `data/lives/<id>.json` | Per-person "Life and times": known facts, labelled inferences, an imagined scene, dated world events, quotes, pictures, films. | Either side. |
 | `data/lives/index.json` | The list of life files. Add the id when you add a file. | Whoever adds a life. |
+| `data/imagined.json` | Optional AI-generated clips that replace a drawn life film, keyed by id without `@`. | Whoever makes a clip. |
 | `js/worlds.js` | Place chapters (Whitstable, Canterbury, Christchurch, Singapore and the rest). | Site. Propose text changes in a PR; the structure is code. |
 | `assets/images/` + `assets/credits.json` + `assets/CREDITS.md` | Every picture and its licence. | Whoever adds a picture. |
 
@@ -44,6 +45,18 @@ Edit `data/eras.json`. Eras are listed newest first, must not overlap, and each 
 
 ### A new picture
 Put the JPEG in `assets/images/`, add an entry to `assets/credits.json` (file, title, caption, creator, license, licenseUrl, source, page, width, height) and a matching section to `assets/CREDITS.md`. The validator fails on a picture without a credit, or a credit without a picture.
+
+### A picture's year and caption
+`credits.json` entries may carry `year` (a number, the year the picture shows or was made; an estimate is fine) and a short `caption` that names the place. The life films use both: a picture is offered for a birth, marriage or death only if its year is near the event and its caption or file name names the place. A picture with no year is treated as belonging to its era list in `data/eras.json`.
+
+### An AI clip for a person
+Run `node scripts/video-prompts.mjs` and use the prompt in `docs/video-prompts.md` for that person. Keep the clip to ten seconds, 720 × 720, under 1.6 MB (the ffmpeg line in the prompt does this), and put it at `assets/films/<id>.mp4`. Then add to `data/imagined.json`:
+
+```json
+"I39": { "video": "assets/films/I39.mp4", "note": "Imagined by an AI video model from the record and a period picture. Not a likeness.", "credit": "Made with <tool>, <month year>. Start frame: <picture title>, <licence>." }
+```
+
+The note must say the clip is imagined. No clip for a living person, and none for a person who died as a child. The validator checks all of this.
 
 ### A new place chapter
 Add a chapter object in `js/worlds.js` and, if a GEDCOM place string should attach to it, add a gazetteer entry in `js/gedcom.js`. This is code, so open a pull request rather than pushing to `main`.
@@ -91,4 +104,5 @@ Things that would turn an inference into a fact, in rough order of value:
 - `#/constellation` and `#/constellation/<id>` are Deep time (`js/constellation.js`). It reads only the GEDCOM: depth from the earliest birth, baptism or christening year, position seeded by birthplace region. Nothing to add by hand.
 - Where a family's CHIL line says `PEDI adopted` and another says `PEDI birth`, the fan offers both lines and kinship labels the birth line "Birth …". Keep PEDI on both families so this keeps working.
 - `scripts/validate.mjs` warns when someone is marked Living but is a parent of someone born before 1920, or a child of a marriage before 1900. Check the record if you see it.
+- Every person with a dated fact has a ten-second life film (`js/lifefilm.js`) on their page and in Deep time. Nothing to add by hand: the film reads the GEDCOM, kinship, the life file and the credits. Better pictures with a `year` and a place in the caption make better films; run `node scripts/films-report.mjs` to see the shots chosen.
 - Leads found on the open web while building are recorded in data/open-questions-public.md under "Leads noted while building the site" and as `inferred[]` entries with a basis; they are never written as facts.

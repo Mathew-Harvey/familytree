@@ -4,7 +4,7 @@
  * Run: node scripts/validate.mjs
  * Exits 1 on any error. Warnings do not fail the run.
  */
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { attachNarratives, buildArchive } from "../js/gedcom.js";
 
 const root = new URL("../", import.meta.url);
@@ -150,6 +150,45 @@ for (const person of archive.people.filter((p) => p.living)) {
   if (oldChild) warn(`${person.id} ${person.displayName} is marked living but is a parent of ${oldChild.displayName}, born ${earliestYear(oldChild)}`);
   const oldMarriage = archive.families.find((family) => family.children.some((child) => child.id === person.id) && (family.marriage?.date?.year ?? 9999) < 1900);
   if (oldMarriage) warn(`${person.id} ${person.displayName} is marked living but is a child of a marriage in ${oldMarriage.marriage.date.year} (${oldMarriage.id})`);
+}
+
+// Imagined clips: AI video, labelled on the site as imagined. Never for the living.
+if (existsSync(new URL("data/imagined.json", root))) {
+  let imagined = null;
+  try {
+    imagined = json("data/imagined.json");
+  } catch (error) {
+    fail(`data/imagined.json does not parse: ${error.message}`);
+  }
+  const people = imagined?.people;
+  if (imagined && (typeof people !== "object" || Array.isArray(people) || people === null)) fail("data/imagined.json: people must be an object keyed by record id, such as I39");
+  for (const [key, entry] of Object.entries(people || {})) {
+    const id = key.startsWith("@") ? key : `@${key}@`;
+    const where = `data/imagined.json ${key}`;
+    const person = archive.byId.get(id);
+    if (!person) {
+      fail(`${where}: no one in the GEDCOM has the id ${id}`);
+      continue;
+    }
+    if (person.living) fail(`${where}: ${person.displayName} is living. No imagined clip is ever made for a living person.`);
+    for (const field of ["video", "note", "credit"]) if (!entry?.[field] || typeof entry[field] !== "string") fail(`${where}: needs ${field}`);
+    if (entry?.note && !/imagin|ai|not a likeness/i.test(entry.note)) warn(`${where}: the note should say the clip is imagined and not a likeness`);
+    for (const field of ["video", "poster"]) {
+      const value = entry?.[field];
+      if (!value || /^https:\/\//.test(value)) continue;
+      if (/^http:/.test(value)) fail(`${where}: ${field} must use https`);
+      else if (!existsSync(new URL(value, root))) fail(`${where}: ${field} ${value} is not in the repository`);
+      else if (field === "video") {
+        if (!/^assets\/films\/[^/]+\.(mp4|webm)$/.test(value)) fail(`${where}: keep clips in assets/films/ as .mp4 or .webm`);
+        const size = statSync(new URL(value, root)).size;
+        if (size > 4 * 1024 * 1024) fail(`${where}: ${value} is ${(size / 1048576).toFixed(1)} MB; compress it under 1.5 MB (see docs/video-prompts.md)`);
+        else if (size > 1.6 * 1024 * 1024) warn(`${where}: ${value} is ${(size / 1048576).toFixed(1)} MB; aim for under 1.5 MB`);
+      }
+    }
+  }
+}
+for (const image of credits.images) {
+  if (image.year !== undefined && (typeof image.year !== "number" || image.year < 1400 || image.year > 2030)) fail(`credits.json ${image.file}: year must be a number, the picture's own year`);
 }
 
 for (const message of warnings) console.warn("WARN", message);

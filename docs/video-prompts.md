@@ -1,0 +1,2787 @@
+# Ten-second video prompts
+
+One prompt for each of the 84 people in the file who have died and whom the record can date. Made by `node scripts/video-prompts.mjs` from the same facts as the site's own films; run it again after the GEDCOM changes. There are no prompts for the 32 living people.
+
+How to use them:
+
+1. Paste a prompt into an AI video tool (Grok Imagine, or similar). Where the tool takes a starting picture, give it the start frame named under the prompt: a credited picture of the person's time and place from `assets/images`, never of the person.
+2. Keep a clip only if it fits the record: the right century, place and kind of clothes. Nothing in a clip is evidence.
+3. Compress it with the `ffmpeg` line, save it under `assets/films/`, and add the `data/imagined.json` entry. Run `node scripts/validate.mjs`.
+4. The site then offers the clip beside the person's own film, labelled **Imagined · AI · not a likeness**.
+
+No clip is ever made for a living person. For someone within living memory, ask the family first.
+
+## Phil Harvey (Deceased · date not recorded)
+
+Great-uncle of Elodie. Record id `@I7@`.
+
+What the site's film says, from the record:
+- Hello. I'm Phil Harvey.
+- The file keeps no dates for me. My father Wallace was born in Whitstable, Kent, in 1906.
+- My world: two wars and the years between.
+- My world: two wars and the years between.
+- I'm Elodie's great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1891.jpg`: A Whitstable oyster dredger at work, drawn in 1891. Bashford Dean. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1906. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I7.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I7.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I7": { "video": "assets/films/I7.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Wallace Harvey (1906–2000)
+
+Great-grandfather of Elodie. Record id `@I14@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Wallace Harvey.
+- I was born in Whitstable, Kent, in 1906.
+- I was probably a carpenter, builder and undertaker, then a local historian. _(probable)_
+- I died in the Kent and Canterbury Hospital, Canterbury, on 2 November 2000, in my nineties.
+- I'm Elodie's great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/whitstable-harbour-station-c1920.jpg`: Whitstable Harbour station, about 1920. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1936. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He wears a carpenter's apron, sawdust on his sleeves. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I14.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I14.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I14": { "video": "assets/films/I14.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Florence Josephine Harvey (1910–1993)
+
+Great-grandmother of Elodie. Record id `@I15@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Florence Josephine Harvey.
+- My world: service and emigration.
+- I'm Elodie's great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/canterbury-west-gate-1904.jpg`: The West Gate, Canterbury, 1904. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1940. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I15.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I15.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I15": { "video": "assets/films/I15.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Thomas Philip Harvey (1882–1925)
+
+Great-great-grandfather of Elodie. Record id `@I17@`.
+
+What the site's film says, from the record:
+- Hello. I'm Thomas Philip Harvey.
+- I was probably born in the Bridge district, east of Canterbury, Kent, in 1882. _(probable)_
+- I probably married Julia Camburn in Blean, Kent, in September 1905. _(probable)_
+- I died in the Eastry district, Kent, on 6 February 1925, in my forties.
+- I'm Elodie's great-great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1912. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I17.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I17.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I17": { "video": "assets/films/I17.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Julia Camburn (born 1876)
+
+Great-great-grandmother of Elodie. Record id `@I18@`.
+
+What the site's film says, from the record:
+- Hello. I'm Julia Camburn.
+- I was probably born in Whitstable, in the Blean district, Kent, in 1876. _(probable)_
+- I probably married Thomas Philip Harvey in Blean, Kent, in September 1905. _(probable)_
+- My world: the builder and undertaker's town.
+- I'm Elodie's great-great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1891.jpg`: A Whitstable oyster dredger at work, drawn in 1891. Bashford Dean. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1906. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I18.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I18.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I18": { "video": "assets/films/I18.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Ernest C Holmes (No dates in the file)
+
+Great-great-grandfather of Elodie. Record id `@I32@`.
+
+What the site's film says, from the record:
+- Hello. I'm Ernest C Holmes.
+- I probably married Charlotte L M Nathan in Newton Abbot, Devon, in December 1924. _(probable)_
+- My world: two wars and the years between.
+- My world: two wars and the years between.
+- I'm Elodie's great-great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1895.jpg`: St Leonard's Tower, Newton Abbot, about 1895. …trialsanderrors. Wikimedia Commons. CC BY 2.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A market-town street in Newton Abbot, Devon, around 1924. An ordinary man, an adult, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I32.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I32.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I32": { "video": "assets/films/I32.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Charlotte L M Nathan (No dates in the file)
+
+Great-great-grandmother of Elodie. Record id `@I33@`.
+
+What the site's film says, from the record:
+- Hello. I'm Charlotte L M Nathan.
+- I probably married Ernest C Holmes in Newton Abbot, Devon, in December 1924. _(probable)_
+- My world: two wars and the years between.
+- My world: two wars and the years between.
+- I'm Elodie's great-great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1895.jpg`: St Leonard's Tower, Newton Abbot, about 1895. …trialsanderrors. Wikimedia Commons. CC BY 2.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A market-town street in Newton Abbot, Devon, around 1924. An ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I33.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I33.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I33": { "video": "assets/films/I33.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Wallace Camburn (1852–1943)
+
+3× great-grandfather of Elodie. Record id `@I39@`.
+
+What the site's film says, from the record:
+- Hello. I'm Wallace Camburn.
+- I was born in Whitstable, Kent, in 1852.
+- I was a carpenter in 1871, then a builder and undertaker.
+- I died in Whitstable, Kent, on 28 May 1943, in my nineties.
+- I'm Elodie's 3× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/lifeboat-launch.jpg`: Launching a lifeboat to a boat in trouble. Wood engraving after E. Duncan. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1882. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He wears a carpenter's apron, sawdust on his sleeves. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I39.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I39.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I39": { "video": "assets/films/I39.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Fanny Kemp (about 1854–1930)
+
+3× great-grandmother of Elodie. Record id `@I40@`.
+
+What the site's film says, from the record:
+- Hello. I'm Fanny Kemp.
+- I probably married Wallace Camburn in Blean, Kent, in June 1875. _(probable)_
+- I died in Whitstable, Kent, on 9 September 1930.
+- I'm Elodie's 3× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/blean-church.jpg`: St Cosmus and St Damian, Blean, photographed 2008. Nick Smith. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1884. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I40.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I40.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I40": { "video": "assets/films/I40.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## William Camburn (1807–1890)
+
+4× great-grandfather of Elodie. Record id `@I41@`.
+
+What the site's film says, from the record:
+- Hello. I'm William Camburn.
+- I was probably born in Whitstable, Kent, on 14 April 1807. _(probable)_
+- I was a mariner.
+- I died in Whitstable, Kent, in May 1890, in my eighties.
+- I'm Elodie's 4× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/sailor-woodcut.jpg`: A sailor smoking on a barrel. Woodcut, early 19th century. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1837. An ordinary man, about 35 years old, in a seaman's cap, thick jersey and heavy jacket, stands in the middle distance. He has the weathered look of a working sailor. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I41.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I41.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I41": { "video": "assets/films/I41.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Elizabeth Carr (about 1808–1886)
+
+4× great-grandmother of Elodie. Record id `@I42@`.
+
+What the site's film says, from the record:
+- Hello. I'm Elizabeth Carr.
+- I was born in Whitstable, Kent, about 1808.
+- My son Wallace was born in Whitstable, Kent, in 1852.
+- I probably died in Whitstable, Kent, in 1886, in my seventies. _(probable)_
+- I'm Elodie's 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smuggler at each stage of his trade. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1838. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I42.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I42.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I42": { "video": "assets/films/I42.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## James Camburn (1778–1844)
+
+5× great-grandfather of Elodie. Record id `@I43@`.
+
+What the site's film says, from the record:
+- Hello. I'm James Camburn.
+- The file guesses I was born in Whitstable, Kent, on 25 October 1778. _(a guess in the file)_
+- The file guesses I married Elizabeth Kemp in Whitstable, Kent, in 1801. _(a guess in the file)_
+- The file guesses I died in Whitstable, Kent, on 3 September 1844. _(a guess in the file)_
+- I'm Elodie's 5× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smuggler at each stage of his trade. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1808. An ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I43.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I43.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I43": { "video": "assets/films/I43.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Elizabeth Kemp (1781–1856)
+
+5× great-grandmother of Elodie. Record id `@I44@`.
+
+What the site's film says, from the record:
+- Hello. I'm Elizabeth Kemp.
+- The file guesses I was born in Whitstable, Kent, on 18 March 1781. _(a guess in the file)_
+- The file guesses I married James Camburn in Whitstable, Kent, in 1801. _(a guess in the file)_
+- The file guesses I died in Whitstable, Kent, on 22 May 1856. _(a guess in the file)_
+- I'm Elodie's 5× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smuggler at each stage of his trade. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1811. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I44.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I44.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I44": { "video": "assets/films/I44.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## James Camburn (1745–1797)
+
+6× great-grandfather of Elodie. Record id `@I45@`.
+
+What the site's film says, from the record:
+- Hello. I'm James Camburn.
+- The file guesses I was born in Blean, Kent, on 30 June 1745. _(a guess in the file)_
+- The file guesses I married Elizabeth Kemp in Whitstable, Kent, on 27 April 1775. _(a guess in the file)_
+- The file guesses I died in Whitstable, Kent, on 5 February 1797. _(a guess in the file)_
+- I'm Elodie's 6× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/blean-church.jpg`: St Cosmus and St Damian, Blean, photographed 2008. Nick Smith. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A flint parish church in woodland and orchards at Blean, near Canterbury, Kent, around 1775. An ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I45.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I45.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I45": { "video": "assets/films/I45.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Elizabeth Kemp (1747–1816)
+
+6× great-grandmother of Elodie. Record id `@I46@`.
+
+What the site's film says, from the record:
+- Hello. I'm Elizabeth Kemp.
+- The file guesses I married James Camburn in Whitstable, Kent, on 27 April 1775. _(a guess in the file)_
+- The file guesses I died in Whitstable, Kent, on 9 November 1816. _(a guess in the file)_
+- I'm Elodie's 6× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smuggler at each stage of his trade. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1777. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I46.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I46.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I46": { "video": "assets/films/I46.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Robert Camburn (1692–1780)
+
+7× great-grandfather of Elodie. Record id `@I47@`.
+
+What the site's film says, from the record:
+- Hello. I'm Robert Camburn.
+- The file guesses I was born in Whitstable, Kent, on 13 July 1692. _(a guess in the file)_
+- The file guesses I married Ann Baker in Seasalter, Kent, on 29 November 1727. _(a guess in the file)_
+- I died in Blean, Kent, on 13 February 1780.
+- I'm Elodie's 7× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-william-iii-fishermans-hut-1689.jpg`: William III sleeps in a fisherman's hut on the English coast after landing, November 1688. Print by Pieter Pickaert, 1689. Pickaert, Pieter. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1722. An ordinary man, about 35 years old, in a broad-brimmed felt hat, a long plain coat, breeches and stockings, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I47.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I47.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I47": { "video": "assets/films/I47.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Ann Baker (about 1700–1750)
+
+7× great-grandmother of Elodie. Record id `@I48@`.
+
+What the site's film says, from the record:
+- Hello. I'm Ann Baker.
+- The file guesses I was born in Whitstable, Kent, about 1700. _(a guess in the file)_
+- The file guesses I married Robert Camburn in Seasalter, Kent, on 29 November 1727. _(a guess in the file)_
+- The file guesses I died in Blean, Kent, on 16 November 1750. _(a guess in the file)_
+- I'm Elodie's 7× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-carpenter-1694.jpg`: The carpenter, from Jan Luyken's book of trades, 1694. Luyken, Jan. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky, around 1730. An ordinary woman, about 35 years old, in a white linen cap, laced bodice, apron and long full skirt, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I48.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I48.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I48": { "video": "assets/films/I48.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Robert Camburn (1673–1734)
+
+8× great-grandfather of Elodie. Record id `@I49@`.
+
+What the site's film says, from the record:
+- Hello. I'm Robert Camburn.
+- The file guesses I was born in Harbledown, Kent, in 1673. _(a guess in the file)_
+- My son Robert was born in Whitstable, Kent, on 13 July 1692. _(a guess in the file)_
+- The file guesses I died in Harbledown, Kent, on 11 October 1734. _(a guess in the file)_
+- I'm Elodie's 8× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/harbledown-church.jpg`: St Michael's, Harbledown, photographed 2008. pam fray. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A hillside village church at Harbledown, above Canterbury, Kent, around 1703. An ordinary man, about 35 years old, in a broad-brimmed felt hat, a long plain coat, breeches and stockings, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I49.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I49.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I49": { "video": "assets/films/I49.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Mary Davy (1677–1707)
+
+8× great-grandmother of Elodie. Record id `@I50@`.
+
+What the site's film says, from the record:
+- Hello. I'm Mary Davy.
+- The file guesses I was born in Harbledown, Kent, in 1677. _(a guess in the file)_
+- My son Robert was born in Whitstable, Kent, on 13 July 1692. _(a guess in the file)_
+- The file guesses I died in Harbledown, Kent, on 8 September 1707. _(a guess in the file)_
+- I'm Elodie's 8× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/harbledown-church.jpg`: St Michael's, Harbledown, photographed 2008. pam fray. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A hillside village church at Harbledown, above Canterbury, Kent, around 1707. An ordinary woman, about 28 years old, in a white linen coif and a plain full-skirted gown, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I50.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I50.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I50": { "video": "assets/films/I50.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Charles Harvey (about 1843–1917)
+
+3× great-grandfather of Elodie. Record id `@I51@`.
+
+What the site's film says, from the record:
+- Hello. I'm Charles Harvey.
+- I was probably born in Womenswold, Kent, about 1843. _(probable)_
+- I married Fanny Jenner in Womenswold, Kent, on 26 November 1876.
+- I died in 1917, in my seventies.
+- I'm Elodie's 3× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/haymakers-1857.jpg`: Haymakers eating in the shade of a hay-rick, etching by J. J. Veyrassat, about 1857. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1873. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. A field and a hay-rick behind. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I51.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I51.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I51": { "video": "assets/films/I51.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Fanny Jenner (born about 1846)
+
+3× great-grandmother of Elodie. Record id `@I52@`.
+
+What the site's film says, from the record:
+- Hello. I'm Fanny Jenner.
+- I was born in Tunstall, Kent, about 1846.
+- I married Charles Harvey in Womenswold, Kent, on 26 November 1876.
+- My world: the mariner's household.
+- I'm Elodie's 3× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: Hop pickers at work. Colour print after A. Hunt, 1850s. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1876. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I52.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I52.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I52": { "video": "assets/films/I52.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Charles Albert Harvey (born 1878)
+
+3× great-uncle of Elodie. Record id `@I53@`.
+
+What the site's film says, from the record:
+- Hello. I'm Charles Albert Harvey.
+- I was probably born in the Bridge district, Kent, in 1878. _(probable)_
+- My world: the builder and undertaker's town.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 3× great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1908. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I53.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I53.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I53": { "video": "assets/films/I53.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Grace Alice Harvey (born 1880)
+
+3× great-aunt of Elodie. Record id `@I54@`.
+
+What the site's film says, from the record:
+- Hello. I'm Grace Alice Harvey.
+- I was probably born in the Bridge district, Kent, in 1880. _(probable)_
+- My world: the builder and undertaker's town.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 3× great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1910. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I54.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I54.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I54": { "video": "assets/films/I54.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Frank Richard Harvey (born 1881)
+
+3× great-uncle of Elodie. Record id `@I55@`.
+
+What the site's film says, from the record:
+- Hello. I'm Frank Richard Harvey.
+- I was probably born in the Bridge district, Kent, in 1881. _(probable)_
+- My world: the builder and undertaker's town.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 3× great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1911. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I55.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I55.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I55": { "video": "assets/films/I55.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Ruth Rebecca Harvey (born 1881)
+
+3× great-aunt of Elodie. Record id `@I56@`.
+
+What the site's film says, from the record:
+- Hello. I'm Ruth Rebecca Harvey.
+- I was probably born in the Bridge district, Kent, in 1881. _(probable)_
+- My world: the builder and undertaker's town.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 3× great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1911. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I56.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I56.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I56": { "video": "assets/films/I56.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Israel Harvey (born 1883)
+
+3× great-uncle of Elodie. Record id `@I57@`.
+
+What the site's film says, from the record:
+- Hello. I'm Israel Harvey.
+- I was probably born in the Bridge district, Kent, in 1883. _(probable)_
+- My world: the builder and undertaker's town.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 3× great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1913. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I57.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I57.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I57": { "video": "assets/films/I57.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## William Henry Holmes (No dates in the file)
+
+3× great-grandfather of Elodie. Record id `@I58@`.
+
+What the site's film says, from the record:
+- Hello. I'm William Henry Holmes.
+- I married Eliza Radford in Sidmouth, St Giles and St Nicholas, on 26 January 1891.
+- My world: the builder and undertaker's town.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 3× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Sidmouth, Devon, red cliffs behind, around 1891. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. A half-built brick wall behind. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I58.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I58.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I58": { "video": "assets/films/I58.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Eliza Radford (baptised 29 April 1868)
+
+3× great-grandmother of Elodie. Record id `@I59@`.
+
+What the site's film says, from the record:
+- Hello. I'm Eliza Radford.
+- I was probably baptised in Sidmouth, St Giles and St Nicholas, on 29 April 1868. _(probable)_
+- I married William Henry Holmes in Sidmouth, St Giles and St Nicholas, on 26 January 1891.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 3× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Sidmouth, Devon, red cliffs behind, around 1868. An ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I59.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I59.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I59": { "video": "assets/films/I59.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Charles Nathan (born about 1865)
+
+3× great-grandfather of Elodie. Record id `@I60@`.
+
+What the site's film says, from the record:
+- Hello. I'm Charles Nathan.
+- I was probably born in East Teignmouth, Devon, about 1865. _(probable)_
+- I married Annie Hope in Newton Abbot, Devon, in March 1886.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 3× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-lighthouse.jpg`: The lighthouse at Teignmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind, around 1895. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. Nets and a small boat beside him. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I60.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I60.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I60": { "video": "assets/films/I60.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Annie Hope (born about 1866)
+
+3× great-grandmother of Elodie. Record id `@I61@`.
+
+What the site's film says, from the record:
+- Hello. I'm Annie Hope.
+- I married Charles Nathan in Newton Abbot, Devon, in March 1886.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 3× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1895.jpg`: St Leonard's Tower, Newton Abbot, about 1895. …trialsanderrors. Wikimedia Commons. CC BY 2.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1896. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I61.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I61.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I61": { "video": "assets/films/I61.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Philip Nathan (born about 1832)
+
+4× great-grandfather of Elodie. Record id `@I62@`.
+
+What the site's film says, from the record:
+- Hello. I'm Philip Nathan.
+- I was probably born in Teignmouth, Devon, about 1832. _(probable)_
+- My son Charles was born in East Teignmouth, Devon, about 1865. _(probable)_
+- My world: the mariner's household.
+- I'm Elodie's 4× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/fishwife-newhaven-1830s.jpg`: A fisherman's wife from Newhaven selling fish in an Edinburgh market, 1830s. Not Devon; the trade Ellen Nathan followed at Teignmouth. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind, around 1862. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. Nets and a small boat beside him. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I62.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I62.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I62": { "video": "assets/films/I62.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Ellen Nathan (born about 1834)
+
+4× great-grandmother of Elodie. Record id `@I63@`.
+
+What the site's film says, from the record:
+- Hello. I'm Ellen Nathan.
+- I was probably born in Swanage, Dorset, about 1834. _(probable)_
+- My son Charles was born in East Teignmouth, Devon, about 1865. _(probable)_
+- My world: the mariner's household.
+- I'm Elodie's 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The bay at Swanage, Dorset, around 1864. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. A basket of fish beside her. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I63.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I63.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I63": { "video": "assets/films/I63.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Rebecca Nathan (born about 1806)
+
+5× great-grandmother of Elodie. Record id `@I64@`.
+
+What the site's film says, from the record:
+- Hello. I'm Rebecca Nathan.
+- I was probably born about 1806. _(probable)_
+- My son Philip was born in Teignmouth, Devon, about 1832. _(probable)_
+- My world: smugglers, dredgers and the French wars.
+- I'm Elodie's 5× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind, around 1836. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. A basket of fish beside her. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I64.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I64.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I64": { "video": "assets/films/I64.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## William Radford (born about 1829)
+
+4× great-grandfather of Elodie. Record id `@I65@`.
+
+What the site's film says, from the record:
+- Hello. I'm William Radford.
+- I was probably born in Sidmouth, Devon, about 1829. _(probable)_
+- I married Elizabeth Denner in Salcombe Regis, Devon, on 25 October 1849.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-2.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1859. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. A half-built brick wall behind. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I65.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I65.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I65": { "video": "assets/films/I65.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Elizabeth Denner (born about 1829)
+
+4× great-grandmother of Elodie. Record id `@I66@`.
+
+What the site's film says, from the record:
+- Hello. I'm Elizabeth Denner.
+- I was probably born in Salcombe Regis, Devon, about 1829. _(probable)_
+- I married William Radford in Salcombe Regis, Devon, on 25 October 1849.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1859. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I66.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I66.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I66": { "video": "assets/films/I66.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Isaac Harvey (born about 1807)
+
+4× great-grandfather of Elodie. Record id `@I67@`.
+
+What the site's film says, from the record:
+- Hello. I'm Isaac Harvey.
+- I was probably born in Lyminge or Womenswold, Kent, about 1807. _(probable)_
+- My son William Quested was born in Woodnesborough, Kent, on 16 January 1832.
+- My world: smugglers, dredgers and the French wars.
+- I'm Elodie's 4× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-farm-family-interior-1821.jpg`: A farmhouse kitchen: a mother feeds a child on her lap while her husband stands behind. Print by Christiaan Josi, 1821. Josi, Christiaan. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1837. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. A field and a hay-rick behind. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I67.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I67.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I67": { "video": "assets/films/I67.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Rebecca Drayson (born about 1813)
+
+4× great-grandmother of Elodie. Record id `@I68@`.
+
+What the site's film says, from the record:
+- Hello. I'm Rebecca Drayson.
+- I was born in Lyminge, Kent, about 1813.
+- My son William Quested was born in Woodnesborough, Kent, on 16 January 1832.
+- My world: smugglers, dredgers and the French wars.
+- I'm Elodie's 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1843. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I68.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I68.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I68": { "video": "assets/films/I68.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Eliza Harvey (born about 1837–1840)
+
+4× great-aunt of Elodie. Record id `@I69@`.
+
+What the site's film says, from the record:
+- Hello. I'm Eliza Harvey.
+- The file guesses I was born in the Womenswold and Barham area, Bridge district, about 1837–1840. _(a guess in the file)_
+- My world: the mariner's household.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1867. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I69.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I69.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I69": { "video": "assets/films/I69.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Mercy Harvey (born 1839)
+
+4× great-aunt of Elodie. Record id `@I70@`.
+
+What the site's film says, from the record:
+- Hello. I'm Mercy Harvey.
+- I was probably born in the Womenswold and Barham area, Bridge district, in 1839. _(probable)_
+- My world: the mariner's household.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1869. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I70.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I70.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I70": { "video": "assets/films/I70.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Thomas Harvey (born 1840)
+
+4× great-uncle of Elodie. Record id `@I71@`.
+
+What the site's film says, from the record:
+- Hello. I'm Thomas Harvey.
+- I was probably born in the Womenswold and Barham area, Bridge district, in 1840. _(probable)_
+- My world: the mariner's household.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1870. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I71.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I71.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I71": { "video": "assets/films/I71.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## John Harvey (born 1842)
+
+4× great-uncle of Elodie. Record id `@I72@`.
+
+What the site's film says, from the record:
+- Hello. I'm John Harvey.
+- I was probably born in the Womenswold and Barham area, Bridge district, in 1842. _(probable)_
+- My world: the mariner's household.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1872. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I72.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I72.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I72": { "video": "assets/films/I72.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## James Head Harvey (born 1845)
+
+4× great-uncle of Elodie. Record id `@I73@`.
+
+What the site's film says, from the record:
+- Hello. I'm James Head Harvey.
+- The file guesses I was born in the Womenswold and Barham area, Bridge district, in 1845. _(a guess in the file)_
+- My world: the mariner's household.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 4× great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1875. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I73.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I73.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I73": { "video": "assets/films/I73.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Sarah Ann Harvey (born 1846)
+
+4× great-aunt of Elodie. Record id `@I74@`.
+
+What the site's film says, from the record:
+- Hello. I'm Sarah Ann Harvey.
+- I was probably born in the Womenswold and Barham area, Bridge district, in 1846. _(probable)_
+- My world: the mariner's household.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 4× great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1876. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I74.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I74.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I74": { "video": "assets/films/I74.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Rebecca Harvey (born 1849)
+
+4× great-aunt of Elodie. Record id `@I75@`.
+
+What the site's film says, from the record:
+- Hello. I'm Rebecca Harvey.
+- I was probably born in the Womenswold and Barham area, Bridge district, in 1849. _(probable)_
+- My world: the mariner's household.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 4× great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1879. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I75.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I75.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I75": { "video": "assets/films/I75.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Ruth Harvey (born 1851)
+
+4× great-aunt of Elodie. Record id `@I76@`.
+
+What the site's film says, from the record:
+- Hello. I'm Ruth Harvey.
+- I was probably born in the Womenswold and Barham area, Bridge district, in 1851. _(probable)_
+- My world: the mariner's household.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 4× great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1881. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I76.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I76.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I76": { "video": "assets/films/I76.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Israel Harvey (born 1855)
+
+4× great-uncle of Elodie. Record id `@I77@`.
+
+What the site's film says, from the record:
+- Hello. I'm Israel Harvey.
+- I was probably born in the Womenswold and Barham area, Bridge district, in 1855. _(probable)_
+- My world: the mariner's household.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 4× great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1885. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I77.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I77.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I77": { "video": "assets/films/I77.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Olive Weston Harvey (born 1888)
+
+3× great-aunt of Elodie. Record id `@I78@`.
+
+What the site's film says, from the record:
+- Hello. I'm Olive Weston Harvey.
+- I was born in the Bridge district, Kent, in 1888.
+- My world: the builder and undertaker's town.
+- My world: two wars and the years between.
+- I'm Elodie's 3× great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1918. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I78.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I78.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I78": { "video": "assets/films/I78.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Ferne Rita Glenn (1920–2005)
+
+Great-grandmother of Elodie. Record id `@I79@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Ferne Rita Glenn.
+- I was born in Chipman, Queens County, in 1920.
+- My son Glenn Robert was born in Windsor, Ontario, on 7 July 1945.
+- I died in the Dr. Everett Chalmers Hospital, Fredericton, on 28 May 2005, in my eighties.
+- I'm Elodie's great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1950. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She wears a nurse's uniform. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I79.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I79.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I79": { "video": "assets/films/I79.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Leslie David Glenn (1883–1952)
+
+Great-great-grandfather of Elodie. Record id `@I81@`.
+
+What the site's film says, from the record:
+- Hello. I'm Leslie David Glenn.
+- I was born in Chipman, Queens County, on 25 February 1883.
+- I married Isobel Carlin in Saint John, Saint John County, on 24 June 1907.
+- I died in Chipman, Queens County, on 22 January 1952, in my sixties.
+- I'm Elodie's great-great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1913. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I81.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I81.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I81": { "video": "assets/films/I81.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Isobel Carlin (1889–1960)
+
+Great-great-grandmother of Elodie. Record id `@I82@`.
+
+What the site's film says, from the record:
+- Hello. I'm Isobel Carlin.
+- I was born in Saint John, Saint John County, on 13 September 1889.
+- I married Leslie David Glenn in Saint John, Saint John County, on 24 June 1907.
+- I died in Saint John, Saint John County, on 12 March 1960, in my seventies.
+- I'm Elodie's great-great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/nb-ship-struan.jpg`: The full-rigged ship Struan, built at Saint John, New Brunswick, in 1877. Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The harbour of Saint John, New Brunswick, wooden ships at the wharves, around 1919. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I82.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I82.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I82": { "video": "assets/films/I82.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Joseph John Josiah Glenn (1849–1929)
+
+3× great-grandfather of Elodie. Record id `@I83@`.
+
+What the site's film says, from the record:
+- Hello. I'm Joseph John Josiah Glenn.
+- I was born in Chipman, Queens County, in November 1849.
+- My son Leslie David was born in Chipman, Queens County, on 25 February 1883.
+- I died in Chipman, Queens County, in 1929, aged about 80.
+- I'm Elodie's 3× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`: The brig Lagertha, built at Clifton, New Brunswick, in 1864. Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1879. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I83.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I83.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I83": { "video": "assets/films/I83.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Jennie Fulton (1850–1922)
+
+3× great-grandmother of Elodie. Record id `@I84@`.
+
+What the site's film says, from the record:
+- Hello. I'm Jennie Fulton.
+- I was born in Canada in 1850.
+- My son Leslie David was born in Chipman, Queens County, on 25 February 1883.
+- I died in New Brunswick in 1922, in my seventies.
+- I'm Elodie's 3× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`: The brig Lagertha, built at Clifton, New Brunswick, in 1864. Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1880. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I84.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I84.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I84": { "video": "assets/films/I84.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Matthew Glenn (1816–1911)
+
+4× great-grandfather of Elodie. Record id `@I85@`.
+
+What the site's film says, from the record:
+- Hello. I'm Matthew Glenn.
+- I was born in Ireland in 1816.
+- My son Joseph John Josiah was born in Chipman, Queens County, in November 1849.
+- I died on 12 September 1911, in my nineties.
+- I'm Elodie's 4× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1846. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I85.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I85.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I85": { "video": "assets/films/I85.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Isabella Whitney (1816–1903)
+
+4× great-grandmother of Elodie. Record id `@I86@`.
+
+What the site's film says, from the record:
+- Hello. I'm Isabella Whitney.
+- I was born in Nova Scotia in 1816.
+- My son Joseph John Josiah was born in Chipman, Queens County, in November 1849.
+- I died in Chipman, Queens County, on 22 January 1903, in my eighties.
+- I'm Elodie's 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1846. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I86.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I86.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I86": { "video": "assets/films/I86.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Bernice Rena Glenn (1908–1995)
+
+Great-great-aunt of Elodie. Record id `@I89@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Bernice Rena Glenn.
+- I was born in Chipman, Queens County, on 16 May 1908.
+- I died in Queens County, New Brunswick, in 1995, in my eighties.
+- My world: service and emigration.
+- I'm Elodie's great-great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1938. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I89.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I89.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I89": { "video": "assets/films/I89.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Hollie Josiah Glenn (1910–1990)
+
+Great-great-uncle of Elodie. Record id `@I90@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Hollie Josiah Glenn.
+- I was born in New Brunswick on 7 March 1910.
+- I died in Chipman, Queens County, on 22 January 1990, aged about 80.
+- My world: service and emigration.
+- I'm Elodie's great-great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1940. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I90.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I90.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I90": { "video": "assets/films/I90.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Matilda Jane Glenn (1911–2009)
+
+Great-great-aunt of Elodie. Record id `@I91@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Matilda Jane Glenn.
+- I was born in New Brunswick on 11 August 1911.
+- I died in Fredericton, York County, on 12 February 2009, in my nineties.
+- My world: service and emigration.
+- I'm Elodie's great-great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1941. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I91.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I91.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I91": { "video": "assets/films/I91.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Muriel Annie Glenn (1913–2004)
+
+Great-great-aunt of Elodie. Record id `@I92@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Muriel Annie Glenn.
+- I was born in Chipman, Queens County, on 19 August 1913.
+- I died in Oeo, Taranaki, on 8 December 2004, in my nineties.
+- My world: service and emigration.
+- I'm Elodie's great-great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1943. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I92.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I92.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I92": { "video": "assets/films/I92.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Everett Leslie Glenn (1916–1989)
+
+Great-great-uncle of Elodie. Record id `@I93@`.
+
+What the site's film says, from the record:
+- Hello. I'm Everett Leslie Glenn.
+- I was born in Chipman, Queens County, on 4 March 1916.
+- I died in New Brunswick in 1989, in my seventies.
+- My world: service and emigration.
+- I'm Elodie's great-great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1946. An ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I93.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I93.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I93": { "video": "assets/films/I93.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Helen Glenn (Deceased · date not recorded)
+
+Great-great-aunt of Elodie. Record id `@I96@`.
+
+What the site's film says, from the record:
+- Hello. I'm Helen Glenn.
+- The file keeps no dates for me. My father Leslie David was born in Chipman, Queens County, on 25 February 1883.
+- My world: the builder and undertaker's town.
+- My world: the builder and undertaker's town.
+- I'm Elodie's great-great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1883. An ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I96.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I96.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I96": { "video": "assets/films/I96.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Vernon Glenn (Deceased · date not recorded)
+
+Great-great-uncle of Elodie. Record id `@I97@`.
+
+What the site's film says, from the record:
+- Hello. I'm Vernon Glenn.
+- The file keeps no dates for me. My father Leslie David was born in Chipman, Queens County, on 25 February 1883.
+- My world: the builder and undertaker's town.
+- My world: the builder and undertaker's town.
+- I'm Elodie's great-great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1883. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I97.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I97.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I97": { "video": "assets/films/I97.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## William Quested Harvey (born 16 January 1832)
+
+4× great-uncle of Elodie. Record id `@I98@`.
+
+What the site's film says, from the record:
+- Hello. I'm William Quested Harvey.
+- I was born in Woodnesborough, Kent, on 16 January 1832.
+- My world: the mariner's household.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-carpenter-1830.jpg`: A carpenter with a saw in his workshop, his tools on the bench and the wall. Etching by David van der Kellen, 1830. Kellen, David van der (1804-1879). Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1862. An ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I98.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I98.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I98": { "video": "assets/films/I98.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Mary Harvey (born about 1834)
+
+4× great-aunt of Elodie. Record id `@I99@`.
+
+What the site's film says, from the record:
+- Hello. I'm Mary Harvey.
+- I was probably born in Kent about 1834. _(probable)_
+- My world: the mariner's household.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-aunt.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A small-town street in Ontario, Canada, around 1864. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I99.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I99.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I99": { "video": "assets/films/I99.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## William Harvey (No dates in the file)
+
+5× great-grandfather of Elodie. Record id `@I100@`.
+
+What the site's film says, from the record:
+- Hello. I'm William Harvey.
+- My son Isaac was born in Lyminge or Womenswold, Kent, about 1807. _(probable)_
+- My world: smugglers, dredgers and the French wars.
+- My world: smugglers, dredgers and the French wars.
+- I'm Elodie's 5× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A street or field of the time and region, around 1807. An ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I100.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I100.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I100": { "video": "assets/films/I100.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Sarah Beer (No dates in the file)
+
+5× great-grandmother of Elodie. Record id `@I101@`.
+
+What the site's film says, from the record:
+- Hello. I'm Sarah Beer.
+- My son Isaac was born in Lyminge or Womenswold, Kent, about 1807. _(probable)_
+- My world: smugglers, dredgers and the French wars.
+- My world: smugglers, dredgers and the French wars.
+- I'm Elodie's 5× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A street or field of the time and region, around 1807. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I101.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I101.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I101": { "video": "assets/films/I101.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Isaac Harvey (baptised 20 January 1833)
+
+4× great-uncle of Elodie. Record id `@I102@`.
+
+What the site's film says, from the record:
+- Hello. I'm Isaac Harvey.
+- I was baptised in Womenswold, Kent, on 20 January 1833.
+- My world: the mariner's household.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-uncle.
+
+Start frame (optional, for image-to-video): `assets/images/rijks-carpenter-1830.jpg`: A carpenter with a saw in his workshop, his tools on the bench and the wall. Etching by David van der Kellen, 1830. Kellen, David van der (1804-1879). Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1833. An ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I102.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I102.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I102": { "video": "assets/films/I102.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Samuel Jenner (No dates in the file)
+
+4× great-grandfather of Elodie. Record id `@I107@`.
+
+What the site's film says, from the record:
+- Hello. I'm Samuel Jenner.
+- My daughter Fanny was born in Tunstall, Kent, about 1846.
+- My world: the mariner's household.
+- My world: the mariner's household.
+- I'm Elodie's 4× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: Hop pickers at work. Colour print after A. Hunt, 1850s. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The small border town of Hay, in the Welsh hills, around 1846. An ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I107.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I107.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I107": { "video": "assets/films/I107.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Eliza Jenner (about 1819–1854)
+
+4× great-grandmother of Elodie. Record id `@I108@`.
+
+What the site's film says, from the record:
+- Hello. I'm Eliza Jenner.
+- I was probably born about 1819. _(probable)_
+- My daughter Fanny was born in Tunstall, Kent, about 1846.
+- I probably died in Bekesbourne, Kent, on 14 May 1854, in my thirties. _(probable)_
+- I'm Elodie's 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1849. An ordinary woman, about 28 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I108.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I108.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I108": { "video": "assets/films/I108.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## William Radford (about 1801–1861)
+
+5× great-grandfather of Elodie. Record id `@I109@`.
+
+What the site's film says, from the record:
+- Hello. I'm William Radford.
+- I was probably born in Sidmouth, Devon, about 1801. _(probable)_
+- I was probably a painter. _(probable)_
+- I probably died in Sidmouth, Devon, on 12 May 1861, aged about 60. _(probable)_
+- I'm Elodie's 5× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1831. An ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I109.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I109.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I109": { "video": "assets/films/I109.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Harriet Radford (No dates in the file)
+
+5× great-grandmother of Elodie. Record id `@I110@`.
+
+What the site's film says, from the record:
+- Hello. I'm Harriet Radford.
+- My son William was born in Sidmouth, Devon, about 1829. _(probable)_
+- My world: the mariner's household.
+- My world: the mariner's household.
+- I'm Elodie's 5× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A south Devon town by the sea: red earth, green hills, around 1829. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I110.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I110.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I110": { "video": "assets/films/I110.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## William Denner (No dates in the file)
+
+5× great-grandfather of Elodie. Record id `@I111@`.
+
+What the site's film says, from the record:
+- Hello. I'm William Denner.
+- I married Mary Denner in Salcombe Regis, Devon, on 23 August 1825.
+- My world: smugglers, dredgers and the French wars.
+- My world: the mariner's household.
+- I'm Elodie's 5× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1825. An ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I111.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I111.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I111": { "video": "assets/films/I111.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Mary Denner (No dates in the file)
+
+5× great-grandmother of Elodie. Record id `@I112@`.
+
+What the site's film says, from the record:
+- Hello. I'm Mary Denner.
+- I married William Denner in Salcombe Regis, Devon, on 23 August 1825.
+- My world: smugglers, dredgers and the French wars.
+- My world: the mariner's household.
+- I'm Elodie's 5× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1825. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I112.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I112.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I112": { "video": "assets/films/I112.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## William Radford (about 1772–1846)
+
+6× great-grandfather of Elodie. Record id `@I113@`.
+
+What the site's film says, from the record:
+- Hello. I'm William Radford.
+- I was probably born about 1772. _(probable)_
+- I married Susan Webber in Sidmouth, Devon, on 26 January 1797.
+- I probably died in Sidmouth, Devon, on 3 April 1846, in my seventies. _(probable)_
+- I'm Elodie's 6× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1802. An ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I113.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I113.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I113": { "video": "assets/films/I113.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Susan Webber (No dates in the file)
+
+6× great-grandmother of Elodie. Record id `@I114@`.
+
+What the site's film says, from the record:
+- Hello. I'm Susan Webber.
+- I married William Radford in Sidmouth, Devon, on 26 January 1797.
+- My world: smugglers, dredgers and the French wars.
+- My world: smugglers, dredgers and the French wars.
+- I'm Elodie's 6× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1797. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I114.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I114.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I114": { "video": "assets/films/I114.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Robert Hope (No dates in the file)
+
+4× great-grandfather of Elodie. Record id `@I115@`.
+
+What the site's film says, from the record:
+- Hello. I'm Robert Hope.
+- My world: the mariner's household.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 4× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1874. An ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I115.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I115.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I115": { "video": "assets/films/I115.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Elizabeth Davey (No dates in the file)
+
+4× great-grandmother of Elodie. Record id `@I116@`.
+
+What the site's film says, from the record:
+- Hello. I'm Elizabeth Davey.
+- My world: the mariner's household.
+- My world: the builder and undertaker's town.
+- I'm Elodie's 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1874. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I116.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I116.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I116": { "video": "assets/films/I116.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Cyril Frederick Millington (1879–1958)
+
+Birth 3× great-grandfather of Elodie. Record id `@I120@`.
+
+What the site's film says, from the record:
+- Hello. I'm Cyril Frederick Millington.
+- I was born in Cirencester, Gloucestershire, in 1879.
+- I married Rhoda Winifred W Owen in Forden, Montgomeryshire, in 1912.
+- I died in Shrewsbury, Shropshire, in 1958, in my seventies.
+- I'm Elodie's birth 3× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The market place at Cirencester, Gloucestershire, around 1909. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I120.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I120.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I120": { "video": "assets/films/I120.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Rhoda Winifred W Owen (1889–1983)
+
+Birth 3× great-grandmother of Elodie. Record id `@I121@`.
+
+What the site's film says, from the record:
+- Hello. I'm Rhoda Winifred W Owen.
+- I was born on 9 August 1889.
+- I married Cyril Frederick Millington in Forden, Montgomeryshire, in 1912.
+- I died in Shrewsbury, Shropshire, in 1983, in my nineties.
+- I'm Elodie's birth 3× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old houses in Shrewsbury, Shropshire, around 1919. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I121.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I121.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I121": { "video": "assets/films/I121.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Albert William Griffiths (about 1886–1948)
+
+Birth 3× great-grandfather of Elodie. Record id `@I126@`.
+
+What the site's film says, from the record:
+- Hello. I'm Albert William Griffiths.
+- I was born in Wincanton, Somerset, about 1886.
+- I married Ellen Selina Kemp in the Swindon district, Wiltshire, between October and December 1912.
+- I died in Swindon, Wiltshire, between October and December 1948, in my sixties.
+- I'm Elodie's birth 3× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1916. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I126.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I126.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I126": { "video": "assets/films/I126.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Ellen Selina Kemp (1886–1975)
+
+Birth 3× great-grandmother of Elodie. Record id `@I127@`.
+
+What the site's film says, from the record:
+- Hello. I'm Ellen Selina Kemp.
+- I was born in Waltham Cross, Hertfordshire, on 15 October 1886.
+- I married Albert William Griffiths in the Swindon district, Wiltshire, between October and December 1912.
+- I died in Swindon, Wiltshire, between October and December 1975, in my eighties.
+- I'm Elodie's birth 3× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1916. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I127.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I127.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I127": { "video": "assets/films/I127.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Alice Unknown (born about 1860)
+
+Birth 4× great-grandmother of Elodie. Record id `@I129@`.
+
+What the site's film says, from the record:
+- Hello. I'm Alice Unknown.
+- My world: the mariner's household.
+- I'm Elodie's birth 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The quays of Bristol harbour, around 1890. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I129.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I129.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I129": { "video": "assets/films/I129.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Tomozine Unknown (born about 1847)
+
+Birth 4× great-grandmother of Elodie. Record id `@I130@`.
+
+What the site's film says, from the record:
+- Hello. I'm Tomozine Unknown.
+- I was born in Swindon, Wiltshire, about 1847.
+- My daughter Ellen Selina was born in Waltham Cross, Hertfordshire, on 15 October 1886.
+- My world: the mariner's household.
+- I'm Elodie's birth 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A terraced street in Swindon, Wiltshire, near the railway works, around 1877. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I130.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I130.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I130": { "video": "assets/films/I130.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Mary M Owen (born about 1847)
+
+Birth 4× great-grandmother of Elodie. Record id `@I131@`.
+
+What the site's film says, from the record:
+- Hello. I'm Mary M Owen.
+- I was born in Llandyssil, Montgomeryshire, about 1847.
+- My daughter Rhoda Winifred W was born on 9 August 1889.
+- My world: the mariner's household.
+- I'm Elodie's birth 4× great-grandmother.
+
+Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A village in the hills of mid Wales, around 1877. An ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I131.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I131.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I131": { "video": "assets/films/I131.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Maurice Owen (died before 1891)
+
+Birth 4× great-grandfather of Elodie. Record id `@I132@`.
+
+What the site's film says, from the record:
+- Hello. I'm Maurice Owen.
+- I died before 1891.
+- My world: the builder and undertaker's town.
+- I'm Elodie's birth 4× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1891. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I132.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I132.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I132": { "video": "assets/films/I132.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+

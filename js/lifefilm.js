@@ -98,7 +98,7 @@ const NUMBER_WORDS = ["", "", "two", "three", "four", "five", "six", "seven", "e
 
 // ---- Words -----------------------------------------------------------------------
 
-function cleanPlace(place) {
+export function cleanPlace(place) {
   if (!place) return "";
   let text = shortPlace(place).replace(/\s*\((?:registered|reg\.)[^)]*\)/i, "").trim();
   const district = text.match(/^(.*?) registration district(?: \((.*)\))?(.*)$/i);
@@ -213,7 +213,7 @@ function pictureText(meta) {
   return `${meta.caption || ""} ${meta.title || ""} ${meta.file || ""}`.replace(/-/g, " ");
 }
 
-function placeKeys(place) {
+export function placeKeys(place) {
   if (!place) return { exact: [], region: [] };
   const nz = NZ.test(place);
   const exact = PLACES.filter((entry) => entry.place.test(place) && (nz ? entry.nz : !entry.nz)).map((entry) => entry.key);
@@ -710,191 +710,322 @@ const DISPLAY = (s, weight = 560) => `${weight} ${s}px Fraunces, "Iowan Old Styl
 const UI = (s, weight = 500) => `${weight} ${s}px "Libre Franklin", "Segoe UI", Arial, sans-serif`;
 
 /**
- * A figure of the time, cut as a silhouette: hat, coat or skirt by era and sex.
- * Drawn at (x, feet) with height h. wave: 0..1 raise, swing: -1..1 hand swing.
+ * A figure of the time, cut as a silhouette: hat, coat or skirt by era and sex, in
+ * profile towards the words. Drawn at (x, feet) with height h. wave: 0..1 raise,
+ * swing: -1..1 hand swing. The cut is drawn once into a layer, then lit at the rim.
  */
-function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, rim = "#f0c07e", lean = 0 }) {
+let figureLayer = null;
+let rimLayer = null;
+function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, rim = "#f0c07e", lean = 0, ground = true }) {
   if (alpha <= 0) return;
-  const u = h;
-  const P = (px, py) => [x + px * u, feet - py * u];
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  // Ground shadow.
-  ctx.fillStyle = "rgba(0,0,0,0.35)";
-  ctx.beginPath();
-  ctx.ellipse(x, feet + 0.004 * u, 0.2 * u, 0.025 * u, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.translate(x, feet);
-  ctx.rotate(lean);
-  ctx.translate(-x, -feet);
-  ctx.shadowColor = rim;
-  ctx.shadowBlur = Math.max(3, u * 0.03);
-  ctx.fillStyle = "#130d09";
-  ctx.strokeStyle = "#130d09";
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  const female = costume.sex === "F";
-  const shoulderY = 0.8;
-  const shoulderW = female ? 0.1 : 0.122;
-  const waistY = female ? costume.waist || 0.56 : 0.5;
-  const path = (points) => {
-    ctx.beginPath();
-    points.forEach(([px, py], i) => (i ? ctx.lineTo(...P(px, py)) : ctx.moveTo(...P(px, py))));
-    ctx.closePath();
-    ctx.fill();
-  };
-  // Legs and feet.
-  const showLegs = !female || costume.skirt === "knee" || costume.skirt === "swing" || !costume.skirt;
-  if (showLegs) {
-    const top = female && costume.skirt ? 0.3 : 0.5;
-    const slim = costume.legs === "breeches" ? 0.036 : 0.044;
-    ctx.lineWidth = slim * u * 1.3;
-    for (const side of [-1, 1]) {
-      ctx.beginPath();
-      ctx.moveTo(...P(side * 0.045, top));
-      ctx.lineTo(...P(side * 0.05, 0.03));
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.ellipse(...P(side * 0.05 + 0.025, 0.012), 0.05 * u, 0.017 * u, 0, 0, Math.PI * 2);
-      ctx.fill();
+  const W = ctx.canvas.width;
+  const H = ctx.canvas.height;
+  figureLayer ||= document.createElement("canvas");
+  rimLayer ||= document.createElement("canvas");
+  for (const layer of [figureLayer, rimLayer]) {
+    if (layer.width !== W || layer.height !== H) {
+      layer.width = W;
+      layer.height = H;
     }
   }
-  // Body.
-  if (female) {
-    path([[-shoulderW, shoulderY], [shoulderW, shoulderY], [0.068, waistY], [-0.068, waistY]]);
-    const skirt = costume.skirt;
-    if (skirt === "bell") path([[-0.07, waistY], [0.07, waistY], [0.16, 0.3], [0.27, 0.02], [0.24, 0], [-0.24, 0], [-0.27, 0.02], [-0.16, 0.3]]);
-    else if (skirt === "full") path([[-0.07, waistY], [0.07, waistY], [0.2, 0.02], [0.18, 0], [-0.18, 0], [-0.2, 0.02]]);
-    else if (skirt === "column") path([[-0.09, waistY], [0.09, waistY], [0.12, 0.02], [0.13, 0], [-0.12, 0], [-0.12, 0.02]]);
-    else if (skirt === "aline") path([[-0.07, waistY], [0.07, waistY], [0.17, 0.01], [0.22, 0], [-0.15, 0], [-0.16, 0.01]]);
-    else if (skirt === "knee") path([[-0.075, waistY], [0.075, waistY], [0.12, 0.29], [-0.12, 0.29]]);
-    else if (skirt === "swing") path([[-0.07, waistY], [0.07, waistY], [0.19, 0.22], [-0.19, 0.22]]);
-    else {
-      path([[-0.07, waistY], [0.07, waistY], [0.085, 0.42], [-0.085, 0.42]]);
-      ctx.lineWidth = 0.05 * u;
-      for (const side of [-1, 1]) {
-        ctx.beginPath();
-        ctx.moveTo(...P(side * 0.045, 0.44));
-        ctx.lineTo(...P(side * 0.05, 0.03));
-        ctx.stroke();
+  const f = figureLayer.getContext("2d");
+  f.setTransform(1, 0, 0, 1, 0, 0);
+  f.clearRect(0, 0, W, H);
+  f.translate(x, feet);
+  f.rotate(lean);
+  f.scale(h, -h);
+  // From here on: units of height, y up from the feet, the face to the right.
+  f.fillStyle = "#000";
+  const shape = (draw) => {
+    f.beginPath();
+    draw();
+    f.closePath();
+    f.fill();
+  };
+  const limb = (x1, y1, x2, y2, w1, w2) => {
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    const nx = -Math.sin(angle);
+    const ny = Math.cos(angle);
+    shape(() => {
+      f.moveTo(x1 + nx * w1, y1 + ny * w1);
+      f.lineTo(x2 + nx * w2, y2 + ny * w2);
+      f.arc(x2, y2, w2, angle + Math.PI / 2, angle - Math.PI / 2, true);
+      f.lineTo(x1 - nx * w1, y1 - ny * w1);
+      f.arc(x1, y1, w1, angle - Math.PI / 2, angle + Math.PI / 2, true);
+    });
+  };
+  const female = costume.sex === "F";
+  const sh = female ? 0.098 : 0.118;
+  const waist = female ? costume.waist || 0.56 : 0.52;
+  const skirt = female ? costume.skirt : "";
+  const longSkirt = female && ["bell", "full", "column", "aline"].includes(skirt);
+
+  // Legs and shoes, unless a long skirt hides them.
+  if (!longSkirt) {
+    const top = female ? (skirt === "knee" ? 0.33 : skirt === "swing" ? 0.26 : 0.46) : 0.48;
+    const breeches = costume.legs === "breeches";
+    for (const side of [-1, 1]) {
+      const hx = side * 0.042;
+      const fx = side * 0.05 + 0.01;
+      if (breeches) {
+        limb(hx, top, hx + 0.004, 0.27, 0.036, 0.026);
+        limb(hx + 0.004, 0.27, fx, 0.035, 0.024, 0.016);
+      } else {
+        limb(hx, top, fx, 0.035, female ? 0.03 : 0.038, female ? 0.015 : 0.026);
+      }
+      shape(() => {
+        f.moveTo(fx - 0.03, 0.0);
+        f.lineTo(fx - 0.028, 0.038);
+        f.quadraticCurveTo(fx + 0.02, 0.045, fx + 0.065, 0.012);
+        f.quadraticCurveTo(fx + 0.07, 0.0, fx + 0.05, 0.0);
+      });
+    }
+  }
+  // Coat or bodice.
+  shape(() => {
+    f.moveTo(-0.028, 0.84);
+    f.quadraticCurveTo(-sh * 0.7, 0.835, -sh, 0.79);
+    f.quadraticCurveTo(-sh - 0.012, 0.74, -sh + 0.008, 0.7);
+    if (female) {
+      f.quadraticCurveTo(-0.08, 0.62, -0.062, waist);
+      f.lineTo(0.062, waist);
+      f.quadraticCurveTo(0.09, 0.66, sh + 0.004, 0.7);
+    } else {
+      const coat = costume.coat;
+      const hem = coat === "long" ? [0.17, 0.25] : coat === "frock" ? [0.13, 0.3] : coat === "tails" ? [0.1, 0.5] : [0.108, 0.43];
+      f.quadraticCurveTo(-0.098, 0.6, -0.094, waist);
+      f.quadraticCurveTo(-hem[0] + 0.02, (waist + hem[1]) / 2, -hem[0], hem[1]);
+      f.quadraticCurveTo(0, hem[1] - 0.015, hem[0], hem[1]);
+      f.quadraticCurveTo(hem[0] - 0.02, (waist + hem[1]) / 2, 0.094, waist);
+      f.quadraticCurveTo(0.1, 0.62, sh - 0.004, 0.7);
+      if (coat === "tails") {
+        f.lineTo(sh - 0.004, 0.7);
       }
     }
-  } else {
-    const coat = costume.coat;
-    if (coat === "long") path([[-shoulderW, shoulderY], [shoulderW, shoulderY], [0.1, 0.52], [0.16, 0.27], [-0.16, 0.27], [-0.1, 0.52]]);
-    else if (coat === "frock") path([[-shoulderW, shoulderY], [shoulderW, shoulderY], [0.1, 0.52], [0.13, 0.31], [-0.13, 0.31], [-0.1, 0.52]]);
-    else if (coat === "tails") {
-      path([[-shoulderW, shoulderY], [shoulderW, shoulderY], [0.09, 0.53], [-0.09, 0.53]]);
-      path([[-0.09, 0.54], [-0.02, 0.54], [-0.06, 0.3], [-0.11, 0.32]]);
-    } else path([[-shoulderW, shoulderY], [shoulderW, shoulderY], [0.105, 0.45], [-0.105, 0.45]]);
-    if (costume.apron) {
-      ctx.save();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "#2a1d13";
-      path([[-0.085, 0.6], [0.085, 0.6], [0.1, 0.3], [-0.1, 0.3]]);
-      ctx.restore();
-    }
+    f.quadraticCurveTo(sh + 0.012, 0.74, sh, 0.79);
+    f.quadraticCurveTo(sh * 0.7, 0.835, 0.026, 0.84);
+  });
+  if (!female && costume.coat === "tails") {
+    shape(() => {
+      f.moveTo(-0.094, waist + 0.01);
+      f.quadraticCurveTo(-0.11, 0.38, -0.085, 0.27);
+      f.lineTo(-0.035, 0.3);
+      f.quadraticCurveTo(-0.04, 0.42, -0.02, waist);
+    });
   }
-  // Arms: the left hangs; the right lifts to wave.
-  ctx.lineWidth = (female ? 0.04 : 0.048) * u;
-  const shoulderL = [-shoulderW + 0.01, shoulderY - 0.015];
-  const shoulderR = [shoulderW - 0.01, shoulderY - 0.015];
-  ctx.beginPath();
-  ctx.moveTo(...P(...shoulderL));
-  ctx.lineTo(...P(-shoulderW - 0.025, 0.62));
-  ctx.lineTo(...P(-shoulderW - 0.015, 0.47));
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(...P(-shoulderW - 0.015, 0.455), 0.022 * u, 0, Math.PI * 2);
-  ctx.fill();
-  // Upper arm from hanging (-90°) to out and up (about 35° above level); forearm up and swinging.
+  // Skirts.
+  if (female && skirt) {
+    const hemWave = (left, right, y) => {
+      f.quadraticCurveTo((left + right) / 2, y - 0.012, right, y);
+    };
+    shape(() => {
+      f.moveTo(-0.066, waist + 0.005);
+      if (skirt === "bell") {
+        f.bezierCurveTo(-0.17, waist - 0.05, -0.27, 0.15, -0.29, 0.005);
+        hemWave(-0.29, 0.29, 0.005);
+        f.bezierCurveTo(0.27, 0.15, 0.17, waist - 0.05, 0.066, waist + 0.005);
+      } else if (skirt === "full") {
+        f.bezierCurveTo(-0.13, waist - 0.08, -0.2, 0.12, -0.215, 0.005);
+        hemWave(-0.215, 0.215, 0.005);
+        f.bezierCurveTo(0.2, 0.12, 0.13, waist - 0.08, 0.066, waist + 0.005);
+      } else if (skirt === "column") {
+        f.quadraticCurveTo(-0.11, 0.3, -0.12, 0.005);
+        hemWave(-0.12, 0.13, 0.005);
+        f.quadraticCurveTo(0.11, 0.3, 0.066, waist + 0.005);
+      } else if (skirt === "aline") {
+        f.quadraticCurveTo(-0.12, 0.25, -0.15, 0.005);
+        hemWave(-0.15, 0.2, 0.0);
+        f.quadraticCurveTo(0.14, 0.25, 0.066, waist + 0.005);
+      } else if (skirt === "knee") {
+        f.quadraticCurveTo(-0.1, 0.42, -0.115, 0.3);
+        hemWave(-0.115, 0.115, 0.3);
+        f.quadraticCurveTo(0.1, 0.42, 0.066, waist + 0.005);
+      } else if (skirt === "swing") {
+        f.bezierCurveTo(-0.13, waist - 0.06, -0.19, 0.3, -0.2, 0.22);
+        hemWave(-0.2, 0.2, 0.22);
+        f.bezierCurveTo(0.19, 0.3, 0.13, waist - 0.06, 0.066, waist + 0.005);
+      }
+    });
+  } else if (female) {
+    // Trousers in the late century.
+    shape(() => {
+      f.moveTo(-0.066, waist);
+      f.lineTo(0.066, waist);
+      f.quadraticCurveTo(0.075, 0.5, 0.07, 0.45);
+      f.lineTo(-0.07, 0.45);
+      f.quadraticCurveTo(-0.075, 0.5, -0.066, waist);
+    });
+  }
+  // The left arm hangs, a little bent.
+  const sL = [-sh + 0.012, 0.775];
+  const eL = [-sh - 0.018, 0.62];
+  const hL = [-sh - 0.006, 0.47];
+  limb(...sL, ...eL, female ? 0.026 : 0.032, female ? 0.02 : 0.025);
+  limb(...eL, ...hL, female ? 0.02 : 0.025, female ? 0.016 : 0.02);
+  shape(() => f.ellipse(hL[0] + 0.004, hL[1] - 0.012, 0.018, 0.026, 0.15, 0, Math.PI * 2));
+  // The right arm lifts to wave: out, up, and the hand swings at the wrist.
   const up = ease(wave);
-  const upperAngle = (-100 + up * 135) * (Math.PI / 180);
-  const upper = 0.17;
-  const elbow = [shoulderR[0] + Math.cos(upperAngle) * upper, shoulderR[1] + Math.sin(upperAngle) * upper];
-  const foreAngle = upperAngle + up * ((55 + swing * 22) * (Math.PI / 180));
-  const fore = 0.15;
-  const hand = [elbow[0] + Math.cos(foreAngle) * fore, elbow[1] + Math.sin(foreAngle) * fore];
-  ctx.beginPath();
-  ctx.moveTo(...P(...shoulderR));
-  ctx.lineTo(...P(...elbow));
-  ctx.lineTo(...P(...hand));
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.arc(...P(...hand), 0.024 * u, 0, Math.PI * 2);
-  ctx.fill();
-  // Neck and head, in profile towards the words.
-  path([[-0.025, 0.81], [0.025, 0.81], [0.022, 0.86], [-0.022, 0.86]]);
-  const head = P(0.005, 0.915);
-  ctx.beginPath();
-  ctx.ellipse(head[0], head[1], 0.055 * u, 0.066 * u, 0, 0, Math.PI * 2);
-  ctx.fill();
-  path([[0.05, 0.93], [0.075, 0.9], [0.052, 0.885]]);
-  if (female && (costume.bun || costume.hat === "bonnet" || costume.hat === "wide")) {
-    ctx.beginPath();
-    ctx.arc(...P(-0.05, 0.93), 0.03 * u, 0, Math.PI * 2);
-    ctx.fill();
+  const sR = [sh - 0.012, 0.775];
+  const upperAngle = (-96 + up * 150) * (Math.PI / 180);
+  const eR = [sR[0] + Math.cos(upperAngle) * 0.165, sR[1] + Math.sin(upperAngle) * 0.165];
+  const foreAngle = upperAngle + up * ((40 + swing * 24) * (Math.PI / 180)) + (1 - up) * 0.12;
+  const hR = [eR[0] + Math.cos(foreAngle) * 0.15, eR[1] + Math.sin(foreAngle) * 0.15];
+  limb(...sR, ...eR, female ? 0.026 : 0.032, female ? 0.02 : 0.025);
+  limb(...eR, ...hR, female ? 0.02 : 0.025, female ? 0.016 : 0.02);
+  // An open hand when waving, fingers together, thumb out.
+  const palm = foreAngle;
+  f.save();
+  f.translate(hR[0], hR[1]);
+  f.rotate(palm - Math.PI / 2);
+  shape(() => f.ellipse(0, 0.018 + up * 0.008, 0.019, 0.03 + up * 0.008, 0, 0, Math.PI * 2));
+  if (up > 0.5) limb(0.012, 0.005, 0.03, 0.022, 0.006, 0.005);
+  f.restore();
+  // Neck and head in profile: brow, nose, lips, chin.
+  shape(() => {
+    f.moveTo(-0.026, 0.82);
+    f.lineTo(-0.028, 0.86);
+    f.bezierCurveTo(-0.07, 0.88, -0.07, 0.975, -0.005, 0.985);
+    f.bezierCurveTo(0.035, 0.99, 0.052, 0.965, 0.054, 0.94);
+    f.quadraticCurveTo(0.054, 0.925, 0.058, 0.918);
+    f.lineTo(0.074, 0.896);
+    f.quadraticCurveTo(0.072, 0.888, 0.058, 0.888);
+    f.quadraticCurveTo(0.062, 0.88, 0.056, 0.876);
+    f.quadraticCurveTo(0.06, 0.868, 0.055, 0.863);
+    f.quadraticCurveTo(0.054, 0.85, 0.04, 0.848);
+    f.quadraticCurveTo(0.026, 0.846, 0.02, 0.84);
+    f.lineTo(0.024, 0.82);
+  });
+  // Hair.
+  if (female && (costume.bun || costume.hat === "bonnet" || costume.hat === "wide" || costume.hat === "mob")) {
+    shape(() => f.ellipse(-0.055, 0.93, 0.03, 0.028, 0, 0, Math.PI * 2));
   }
-  if (female && costume.hair === "bob") path([[-0.065, 0.96], [0.03, 0.985], [0.045, 0.95], [-0.02, 0.95], [-0.07, 0.85], [-0.075, 0.9]]);
+  if (female && costume.hair === "bob") {
+    shape(() => {
+      f.moveTo(0.03, 0.985);
+      f.bezierCurveTo(-0.04, 1.0, -0.085, 0.95, -0.07, 0.86);
+      f.quadraticCurveTo(-0.04, 0.85, -0.03, 0.87);
+      f.quadraticCurveTo(-0.02, 0.95, 0.045, 0.955);
+    });
+  }
   if (female && costume.hair === "set") {
-    ctx.beginPath();
-    ctx.ellipse(...P(-0.01, 0.95), 0.07 * u, 0.05 * u, 0, 0, Math.PI * 2);
-    ctx.fill();
+    shape(() => f.ellipse(-0.012, 0.955, 0.068, 0.045, -0.15, 0, Math.PI * 2));
+    shape(() => f.ellipse(-0.05, 0.9, 0.03, 0.035, 0, 0, Math.PI * 2));
+  }
+  if (!female && !costume.hat) {
+    shape(() => f.ellipse(-0.01, 0.962, 0.058, 0.03, -0.1, 0, Math.PI * 2));
   }
   // Hats.
   const hat = costume.hat;
-  const brim = (w, y, t = 0.012) => {
-    ctx.beginPath();
-    ctx.ellipse(...P(0, y), w * u, t * u, 0, 0, Math.PI * 2);
-    ctx.fill();
-  };
+  const brim = (w, y, t = 0.011, tilt = 0) => shape(() => f.ellipse(0.005, y, w, t, tilt, 0, Math.PI * 2));
   if (hat === "top") {
-    brim(0.085, 0.965);
-    path([[-0.05, 0.965], [0.05, 0.965], [0.055, 1.1], [-0.055, 1.1]]);
+    brim(0.082, 0.968, 0.011, -0.03);
+    shape(() => {
+      f.moveTo(-0.047, 0.968);
+      f.quadraticCurveTo(-0.052, 1.04, -0.05, 1.105);
+      f.quadraticCurveTo(0.005, 1.112, 0.058, 1.105);
+      f.quadraticCurveTo(0.06, 1.04, 0.054, 0.968);
+    });
   } else if (hat === "bowler") {
-    brim(0.078, 0.965);
-    ctx.beginPath();
-    ctx.ellipse(...P(0, 0.975), 0.058 * u, 0.06 * u, 0, Math.PI, 0);
-    ctx.fill();
+    brim(0.075, 0.966, 0.011, -0.04);
+    shape(() => f.ellipse(0.004, 0.97, 0.056, 0.062, 0, 0, Math.PI));
   } else if (hat === "tricorn") {
-    path([[-0.1, 0.975], [0.1, 0.975], [0.06, 1.03], [0, 1.05], [-0.06, 1.03]]);
+    shape(() => {
+      f.moveTo(-0.1, 0.965);
+      f.quadraticCurveTo(-0.07, 1.0, -0.055, 1.03);
+      f.quadraticCurveTo(0.0, 1.065, 0.06, 1.03);
+      f.quadraticCurveTo(0.08, 1.0, 0.11, 0.97);
+      f.quadraticCurveTo(0.005, 0.95, -0.1, 0.965);
+    });
   } else if (hat === "brim") {
-    brim(0.11, 0.968, 0.016);
-    ctx.beginPath();
-    ctx.ellipse(...P(0, 0.98), 0.055 * u, 0.05 * u, 0, Math.PI, 0);
-    ctx.fill();
+    brim(0.11, 0.966, 0.015, -0.05);
+    shape(() => f.ellipse(0.003, 0.972, 0.052, 0.055, 0, 0, Math.PI));
   } else if (hat === "cap" || hat === "seacap") {
-    ctx.beginPath();
-    ctx.ellipse(...P(0, 0.975), 0.065 * u, 0.03 * u, 0, Math.PI, 0);
-    ctx.fill();
-    path([[0.03, 0.97], [0.1, 0.958], [0.1, 0.965], [0.03, 0.982]]);
+    shape(() => {
+      f.moveTo(-0.06, 0.958);
+      f.bezierCurveTo(-0.07, 1.01, 0.04, 1.02, 0.06, 0.975);
+      f.quadraticCurveTo(0.1, 0.968, 0.105, 0.957);
+      f.quadraticCurveTo(0.06, 0.95, -0.06, 0.958);
+    });
   } else if (hat === "trilby") {
-    brim(0.085, 0.968);
-    path([[-0.048, 0.968], [0.048, 0.968], [0.042, 1.03], [0, 1.02], [-0.042, 1.03]]);
+    brim(0.085, 0.966, 0.01, -0.06);
+    shape(() => {
+      f.moveTo(-0.046, 0.966);
+      f.quadraticCurveTo(-0.05, 1.02, -0.035, 1.035);
+      f.quadraticCurveTo(0.0, 1.02, 0.04, 1.035);
+      f.quadraticCurveTo(0.052, 1.0, 0.05, 0.966);
+    });
   } else if (hat === "bonnet") {
-    ctx.beginPath();
-    ctx.ellipse(...P(0.005, 0.93), 0.075 * u, 0.085 * u, 0, Math.PI * 0.85, Math.PI * 2.2);
-    ctx.fill();
-    path([[0.06, 0.99], [0.095, 0.93], [0.08, 0.9], [0.05, 0.96]]);
+    shape(() => {
+      f.moveTo(-0.075, 0.86);
+      f.bezierCurveTo(-0.1, 0.96, -0.04, 1.02, 0.03, 1.0);
+      f.quadraticCurveTo(0.09, 0.99, 0.098, 0.93);
+      f.quadraticCurveTo(0.06, 0.95, 0.03, 0.965);
+      f.quadraticCurveTo(-0.04, 0.96, -0.045, 0.87);
+    });
   } else if (hat === "mob" || hat === "coif") {
-    ctx.beginPath();
-    ctx.ellipse(...P(-0.005, 0.965), 0.07 * u, 0.055 * u, 0, Math.PI, 0);
-    ctx.fill();
-    if (hat === "mob") brim(0.075, 0.955, 0.01);
+    shape(() => f.ellipse(-0.008, 0.96, 0.068, 0.05, -0.1, 0, Math.PI));
+    if (hat === "mob") shape(() => f.ellipse(-0.008, 0.955, 0.078, 0.012, -0.1, 0, Math.PI * 2));
+    if (hat === "coif") limb(-0.06, 0.95, -0.07, 0.86, 0.012, 0.01);
   } else if (hat === "wide") {
-    ctx.beginPath();
-    ctx.ellipse(...P(0, 0.97), 0.15 * u, 0.022 * u, -0.08, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.ellipse(...P(0, 0.985), 0.06 * u, 0.04 * u, 0, Math.PI, 0);
-    ctx.fill();
+    brim(0.16, 0.972, 0.02, -0.1);
+    shape(() => f.ellipse(-0.005, 0.985, 0.06, 0.045, -0.1, 0, Math.PI));
   } else if (hat === "cloche") {
-    ctx.beginPath();
-    ctx.ellipse(...P(0, 0.94), 0.068 * u, 0.072 * u, 0, Math.PI * 0.95, Math.PI * 2.05);
-    ctx.fill();
+    shape(() => {
+      f.moveTo(-0.07, 0.9);
+      f.bezierCurveTo(-0.08, 1.02, 0.05, 1.03, 0.068, 0.93);
+      f.quadraticCurveTo(0.03, 0.945, -0.02, 0.94);
+      f.quadraticCurveTo(-0.05, 0.93, -0.07, 0.9);
+    });
   } else if (hat === "nursecap") {
-    path([[-0.05, 0.97], [0.05, 0.97], [0.035, 1.01], [-0.035, 1.01]]);
+    shape(() => {
+      f.moveTo(-0.05, 0.965);
+      f.lineTo(-0.04, 1.01);
+      f.lineTo(0.035, 1.01);
+      f.lineTo(0.05, 0.965);
+    });
   }
+  f.setTransform(1, 0, 0, 1, 0, 0);
+
+  // The cut, lit: a warm glow behind, a fine light edge on the side facing the lamp.
+  const r = rimLayer.getContext("2d");
+  r.setTransform(1, 0, 0, 1, 0, 0);
+  r.globalCompositeOperation = "source-over";
+  r.clearRect(0, 0, W, H);
+  r.drawImage(figureLayer, 0, 0);
+  r.globalCompositeOperation = "source-in";
+  r.fillStyle = rim;
+  r.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  if (ground) {
+    const shadow = ctx.createRadialGradient(x, feet, 0, x, feet, h * 0.26);
+    shadow.addColorStop(0, "rgba(0,0,0,0.55)");
+    shadow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = shadow;
+    ctx.save();
+    ctx.translate(x, feet);
+    ctx.scale(1, 0.14);
+    ctx.translate(-x, -feet);
+    ctx.fillRect(x - h * 0.3, feet - h * 0.3, h * 0.6, h * 0.6);
+    ctx.restore();
+  }
+  ctx.shadowColor = rim;
+  ctx.shadowBlur = Math.max(4, h * 0.05);
+  ctx.globalAlpha = alpha * 0.55;
+  ctx.drawImage(rimLayer, 0, 0);
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = alpha * 0.9;
+  const edge = Math.max(1, h * 0.006);
+  ctx.drawImage(rimLayer, -edge * 0.6, -edge);
+  ctx.globalAlpha = alpha;
+  // The cut itself: near-black, warmed a touch, so it reads as paper rather than a hole.
+  r.globalCompositeOperation = "source-in";
+  const fill = r.createLinearGradient(0, feet - h, 0, feet);
+  fill.addColorStop(0, "#2a1d14");
+  fill.addColorStop(1, "#0d0906");
+  r.fillStyle = fill;
+  r.fillRect(0, 0, W, H);
+  ctx.drawImage(rimLayer, 0, 0);
   ctx.restore();
 }
 
@@ -911,7 +1042,7 @@ function drawCameo(ctx, costume, cx, cy, r, alpha, rim) {
   ctx.strokeStyle = rim;
   ctx.stroke();
   ctx.clip();
-  drawFigure(ctx, costume, cx - r * 0.05, cy + r * 2.25, r * 2.6, { wave: 0, alpha: 1, rim: "rgba(0,0,0,0)" });
+  drawFigure(ctx, costume, cx - r * 0.12, cy + r * 3.15, r * 3.5, { wave: 0, alpha: 1, rim: "#efe4cf", ground: false });
   ctx.restore();
 }
 
@@ -960,10 +1091,12 @@ function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true
     if (script.title.era) {
       ctx.font = UI(Math.round(w * 0.033), 600);
       ctx.fillStyle = "rgba(255,248,236,0.86)";
-      const era = script.title.era.toUpperCase().split("").join(String.fromCharCode(8202));
-      const fitted = fitText(ctx, era, (s) => UI(s, 600), Math.round(w * 0.033), w * 0.66, 1, Math.round(w * 0.022));
+      const era = script.title.era.toUpperCase();
+      if ("letterSpacing" in ctx) ctx.letterSpacing = `${Math.round(w * 0.004)}px`;
+      const fitted = fitText(ctx, era, (s) => UI(s, 600), Math.round(w * 0.032), w * 0.66, 2, Math.round(w * 0.022));
       ctx.font = UI(fitted.size, 600);
-      ctx.fillText(fitted.lines[0], w / 2, h * 0.62);
+      fitted.lines.forEach((line, i) => ctx.fillText(line, w / 2, h * 0.62 + i * fitted.size * 1.3));
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
     }
     if (script.title.place) {
       const fitted = fitText(ctx, script.title.place, (s) => `italic ${DISPLAY(s, 400)}`, Math.round(w * 0.05), w * 0.62, 1, Math.round(w * 0.03));
@@ -1071,13 +1204,20 @@ function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true
       const lineH = fitted.size * 1.18;
       const blockH = fitted.lines.length * lineH + (line.note ? fitted.size * 0.9 : 0);
       const y0 = h * (left ? 0.6 : 0.7) - blockH / 2;
-      const band = ctx.createLinearGradient(0, y0 - lineH * 1.2, 0, y0 + blockH + lineH * 0.8);
-      band.addColorStop(0, "rgba(8,6,4,0)");
-      band.addColorStop(0.3, `rgba(8,6,4,${0.55 * a})`);
-      band.addColorStop(0.75, `rgba(8,6,4,${0.55 * a})`);
-      band.addColorStop(1, "rgba(8,6,4,0)");
-      ctx.fillStyle = band;
-      ctx.fillRect(left ? x - w * 0.04 : 0, y0 - lineH * 1.2, left ? w : w, blockH + lineH * 2);
+      // A soft pool of shade behind the words, with no edge to it.
+      const cx = left ? x + maxW * 0.45 : x;
+      const cy = y0 + blockH / 2;
+      const rx = (left ? maxW * 0.75 : maxW * 0.7);
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(1, (blockH + lineH * 1.6) / (2 * rx));
+      const pool = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      pool.addColorStop(0, `rgba(8,6,4,${0.62 * a})`);
+      pool.addColorStop(0.6, `rgba(8,6,4,${0.42 * a})`);
+      pool.addColorStop(1, "rgba(8,6,4,0)");
+      ctx.fillStyle = pool;
+      ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
+      ctx.restore();
       ctx.globalAlpha = a;
       ctx.textAlign = left ? "left" : "center";
       ctx.font = DISPLAY(fitted.size, 520);
@@ -1475,7 +1615,7 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
   if (imagined?.video && imagined.default !== false) mode = "imagined";
 
   if (autoplay && !reduce) ready.then(() => alive && play());
-  return {
+  const control = {
     el,
     ready,
     play,
@@ -1483,6 +1623,10 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
     restart,
     get ended() { return ended; },
     get isPlaying() { return playing; },
+    seek(time) {
+      t = Math.max(0, Math.min(FILM_SECONDS, time));
+      draw();
+    },
     destroy() {
       alive = false;
       playing = false;
@@ -1497,6 +1641,8 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
       el.remove();
     },
   };
+  el.filmControl = control;
+  return control;
 }
 
 /** Attach an imagined clip, where data/imagined.json has one for this person. */
