@@ -59,12 +59,73 @@ const WORLD_EVENTS = [
   { sort: 20200311, year: "2020", title: "Covid-19 is called a pandemic", text: "The World Health Organization’s description, 11 March 2020. World history." },
 ];
 
+/**
+ * The researchers' notes name people by their file id (@I17@). On the page each becomes a link
+ * with the person's name: where the name already follows the id, the id goes and the name is linked;
+ * where it does not, the name takes the id's place. An id the public file does not hold stays as written.
+ * Works on escaped text; `keep` holds each link aside so later steps leave it alone.
+ */
+function linkPeopleIds(html, keep) {
+  const word = "[^\\s,;:()<>@\\[\\]*/\\u0000]+";
+  const pattern = new RegExp(`@(I\\d+)@((?: ${word}){0,5})`, "g");
+  html = html.replace(pattern, (whole, num, after) => {
+    const person = archive?.byId?.get(`@${num}@`);
+    if (!person) return whole;
+    const href = `#/person/${encodeURIComponent(person.id)}`;
+    const link = (label) => keep(`<a class="person-ref" href="${href}">${label}</a>`);
+    const words = after.trim() ? after.trim().split(" ") : [];
+    const first = esc(person.displayName.split(/\s+/)[0] || "").toLowerCase();
+    if (words.length && first && words[0].replace(/[.'’]+$/, "").toLowerCase() === first) {
+      let count = 1;
+      while (count < words.length && /^[A-Z]/.test(words[count])) count += 1;
+      const rest = words.slice(count).join(" ");
+      return link(words.slice(0, count).join(" ")) + (rest ? ` ${rest}` : "");
+    }
+    return link(esc(person.displayName)) + after;
+  });
+  // A family id reads as the couple; a parenthesis holding only a family id says nothing a reader needs.
+  html = html.replace(/\s?\(@F\d+@\)/g, (whole) => (familyById(whole.match(/@F\d+@/)[0]) ? "" : whole));
+  html = html.replace(/(\b[Ff]amily )?@(F\d+)@/g, (whole, word, num) => {
+    const family = familyById(`@${num}@`);
+    const names = family ? [family.husb, family.wife].map((id) => archive.byId.get(id)).filter(Boolean) : [];
+    if (!names.length) return whole;
+    const couple = names.map((person) => keep(`<a class="person-ref" href="#/person/${encodeURIComponent(person.id)}">${esc(person.displayName)}</a>`)).join(" and ");
+    return word ? `${word}of ${couple}` : `the family of ${couple}`;
+  });
+  // A source id becomes a link to that record on the Sources page.
+  return html.replace(/@(S\d+)@/g, (whole, num) => {
+    const source = archive?.sources?.find((item) => item.id === whole);
+    if (!source) return whole;
+    // Numbered as the Sources page numbers it.
+    return keep(`<a class="source-ref" href="#/sources/${encodeURIComponent(whole)}" title="${esc(source.title)}">source ${archive.sources.indexOf(source) + 1}</a>`);
+  });
+}
+
+function familyById(id) {
+  return (archive?.families || []).find((family) => family.id === id);
+}
+
+/** Working labels from the research files that a reader of the page should not see. */
+function tidyDraft(text) {
+  return String(text || "")
+    .replace(/\*\*Story layer \(for the later webpage\):\*\*/gi, "**The story, in brief:**")
+    .replace(/^Story layer:\s*/i, "");
+}
+
+/** Plain note text, escaped, with its file ids made into links. */
+function noteText(text) {
+  const kept = [];
+  const keep = (html) => `\u0000${kept.push(html) - 1}\u0000`;
+  return linkPeopleIds(esc(text), keep).replace(/\u0000(\d+)\u0000/g, (_, index) => kept[Number(index)]);
+}
+
 /** Inline markdown: `code`, [links](url), bare URLs, **bold**, *italic* and ~~struck~~ text. */
 function inline(text) {
   const kept = [];
   const keep = (html) => `\u0000${kept.push(html) - 1}\u0000`;
   let html = esc(text);
   html = html.replace(/`([^`]+)`/g, (_, code) => keep(`<code>${code}</code>`));
+  html = linkPeopleIds(html, keep);
   html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => keep(`<a href="${url}" rel="noopener noreferrer">${label}</a>`));
   html = html.replace(/https?:\/\/[^\s<\u0000]+/g, (url) => {
     const clean = url.replace(/[),.;:]+$/, "");
@@ -208,7 +269,7 @@ function factHtml(fact) {
     return `<li>
       <span class="source-cite-title">${titleHtml}</span>
       ${citation.page ? `<span class="source-cite-line">${esc(citation.page)}</span>` : ""}
-      ${citation.note ? `<span class="source-cite-line">${esc(citation.note)}</span>` : ""}
+      ${citation.note ? `<span class="source-cite-line">${noteText(citation.note)}</span>` : ""}
       ${citation.text ? `<blockquote>${esc(citation.text)}</blockquote>` : ""}
     </li>`;
   }).join("");
@@ -217,7 +278,7 @@ function factHtml(fact) {
     <span class="record-label">${esc(fact.label || fact.tag)}</span>
     <span class="record-value">${factValue(fact)}</span>
     ${badge(fact.confidence)}
-    ${fact.note ? `<p class="record-note">${esc(fact.note)}</p>` : ""}
+    ${fact.note ? `<p class="record-note">${noteText(tidyDraft(fact.note))}</p>` : ""}
     <details class="record-sources">
       <summary>Why ${esc(fact.confidence || "shown")} · ${count}</summary>
       <p class="because">${esc(fact.because)}</p>
@@ -323,7 +384,7 @@ function researchNotesHtml(person) {
   if (person.living || !person.publicNotes.length) return "";
   const items = person.publicNotes.map((note) => `<li>
       <p class="note-meta">${badge(note.level)}${note.because ? `<span class="fine">${esc(note.because)}</span>` : ""}</p>
-      <blockquote>${esc(note.text)}</blockquote>
+      <blockquote>${noteText(tidyDraft(note.text))}</blockquote>
     </li>`).join("");
   return `<section class="research-notes">
     <h2>Research notes</h2>
@@ -561,7 +622,7 @@ function personArticle(person, { compact = false } = {}) {
   const facts = person.publicFacts.map(factHtml).join("");
   const extra = isWallace(person) ? degreeConflict() : isBrian(person) ? brianCaveat() : "";
   const narrative = person.narrative?.body && !person.living
-    ? `<section class="narrative"><h2>In the written record</h2>${renderMd(person.narrative.body, { level: 3 })}</section>`
+    ? `<section class="narrative"><h2>In the written record</h2>${renderMd(tidyDraft(person.narrative.body), { level: 3 })}</section>`
     : "";
   const story = compact ? "" : [extra, lifeHtml(person, content, { badge }), narrative, researchNotesHtml(person)].join("").trim();
   const record = `<aside class="person-record" aria-labelledby="record-title">
@@ -1590,11 +1651,11 @@ function renderSources() {
   const items = archive.sources.map((source) => {
     const url = source.urls?.[0];
     const title = url ? `<a href="${esc(url)}" rel="noopener noreferrer">${esc(source.title)}</a>` : esc(source.title);
-    return `<li class="source-item">
+    return `<li class="source-item" id="source-${esc(source.id.replace(/@/g, ""))}">
       <p class="source-title">${title}</p>
       ${source.publ ? `<p class="source-line">${esc(source.publ)}</p>` : ""}
       ${source.text ? `<blockquote>${esc(source.text)}</blockquote>` : ""}
-      ${source.note ? `<p class="source-line fine">${esc(source.note)}</p>` : ""}
+      ${source.note ? `<p class="source-line fine">${noteText(source.note)}</p>` : ""}
     </li>`;
   }).join("");
   return `<section class="page-head">
@@ -1761,6 +1822,14 @@ function wire(name, arg, rest) {
   if (name === "journey") wireJourney(arg);
   if (name === "trade" || name === "person" || name === "story") stopReels = wireReels(main);
   if (name === "person") wirePersonFilm(arg);
+  if (name === "sources" && arg) {
+    // A note's source link lands on that record, marked for a moment.
+    const item = document.getElementById(`source-${String(arg).replace(/@/g, "")}`);
+    if (item) requestAnimationFrame(() => {
+      item.scrollIntoView({ block: "start", behavior: "instant" });
+      item.classList.add("is-target");
+    });
+  }
 }
 
 function wirePeople() {
@@ -2352,8 +2421,19 @@ function wireTree(selectedId) {
     // Readable from the start: Elodie near the foot, names at 13 px or more.
     const root = nodeById.get(archive.rootId) || layout.nodes[0];
     const free = pz.area();
-    const k = Math.max(0.82, Math.min(1, (free.height - 40) / (root.h * 5)));
-    return pz.set({ k, x: free.cx - (root.x + root.w / 2) * k, y: free.bottom - 24 - (root.y + root.h) * k }, { animate });
+    let k = Math.max(0.82, Math.min(1, (free.height - 40) / (root.h * 5)));
+    // A short screen (a phone on its side) still shows her parents above her, a little smaller.
+    const parentTops = (p(root.id)?.parents || []).map((link) => nodeById.get(link.id ?? link)?.y).filter(Number.isFinite);
+    let foot = 24;
+    if (parentTops.length) {
+      const span = root.y + root.h - Math.min(...parentTops);
+      const fits = (free.height - 48) / span;
+      if (fits < k) {
+        foot = 12;
+        k = Math.max(0.5, (free.height - 2 * foot) / span);
+      }
+    }
+    return pz.set({ k, x: free.cx - (root.x + root.w / 2) * k, y: free.bottom - foot - (root.y + root.h) * k }, { animate });
   };
   const flyTo = (id) => {
     const node = nodeById.get(id);

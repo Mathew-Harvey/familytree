@@ -864,6 +864,9 @@ main .md-body h4 { font: 600 var(--fs-sm)/1.3 var(--font-ui); letter-spacing: 0.
   color: var(--label);
   font-variant-numeric: lining-nums tabular-nums;
 }
+.source-item { scroll-margin-top: calc(var(--site-header-h, 72px) + 1rem); }
+.source-item.is-target { animation: source-mark 2.4s ease-out 1; }
+@keyframes source-mark { 0%, 40% { background: rgb(124 47 42 / 0.1); } 100% { background: transparent; } }
 .source-title { margin: 0; font-weight: 600; line-height: 1.4; }
 .source-line { margin: 2px 0 0; font-size: var(--fs-sm); color: var(--ink-2); }
 .source-item blockquote { font-size: var(--fs-sm); margin: var(--sp-1) 0 0; }
@@ -1194,7 +1197,6 @@ body.photos-natural .era-frame img { filter: none; }
   .nav-more-label { display: block; margin: var(--sp-5) 0 var(--sp-1) var(--sp-2); font: 600 var(--fs-xs)/1.3 var(--font-ui); letter-spacing: var(--track-label); text-transform: uppercase; color: var(--label); }
   .nav-more-list { display: block; position: static; min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; }
   .nav-more-list li { border-bottom: 1px solid var(--rule-soft); }
-  body.nav-open { overflow: hidden; }
   body.in-tree #site-nav { background: var(--night-2); border-left-color: var(--night-line); }
   body.in-tree .nav-list > li, body.in-tree .nav-more-list li { border-bottom-color: var(--night-line); }
   body.in-tree #site-nav .nav-sub a { border-color: var(--night-line); }
@@ -3177,6 +3179,8 @@ main .wall-group h2 { margin: 0; color: var(--ink-2); }
 .tree-app .family-switch a[aria-current="page"] { background: #f4eee4; color: var(--ink); }
 .tree-app .hud-modes .mode-btn { min-height: 2.25rem; }
 .tree-app .hud-search { flex: 0 1 15rem; min-width: 11rem; }
+/* Each card blurs what is behind it, so each is its own layer: the search list and the help note must sit above the cards after them */
+.tree-app .hud-search, .tree-app .hud-title { position: relative; z-index: 3; }
 
 /* View controls: labels fit their buttons */
 .tree-app .tree-hud-side { align-items: flex-end; }
@@ -3902,7 +3906,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 }
 
 /* ---- A film in its own window: opened from the tree, the fan or the walk ------------- */
-html:has(.film-dialog[open]) { overflow: hidden; }
+html:has(.film-dialog[open]), html:has(body.nav-open) { overflow: hidden; }
 .film-dialog {
   position: fixed;
   inset: 0;
@@ -4114,4 +4118,46 @@ html:has(.film-dialog[open]) { overflow: hidden; }
   .hero-reel .lede { font-size: 0.98rem; }
   .hero-doors { margin: 1rem 0 0.7rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-door-line { display: none; }
+}
+
+/* A tablet held upright: two rows of controls, not four. Name, search and who to show on one; the views below. */
+@media (min-width: 601px) and (max-width: 900px) and (min-height: 501px) {
+  .tree-app .hud-title { order: 0; flex: 0 0 auto; padding: 0.3rem 0.35rem 0.3rem 0.9rem; }
+  .tree-app .hud-title h1 { font-size: 1.2rem; }
+  .tree-app .hud-search { order: 1; flex: 1 1 10rem; min-width: 0; }
+  .tree-app .hud-search input { padding: 0.6rem 0.9rem; font-size: 16px; }
+  .tree-app .hud-modes, .tree-app .hud-line, .tree-app .hud-link { order: 1; }
+  .tree-app .family-switch { order: 2; flex: 1 1 100%; }
+}
+
+/* A phone on its side has little height: a slimmer header leaves more of it to the page. */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --header-h: 44px; }
+  .site-header { padding-block: 2px; }
+  .brand { min-height: 40px; gap: var(--sp-2); }
+  .brand-mark { width: 26px; height: 26px; }
+  .brand-kicker { display: none; }
+  .brand-title { font-size: 1.02rem; }
+  #nav-toggle { min-height: 40px; }
+}
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 800px) {
+  /* The views row already says which view this is: the title keeps only its help button. */
+  .tree-app .hud-title { padding: 0.2rem; }
+  .tree-app .hud-title h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tree-app .family-switch { width: auto; }
+  .tree-app .family-switch a { padding: 0.25rem 0.45rem; }
+  .tree-app .hud-search { flex-basis: 6rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 640px) {
+  /* The smallest phones on their side: who to show moves to the foot, between the key and the view buttons. */
+  .tree-app:not(.fan-app) .hud-modes { position: fixed; left: 50%; bottom: 0.5rem; transform: translateX(-50%); z-index: 2; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  /* The fan has two more controls than the tree: its title keeps only the help button, so all fit on one row. */
+  .fan-app .hud-title { padding: 0.2rem; }
+  .fan-app .hud-title h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fan-app .family-switch { width: auto; }
+  .fan-app .family-switch a { padding: 0.25rem 0.45rem; }
+  .fan-app .hud-card.segmented { padding: 0.2rem; }
+  .fan-app .hud-card.segmented button { font-size: 0.76rem; padding: 0.25rem 0.55rem; min-height: 1.9rem; }
 }
