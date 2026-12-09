@@ -88,4 +88,7 @@ Things that would turn an inference into a fact, in rough order of value:
 - `#/fan` and `#/fan/<focusId>/<selectedId>` draw the ancestor fan (`js/fan.js`). Colour modes: era of birth, region of birth (`REGIONS` in js/fan.js: add a test pattern there if a new place does not match), and fact count.
 - Kinship labels ("Aunt", "4× great-grandfather", "Emma's husband") are computed from GEDCOM links only, relative to the root. They appear on the wall, the tree drawer, living tree cards and person pages.
 - The home page lists anniversaries from fully dated facts within three days of today.
+- `#/constellation` and `#/constellation/<id>` are Deep time (`js/constellation.js`). It reads only the GEDCOM: depth from the earliest birth, baptism or christening year, position seeded by birthplace region. Nothing to add by hand.
+- Where a family's CHIL line says `PEDI adopted` and another says `PEDI birth`, the fan offers both lines and kinship labels the birth line "Birth …". Keep PEDI on both families so this keeps working.
+- `scripts/validate.mjs` warns when someone is marked Living but is a parent of someone born before 1920, or a child of a marriage before 1900. Check the record if you see it.
 - Leads found on the open web while building are recorded in data/open-questions-public.md under "Leads noted while building the site" and as `inferred[]` entries with a basis; they are never written as facts.

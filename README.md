@@ -65,6 +65,12 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 | `css/site.css` | Layout, type, and the sepia-to-colour treatment. |
 | `js/gedcom.js` | GEDCOM parser, names, confidence, relationships, map places. |
 | `js/tree.js` | Zoomable tree. Elodie is at the bottom; ancestors stand above her. |
+| `js/fan.js` | The ancestor fan: rings, colours, and the adoptive or birth line. |
+| `js/constellation.js` | Deep time: the whole file as a 3D sky, depth as year of birth. Loads its library only on that view. |
+| `js/panzoom.js` | Shared drag, pinch, wheel and key handling for the tree and the fan, with tweened moves. |
+| `js/motion.js` | View Transitions between pages, the fan glide, and the glow along a lineage. |
+| `js/kinship.js` | Kinship to Elodie from GEDCOM links only ("Birth grandmother", "Emma's husband"). |
+| `assets/vendor/` | Third-party code kept with the site, with its licence and checksum (3d-force-graph, MIT). |
 | `js/main.js` | Pages: record, people, timeline, stories, questions; routing. |
 | `js/journey.js` | The walk back through time: scroll-driven eras, picture reels, film grids. |
 | `js/trades.js` | The trades index and trade pages. |
@@ -90,9 +96,17 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 - Green line: `PEDI birth`.
 - Double green line: `PEDI adopted`.
 - Dashed line: a step relationship. It is drawn when someone is the spouse of a parent and is not recorded as a parent. It is a reading of the links, explained on the page, not a new person.
-- “Whole archive” shows everyone. “Elodie’s lines” keeps her ancestors, their spouses, and the step relationships on those lines.
+- “Everyone” shows the whole file. “Close family” keeps Elodie’s direct lines with their spouses, the aunts, uncles and cousins, and the step relationships on those lines.
 
-The People page is a wall of cards: everyone in the file, youngest generation first, tinted by era, with kinship to Elodie, trade, and dots for how much the file records, filtered by line, era, place and search. The Fan draws every known ancestor in a half-circle, one ring a generation, coloured by era, birthplace, or how much the file knows; choose a name for details, double-click to centre the fan there. The tree fills the window. Drag the canvas, scroll or pinch to zoom, double-click to zoom in, or use the buttons; type a name to jump to anyone, and choose a card to open a drawer with their facts and the line back to Elodie. Plus and minus work when the chart has focus.
+The People page is a wall of cards: everyone in the file, youngest generation first, tinted by era, with kinship to Elodie, trade, and dots for how much the file records, filtered by line, era, place and search.
+
+The tree fills the window. Drag to move; pinch, Ctrl and scroll, or a mouse wheel zooms, and a trackpad pans; double-click or double-tap zooms in. Type a name to jump to anyone (arrow keys move through the matches). Choosing a card opens a drawer (a bottom sheet on a phone) and draws the line back to Elodie, generation by generation, without rebuilding the page or adding to the browser history. Zoomed out, cards drop to names, then to shapes. Arrow keys pan and plus and minus zoom when the chart has focus.
+
+The Fan draws every known ancestor in a half-circle, one ring a generation, coloured by era, birthplace, or how much the file knows. Choose a name for details; double-click or double-tap to centre the fan there, and the rings glide to their new places. Where a child was adopted, a toggle follows the family that raised her or her birth parents, and the birth line is labelled "Birth grandmother" and so on.
+
+Deep time puts the whole file in one 3D sky. Depth is the year of birth, so flying in is walking back. Choosing someone lights the line between them and Elodie and flies the camera there; "Walk back" travels era by era down Elodie's line. People with no year of birth are drawn faint at an estimated depth. Living people sit at "now" with no year. Without WebGL the view says so and points to the tree.
+
+Movement follows `prefers-reduced-motion`: with it on, views jump instead of gliding.
 
 ### The map
 
