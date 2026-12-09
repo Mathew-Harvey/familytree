@@ -65,7 +65,43 @@ const WORLD_EVENTS = [
  * where it does not, the name takes the id's place. An id the public file does not hold stays as written.
  * Works on escaped text; `keep` holds each link aside so later steps leave it alone.
  */
+// Someone who may be living is shown by their given name alone, even where a research note
+// writes their full name: "Anthony D Bishop" reads "Anthony". A name that runs on from
+// another ("Brian Anthony Bishop") is someone else's, and is left as written.
+const livingNameCache = new WeakMap();
+function livingNames() {
+  if (!archive?.people) return [];
+  let list = livingNameCache.get(archive);
+  if (list) return list;
+  list = [];
+  const quote = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  for (const person of archive.people) {
+    if (!person.living) continue;
+    const given = String(person.givn || person.displayName || "").trim().split(/\s+/)[0];
+    if (!given || given.length < 2) continue;
+    const surnames = new Set((person.parents || []).map((link) => archive.byId?.get(link.id ?? link)?.surn).filter(Boolean));
+    if (person.surn) surnames.add(person.surn);
+    for (const surname of surnames) {
+      list.push({ given, pattern: new RegExp(`(\\p{Lu}\\p{Ll}+\\s+)?\\b${quote(given)}((?:\\s+\\p{Lu}\\.?(?=\\s)|\\s+\\p{Lu}\\p{Ll}+){0,2})\\s+${quote(surname)}\\b`, "gu") });
+    }
+  }
+  // Given names in the file: only one of these, just before, makes the words someone else's name.
+  list.givens = new Set(archive.people.flatMap((person) => String(person.givn || "").split(/\s+/)).filter((word) => word.length > 1));
+  livingNameCache.set(archive, list);
+  return list;
+}
+
+function guardLiving(text) {
+  let out = String(text);
+  const names = livingNames();
+  for (const { given, pattern } of names) {
+    out = out.replace(pattern, (whole, before) => (before && names.givens.has(before.trim()) ? whole : `${before || ""}${given}`));
+  }
+  return out;
+}
+
 function linkPeopleIds(html, keep) {
+  html = guardLiving(html);
   const word = "[^\\s,;:()<>@\\[\\]*/\\u0000]+";
   const pattern = new RegExp(`@(I\\d+)@((?: ${word}){0,5})`, "g");
   html = html.replace(pattern, (whole, num, after) => {
