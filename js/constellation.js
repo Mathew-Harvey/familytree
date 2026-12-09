@@ -642,7 +642,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       });
     graph.d3Force("charge").strength(-36);
     graph.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    graph.cameraPosition({ x: 0, y: -60, z: 300 }, { x: 0, y: 0, z: -320 }, 0);
+    graph.cameraPosition(...nowView(), 0);
     status.hidden = true;
     document.addEventListener("visibilitychange", onVisibility);
     frame = requestAnimationFrame(tick);
@@ -650,6 +650,14 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   }).catch((error) => {
     status.textContent = `${error.message} The fan and the lifelines show the same people.`;
   });
+
+  // The opening view, from just past now looking back. A tall, narrow screen sees less across,
+  // so the camera stands further back there, enough to keep the recent lights and Elodie in frame.
+  function nowView() {
+    const aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
+    const back = Math.min(2, Math.max(1, 0.8 / aspect));
+    return [{ x: 0, y: -60 * back, z: -320 + 620 * back }, { x: 0, y: 0, z: -320 }];
+  }
 
   // A tour: fly from now down Elodie's line, one ancestor an era, pausing on each so their
   // window, label and the line back to Elodie can be read. Press again to stop.
@@ -700,7 +708,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   };
   document.querySelector("#sky-now").addEventListener("click", () => {
     stopWalk();
-    graph?.cameraPosition({ x: 0, y: -60, z: 300 }, { x: 0, y: 0, z: -320 }, prefersReducedMotion() ? 0 : 1400);
+    graph?.cameraPosition(...nowView(), prefersReducedMotion() ? 0 : 1400);
   });
   document.querySelector("#sky-all").addEventListener("click", () => {
     stopWalk();
