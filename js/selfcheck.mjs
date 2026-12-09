@@ -14,9 +14,9 @@ function assert(condition, message) {
   }
 }
 
-assert(archive.people.length === 50, `people ${archive.people.length}`);
-assert(archive.families.length === 22, `families ${archive.families.length}`);
-assert(archive.sources.length === 12, `sources ${archive.sources.length}`);
+assert(archive.people.length === 99, `people ${archive.people.length}`);
+assert(archive.families.length === 34, `families ${archive.families.length}`);
+assert(archive.sources.length === 41, `sources ${archive.sources.length}`);
 assert(!archive.warnings.length, archive.warnings.join("; "));
 
 const elodie = archive.byId.get(archive.rootId);
@@ -53,7 +53,9 @@ assert(wallace.publicFacts.find((fact) => fact.tag === "EVEN").confidence === "c
 assert(wallace.narrative?.body.includes("Seasalter Company"), "books from people.md");
 
 const mary = archive.people.find((person) => person.surn === "Regan");
-assert(mary.publicFacts.find((fact) => fact.tag === "BIRT").confidence === "probable", "mary birth");
+const maryBirth = mary.publicFacts.find((fact) => fact.tag === "BIRT");
+assert(maryBirth.confidence === "confirmed", `mary birth ${maryBirth.confidence}`);
+assert(maryBirth.date.year === 1937, maryBirth.date.display);
 assert(mary.publicFacts.find((fact) => fact.tag === "DEAT").date.display === "31 October 2026", mary.publicFacts.find((fact) => fact.tag === "DEAT").date.display);
 
 const phil = archive.people.find((person) => person.givn === "Phil");
@@ -74,14 +76,21 @@ assert(camburn.publicFacts.find((fact) => fact.tag === "BIRT").confidence === "c
 
 const olderJames = archive.people.find((person) => person.displayName === "James Camburn" && person.qualifier === "born 1778");
 assert(olderJames && olderJames.publicFacts.find((fact) => fact.tag === "BIRT").confidence === "guess", "james wikitree guess");
-assert(!archive.people.some((person) => /holmes|nathan/i.test(person.displayName)), "no invented devon line");
+
+const ernest = archive.people.find((person) => person.givn === "Ernest C" && person.surn === "Holmes");
+assert(ernest && !ernest.living && ernest.displayName === "Ernest C Holmes", ernest?.displayName || "ernest");
+const charlotte = archive.people.find((person) => person.surn === "Nathan" && person.givn.startsWith("Charlotte"));
+assert(charlotte && !charlotte.living && /Nathan/.test(charlotte.displayName), charlotte?.displayName || "charlotte");
+const ferne = archive.people.find((person) => person.givn === "Ferne Rita");
+const ferneNote = ferne?.publicNotes.find((note) => /confidence:/i.test(note.text));
+assert(ferneNote?.level === "confirmed", ferneNote?.level || "ferne confidence");
 
 const mathew = archive.people.find((person) => person.givn === "Mathew");
 const matthew = archive.people.find((person) => person.givn === "Matthew");
 assert(mathew.displayName === "Mathew" && matthew.displayName === "Matthew", "spelling");
 
 const full = layoutTree(archive, "full");
-assert(full.nodes.length === 50, `nodes ${full.nodes.length}`);
+assert(full.nodes.length === 99, `nodes ${full.nodes.length}`);
 const elodieNode = full.nodes.find((node) => node.id === elodie.id);
 const mathewNode = full.nodes.find((node) => node.id === mathew.id);
 assert(elodieNode.y > mathewNode.y, "Elodie is below her father");
@@ -110,10 +119,14 @@ assert(geo.markers.some((marker) => marker.id === "blean"), "blean");
 assert(geo.markers.some((marker) => marker.id === "seasalter"), "seasalter");
 assert(geo.markers.some((marker) => marker.id === "harbledown"), "harbledown");
 assert(geo.paths.some((path) => path.personId === thomas.id), "thomas path");
-assert(!geo.paths.some((path) => path.points.some((point) => point.id === "teignmouth")), "teignmouth not a family path");
+assert(geo.markers.some((marker) => marker.id === "totnes"), "totnes");
+assert(geo.markers.some((marker) => marker.id === "teignmouth"), "teignmouth");
+assert(geo.markers.some((marker) => marker.id === "newton-abbot"), "newton abbot");
+assert(geo.markers.some((marker) => marker.id === "vancouver"), "vancouver");
+assert(geo.paths.some((path) => path.personId === mary.id && path.points.some((point) => point.id === "totnes")), "mary totnes path");
 assert(geo.markers.some((marker) => marker.id === "singapore" && marker.unverified), "singapore unverified");
 assert(geo.paths.some((path) => path.personId === wallace.id), "wallace path");
-assert(!geo.paths.some((path) => /vancouver|dunedin|totnes|australia|canada/i.test(JSON.stringify(path))), "no invented route");
+assert(!geo.paths.some((path) => /dunedin|australia/i.test(JSON.stringify(path))), "no invented route");
 for (const marker of geo.markers) {
   for (const hit of marker.hits) {
     assert(!archive.byId.get(hit.personId).living, `living place ${hit.name}`);

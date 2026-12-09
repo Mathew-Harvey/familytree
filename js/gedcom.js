@@ -109,6 +109,41 @@ const GAZETTEER = [
     lng: 172.6365,
   },
   {
+    id: "sidmouth",
+    test: /sidmouth/i,
+    label: "Sidmouth, Devon",
+    lat: 50.679,
+    lng: -3.239,
+  },
+  {
+    id: "teignmouth",
+    test: /teignmouth/i,
+    label: "Teignmouth, Devon",
+    lat: 50.5465,
+    lng: -3.495,
+  },
+  {
+    id: "totnes",
+    test: /totnes/i,
+    label: "Totnes, Devon",
+    lat: 50.4312,
+    lng: -3.6847,
+  },
+  {
+    id: "newton-abbot",
+    test: /newton abbot/i,
+    label: "Newton Abbot, Devon",
+    lat: 50.529,
+    lng: -3.612,
+  },
+  {
+    id: "vancouver",
+    test: /vancouver/i,
+    label: "Vancouver, British Columbia",
+    lat: 49.2827,
+    lng: -123.1207,
+  },
+  {
     id: "england",
     test: /^england$/i,
     label: "England (no town in the file)",
@@ -179,6 +214,39 @@ function parseDate(raw) {
       : word.toLowerCase();
     text = prefix[2].trim();
   }
+  const between = text.match(/^BET(?:WEEN)?\s+(.+?)\s+AND\s+(.+)$/i);
+  if (between) {
+    const start = parseDate(between[1]);
+    const end = parseDate(between[2]);
+    if (start?.year || end?.year) {
+      const year = start?.year || end?.year;
+      const display = `between ${start?.display || between[1]} and ${end?.display || between[2]}`;
+      return {
+        raw: original,
+        sort: start?.sort || end?.sort || null,
+        display: qualifier ? `${qualifier} ${display}` : display,
+        year,
+        month: start?.month || null,
+        day: start?.day || null,
+        qualifier,
+      };
+    }
+  }
+  const span = text.match(/^(\d{3,4})\s*[-–]\s*(\d{3,4})$/);
+  if (span) {
+    const year = Number(span[1]);
+    const endYear = Number(span[2]);
+    const display = qualifier ? `${qualifier} ${year}–${endYear}` : `${year}–${endYear}`;
+    return {
+      raw: original,
+      sort: year * 10000 + 101,
+      display,
+      year,
+      month: null,
+      day: null,
+      qualifier,
+    };
+  }
   const match = text.match(/^(?:(\d{1,2})\s+)?(?:([A-Z]{3})\s+)?(\d{3,4})$/);
   if (!match) return { raw: original, sort: null, display: original, year: null };
   const day = match[1] ? Number(match[1]) : null;
@@ -246,10 +314,16 @@ function readName(node) {
 
 function statedLevel(text) {
   if (!text) return null;
-  const confidence = text.match(/confidence:\s*(confirmed|probable|guess)/i);
-  if (confidence) return confidence[1].toLowerCase();
-  const labelled = text.match(/\b(?:year|day and month):\s*(confirmed|probable|guess)/i);
-  if (labelled) return labelled[1].toLowerCase();
+  // "Confidence: probable", "Confidence: death and family CONFIRMED",
+  // "Confidence: that this identification is PROBABLE". The first level word
+  // after the label wins. "not confirmed" does not count.
+  const labelled = /confidence:\s*([\s\S]*?)\b(confirmed|probable|guess)\b/gi;
+  let match;
+  while ((match = labelled.exec(text))) {
+    if (!/\bnot\s+$/i.test(match[1])) return match[2].toLowerCase();
+  }
+  const yearDay = text.match(/\b(?:year|day and month):\s*(confirmed|probable|guess)/i);
+  if (yearDay) return yearDay[1].toLowerCase();
   const trailing = text.match(/(?:^|[.;]\s+)(?:(not)\s+)?(confirmed|probable|guess)\s*\.?\s*$/i);
   if (trailing && !trailing[1]) return trailing[2].toLowerCase();
   return null;
@@ -353,17 +427,26 @@ function factRank(fact) {
   return 40000000;
 }
 
+function lifeYear(person) {
+  const years = person.facts
+    .filter((fact) => (fact.tag === "BIRT" || fact.tag === "BAPM" || fact.tag === "CHR") && fact.date?.year)
+    .map((fact) => fact.date.year);
+  return years.length ? Math.min(...years) : null;
+}
+
 function yearsLabel(person) {
   if (person.living) return "Living";
-  const birth = person.facts.find((fact) => fact.tag === "BIRT" && fact.date);
-  const death = person.facts.find((fact) => fact.tag === "DEAT" && fact.date);
+  const birth = person.facts.find((fact) => fact.tag === "BIRT" && fact.date?.year);
+  const death = person.facts.find((fact) => fact.tag === "DEAT" && fact.date?.year);
   if (birth?.date?.year && death?.date?.year) {
     const start = birth.date.qualifier ? birth.date.display : String(birth.date.year);
     return `${start}–${death.date.year}`;
   }
-  if (death?.date) return `died ${death.date.display}`;
-  if (birth?.date) return `born ${birth.date.display}`;
-  if (person.notes.some((note) => /deceased/i.test(note))) return "Deceased · date not recorded";
+  if (death?.date?.year) return `died ${death.date.display}`;
+  if (birth?.date?.year) return `born ${birth.date.display}`;
+  const baptised = person.facts.find((fact) => (fact.tag === "BAPM" || fact.tag === "CHR") && fact.date?.year);
+  if (baptised?.date) return `baptised ${baptised.date.display}`;
+  if (person.notes.some((note) => /\b(?:deceased|predeceased)\b/i.test(note))) return "Deceased · date not recorded";
   return "No dates in the file";
 }
 
@@ -516,13 +599,16 @@ export function buildArchive(gedcomText) {
   }
 
   for (const person of people) {
-    const blob = person.notes.join("\n");
-    const hasDeath = person.facts.some((fact) => fact.tag === "DEAT" && (fact.date || fact.place));
-    const birthYear = person.facts.find((fact) => fact.tag === "BIRT" && fact.date?.year)?.date.year;
+    // The public file marks a living person with a note that starts "Living",
+    // and it drops that person's surname. A surname it kept was published
+    // on purpose (a deceased ancestor). "DEAT Y" is a death with no date.
+    const calledLiving = person.notes.some((note) => /^\s*Living\b/.test(note));
+    const calledDeceased = person.notes.some((note) => /\b(?:deceased|predeceased)\b/i.test(note));
+    const hasDeath = person.facts.some((fact) => fact.tag === "DEAT");
+    const birthYear = lifeYear(person);
     const longDead = birthYear != null && birthYear < 1900;
-    if (/\bLiving\b/.test(blob)) person.living = true;
-    else if (/\bdeceased\b/i.test(blob)) person.living = false;
-    else if (hasDeath || longDead) person.living = false;
+    if (calledLiving) person.living = true;
+    else if (calledDeceased || hasDeath || longDead || person.surn) person.living = false;
     else person.living = true;
 
     if (person.living) {
@@ -763,7 +849,14 @@ function matchSection(person, sections) {
     if (named) return named;
   }
   if (person.living || !person.displayName) return null;
-  return sections.find((item) => item.lines.join("\n").includes(person.displayName)) || null;
+  // A heading that starts @I…@ is one person's entry. Do not reuse it for
+  // someone who is only mentioned in that entry.
+  return sections.find((item) => {
+    const otherPerson = /^@I\d+@/.test(item.name)
+      && !(item.name.includes(person.givn) && (!person.surn || item.name.includes(person.surn)));
+    if (otherPerson) return false;
+    return item.lines.join("\n").includes(person.displayName);
+  }) || null;
 }
 
 export function attachNarratives(archive, markdown) {

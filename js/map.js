@@ -6,14 +6,10 @@
 import { geography } from "./gedcom.js";
 
 export const ATLAS = [
-  { id: "totnes", label: "Totnes, Devon", lat: 50.4312, lng: -3.6847, chapter: "totnes" },
-  { id: "newton-abbot", label: "Newton Abbot, Devon", lat: 50.529, lng: -3.612, chapter: "newton-abbot" },
   { id: "exeter", label: "Exeter, Devon", lat: 50.7236, lng: -3.5275, chapter: "exeter" },
   { id: "torbay", label: "Torbay (Torquay)", lat: 50.4619, lng: -3.5253, chapter: "torbay" },
-  { id: "teignmouth", label: "Teignmouth, Devon", lat: 50.5465, lng: -3.495, chapter: "teignmouth" },
   { id: "epsom", label: "Epsom, Surrey", lat: 51.336, lng: -0.267, chapter: "epsom" },
   { id: "dunedin", label: "Dunedin, New Zealand", lat: -45.8742, lng: 170.5036, chapter: "dunedin" },
-  { id: "vancouver", label: "Vancouver, Canada", lat: 49.2827, lng: -123.1207, chapter: "vancouver" },
 ];
 
 function loadLeaflet() {
