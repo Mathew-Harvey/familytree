@@ -111,7 +111,7 @@ Choosing someone in Deep time grows their dot into a round screen that plays the
 
 ### Life films
 
-Every person with a dated fact has a ten-second film on their page and in Deep time. The film is drawn in the browser from the record, so it adds nothing to the download:
+Every person with a dated fact has a ten-second film on their page and in Deep time, and "Meet them" on the home page shows one from Elodie's line each day. Anywhere else a person appears (the tree and fan panels, the names in the Walk back, a relative's name on a person page) a play button opens their film in a full-screen window; Esc, the corner button or a click on the dark closes it, and only one film plays at a time. The film is drawn in the browser from the record, so it adds nothing to the download:
 
 - a title card with the year, the era and the place;
 - three shots, each a free period picture chosen by place and time (birth, then work, marriage or a child, then death or burial), toned to the era's palette, with a slow push toward the picture's focus;
@@ -120,7 +120,7 @@ Every person with a dated fact has a ten-second film on their page and in Deep t
 
 The lines keep the file's words for certainty: a guess is said as "The file guesses …", a probable fact as "I was probably …". The pictures show the person's time and place, never the person, and the film says so under the screen. The voice is off by default (the speaker button turns it on, using the browser's own speech). Save makes a real 1080 × 1080 video file of the film, where the browser can record a canvas.
 
-Where the archive has no picture of a place and time, the film paints one at dusk: the lie of the land, water, the kind of settlement and the things of the period (sailing smacks, then steamers, telegraph poles, power lines), captioned "Painted for this film" with a note that no photograph is in the archive yet. Where the record runs out, a shot names a dated world event from `data/eras.json` that fell in their lifetime and their part of the world ("My world: the Great Exhibition, 1851.").
+A picture is used only for a place the person was recorded in: a town's picture only for that town, a district's for that district, and one that names only a county or a country (Kent, England, Ontario) only for a world shot. A world shot's picture is within 25 years of the year it speaks of, and is taken from where the person was nearest that year. Where the archive has no picture of a place and time, the film paints one, in the light of the moment (morning for a birth, dusk or night for a death): the lie of the land, water, the kind of settlement and the things of the period (sailing smacks, then steamers, telegraph poles, power lines), captioned "Painted for this film" with a note that no photograph is in the archive yet. Where the record runs out, a shot names a dated world event from `data/eras.json` that fell in their lifetime and their part of the world ("My world: the Great Exhibition, 1851.").
 
 Living people have no film. A child who died young has no figure and no words of their own: their film is told about them, in the third person, and ends with a small light rather than a silhouette.
 
