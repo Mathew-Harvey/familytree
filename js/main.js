@@ -315,6 +315,7 @@ function personActions(person, { jump = false } = {}) {
   if (person.parents.length) actions.push(`<a class="button button-quiet" href="#/fan/${id}">Fan of ancestors</a>`);
   actions.push(`<a class="button button-quiet" href="#/constellation/${id}">In deep time</a>`);
   if (!person.living && person.publicFacts.some((fact) => fact.date?.sort)) actions.push(`<a class="button button-quiet" href="#/timeline">In the timeline</a>`);
+  actions.push(`<button type="button" class="button button-quiet" data-share-page="${esc(person.displayName)}">Share this page</button>`);
   return `<p class="person-actions">${actions.join("")}</p>`;
 }
 
@@ -501,6 +502,25 @@ function openFilmDialog(id) {
   const film = dialogFilm;
   if (!prefersReducedMotion()) film.ready.then(() => { if (dialogFilm === film) film.play(); });
 }
+
+// Share a person's page: the phone's share sheet where there is one, otherwise the link is copied.
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest?.("[data-share-page]");
+  if (!button) return;
+  const label = "Share this page";
+  const url = location.href;
+  if (navigator.share) {
+    try { await navigator.share({ title: `${button.dataset.sharePage} · For Elodie`, url }); } catch { /* closed */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    button.textContent = "Link copied";
+  } catch {
+    button.textContent = "Copy the link from the address bar";
+  }
+  setTimeout(() => { button.textContent = label; }, 2400);
+});
 
 // A small copy that is missing (a picture added without running scripts/thumbs.py): show the full one.
 document.addEventListener("error", (event) => {
