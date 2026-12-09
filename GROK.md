@@ -82,3 +82,10 @@ Things that would turn an inference into a fact, in rough order of value:
 - Brian Bishop's RAF service record (trade, stations, Christmas Island, Singapore), and a Christchurch Polytechnic staff listing.
 - When and how the Bishops came to New Zealand (passenger lists, electoral rolls).
 - The Wallace Harvey collection, CCA-U467: a catalogue of its contents, and any account books of the Camburn firm.
+
+## Views added 9 December 2026
+- `#/people` is a card wall (`renderPeople`/`wirePeople` in js/main.js). Cards read kinship from `js/kinship.js`, trades from data/trades.json, headlines from data/lives. No person is typed in.
+- `#/fan` and `#/fan/<focusId>/<selectedId>` draw the ancestor fan (`js/fan.js`). Colour modes: era of birth, region of birth (`REGIONS` in js/fan.js: add a test pattern there if a new place does not match), and fact count.
+- Kinship labels ("Aunt", "4× great-grandfather", "Emma's husband") are computed from GEDCOM links only, relative to the root. They appear on the wall, the tree drawer, living tree cards and person pages.
+- The home page lists anniversaries from fully dated facts within three days of today.
+- Leads found on the open web while building are recorded in data/open-questions-public.md under "Leads noted while building the site" and as `inferred[]` entries with a basis; they are never written as facts.

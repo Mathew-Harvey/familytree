@@ -347,7 +347,7 @@ function escapeHtml(value) {
   }[char]));
 }
 
-function monogram(item) {
+export function monogram(item) {
   const parts = String(item.displayName || "").split(/\s+/).filter(Boolean);
   if (!parts.length) return "·";
   const first = parts[0][0] || "";
@@ -355,7 +355,7 @@ function monogram(item) {
   return (first + last).toUpperCase();
 }
 
-function shortPlace(place) {
+export function shortPlace(place) {
   if (!place) return "";
   const parts = String(place).split(",").map((part) => part.trim()).filter(Boolean);
   const drop = /^(england|united kingdom|uk|canada|new zealand|wales|scotland|ireland)$/i;
@@ -363,7 +363,7 @@ function shortPlace(place) {
   return kept.slice(0, 2).join(", ") || parts[0] || "";
 }
 
-function nodeDetail(item) {
+export function nodeDetail(item) {
   const occupation = item.facts.find((fact) => fact.tag === "OCCU" && fact.value);
   if (occupation) return occupation.value.split(/[;(]/)[0].trim();
   const birth = item.facts.find((fact) => fact.tag === "BIRT" && fact.place) || item.facts.find((fact) => (fact.tag === "BAPM" || fact.tag === "CHR") && fact.place);
@@ -383,7 +383,7 @@ function curve(link) {
   return `M ${link.x1} ${link.y1} C ${link.x1} ${mid}, ${link.x2} ${mid}, ${link.x2} ${link.y2}`;
 }
 
-export function mountTree(container, archive, mode, onSelect) {
+export function mountTree(container, archive, mode, onSelect, options = {}) {
   const layout = layoutTree(archive, mode);
   const root = person(archive, archive.rootId);
   container.innerHTML = "";
@@ -436,7 +436,8 @@ export function mountTree(container, archive, mode, onSelect) {
     const birth = item.living ? null : item.publicFacts.find((fact) => fact.tag === "BIRT" && fact.date?.year);
     const born = birth ? ` data-born="${birth.date.year}"` : "";
     const mono = monogram(item);
-    const detail = item.living ? "" : nodeDetail(item);
+    const kin = item.id === archive.rootId ? "" : options.kinship?.get(item.id) || "";
+    const detail = item.living ? kin : nodeDetail(item);
     foreign.innerHTML = `<a xmlns="http://www.w3.org/1999/xhtml" class="${classes.join(" ")}" href="#/person/${encodeURIComponent(item.id)}" data-id="${escapeHtml(item.id)}" data-gen="${item.gen}"${born} title="${escapeHtml(item.displayName)}, ${escapeHtml(item.years)}">
       <span class="tree-node-mono" aria-hidden="true">${escapeHtml(mono)}</span>
       <span class="tree-node-text">

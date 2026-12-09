@@ -9,7 +9,7 @@
         "@I41@"
       ],
       "inferredFor": [],
-      "summary": "William Camburn's census occupation in 1871, at 63. In Whitstable a mariner worked the coastal trade: colliers carrying coal from the Tyne into the new harbour, hoys to London, oyster smacks on the flats.",
+      "summary": "William Camburn's census occupation in 1871, at 63. In Whitstable a mariner worked the coastal trade: colliers carrying coal from the Tyne into the new harbour, hoys to London, oyster smacks on the flats. The beds he worked over had belonged since 1793 to the Company of Free Fishers and Dredgers, set up when the local men bought the rights and an Act of Parliament, given royal assent on 30 April 1793, incorporated them. The world's first entirely steam-hauled passenger and freight railway opened from Canterbury to Whitstable on 3 May 1830, and the railway company opened the harbour in 1832. In the 1850s the Whitstable companies were sending as many as 80 million oysters a year to Billingsgate, around half of all that London ate, and 80 or more oyster yawls could be seen in the bay at one time.",
       "day": [
         "Up before light to catch the tide. Whitstable's harbour dried at low water, so everything moved by the tide table, not the clock.",
         "On a collier, a week or more each way to the Tyne and back under sail, sleeping forward in the fo'c'sle, eating ship's biscuit, salt beef and whatever the cook could boil.",
@@ -21,7 +21,10 @@
       "sources": [
         "1871 census (FreeCEN)",
         "A. O. Collard, The Oyster and Dredgers of Whitstable, 1902 (archive.org: oysterdredgersof00collrich)",
-        "Hasted, History of Kent, 1790, quoted by Collard"
+        "Hasted, History of Kent, 1790, quoted by Collard",
+        "Whitstable Museum, 'Whelk and Oyster Fishing' (whitstablemuseum.org)",
+        "Wikipedia, 'Whitstable', sections History and Oysters, read 9 December 2026",
+        "Royal Museums Greenwich, crew list RSS/CL/1915/3392/16 for the Estafette, official number 80516 (Edward Camburn, master, 44, born Whitstable; W. Camburn, boy, 14)"
       ],
       "images": [
         "sailor-woodcut.jpg",
@@ -470,7 +473,7 @@
       "inferredFor": [
         "@I98@"
       ],
-      "summary": "Isaac Harvey was a labourer when his son William was baptised at Woodnesborough in 1832, and his widow Rebecca was 'widow of an agricultural labourer' at Telegraph Cottages, Womenswold, in 1871. Their son Charles, 27, was an agricultural labourer in the same house. Womenswold and Barham sit on the chalk downs between Canterbury and Dover: sheep, barley, wheat, hops in the valleys, and the big estates of Barham Court and Broome Park.",
+      "summary": "Isaac Harvey was a labourer when his son William was baptised at Woodnesborough in 1832, and his widow Rebecca was 'widow of an agricultural labourer' at Telegraph Cottages, Womenswold, in 1871. Their son Charles, 27, was an agricultural labourer in the same house. Womenswold and Barham sit on the chalk downs between Canterbury and Dover: sheep, barley, wheat, hops in the valleys, and the big estates of Barham Court and Broome Park. Womenswold is a parish of three hamlets, Womenswold, Woolage Village and Woolage Green, seven miles south-east of Canterbury and a mile east of the old Dover road, with woodland, cereal and pasture within its bounds. Its small medieval church of St Margaret of Antioch, built without side aisles, is one of the Barham Downs group.",
       "day": [
         "Out at six, or at light in winter, to the farm that hired by the week or the day. Ploughing behind horses, hedging and ditching, hoeing turnips, mucking out.",
         "Harvest from July: mowing with the scythe, binding, carting, threshing by flail or, by the 1850s, a hired steam thresher. Harvest wages were the one time of year a labourer saw a lump sum, and the family was in the field together.",
@@ -482,7 +485,8 @@
       "sources": [
         "Woodnesborough baptism register, 16 January 1832 (FreeREG)",
         "1841, 1851, 1861 and 1871 censuses, Womenswold and Barham (FamilySearch, FreeCEN)",
-        "Reports of the Royal Commission on the Employment of Children, Young Persons and Women in Agriculture, 1867–69, Kent evidence"
+        "Reports of the Royal Commission on the Employment of Children, Young Persons and Women in Agriculture, 1867–69, Kent evidence",
+        "Wikipedia, 'Womenswold', read 9 December 2026"
       ],
       "images": [
         "haymakers-1857.jpg",
@@ -626,7 +630,7 @@
         "@I83@",
         "@I81@"
       ],
-      "summary": "No occupation is recorded for the Glenn men. Chipman, on the Salmon River where it enters Grand Lake, lived on three things: farms cleared from the forest, the winter lumber camps and the spring log drive down the river to the mills, and from the 1870s the coal seams of the Grand Lake field, worked by hand. Matthew Glenn came from Ireland about the time of the Famine; three generations of Glenns were born, married and buried in the same parish.",
+      "summary": "No occupation is recorded for the Glenn men. Chipman, on the Salmon River where it enters Grand Lake, lived on three things: farms cleared from the forest, the winter lumber camps and the spring log drive down the river to the mills, and from the 1870s the coal seams of the Grand Lake field, worked by hand. Matthew Glenn came from Ireland about the time of the Famine; three generations of Glenns were born, married and buried in the same parish. The parish of Chipman was erected in 1835 out of Brunswick and Canning parishes and named for Ward Chipman junior, Chief Justice of New Brunswick from 1834 to 1851. The first settler in the area, Alexander McClure of County Tyrone, arrived in 1820 with his wife and five daughters; before that, Maine businessmen had built the first sawmills on the Salmon and Gaspereau rivers, and the lumber mills and later the railway drew people to the north end of Grand Lake.",
       "day": [
         "Summer on the farm: hay, oats, potatoes, buckwheat, a few cattle, in fields won from the spruce. The frost came in September and did not leave until May.",
         "Winter in the woods: into the lumber camps after freeze-up, felling spruce and pine with axe and crosscut saw, hauling the logs out on sleds over iced roads, living in a log camp of forty men with a cook and one stove.",
@@ -638,7 +642,8 @@
       "sources": [
         "Find a Grave memorials, Red Bank and First Chipman United Baptist cemeteries",
         "Obituaries of Ferne Stevens (2005), Tillie Boyd (2009) and Otty Glenn (2012)",
-        "W. F. Ganong and the New Brunswick Historical Society on Queens County settlement (general history)"
+        "W. F. Ganong and the New Brunswick Historical Society on Queens County settlement (general history)",
+        "Wikipedia, 'Chipman, New Brunswick' and 'Chipman Parish, New Brunswick', read 9 December 2026"
       ],
       "images": [
         "canada-railway-snow-1880.jpg",

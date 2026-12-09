@@ -2,17 +2,48 @@
   "id": "@I43@",
   "name": "James Camburn (1778–1844)",
   "headline": "Married an Elizabeth Kemp in 1801, as his father had in 1775",
-  "eras": ["georgian"],
+  "eras": [
+    "georgian"
+  ],
   "trades": [],
   "known": [
-    { "text": "Born 25 October 1778, Whitstable; died 3 September 1844, Whitstable; married Elizabeth Kemp 1801, Whitstable.", "source": "WikiTree Camburn-10, citing Kent extracted parish records and the Tyler Index. Not seen in a primary record.", "confidence": "guess" },
-    { "text": "Possibly the father of William Camburn (1807), but another tree makes William the son of James's brother William and Sarah Harris.", "source": "WikiTree Camburn-121 and Camburn-157", "confidence": "guess" }
+    {
+      "text": "Born 25 October 1778, Whitstable; died 3 September 1844, Whitstable; married Elizabeth Kemp 1801, Whitstable.",
+      "source": "WikiTree Camburn-10, citing Kent extracted parish records and the Tyler Index. Not seen in a primary record.",
+      "confidence": "guess"
+    },
+    {
+      "text": "Possibly the father of William Camburn (1807), but another tree makes William the son of James's brother William and Sarah Harris.",
+      "source": "WikiTree Camburn-121 and Camburn-157",
+      "confidence": "guess"
+    }
   ],
   "inferred": [
-    { "claim": "He worked on the water, as a dredger or in the coastal trade.", "basis": "No occupation is recorded. In Whitstable in 1800 most men did; his son was a mariner.", "confidence": "possible" },
-    { "claim": "He lived through the whole of the French wars as a young man and may have served in the Navy, the Sea Fencibles or the Kent militia.", "basis": "He was 15 when the war began in 1793 and 37 at Waterloo. Coastal Kent men were pressed or enrolled in the Sea Fencibles, the home-defence force of fishermen.", "confidence": "possible" },
-    { "claim": "He knew the smuggling trade, as every Whitstable man did.", "basis": "Hasted in 1790 called smuggling the town's chief illicit trade. Wallace Harvey's book on the Seasalter Company covers exactly these years.", "confidence": "likely" },
-    { "claim": "He saw the railway and the harbour arrive in his fifties.", "basis": "Dates: 1830 and 1832 against a life of 1778 to 1844.", "confidence": "likely" }
+    {
+      "claim": "He worked on the water, as a dredger or in the coastal trade.",
+      "basis": "No occupation is recorded. In Whitstable in 1800 most men did; his son was a mariner.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He lived through the whole of the French wars as a young man and may have served in the Navy, the Sea Fencibles or the Kent militia.",
+      "basis": "He was 15 when the war began in 1793 and 37 at Waterloo. Coastal Kent men were pressed or enrolled in the Sea Fencibles, the home-defence force of fishermen.",
+      "confidence": "possible"
+    },
+    {
+      "claim": "He knew the smuggling trade, as every Whitstable man did.",
+      "basis": "Hasted in 1790 called smuggling the town's chief illicit trade. Wallace Harvey's book on the Seasalter Company covers exactly these years.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "He saw the railway and the harbour arrive in his fifties.",
+      "basis": "Dates: 1830 and 1832 against a life of 1778 to 1844.",
+      "confidence": "likely"
+    },
+    {
+      "claim": "His was one of several Camburn households around Blean, Herne Hill and Whitstable, some of which married into the Lawson family.",
+      "basis": "A researcher's compilation of Lawson descendants (Kit Withers, 'LAWSON clues for Kent') names Michael Camburn, who married Elizabeth Lawson at Herne Hill in 1780, and George Camburn (1769–1845), who married Mary Lawson in 1801, and notes the name was also written Canburn. It is a compilation, not a register, and none of these people is yet linked to James.",
+      "confidence": "possible"
+    }
   ],
   "vignette": {
     "title": "A day, imagined from the record: Whitstable, 1801",
@@ -22,16 +53,42 @@
     "note": "Imagined. Every date in this entry comes from a user-contributed tree and is marked guess."
   },
   "world": [
-    { "year": 1778, "text": "Born during the American War." },
-    { "year": 1793, "text": "War with France. The Company of Free Fishers and Dredgers incorporated." },
-    { "year": 1805, "text": "Trafalgar." },
-    { "year": 1815, "text": "Waterloo." },
-    { "year": 1830, "text": "The Canterbury and Whitstable Railway opens." },
-    { "year": 1844, "text": "Dies, aged 65." }
+    {
+      "year": 1778,
+      "text": "Born during the American War."
+    },
+    {
+      "year": 1793,
+      "text": "War with France. The Company of Free Fishers and Dredgers incorporated."
+    },
+    {
+      "year": 1805,
+      "text": "Trafalgar."
+    },
+    {
+      "year": 1815,
+      "text": "Waterloo."
+    },
+    {
+      "year": 1830,
+      "text": "The Canterbury and Whitstable Railway opens."
+    },
+    {
+      "year": 1844,
+      "text": "Dies, aged 65."
+    }
   ],
   "quotes": [
-    { "text": "Whitstable Street... is very populous, and the inhabitants of it thriving, consisting mostly in the fishing and oyster dredging, the coal trade, the passage hoys to and from London, and in the shops which supply the whole of them with the necessaries of life, and above all the illicit trade of smuggling.", "source": "Hasted, History of Kent, 1790, quoted in Collard, 1902", "year": 1790 }
+    {
+      "text": "Whitstable Street... is very populous, and the inhabitants of it thriving, consisting mostly in the fishing and oyster dredging, the coal trade, the passage hoys to and from London, and in the shops which supply the whole of them with the necessaries of life, and above all the illicit trade of smuggling.",
+      "source": "Hasted, History of Kent, 1790, quoted in Collard, 1902",
+      "year": 1790
+    }
   ],
-  "images": ["smugglers.jpg", "trades-etching-2.jpg", "rijks-dover-coast-1851.jpg"],
+  "images": [
+    "smugglers.jpg",
+    "trades-etching-2.jpg",
+    "rijks-dover-coast-1851.jpg"
+  ],
   "films": []
 }

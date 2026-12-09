@@ -1,6 +1,8 @@
 import { attachNarratives, buildArchive, generationLabel, geography } from "./gedcom.js";
 import { CHAPTERS, chapterById } from "./worlds.js";
-import { fitTree, mountTree, visibleIds } from "./tree.js";
+import { fitTree, monogram, mountTree, nodeDetail, shortPlace, visibleIds } from "./tree.js";
+import { buildKinship } from "./kinship.js";
+import { DEPTH_LABELS, REGIONS, ancestorDepth, birthFact, birthPlaceOf, depthOf, mountFan, regionOf } from "./fan.js";
 import { mountMap } from "./map.js";
 import { eraForYear, loadContent, lifespan, tradesFor } from "./content.js";
 import { esc, figure, filmBlock, reel, setCredits, wireFilmPlayer, wireReels } from "./media.js";
@@ -15,6 +17,7 @@ const navToggle = document.querySelector("#nav-toggle");
 const siteNav = document.querySelector("#site-nav");
 
 let archive = null;
+let kinship = new Map();
 let credits = null;
 let content = { eras: [], trades: [], lives: new Map(), erasById: new Map(), tradesById: new Map() };
 let stopReels = null;
@@ -239,6 +242,7 @@ function personArticle(person, { compact = false } = {}) {
   return `<article class="person">
     <p class="kicker">${person.id === archive.rootId ? "The record starts here" : "In the archive"}</p>
     <h1>${esc(person.displayName)}</h1>
+    ${kinLine(person, "kin-line")}
     ${person.qualifier ? `<p class="fine">${esc(person.qualifier)}</p>` : ""}
     ${status}
     ${aka}
@@ -342,7 +346,53 @@ function setNav(name) {
 function route() {
   const hash = decodeURIComponent((location.hash || "#/").replace(/^#/, ""));
   const parts = hash.split("/").filter(Boolean);
-  return { name: parts[0] || "home", arg: parts[1] || "" };
+  return { name: parts[0] || "home", arg: parts[1] || "", rest: parts[2] || "" };
+}
+
+const FACT_VERBS = { BIRT: "born", BAPM: "baptised", CHR: "christened", MARR: "married", DEAT: "died", BURI: "buried" };
+
+function dayDistance(m1, d1, m2, d2) {
+  const diff = Math.round((Date.UTC(2001, m2 - 1, d2) - Date.UTC(2001, m1 - 1, d1)) / 86400000);
+  const wrapped = ((diff % 365) + 365) % 365;
+  return wrapped <= 182 ? wrapped : wrapped - 365;
+}
+
+function onThisDayHtml() {
+  const today = new Date();
+  const month = today.getMonth() + 1;
+  const day = today.getDate();
+  const hits = [];
+  const seen = new Set();
+  for (const person of archive.people) {
+    if (person.living) continue;
+    for (const fact of person.publicFacts) {
+      const verb = FACT_VERBS[fact.tag];
+      const date = fact.date;
+      if (!verb || !date?.year || !date.month || !date.day || date.qualifier) continue;
+      const key = `${fact.tag}|${date.sort}|${fact.place || ""}`;
+      if (fact.tag === "MARR" && seen.has(key)) continue;
+      seen.add(key);
+      const dist = dayDistance(month, day, Number(date.month), Number(date.day));
+      if (Math.abs(dist) <= 3) hits.push({ person, fact, verb, dist, date });
+    }
+  }
+  if (!hits.length) return "";
+  hits.sort((a, b) => Math.abs(a.dist) - Math.abs(b.dist) || a.date.year - b.date.year);
+  const exact = hits.filter((hit) => hit.dist === 0);
+  const list = (exact.length ? exact : hits).slice(0, 8);
+  const longDate = today.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+  const title = exact.length ? `On this day, ${longDate}` : "This week in the family";
+  const items = list.map((hit) => {
+    const spouse = hit.fact.tag === "MARR" && hit.person.spouses.length === 1 ? p(hit.person.spouses[0].id) : null;
+    const who = spouse ? `${hit.person.displayName} and ${spouse.displayName}` : hit.person.displayName;
+    const ago = today.getFullYear() - hit.date.year;
+    const when = hit.dist === 0 ? "" : ` · ${hit.date.display}`;
+    return `<li><a href="#/person/${encodeURIComponent(hit.person.id)}"><span class="today-year">${hit.date.year}</span><span class="today-what">${esc(who)} ${hit.verb}${hit.fact.place ? `, ${esc(shortPlace(hit.fact.place))}` : ""}<span class="today-ago">${ago} years ago${esc(when)}</span></span></a></li>`;
+  }).join("");
+  return `<section class="today" aria-label="${esc(title)}">
+    <div><p class="kicker">${esc(title)}</p><h2>${exact.length ? "Anniversaries" : "Dates within a few days"}</h2><p class="fine">Only dates the file gives in full.</p></div>
+    <ul class="today-list">${items}</ul>
+  </section>`;
 }
 
 function renderHome() {
@@ -376,6 +426,7 @@ function renderHome() {
     <p class="stat"><strong>${earliest ?? "—"}</strong><span>the earliest year named</span></p>
     <p class="stat"><strong>${sourced}</strong><span>facts marked confirmed</span></p>
   </section>
+  ${onThisDayHtml()}
   <section class="era-strip-wrap">
     <p class="kicker">Nine stops, from now to the 1670s</p>
     <div class="era-strip">${eraStrip}</div>
@@ -383,7 +434,9 @@ function renderHome() {
   <section class="card-grid">
     <a class="card" href="#/journey"><h2>The walk back</h2><p>Scroll from Elodie's Christchurch to a Kentish parish under William III. Colour fades to sepia to engraving. Every era says who in the family was alive, with film of the time.</p></a>
     <a class="card" href="#/trades"><h2>The trades</h2><p>Mariner, carpenter, builder and undertaker, farmer at Ash, RAF cook, chef lecturer, historian. What a day was like, what it paid, what it risked.</p></a>
-    <a class="card" href="#/tree"><h2>The tree</h2><p>Elodie at the foot. Nodes are tinted by the era of a birth. Choose anyone and their line to Elodie lights up.</p></a>
+    <a class="card" href="#/tree"><h2>The tree</h2><p>Elodie at the foot, close family around her. Cards are tinted by the era of a birth. Choose anyone and their line to Elodie lights up.</p></a>
+    <a class="card" href="#/fan"><h2>The fan</h2><p>Every known ancestor in a half-circle, one ring a generation, coloured by era, by birthplace, or by how much the file knows.</p></a>
+    <a class="card" href="#/people"><h2>The people</h2><p>Everyone in the file as a wall of cards: kinship to Elodie, trade, era and how much is recorded, with filters by line, era and place.</p></a>
     <a class="card" href="#/lifelines"><h2>Lifelines</h2><p>Every dated life on one chart, 1670 to 2030, coloured by how sure the dates are.</p></a>
     <a class="card" href="#/worlds"><h2>Places</h2><p>Whitstable, Canterbury, Christchurch, Singapore and the villages: photographs, film and the life of each town.</p></a>
     <a class="card" href="#/story/wallace"><h2>Two stories</h2><p>Wallace Harvey, Whitstable's historian, and Brian Bishop, the chef with a family story about Singapore and the bomb.</p></a>
@@ -404,22 +457,140 @@ function reelHtml(files) {
   return reel(files);
 }
 
+function generationName(gen) {
+  if (gen === null || gen === undefined || Number.isNaN(gen)) return "Not yet joined to Elodie's line";
+  if (gen < 0) return "Younger than Elodie";
+  if (gen === 0) return "Elodie's generation";
+  if (gen === 1) return "Parents and their generation";
+  if (gen === 2) return "Grandparents and their generation";
+  if (gen === 3) return "Great-grandparents";
+  if (gen === 4) return "Great-great-grandparents";
+  return `${gen - 2}× great-grandparents`;
+}
+
+function recordDepth(person) {
+  if (person.living) return null;
+  const facts = person.publicFacts.length;
+  const confirmed = person.publicFacts.filter((fact) => fact.confidence === "confirmed").length;
+  const notes = person.publicNotes.length;
+  const life = content.lives.get(person.id);
+  let score = 0;
+  if (facts) score += 1;
+  if (facts >= 4) score += 1;
+  if (confirmed) score += 1;
+  if (notes) score += 1;
+  if (life) score += 1;
+  const words = [`${facts} fact${facts === 1 ? "" : "s"}`];
+  if (confirmed) words.push(`${confirmed} confirmed`);
+  if (notes) words.push(`${notes} note${notes === 1 ? "" : "s"}`);
+  if (life) words.push("life and times written");
+  return { score, title: words.join(" · ") };
+}
+
+function wallCard(person) {
+  const birth = birthFact(person);
+  const era = birth?.date?.year ? eraForYear(content, birth.date.year) : null;
+  const isRoot = person.id === archive.rootId;
+  const kin = isRoot ? "The record starts here" : kinship.get(person.id) || "";
+  const trades = tradesFor(content, person.id);
+  const life = content.lives.get(person.id);
+  const detail = person.living ? "" : nodeDetail(person);
+  const depth = recordDepth(person);
+  const region = person.living ? null : regionOf(birthPlaceOf(person));
+  const chips = [];
+  for (const trade of trades.recorded.slice(0, 2)) chips.push(`<i class="wall-chip">${esc(trade.title)}</i>`);
+  if (!trades.recorded.length) for (const trade of trades.inferred.slice(0, 1)) chips.push(`<i class="wall-chip wall-chip-inferred" title="An inference, not a record">${esc(trade.title)}?</i>`);
+  if (era) chips.push(`<i class="wall-chip wall-chip-era">${esc(era.title)}</i>`);
+  const dots = depth ? `<span class="wall-depth" title="${esc(depth.title)}" aria-label="${esc(depth.title)}">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < depth.score ? "on" : ""}"></i>`).join("")}</span>` : "";
+  const searchable = [person.displayName, kin, detail, life?.headline || "", ...trades.recorded.map((trade) => trade.title), region?.label || "", era?.title || ""].join(" ").toLowerCase();
+  const classes = ["wall-card", person.living ? "is-living" : "is-deceased"];
+  if (isRoot) classes.push("is-root");
+  return `<a class="${classes.join(" ")}" href="#/person/${encodeURIComponent(person.id)}"
+      data-name="${esc(searchable)}" data-gen="${person.gen ?? ""}" data-era="${era ? esc(era.id) : ""}" data-palette="${era ? esc(era.palette) : ""}"
+      data-region="${region ? esc(region.id) : ""}" data-line="${person.living ? "" : esc((person.surn || "").toLowerCase())}"
+      data-living="${person.living ? 1 : 0}" data-born="${birth?.date?.year ?? ""}" data-depth="${depth ? depth.score : -1}">
+    <span class="wall-mono" aria-hidden="true">${esc(monogram(person))}</span>
+    <span class="wall-body">
+      ${kin ? `<span class="wall-kin">${esc(kin)}</span>` : ""}
+      <span class="wall-name">${esc(person.displayName)}</span>
+      <span class="wall-years">${esc(person.qualifier ? `${person.years} · ${person.qualifier}` : person.years)}</span>
+      ${detail ? `<span class="wall-detail">${esc(detail)}</span>` : ""}
+      ${life ? `<span class="wall-headline">${esc(life.headline)}</span>` : ""}
+      ${chips.length ? `<span class="wall-chips">${chips.join("")}</span>` : ""}
+    </span>
+    ${dots}
+  </a>`;
+}
+
 function renderPeople() {
-  const cards = archive.people
-    .slice()
-    .sort((a, b) => b.gen - a.gen || a.displayName.localeCompare(b.displayName))
-    .map((person) => `<a class="person-card ${person.living ? "is-living" : "is-deceased"}" href="#/person/${encodeURIComponent(person.id)}" data-name="${esc(person.displayName.toLowerCase())}">
-      <span class="person-card-name">${esc(person.displayName)}</span>
-      <span class="person-card-meta">${esc(person.qualifier ? `${person.years} · ${person.qualifier}` : person.years)}</span>
-    </a>`).join("");
-  return `<section class="page-head">
-    <p class="kicker">Everyone in the file</p>
-    <h1>People</h1>
-    ${renderMd(archive.peoplePreamble || "")}
-    <label class="search-label" for="people-search">Find a given name</label>
-    <input id="people-search" type="search" placeholder="Elodie, Wallace, Brian" autocomplete="off">
+  const people = archive.people.slice().sort((a, b) => {
+    const ga = a.gen ?? -99;
+    const gb = b.gen ?? -99;
+    if (gb !== ga) return gb - ga;
+    const ya = birthFact(a)?.date?.year ?? 99999;
+    const yb = birthFact(b)?.date?.year ?? 99999;
+    if (ya !== yb) return ya - yb;
+    return a.displayName.localeCompare(b.displayName);
+  });
+  const groups = [];
+  for (const person of people) {
+    const key = person.gen ?? null;
+    let group = groups[groups.length - 1];
+    if (!group || group.key !== key) {
+      group = { key, people: [] };
+      groups.push(group);
+    }
+    group.people.push(person);
+  }
+  const count = (fn) => {
+    const map = new Map();
+    for (const person of people) {
+      const key = fn(person);
+      if (!key) continue;
+      map.set(key, (map.get(key) || 0) + 1);
+    }
+    return [...map.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+  };
+  const lines = count((person) => (person.living ? "" : person.surn || "")).filter(([, n]) => n >= 2);
+  const regions = count((person) => (person.living ? "" : regionOf(birthPlaceOf(person))?.id || ""));
+  const regionLabel = (id) => REGIONS.find((region) => region.id === id)?.label || "Elsewhere";
+  const eras = content.eras.map((era) => [era, people.filter((person) => {
+    const year = birthFact(person)?.date?.year;
+    return year && eraForYear(content, year)?.id === era.id;
+  }).length]).filter(([, n]) => n > 0);
+  const living = people.filter((person) => person.living).length;
+  const withLives = people.filter((person) => content.lives.get(person.id)).length;
+  const trades = new Set();
+  for (const person of people) for (const trade of tradesFor(content, person.id).recorded) trades.add(trade.id);
+  const wall = groups.map((group) => `<div class="wall-group" data-gen="${group.key ?? ""}"><h2>${esc(generationName(group.key))}</h2><span>${group.people.length}</span></div>${group.people.map(wallCard).join("")}`).join("");
+  return `<section class="wall-head">
+    <div>
+      <p class="kicker">Everyone in the file</p>
+      <h1>People</h1>
+      <p class="lede">Every person the archive holds, youngest generation first, tinted by the era of their birth. The small dots say how much the file records. Living people keep a given name and their kinship to Elodie, nothing more.</p>
+    </div>
+    <div class="wall-figures" aria-label="Figures">
+      <p><strong>${people.length}</strong>people</p>
+      <p><strong>${people.length - living}</strong>deceased, in full</p>
+      <p><strong>${lines.length}</strong>family lines</p>
+      <p><strong>${withLives}</strong>lives written up</p>
+      <p><strong>${trades.size}</strong>trades recorded</p>
+    </div>
   </section>
-  <div class="people-list" id="people-list">${cards}</div>`;
+  <div class="wall-tools" id="wall-tools">
+    <input id="wall-search" type="search" placeholder="Find a name, a trade, a kinship: cousin, mariner, Whitstable…" aria-label="Find someone" autocomplete="off" spellcheck="false">
+    <div class="segmented" role="group" aria-label="Who to show">
+      <button type="button" class="is-on" data-who="all">All</button>
+      <button type="button" data-who="deceased">Deceased</button>
+      <button type="button" data-who="living">Living</button>
+    </div>
+    <select id="wall-line" aria-label="Family line"><option value="">Every line</option>${lines.map(([line, n]) => `<option value="${esc(line.toLowerCase())}">${esc(line)} (${n})</option>`).join("")}</select>
+    <select id="wall-era" aria-label="Era of birth"><option value="">Every era</option>${eras.map(([era, n]) => `<option value="${esc(era.id)}">${esc(era.years)} ${esc(era.title)} (${n})</option>`).join("")}</select>
+    <select id="wall-region" aria-label="Region of birth"><option value="">Everywhere</option>${regions.map(([id, n]) => `<option value="${esc(id)}">${esc(regionLabel(id))} (${n})</option>`).join("")}</select>
+    <select id="wall-sort" aria-label="Order"><option value="gen">By generation</option><option value="born">By birth year</option><option value="name">By name</option><option value="depth">Most recorded first</option></select>
+    <span class="wall-count" id="wall-count">${people.length} people</span>
+  </div>
+  <div class="wall" id="wall">${wall}<p class="wall-empty" id="wall-empty" hidden>Nobody in the file matches. Clear a filter.</p></div>`;
 }
 
 function renderTree(selectedId) {
@@ -502,6 +673,7 @@ function drawerHtml(person) {
   return `<article class="drawer-person" data-palette="${era ? esc(era.palette) : ""}">
     <p class="kicker">${person.id === archive.rootId ? "The record starts here" : person.living ? "Living" : esc(person.years)}</p>
     <h2>${esc(person.displayName)}</h2>
+    ${kinLine(person, "drawer-kinline")}
     ${person.qualifier ? `<p class="fine">${esc(person.qualifier)}</p>` : ""}
     ${head}
     ${chips.length ? `<p class="chip-row">${chips.join("")}</p>` : ""}
@@ -515,8 +687,14 @@ function drawerHtml(person) {
     </div>
     ${noteCount ? `<p class="fine">${noteCount} research note${noteCount === 1 ? "" : "s"} in the file, with sources, on the full record.</p>` : ""}
     ${person.living ? "" : life ? `<p class="fine">The full record adds ${life.known?.length || 0} sourced facts, ${life.inferred?.length || 0} labelled inferences${life.vignette ? ", an imagined scene" : ""}${(life.films || []).length ? " and film of the time" : ""}.</p>` : ""}
-    <p class="drawer-actions"><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record${life ? " and life and times" : ""}</a></p>
+    <p class="drawer-actions"><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record${life ? " and life and times" : ""}</a>${person.parents.length ? `<a class="button button-quiet" href="#/fan/${encodeURIComponent(person.id)}">Fan of ancestors</a>` : ""}${location.hash.startsWith("#/fan") ? `<a class="button button-quiet" href="#/tree/${encodeURIComponent(person.id)}">On the tree</a>` : ""}</p>
   </article>`;
+}
+
+function kinLine(person, className) {
+  if (person.id === archive.rootId) return "";
+  const kin = kinship.get(person.id);
+  return kin ? `<p class="${className}">${esc(kin)} of Elodie</p>` : "";
 }
 
 function renderTimeline() {
@@ -685,13 +863,14 @@ function renderCredits() {
 }
 
 function render() {
-  const { name, arg } = route();
+  const { name, arg, rest } = route();
   setNav(name === "home" ? "home" : name);
   let html = "";
   if (name === "home" || name === "") html = renderHome();
   else if (name === "people") html = renderPeople();
   else if (name === "person") html = p(arg) ? personArticle(p(arg)) : missing();
   else if (name === "tree") html = renderTree(arg);
+  else if (name === "fan") html = renderFan(arg, rest);
   else if (name === "timeline") html = renderTimeline();
   else if (name === "map") html = renderMapPage();
   else if (name === "worlds") html = renderWorlds();
@@ -708,7 +887,8 @@ function render() {
   else if (name === "lifelines") html = renderLifelines(archive, content);
   else html = missing();
   if (name !== "journey") unwireJourney();
-  document.body.classList.toggle("in-tree", name === "tree");
+  document.body.classList.toggle("in-tree", name === "tree" || name === "fan");
+  document.body.classList.toggle("in-wall", name === "people");
   if (stopReels) {
     stopReels();
     stopReels = null;
@@ -716,7 +896,7 @@ function render() {
   main.innerHTML = html;
   const heading = main.querySelector("h1");
   if (heading) heading.setAttribute("tabindex", "-1");
-  wire(name, arg);
+  wire(name, arg, rest);
   if (name !== "world") pauseShore();
   else if (shoreOn) playShore();
   if (name === "journey") resumeAmbience();
@@ -728,9 +908,10 @@ function missing() {
   return `<section class="page-head"><h1>Not in this archive</h1><p>That page is not in the file. <a href="#/">Return to the record</a>.</p></section>`;
 }
 
-function wire(name, arg) {
+function wire(name, arg, rest) {
   if (name === "home") stopReels = wireReels(main, { interval: 6000 });
-  if (name === "people") wireSearch();
+  if (name === "people") wirePeople();
+  if (name === "fan") wireFan(arg, rest);
   if (name === "tree") wireTree(arg);
   if (name === "timeline") wireTimeline();
   if (name === "map") wireMap();
@@ -739,15 +920,280 @@ function wire(name, arg) {
   if (name === "trade" || name === "person" || name === "story") stopReels = wireReels(main);
 }
 
-function wireSearch() {
-  const input = document.querySelector("#people-search");
-  const cards = [...document.querySelectorAll(".person-card")];
-  input.addEventListener("input", () => {
-    const query = input.value.trim().toLowerCase();
+function wirePeople() {
+  const wall = document.querySelector("#wall");
+  const search = document.querySelector("#wall-search");
+  const whoButtons = [...document.querySelectorAll("#wall-tools [data-who]")];
+  const line = document.querySelector("#wall-line");
+  const era = document.querySelector("#wall-era");
+  const region = document.querySelector("#wall-region");
+  const sort = document.querySelector("#wall-sort");
+  const countOut = document.querySelector("#wall-count");
+  const empty = document.querySelector("#wall-empty");
+  const original = [...wall.children].filter((node) => node !== empty);
+  const cards = original.filter((node) => node.classList.contains("wall-card"));
+  const groups = original.filter((node) => node.classList.contains("wall-group"));
+  const header = document.querySelector(".site-header");
+  document.querySelector("#wall-tools").style.setProperty("--header-h", `${header ? header.offsetHeight + 8 : 72}px`);
+  let who = "all";
+  const saved = sessionStorage.getItem("wall-state");
+  if (saved) {
+    try {
+      const state = JSON.parse(saved);
+      who = state.who || "all";
+      search.value = state.q || "";
+      line.value = state.line || "";
+      era.value = state.era || "";
+      region.value = state.region || "";
+      sort.value = state.sort || "gen";
+    } catch { /* ignore a bad saved state */ }
+  }
+  const apply = () => {
+    const query = search.value.trim().toLowerCase();
+    let shown = 0;
     for (const card of cards) {
-      card.hidden = query && !card.dataset.name.includes(query);
+      const okWho = who === "all" || (who === "living" ? card.dataset.living === "1" : card.dataset.living === "0");
+      const okLine = !line.value || card.dataset.line === line.value;
+      const okEra = !era.value || card.dataset.era === era.value;
+      const okRegion = !region.value || card.dataset.region === region.value;
+      const okQuery = !query || card.dataset.name.includes(query);
+      const ok = okWho && okLine && okEra && okRegion && okQuery;
+      card.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    const byGen = sort.value === "gen";
+    if (byGen) {
+      for (const node of original) wall.insertBefore(node, empty);
+      for (const group of groups) {
+        let next = group.nextElementSibling;
+        let visible = 0;
+        while (next && next.classList.contains("wall-card")) {
+          if (!next.hidden) visible += 1;
+          next = next.nextElementSibling;
+        }
+        group.hidden = visible === 0;
+        group.querySelector("span").textContent = String(visible);
+      }
+    } else {
+      for (const group of groups) group.hidden = true;
+      const key = (card) => {
+        if (sort.value === "name") return card.querySelector(".wall-name").textContent;
+        if (sort.value === "born") return card.dataset.born ? Number(card.dataset.born) : 99999;
+        return -Number(card.dataset.depth);
+      };
+      const ordered = cards.slice().sort((a, b) => {
+        const ka = key(a);
+        const kb = key(b);
+        if (ka < kb) return -1;
+        if (ka > kb) return 1;
+        return a.querySelector(".wall-name").textContent.localeCompare(b.querySelector(".wall-name").textContent);
+      });
+      for (const card of ordered) wall.insertBefore(card, empty);
+    }
+    empty.hidden = shown > 0;
+    countOut.textContent = `${shown} of ${cards.length} people`;
+    whoButtons.forEach((button) => button.classList.toggle("is-on", button.dataset.who === who));
+    sessionStorage.setItem("wall-state", JSON.stringify({ who, q: search.value, line: line.value, era: era.value, region: region.value, sort: sort.value }));
+  };
+  search.addEventListener("input", apply);
+  for (const control of [line, era, region, sort]) control.addEventListener("change", apply);
+  for (const button of whoButtons) {
+    button.addEventListener("click", () => {
+      who = button.dataset.who;
+      apply();
+    });
+  }
+  apply();
+}
+
+function renderFan(focusArg, selectedArg) {
+  const mode = sessionStorage.getItem("fan-mode") || "era";
+  const focus = p(focusArg) || p(archive.rootId);
+  const selected = selectedArg ? p(selectedArg) : null;
+  const depth = ancestorDepth(archive, focus.id);
+  return `<div class="tree-app fan-app" id="fan-app" data-mode="${esc(mode)}" data-drawer="${selected ? "open" : "closed"}">
+    <div class="tree-viewport" id="fan-viewport" tabindex="0" aria-label="Ancestor fan. Drag to move. Scroll to zoom. Choose a name for details.">
+      <div class="tree-world" id="fan-world"></div>
+    </div>
+    <div class="tree-hud tree-hud-top">
+      <div class="hud-card hud-title">
+        <p class="kicker">${focus.id === archive.rootId ? "Rooted at Elodie" : `Centred on ${esc(focus.givn || focus.displayName)}`}</p>
+        <h1>The fan</h1>
+        <p class="hud-hint">${depth} generation${depth === 1 ? "" : "s"} of ancestors in the file. Each ring is a generation, father's side to the left. Colour is data: the era of a birth, where it happened, or how much the file records. Choose a name for details; double-click to centre the fan there.</p>
+      </div>
+      <div class="hud-card segmented hud-modes" role="group" aria-label="Colour by">
+        <button type="button" class="mode-btn ${mode === "era" ? "is-on" : ""}" data-fan-mode="era">Era</button>
+        <button type="button" class="mode-btn ${mode === "region" ? "is-on" : ""}" data-fan-mode="region">Birthplace</button>
+        <button type="button" class="mode-btn ${mode === "depth" ? "is-on" : ""}" data-fan-mode="depth">What we know</button>
+      </div>
+      ${focus.id === archive.rootId ? `<a class="hud-card hud-link" href="#/tree">Open the tree</a>` : `<a class="hud-card hud-link" href="#/fan">Back to Elodie</a>`}
+    </div>
+    <div class="tree-hud tree-hud-side">
+      <button type="button" class="hud-btn" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+      <button type="button" class="hud-btn" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+      <button type="button" class="hud-btn hud-btn-text" id="zoom-fit" title="Fit the fan">Fit</button>
+      <button type="button" class="hud-btn hud-btn-text" id="gens-more" title="One more generation">+ ring</button>
+      <button type="button" class="hud-btn hud-btn-text" id="gens-less" title="One fewer generation">− ring</button>
+    </div>
+    <details class="tree-hud tree-legend fan-legend" id="fan-legend-box"${typeof window !== "undefined" && window.innerWidth > 900 ? " open" : ""}>
+      <summary>Key</summary>
+      <div id="fan-legend"></div>
+    </details>
+    <aside class="tree-drawer" id="tree-drawer" aria-label="Selected person" aria-live="polite">
+      <div class="drawer-bar">
+        <a class="drawer-back" href="#/fan/${encodeURIComponent(focus.id)}" id="drawer-close" aria-label="Close">✕</a>
+      </div>
+      <div class="drawer-body">${selected ? drawerHtml(selected) : ""}</div>
+    </aside>
+  </div>`;
+}
+
+function fanLegend(mode, counts) {
+  const row = (colour, label, n) => `<li><i class="swatch" style="background:${colour}"></i><span>${esc(label)}</span>${n !== undefined ? `<span class="fine"> ${n}</span>` : ""}</li>`;
+  if (mode === "era") {
+    const colours = { colour: "#2a7f9b", kodachrome: "#b8573c", silver: "#6b7681", sepia: "#9a6c35", engraving: "#5a4632" };
+    return `<p class="kicker">Era of birth</p><ul class="legend">${content.eras.map((era) => row(colours[era.palette] || "#3a3028", `${era.years} ${era.title}`, counts.get(era.palette) || undefined)).join("")}${row("#3a3028", "No year in the file")}${row("#4a4036", "Living: no dates shown")}</ul>`;
+  }
+  if (mode === "region") {
+    const colours = { kent: "#2a7f9b", devon: "#c2603f", canada: "#5f8a3c", nz: "#7a5aa6", ireland: "#c99a2e", england: "#8a6232", other: "#6d6258" };
+    return `<p class="kicker">Where they were born</p><ul class="legend">${REGIONS.map((region) => row(colours[region.id], region.label, counts.get(region.id) || 0)).join("")}${row("#3a3028", "No place in the file", counts.get("none") || 0)}</ul>`;
+  }
+  const colours = ["#3a3028", "#6a4b2e", "#a9742f", "#e0a24a"];
+  return `<p class="kicker">How much the file records</p><ul class="legend">${DEPTH_LABELS.map((label, i) => row(colours[i], label, counts.get(String(i)) || 0)).join("")}</ul><p class="legend-note">Dated or placed facts on the record, not the written entries.</p>`;
+}
+
+function wireFan(focusArg, selectedArg) {
+  const app = document.querySelector("#fan-app");
+  const world = document.querySelector("#fan-world");
+  const viewport = document.querySelector("#fan-viewport");
+  const drawer = document.querySelector("#tree-drawer");
+  const header = document.querySelector(".site-header");
+  const setHeight = () => app.style.setProperty("--header-h", `${header ? header.offsetHeight : 64}px`);
+  setHeight();
+  const focus = p(focusArg) || p(archive.rootId);
+  const maxDepth = Math.max(1, ancestorDepth(archive, focus.id));
+  const stored = Number(sessionStorage.getItem("fan-gens"));
+  const gens = Math.min(maxDepth, Math.max(2, stored || Math.min(window.innerWidth <= 700 ? 4 : 6, maxDepth)));
+  const size = mountFan(world, archive, content, focus.id, gens, { selectedId: selectedArg || null, kinship });
+  const svg = world.querySelector("svg");
+
+  const legend = document.querySelector("#fan-legend");
+  const drawLegend = () => {
+    const mode = app.dataset.mode;
+    const attr = mode === "era" ? "palette" : mode === "region" ? "region" : "depth";
+    const counts = new Map();
+    for (const node of world.querySelectorAll(`.fan-sector[data-${attr}]`)) {
+      const value = node.dataset[attr];
+      counts.set(value, (counts.get(value) || 0) + 1);
+    }
+    legend.innerHTML = fanLegend(mode, counts);
+  };
+  drawLegend();
+  for (const button of app.querySelectorAll("[data-fan-mode]")) {
+    button.addEventListener("click", () => {
+      app.dataset.mode = button.dataset.fanMode;
+      sessionStorage.setItem("fan-mode", button.dataset.fanMode);
+      app.querySelectorAll("[data-fan-mode]").forEach((other) => other.classList.toggle("is-on", other === button));
+      drawLegend();
+    });
+  }
+  document.querySelector("#gens-more").addEventListener("click", () => {
+    sessionStorage.setItem("fan-gens", String(Math.min(maxDepth, gens + 1)));
+    render();
+  });
+  document.querySelector("#gens-less").addEventListener("click", () => {
+    sessionStorage.setItem("fan-gens", String(Math.max(2, gens - 1)));
+    render();
+  });
+  document.querySelector("#gens-more").disabled = gens >= maxDepth;
+  document.querySelector("#gens-less").disabled = gens <= 2;
+
+  // Pan and zoom.
+  const state = { x: 0, y: 0, k: 1 };
+  const apply = () => {
+    world.style.transform = `translate(${state.x}px, ${state.y}px) scale(${state.k})`;
+  };
+  const drawerInset = () => (app.dataset.drawer === "open" && window.innerWidth > 900 ? drawer.offsetWidth : 0);
+  const fit = () => {
+    const w = viewport.clientWidth - drawerInset();
+    const h = viewport.clientHeight;
+    const narrow = window.innerWidth <= 700;
+    const k = narrow
+      ? Math.max(0.3, Math.min(1.1, (h - 230) / size.height))
+      : Math.max(0.2, Math.min(2, Math.min((w - 40) / size.width, (h - 150) / size.height)));
+    state.k = k;
+    state.x = narrow ? w / 2 - size.cx * k : (w - size.width * k) / 2;
+    state.y = narrow ? Math.max(150, h - size.height * k - 70) : Math.max(96, (h - size.height * k) / 2 + 30);
+    apply();
+  };
+  const zoomAt = (factor, px, py) => {
+    const k = Math.max(0.2, Math.min(4, state.k * factor));
+    const ratio = k / state.k;
+    state.x = px - (px - state.x) * ratio;
+    state.y = py - (py - state.y) * ratio;
+    state.k = k;
+    apply();
+  };
+  fit();
+  document.querySelector("#zoom-in").addEventListener("click", () => zoomAt(1.3, viewport.clientWidth / 2, viewport.clientHeight / 2));
+  document.querySelector("#zoom-out").addEventListener("click", () => zoomAt(1 / 1.3, viewport.clientWidth / 2, viewport.clientHeight / 2));
+  document.querySelector("#zoom-fit").addEventListener("click", fit);
+  viewport.addEventListener("wheel", (event) => {
+    event.preventDefault();
+    const rect = viewport.getBoundingClientRect();
+    if (event.ctrlKey || Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      zoomAt(event.deltaY < 0 ? 1.1 : 1 / 1.1, event.clientX - rect.left, event.clientY - rect.top);
+    } else {
+      state.x -= event.deltaX;
+      apply();
+    }
+  }, { passive: false });
+  let drag = null;
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    drag = { x: event.clientX, y: event.clientY, ox: state.x, oy: state.y, moved: false };
+    viewport.setPointerCapture(event.pointerId);
+  });
+  viewport.addEventListener("pointermove", (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 4) drag.moved = true;
+    if (drag.moved) {
+      state.x = drag.ox + dx;
+      state.y = drag.oy + dy;
+      apply();
     }
   });
+  const endDrag = () => { drag = null; };
+  viewport.addEventListener("pointerup", endDrag);
+  viewport.addEventListener("pointercancel", endDrag);
+  world.addEventListener("click", (event) => {
+    if (drag?.moved) {
+      event.preventDefault();
+    }
+  }, true);
+  viewport.addEventListener("click", (event) => {
+    if (event.target === viewport || event.target === world || event.target === svg || event.target.classList?.contains("fan-ring")) {
+      if (app.dataset.drawer === "open") location.hash = `#/fan/${focus.id}`;
+    }
+  });
+  world.addEventListener("dblclick", (event) => {
+    const sector = event.target.closest(".fan-sector");
+    if (sector) {
+      event.preventDefault();
+      location.hash = `#/fan/${sector.dataset.id}`;
+    }
+  });
+  viewport.addEventListener("keydown", (event) => {
+    if (event.key === "+" || event.key === "=") zoomAt(1.2, viewport.clientWidth / 2, viewport.clientHeight / 2);
+    if (event.key === "-") zoomAt(1 / 1.2, viewport.clientWidth / 2, viewport.clientHeight / 2);
+    if (event.key === "Escape" && app.dataset.drawer === "open") location.hash = `#/fan/${focus.id}`;
+  });
+  if (selectedArg) {
+    const node = world.querySelector(`[data-id="${CSS.escape(selectedArg)}"]`);
+    if (node) node.querySelector(".fan-slice")?.scrollIntoView?.({ block: "nearest" });
+  }
 }
 
 function wireTree(selectedId) {
@@ -763,7 +1209,7 @@ function wireTree(selectedId) {
   const mode = sessionStorage.getItem("tree-mode") || "direct";
   const layout = mountTree(world, archive, mode, (id) => {
     if (location.hash !== `#/tree/${id}`) location.hash = `#/tree/${id}`;
-  });
+  }, { kinship });
   world.querySelectorAll(".tree-node[data-born]").forEach((anchor) => {
     const era = eraForYear(content, Number(anchor.dataset.born));
     if (era) anchor.dataset.palette = era.palette;
@@ -1128,6 +1574,7 @@ async function boot() {
       fetch("assets/credits.json", { cache: "no-cache" }).then((response) => response.json()).catch(() => null),
     ]);
     archive = attachNarratives(buildArchive(gedcom), peopleMd);
+    kinship = buildKinship(archive);
     questionsMd = questions;
     credits = creditFile;
     setCredits(creditFile);

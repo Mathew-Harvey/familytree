@@ -259,3 +259,7 @@ https://heritage.christchurchcitylibraries.com/Cemeteries/interment.asp?id=14338
 - Mat's CSV has no baptism of Isaac in Kent 1800-1815. Note that the query also had **mother's first name Eliza**, which would exclude baptisms whose mother had another name. Isaac's birthplace is Lyminge (1861 census) or Womenswold (1851 census).
 - Drayson link: now **probable** (Woodnesborough baptism of William Quested, Jan 1832, parents Isaac John and Rebecca; 1841 census lists William).
 - Open: Isaac's parents; which birthplace is right; whether the Lyminge baptism of Rebecca Drayson (1814, parents Daniel and Mercy) is our Rebecca (guess).
+
+## Leads noted while building the site (9 Dec 2026)
+- **Camburn before 1778**: a researcher's compilation of Lawson descendants (Kit Withers, "LAWSON clues for Kent (1838–1899)", kitwithers.substack.com) names Michael Camburn, who married Elizabeth Lawson at Herne Hill in 1780, and George Camburn (1769–1845), who married Mary Lawson in 1801, and notes the spelling Canburn. Could either household hold James Camburn, born 1778? Unverified: a compilation, not a register.
+- **Camburns at sea, 1915**: Royal Museums Greenwich crew list RSS/CL/1915/3392/16 for the Estafette (official number 80516) names Edward Camburn, master, 44, born Whitstable, previous ship Sunshine of Faversham, and W. Camburn, boy, 14, born Whitstable. Relationship to Wallace Camburn's line not established.

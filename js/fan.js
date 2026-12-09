@@ -1,0 +1,222 @@
+// The ancestor fan: a half-circle of rings, one ring a generation, built from the
+// GEDCOM links alone. Colour is data: the era of a birth, the region of a birth,
+// or how much the file records. Nothing here adds a person.
+import { esc } from "./media.js";
+import { monogram, shortPlace } from "./tree.js";
+import { eraForYear } from "./content.js";
+
+export const REGIONS = [
+  { id: "kent", label: "Kent", test: /kent|whitstable|canterbury|blean|seasalter|harbledown|womenswold|barham|bridge registration|eastry|woodnesborough|lyminge|herne|faversham/i },
+  { id: "devon", label: "Devon", test: /devon|teignmouth|sidmouth|newton abbot|totnes|salcombe|exeter/i },
+  { id: "canada", label: "New Brunswick and Canada", test: /new brunswick|nova scotia|ontario|british columbia|canada|chipman|fredericton|saint john|queens county|kings county|york county/i },
+  { id: "nz", label: "New Zealand", test: /new zealand|christchurch|oeo|dunedin/i },
+  { id: "ireland", label: "Ireland", test: /ireland/i },
+  { id: "england", label: "Elsewhere in Britain", test: /england|wales|scotland|dorset|surrey|swanage|beaumaris|epsom|london|greenwich/i },
+];
+
+export function regionOf(place) {
+  if (!place) return null;
+  return REGIONS.find((region) => region.test.test(place)) || { id: "other", label: "Elsewhere" };
+}
+
+export function birthFact(person) {
+  if (!person || person.living) return null;
+  return person.publicFacts.find((fact) => fact.tag === "BIRT" && (fact.date?.year || fact.place))
+    || person.publicFacts.find((fact) => (fact.tag === "BAPM" || fact.tag === "CHR") && (fact.date?.year || fact.place))
+    || null;
+}
+
+export function birthPlaceOf(person) {
+  if (!person || person.living) return "";
+  const birth = birthFact(person);
+  if (birth?.place) return birth.place;
+  const other = person.publicFacts.find((fact) => fact.place);
+  return other?.place || "";
+}
+
+export function depthOf(person) {
+  if (!person || person.living) return null;
+  const facts = person.publicFacts.length;
+  if (facts === 0) return 0;
+  if (facts <= 2) return 1;
+  if (facts <= 5) return 2;
+  return 3;
+}
+
+export const DEPTH_LABELS = ["Nothing dated or placed", "One or two facts", "Three to five facts", "Six facts or more"];
+
+/** Slots of the fan: ring 0 is the focus person, ring g holds 2^g ancestor slots. */
+export function fanLayout(archive, focusId, generations) {
+  const slots = [];
+  let deepest = 0;
+  const place = (id, ring, index) => {
+    const person = id ? archive.byId.get(id) : null;
+    slots.push({ id, ring, index, person });
+    if (!person) return;
+    if (ring > deepest) deepest = ring;
+    if (ring >= generations) return;
+    const parents = person.parents.filter((parent) => archive.byId.has(parent.id));
+    const father = parents.find((parent) => archive.byId.get(parent.id).sex === "M") || parents[0] || null;
+    const mother = parents.find((parent) => parent !== father) || null;
+    place(father?.id || null, ring + 1, index * 2);
+    place(mother?.id || null, ring + 1, index * 2 + 1);
+  };
+  place(focusId, 0, 0);
+  return { slots, deepest };
+}
+
+/** How many generations of ancestors the file holds above a person. */
+export function ancestorDepth(archive, id) {
+  let depth = 0;
+  const seen = new Map([[id, 0]]);
+  const queue = [id];
+  while (queue.length) {
+    const current = queue.shift();
+    const d = seen.get(current);
+    for (const parent of archive.byId.get(current)?.parents || []) {
+      if (seen.has(parent.id) || !archive.byId.has(parent.id)) continue;
+      seen.set(parent.id, d + 1);
+      depth = Math.max(depth, d + 1);
+      queue.push(parent.id);
+    }
+  }
+  return depth;
+}
+
+const FONT = { 1: 14, 2: 12, 3: 11, 4: 10, 5: 9, 6: 8, 7: 7, 8: 6.5, 9: 6 };
+
+function polar(cx, cy, r, theta) {
+  return [cx + r * Math.cos(theta), cy - r * Math.sin(theta)];
+}
+
+function sectorPath(cx, cy, r1, r2, a, b) {
+  const [x1, y1] = polar(cx, cy, r1, a);
+  const [x2, y2] = polar(cx, cy, r2, a);
+  const [x3, y3] = polar(cx, cy, r2, b);
+  const [x4, y4] = polar(cx, cy, r1, b);
+  const large = a - b > Math.PI ? 1 : 0;
+  return `M${x1.toFixed(1)},${y1.toFixed(1)} L${x2.toFixed(1)},${y2.toFixed(1)} A${r2},${r2} 0 ${large} 1 ${x3.toFixed(1)},${y3.toFixed(1)} L${x4.toFixed(1)},${y4.toFixed(1)} A${r1},${r1} 0 ${large} 0 ${x1.toFixed(1)},${y1.toFixed(1)} Z`;
+}
+
+function fitName(name, maxChars) {
+  if (name.length <= maxChars) return name;
+  const parts = name.split(" ");
+  if (parts.length > 2) {
+    const short = `${parts[0]} ${parts.slice(1, -1).map((part) => `${part[0]}.`).join(" ")} ${parts[parts.length - 1]}`;
+    if (short.length <= maxChars) return short;
+  }
+  if (parts.length > 1) {
+    const initials = `${parts[0][0]}. ${parts[parts.length - 1]}`;
+    if (initials.length <= maxChars) return initials;
+  }
+  return maxChars > 3 ? `${name.slice(0, maxChars - 1)}…` : name.slice(0, maxChars);
+}
+
+function sectorData(person, content) {
+  if (!person) return "";
+  if (person.living) return ' data-palette="living" data-region="living" data-depth="living"';
+  const birth = birthFact(person);
+  const era = birth?.date?.year ? eraForYear(content, birth.date.year) : null;
+  const region = regionOf(birthPlaceOf(person));
+  const depth = depthOf(person);
+  return ` data-palette="${era ? esc(era.palette) : "none"}" data-region="${region ? esc(region.id) : "none"}" data-depth="${depth}"`;
+}
+
+/**
+ * Draw the fan into a container. Returns its pixel size and the deepest ring drawn.
+ */
+export function mountFan(container, archive, content, focusId, generations, { selectedId = null, kinship = null } = {}) {
+  const { slots, deepest } = fanLayout(archive, focusId, generations);
+  const rings = Math.max(1, Math.min(generations, deepest + (deepest < generations ? 1 : 0)));
+  const r0 = 84;
+  const ringW = rings <= 4 ? 118 : rings <= 6 ? 96 : rings <= 7 ? 82 : 70;
+  const R = r0 + rings * ringW;
+  const pad = 24;
+  const width = 2 * R + 2 * pad;
+  const height = R + pad + 70;
+  const cx = R + pad;
+  const cy = R + pad;
+  const focus = archive.byId.get(focusId);
+
+  const out = [];
+  out.push(`<svg class="fan-svg" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Ancestor fan centred on ${esc(focus?.displayName || "")}, ${rings} generations.">`);
+  // Ring guides.
+  for (let g = 1; g <= rings; g += 1) {
+    const r = r0 + g * ringW;
+    const [lx, ly] = polar(cx, cy, r, Math.PI);
+    const [rx, ry] = polar(cx, cy, r, 0);
+    out.push(`<path class="fan-ring" d="M${lx.toFixed(1)},${ly.toFixed(1)} A${r},${r} 0 0 1 ${rx.toFixed(1)},${ry.toFixed(1)}"/>`);
+  }
+  for (const slot of slots) {
+    if (slot.ring === 0 || slot.ring > rings) continue;
+    const n = 2 ** slot.ring;
+    const span = Math.PI / n;
+    const a = Math.PI - slot.index * span;
+    const b = a - span;
+    const gap = 1.2;
+    const r1 = r0 + (slot.ring - 1) * ringW + gap;
+    const r2 = r0 + slot.ring * ringW - gap;
+    const d = sectorPath(cx, cy, r1, r2, a, b);
+    if (!slot.person) {
+      out.push(`<path class="fan-empty" d="${d}"><title>Not in the file</title></path>`);
+      continue;
+    }
+    const person = slot.person;
+    const mid = (a + b) / 2;
+    const fs = FONT[slot.ring] || 6;
+    const arcAtInner = r1 * span;
+    const radial = r2 - r1 - 14;
+    const classes = ["fan-sector"];
+    if (person.living) classes.push("is-living");
+    if (person.id === selectedId) classes.push("is-selected");
+    const kin = kinship?.get(person.id) || "";
+    const title = `${person.displayName}${person.living ? "" : `, ${person.years}`}${kin ? ` · ${kin}` : ""}`;
+    out.push(`<a class="${classes.join(" ")}" href="#/fan/${encodeURIComponent(focusId)}/${encodeURIComponent(person.id)}" data-id="${esc(person.id)}" data-ring="${slot.ring}"${sectorData(person, content)}>`);
+    out.push(`<path class="fan-slice" d="${d}"><title>${esc(title)}</title></path>`);
+    const years = person.living ? "" : person.years;
+    if (slot.ring <= 2) {
+      const [tx, ty] = polar(cx, cy, (r1 + r2) / 2, mid);
+      const maxChars = Math.floor((slot.ring === 1 ? 150 : 110) / (fs * 0.52));
+      const name = fitName(person.displayName, maxChars);
+      const detail = person.living ? kin : (shortPlace(birthPlaceOf(person)) || kin);
+      out.push(`<text class="fan-label fan-label-flat" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${fs}" text-anchor="middle">`);
+      out.push(`<tspan x="${tx.toFixed(1)}" dy="${years ? -fs * 0.9 : -fs * 0.2}">${esc(name)}</tspan>`);
+      if (years) out.push(`<tspan class="fan-years" x="${tx.toFixed(1)}" dy="${fs * 1.25}" font-size="${(fs * 0.82).toFixed(1)}">${esc(years)}</tspan>`);
+      if (detail) out.push(`<tspan class="fan-detail" x="${tx.toFixed(1)}" dy="${fs * 1.2}" font-size="${(fs * 0.78).toFixed(1)}">${esc(detail)}</tspan>`);
+      out.push(`</text>`);
+    } else if (arcAtInner >= fs * 1.15) {
+      const maxChars = Math.floor(radial / (fs * 0.52));
+      const name = fitName(person.displayName, maxChars);
+      const left = mid > Math.PI / 2;
+      const [tx, ty] = left ? polar(cx, cy, r2 - 7, mid) : polar(cx, cy, r1 + 7, mid);
+      const rotate = left ? 180 - (mid * 180) / Math.PI : -(mid * 180) / Math.PI;
+      const twoLines = years && arcAtInner >= fs * 2.6;
+      out.push(`<text class="fan-label fan-label-radial" font-size="${fs}" text-anchor="${left ? "end" : "start"}" transform="translate(${tx.toFixed(1)},${ty.toFixed(1)}) rotate(${rotate.toFixed(2)})">`);
+      out.push(`<tspan x="0" dy="${twoLines ? -fs * 0.25 : fs * 0.35}">${esc(name)}</tspan>`);
+      if (twoLines) out.push(`<tspan class="fan-years" x="0" dy="${fs * 1.15}" font-size="${(fs * 0.85).toFixed(1)}">${esc(years)}</tspan>`);
+      out.push(`</text>`);
+    }
+    out.push(`</a>`);
+  }
+  // Centre.
+  if (focus) {
+    const kin = focus.id === archive.rootId ? "" : kinship?.get(focus.id) || "";
+    out.push(`<a class="fan-centre${focus.living ? " is-living" : ""}${focus.id === selectedId ? " is-selected" : ""}" href="#/fan/${encodeURIComponent(focusId)}/${encodeURIComponent(focusId)}" data-id="${esc(focus.id)}"${sectorData(focus, content)}>`);
+    out.push(`<circle class="fan-slice" cx="${cx}" cy="${cy}" r="${r0 - 2}"><title>${esc(focus.displayName)}</title></circle>`);
+    out.push(`<text class="fan-centre-mono" x="${cx}" y="${cy - 26}" text-anchor="middle" font-size="22">${esc(monogram(focus))}</text>`);
+    out.push(`<text class="fan-centre-name" x="${cx}" y="${cy + 2}" text-anchor="middle" font-size="13">${esc(fitName(focus.displayName, 20))}</text>`);
+    out.push(`<text class="fan-centre-meta" x="${cx}" y="${cy + 20}" text-anchor="middle" font-size="10.5">${esc(focus.living ? kin || "Living" : focus.years)}</text>`);
+    if (!focus.living && kin) out.push(`<text class="fan-centre-meta" x="${cx}" y="${cy + 34}" text-anchor="middle" font-size="9.5">${esc(kin)}</text>`);
+    out.push(`</a>`);
+  }
+  // Generation labels under the left edge, one per ring, short enough not to collide.
+  for (let g = 1; g <= rings; g += 1) {
+    const r = r0 + (g - 0.5) * ringW;
+    const [tx, ty] = polar(cx, cy, r, Math.PI);
+    const label = g === 1 ? "Parents" : g === 2 ? "Grand" : g === 3 ? "Great" : `${g - 2}× great`;
+    out.push(`<text class="fan-gen" x="${tx.toFixed(1)}" y="${(ty + 14).toFixed(1)}" text-anchor="middle" font-size="${ringW < 80 ? 7.5 : 9}">${label}</text>`);
+  }
+  out.push(`</svg>`);
+  container.innerHTML = out.join("");
+  return { width, height, rings, deepest, cx, cy };
+}
