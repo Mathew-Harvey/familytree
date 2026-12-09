@@ -1,0 +1,411 @@
+/**
+ * Ancestor layout for the public archive.
+ * Every node is a person already in the GEDCOM. Links follow FAM / PEDI only.
+ */
+
+import { generationLabel } from "./gedcom.js";
+
+export const NODE_W = 176;
+export const NODE_H = 86;
+const INNER = 14;
+const BLOCK_GAP = 48;
+const ROW_GAP = 112;
+const MARGIN_X = 188;
+const MARGIN_Y = 28;
+
+function person(archive, id) {
+  return archive.byId.get(id);
+}
+
+export function visibleIds(archive, mode) {
+  if (mode !== "direct") return new Set(archive.people.map((item) => item.id));
+  const show = new Set([archive.rootId]);
+  const upward = [archive.rootId];
+  while (upward.length) {
+    const id = upward.pop();
+    for (const parent of person(archive, id).parents) {
+      if (!show.has(parent.id)) {
+        show.add(parent.id);
+        upward.push(parent.id);
+      }
+    }
+  }
+  for (const id of [...show]) {
+    for (const spouse of person(archive, id).spouses) show.add(spouse.id);
+  }
+  for (const id of [...show]) {
+    for (const step of person(archive, id).steps) show.add(step.id);
+  }
+  return show;
+}
+
+function blockWidth(count) {
+  return count * NODE_W + Math.max(0, count - 1) * INNER;
+}
+
+function orderMembers(archive, ids) {
+  let best = null;
+  for (const family of archive.families) {
+    const husb = ids.includes(family.husb) ? family.husb : null;
+    const wife = ids.includes(family.wife) ? family.wife : null;
+    if (!husb && !wife) continue;
+    const childGens = family.children
+      .map((child) => person(archive, child.id))
+      .filter(Boolean)
+      .map((child) => child.gen);
+    const score = childGens.length ? Math.min(...childGens) : 50;
+    const present = [husb, wife].filter(Boolean).length;
+    if (!best || score < best.score || (score === best.score && present > best.present)) {
+      best = { family, score, present };
+    }
+  }
+  if (!best) {
+    return ids.slice().sort((a, b) => person(archive, a).path.localeCompare(person(archive, b).path));
+  }
+  const husb = ids.includes(best.family.husb) ? best.family.husb : null;
+  const wife = ids.includes(best.family.wife) ? best.family.wife : null;
+  const used = new Set([husb, wife].filter(Boolean));
+  const extrasH = [];
+  const extrasW = [];
+  for (const id of ids) {
+    if (used.has(id)) continue;
+    const spouses = person(archive, id).spouses.map((item) => item.id);
+    if (husb && spouses.includes(husb)) extrasH.push(id);
+    else extrasW.push(id);
+  }
+  return [...extrasH, husb, wife, ...extrasW].filter(Boolean);
+}
+
+export function layoutTree(archive, mode = "full") {
+  const ids = visibleIds(archive, mode);
+  const parent = new Map([...ids].map((id) => [id, id]));
+  const find = (id) => {
+    if (parent.get(id) !== id) parent.set(id, find(parent.get(id)));
+    return parent.get(id);
+  };
+  const unite = (a, b) => {
+    const left = find(a);
+    const right = find(b);
+    if (left !== right) parent.set(right, left);
+  };
+  for (const id of ids) {
+    for (const spouse of person(archive, id).spouses) {
+      if (ids.has(spouse.id)) unite(id, spouse.id);
+    }
+  }
+  const groups = new Map();
+  for (const id of ids) {
+    const root = find(id);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(id);
+  }
+
+  const blocks = [];
+  for (const group of groups.values()) {
+    const byGen = new Map();
+    for (const id of group) {
+      const gen = person(archive, id).gen;
+      if (!byGen.has(gen)) byGen.set(gen, []);
+      byGen.get(gen).push(id);
+    }
+    for (const [gen, members] of byGen) {
+      const ordered = orderMembers(archive, members);
+      blocks.push({
+        gen,
+        members: ordered,
+        key: ordered.map((id) => person(archive, id).path).sort()[0] || "z",
+        x: 0,
+      });
+    }
+  }
+
+  const rows = new Map();
+  for (const block of blocks) {
+    if (!rows.has(block.gen)) rows.set(block.gen, []);
+    rows.get(block.gen).push(block);
+  }
+  for (const row of rows.values()) {
+    row.sort((a, b) => a.key.localeCompare(b.key));
+    let cursor = 0;
+    for (const block of row) {
+      block.x = cursor;
+      cursor += blockWidth(block.members.length) + BLOCK_GAP;
+    }
+  }
+
+  const blockOf = new Map();
+  for (const block of blocks) {
+    for (const id of block.members) blockOf.set(id, block);
+  }
+  const center = (block) => block.x + blockWidth(block.members.length) / 2;
+
+  function nudge(toward) {
+    for (const block of blocks) {
+      const samples = [];
+      for (const id of block.members) {
+        const item = person(archive, id);
+        const relatives = toward === "children" ? item.children : item.parents;
+        for (const relative of relatives) {
+          const other = blockOf.get(relative.id);
+          if (other && other !== block) samples.push(center(other));
+        }
+      }
+      if (!samples.length) continue;
+      const average = samples.reduce((sum, value) => sum + value, 0) / samples.length;
+      const target = average - blockWidth(block.members.length) / 2;
+      block.x = block.x * 0.35 + target * 0.65;
+    }
+    for (const row of rows.values()) {
+      row.sort((a, b) => a.x - b.x || a.key.localeCompare(b.key));
+      let cursor = 0;
+      for (const block of row) {
+        if (block.x < cursor) block.x = cursor;
+        cursor = block.x + blockWidth(block.members.length) + BLOCK_GAP;
+      }
+    }
+  }
+  for (let pass = 0; pass < 8; pass++) nudge(pass % 2 ? "parents" : "children");
+
+  // Once the rows have settled, sit each generation under its parents.
+  // A couple is centred between the two partners' parent-families, so neither side is dropped.
+  const gensHighToLow = [...rows.keys()].sort((a, b) => b - a);
+  for (const gen of gensHighToLow) {
+    for (const block of rows.get(gen)) {
+      const centers = [];
+      for (const id of block.members) {
+        const parentBlocks = [];
+        const seen = new Set();
+        for (const parent of person(archive, id).parents) {
+          const other = blockOf.get(parent.id);
+          if (!other || other === block || seen.has(other)) continue;
+          seen.add(other);
+          parentBlocks.push(other);
+        }
+        if (!parentBlocks.length) continue;
+        centers.push(parentBlocks.reduce((sum, other) => sum + center(other), 0) / parentBlocks.length);
+      }
+      if (!centers.length) continue;
+      const average = centers.reduce((sum, value) => sum + value, 0) / centers.length;
+      block.x = average - blockWidth(block.members.length) / 2;
+    }
+    const row = rows.get(gen).slice().sort((a, b) => a.x - b.x || a.key.localeCompare(b.key));
+    let cursor = 0;
+    for (const block of row) {
+      if (block.x < cursor) block.x = cursor;
+      cursor = block.x + blockWidth(block.members.length) + BLOCK_GAP;
+    }
+  }
+
+  const gens = [...rows.keys()];
+  const maxGen = Math.max(...gens);
+  const minGen = Math.min(...gens);
+  const nodes = [];
+  for (const block of blocks) {
+    block.members.forEach((id, index) => {
+      nodes.push({
+        id,
+        x: MARGIN_X + block.x + index * (NODE_W + INNER),
+        y: MARGIN_Y + (maxGen - block.gen) * (NODE_H + ROW_GAP),
+        w: NODE_W,
+        h: NODE_H,
+      });
+    });
+  }
+  const nodeOf = new Map(nodes.map((node) => [node.id, node]));
+  const bottom = (node) => ({ x: node.x + node.w / 2, y: node.y + node.h });
+  const top = (node) => ({ x: node.x + node.w / 2, y: node.y });
+
+  const links = [];
+  for (const block of blocks) {
+    for (let index = 0; index < block.members.length - 1; index++) {
+      const left = block.members[index];
+      const right = block.members[index + 1];
+      const pair = person(archive, left).spouses.some((spouse) => spouse.id === right);
+      if (!pair) continue;
+      const a = nodeOf.get(left);
+      const b = nodeOf.get(right);
+      links.push({
+        kind: "couple",
+        fromId: left,
+        toId: right,
+        x1: a.x + a.w,
+        y1: a.y + a.h / 2,
+        x2: b.x,
+        y2: b.y + b.h / 2,
+      });
+    }
+  }
+
+  for (const id of ids) {
+    const child = person(archive, id);
+    const groupsByFamily = new Map();
+    for (const parent of child.parents) {
+      if (!ids.has(parent.id)) continue;
+      if (!groupsByFamily.has(parent.familyId)) groupsByFamily.set(parent.familyId, []);
+      groupsByFamily.get(parent.familyId).push(parent);
+    }
+    for (const [familyId, parents] of groupsByFamily) {
+      const childNode = nodeOf.get(id);
+      const parentNodes = parents.map((parent) => nodeOf.get(parent.id)).filter(Boolean);
+      if (!childNode || !parentNodes.length) continue;
+      const pedi = parents[0].pedi || "";
+      const x1 = parentNodes.reduce((sum, node) => sum + node.x + node.w / 2, 0) / parentNodes.length;
+      const y1 = Math.max(...parentNodes.map((node) => node.y + node.h));
+      links.push({
+        kind: "parent",
+        pedi,
+        familyId,
+        fromId: parents.map((parent) => parent.id).join("+"),
+        toId: id,
+        x1,
+        y1,
+        x2: top(childNode).x,
+        y2: top(childNode).y,
+      });
+    }
+    for (const step of child.steps) {
+      if (!ids.has(step.id)) continue;
+      const childIsParent = person(archive, step.id).parents.some((parent) => parent.id === id);
+      if (childIsParent) continue;
+      const from = nodeOf.get(id);
+      const to = nodeOf.get(step.id);
+      if (!from || !to) continue;
+      links.push({
+        kind: "step",
+        fromId: id,
+        toId: step.id,
+        x1: bottom(from).x,
+        y1: bottom(from).y,
+        x2: top(to).x,
+        y2: top(to).y,
+      });
+    }
+  }
+
+  const maxX = nodes.reduce((max, node) => Math.max(max, node.x + node.w), 0);
+  const maxY = nodes.reduce((max, node) => Math.max(max, node.y + node.h), 0);
+  const labels = [];
+  for (let gen = minGen; gen <= maxGen; gen++) {
+    labels.push({
+      gen,
+      text: generationLabel(gen),
+      y: MARGIN_Y + (maxGen - gen) * (NODE_H + ROW_GAP) + NODE_H / 2,
+    });
+  }
+
+  return {
+    nodes,
+    links,
+    labels,
+    width: maxX + 36,
+    height: maxY + 36,
+  };
+}
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[char]));
+}
+
+function curve(link) {
+  if (link.kind === "couple") {
+    return `M ${link.x1} ${link.y1} L ${link.x2} ${link.y2}`;
+  }
+  const mid = (link.y1 + link.y2) / 2;
+  return `M ${link.x1} ${link.y1} C ${link.x1} ${mid}, ${link.x2} ${mid}, ${link.x2} ${link.y2}`;
+}
+
+export function mountTree(container, archive, mode, onSelect) {
+  const layout = layoutTree(archive, mode);
+  const root = person(archive, archive.rootId);
+  container.innerHTML = "";
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "tree-svg");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", `Family tree rooted at ${root?.displayName || "Elodie"}. ${layout.nodes.length} people.`);
+  svg.setAttribute("width", String(layout.width));
+  svg.setAttribute("height", String(layout.height));
+  svg.setAttribute("viewBox", `0 0 ${layout.width} ${layout.height}`);
+
+  const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+  svg.appendChild(defs);
+
+  for (const label of layout.labels) {
+    const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    text.setAttribute("x", "12");
+    text.setAttribute("y", String(label.y));
+    text.setAttribute("class", "gen-label");
+    text.textContent = label.text;
+    svg.appendChild(text);
+  }
+
+  for (const link of layout.links) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", curve(link));
+    path.setAttribute("class", `link link-${link.kind}${link.pedi ? ` link-${link.pedi}` : ""}`);
+    svg.appendChild(path);
+    if (link.pedi === "adopted") {
+      const core = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      core.setAttribute("d", path.getAttribute("d"));
+      core.setAttribute("class", "link link-adopted-core");
+      svg.appendChild(core);
+    }
+    if (link.pedi === "adopted" || link.pedi === "birth" || link.kind === "step") {
+      const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      text.setAttribute("x", String((link.x1 + link.x2) / 2));
+      text.setAttribute("y", String((link.y1 + link.y2) / 2));
+      text.setAttribute("class", "link-label");
+      text.textContent = link.kind === "step" ? "step" : link.pedi;
+      svg.appendChild(text);
+    }
+  }
+
+  for (const node of layout.nodes) {
+    const item = person(archive, node.id);
+    const foreign = document.createElementNS("http://www.w3.org/2000/svg", "foreignObject");
+    foreign.setAttribute("x", String(node.x));
+    foreign.setAttribute("y", String(node.y));
+    foreign.setAttribute("width", String(node.w));
+    foreign.setAttribute("height", String(node.h));
+    const classes = ["tree-node"];
+    if (item.living) classes.push("is-living");
+    else classes.push("is-deceased");
+    if (item.id === archive.rootId) classes.push("is-root");
+    const qualifier = item.qualifier ? `<span class="tree-node-sub">${escapeHtml(item.qualifier)}</span>` : "";
+    foreign.innerHTML = `<a xmlns="http://www.w3.org/1999/xhtml" class="${classes.join(" ")}" href="#/person/${encodeURIComponent(item.id)}" data-id="${escapeHtml(item.id)}">
+      <span class="tree-node-name">${escapeHtml(item.displayName)}</span>
+      ${qualifier}
+      <span class="tree-node-meta">${escapeHtml(item.years)}</span>
+    </a>`;
+    svg.appendChild(foreign);
+  }
+
+  container.appendChild(svg);
+  container.querySelectorAll(".tree-node").forEach((anchor) => {
+    anchor.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      onSelect(anchor.getAttribute("data-id"));
+    });
+  });
+  return layout;
+}
+
+export function fitTree(viewport, layout, rootId) {
+  const root = layout.nodes.find((node) => node.id === rootId) || layout.nodes[0];
+  if (!root || !viewport.clientWidth) return { x: 0, y: 0, k: 1 };
+  const pad = 28;
+  const height = viewport.clientHeight || 640;
+  // Show every generation, centred on Elodie. The chart is wide, so sideways pan reaches the other branches.
+  const scale = Math.min(1, Math.max(0.38, (height - pad) / layout.height));
+  return {
+    k: scale,
+    x: viewport.clientWidth / 2 - (root.x + root.w / 2) * scale,
+    y: Math.max(12, (height - layout.height * scale) / 2),
+  };
+}
