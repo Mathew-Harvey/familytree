@@ -54,7 +54,8 @@
       "width": 1600,
       "height": 1198,
       "caption": "Canterbury Cathedral from the north west, 1890",
-      "source": "Wikimedia Commons"
+      "source": "Wikimedia Commons",
+      "focus": "45% 35%"
     },
     {
       "file": "canterbury-west-gate-1904.jpg",
@@ -82,7 +83,8 @@
       "width": 1600,
       "height": 2238,
       "caption": "The Beaney Institute, Canterbury, about 1900",
-      "source": "Wikimedia Commons"
+      "source": "Wikimedia Commons",
+      "focus": "50% 40%"
     },
     {
       "file": "canterbury-palace-c1900.jpg",
@@ -502,7 +504,8 @@
       "commons": "https://wellcomecollection.org/works/zf6aex82/images?id=V0042217",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1185
+      "height": 1185,
+      "focus": "45% 45%"
     },
     {
       "file": "undertaker-etching-2.jpg",
@@ -530,7 +533,8 @@
       "commons": "https://wellcomecollection.org/works/dj8hzqe6/images?id=V0048690",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1083
+      "height": 1083,
+      "thumb": false
     },
     {
       "file": "muybridge-carpenter-sawing.jpg",
@@ -544,7 +548,8 @@
       "commons": "https://wellcomecollection.org/works/k68r58cs/images?id=V0048691",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1106
+      "height": 1106,
+      "thumb": false
     },
     {
       "file": "sailor-woodcut.jpg",
@@ -558,7 +563,8 @@
       "commons": "https://wellcomecollection.org/works/rn7apder/images?id=V0019079",
       "sourceCredit": "",
       "width": 1300,
-      "height": 1600
+      "height": 1600,
+      "focus": "50% 12%"
     },
     {
       "file": "trades-etching-1.jpg",
@@ -600,7 +606,8 @@
       "commons": "https://wellcomecollection.org/works/s7vyg3kf/images?id=V0039505",
       "sourceCredit": "",
       "width": 1249,
-      "height": 1600
+      "height": 1600,
+      "focus": "50% 45%"
     },
     {
       "file": "margate-pier.jpg",
@@ -656,7 +663,8 @@
       "commons": "https://wellcomecollection.org/works/u9uhffhg/images?id=V0037508",
       "sourceCredit": "",
       "width": 1188,
-      "height": 1600
+      "height": 1600,
+      "focus": "50% 45%"
     },
     {
       "file": "lyttelton-nz.jpg",
@@ -670,7 +678,8 @@
       "commons": "https://wellcomecollection.org/works/b73arzqz/images?id=V0038494",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1094
+      "height": 1094,
+      "focus": "55% 55%"
     },
     {
       "file": "hop-picking-1.jpg",
@@ -740,7 +749,8 @@
       "commons": "https://wellcomecollection.org/works/x9sgc693/images?id=V0013368",
       "sourceCredit": "",
       "width": 1328,
-      "height": 1600
+      "height": 1600,
+      "focus": "50% 35%"
     },
     {
       "file": "village-wedding.jpg",
@@ -768,7 +778,8 @@
       "commons": "https://wellcomecollection.org/works/tgv4pppz/images?id=L0041260",
       "sourceCredit": "",
       "width": 1062,
-      "height": 1600
+      "height": 1600,
+      "focus": "50% 30%"
     },
     {
       "file": "threshing-flails.jpg",
@@ -796,7 +807,8 @@
       "commons": "https://wellcomecollection.org/works/kkj68fc5/images?id=V0013353",
       "sourceCredit": "",
       "width": 1473,
-      "height": 1600
+      "height": 1600,
+      "focus": "50% 45%"
     },
     {
       "file": "greenwich-thames-sunset.jpg",
@@ -866,7 +878,9 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-P-1911-5435",
       "sourceCredit": "Een timmerman met zaag  in zijn werkplaats. Op de werkbank en aan de muur nijptang, hamer, passer en ander  gereedschap. In ovaal.",
       "width": 1106,
-      "height": 1600
+      "height": 1600,
+      "caption": "A carpenter with a saw in his workshop, his tools on the bench and the wall. Etching by David van der Kellen, 1830.",
+      "focus": "62% 55%"
     },
     {
       "file": "rijks-carpenter-1694.jpg",
@@ -880,7 +894,9 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-P-OB-44-459",
       "sourceCredit": "",
       "width": 997,
-      "height": 1600
+      "height": 1600,
+      "caption": "The carpenter, from Jan Luyken's book of trades, 1694.",
+      "focus": "50% 42%"
     },
     {
       "file": "rijks-dover-1927.jpg",
@@ -894,7 +910,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F03618",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1263
+      "height": 1263,
+      "caption": "View of Dover, photograph by Claudine Sudre."
     },
     {
       "file": "rijks-dover-coast-1851.jpg",
@@ -908,7 +925,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F03613",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1262
+      "height": 1262,
+      "caption": "The coast at Dover, photograph by Claudine Sudre, 1851."
     },
     {
       "file": "rijks-margate-beach.jpg",
@@ -922,7 +940,9 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F04662",
       "sourceCredit": "",
       "width": 1600,
-      "height": 812
+      "height": 812,
+      "caption": "Margate beach, a stereograph by Valentine Blanchard.",
+      "crop": "left-half"
     },
     {
       "file": "rijks-london-street.jpg",
@@ -936,7 +956,9 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F20136",
       "sourceCredit": "",
       "width": 1105,
-      "height": 1600
+      "height": 1600,
+      "caption": "A street in London, photograph by the London Stereoscopic Company.",
+      "focus": "50% 55%"
     },
     {
       "file": "rijks-farm-english-coast-1901.jpg",
@@ -950,7 +972,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-17-12-59",
       "sourceCredit": "Foto uit album 'Photographieën\".",
       "width": 1600,
-      "height": 1222
+      "height": 1222,
+      "caption": "A farm on the English coast, photograph by Frits Freerks Fontein, 1901."
     },
     {
       "file": "rijks-farm-family-interior-1821.jpg",
@@ -964,7 +987,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-P-OB-47-803",
       "sourceCredit": "Interieur van een boerderij met allerlei huisraad en een bedstee. Een vrouw heeft een kind op schoot en geeft dit te eten. Achter haar staat haar man, hij heeft een mes in zijn hand. Rechts komt een kind aangelopen met een mand in de hand.",
       "width": 1600,
-      "height": 1062
+      "height": 1062,
+      "caption": "A farmhouse kitchen: a mother feeds a child on her lap while her husband stands behind. Print by Christiaan Josi, 1821."
     },
     {
       "file": "rijks-oyster-on-beach-1646.jpg",
@@ -978,7 +1002,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-P-OB-4925",
       "sourceCredit": "Voorstelling van een half geopende oester op een strand. Regen valt op de parel die in de oester ligt. Rechts drie mannen. Dit blad is onderdeel van de embleemserie 'Leven van Maria in emblemen'. De eerste staat van deze serie behelst naast een titelpagina en 26 emblemen ook drie bladen met lofzangen op Maria in boekdruk zonder afbeelding.",
       "width": 1600,
-      "height": 1333
+      "height": 1333,
+      "caption": "A half-open oyster on a beach, rain falling on its pearl. Emblem print by François Langlois, 1646."
     },
     {
       "file": "rijks-dunedin-octagon.jpg",
@@ -992,7 +1017,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-2001-7-1034-4",
       "sourceCredit": "Boven een gezicht op The Octagon, onder een gezicht op Dunedin.",
       "width": 1600,
-      "height": 1123
+      "height": 1123,
+      "caption": "Two views of Dunedin, the Octagon above and the town below: photographs of drawings."
     },
     {
       "file": "rijks-william-iii-fishermans-hut-1689.jpg",
@@ -1006,7 +1032,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/NG-1087-24",
       "sourceCredit": "Prins Willem III slaapt de eerste twee dagen na zijn aankomst in Engeland in een eenvoudig vissershutje, 15-16 november 1688. Plaat E in de serie 'Engelants schouwtoneel' over de Glorious Revolution 1688-1689 (tweede deel). Met onderschriften in het Nederlands en Frans.",
       "width": 1600,
-      "height": 1081
+      "height": 1081,
+      "caption": "William III sleeps in a fisherman's hut on the English coast after landing, November 1688. Print by Pieter Pickaert, 1689."
     },
     {
       "file": "rijks-collier-ship.jpg",
@@ -1020,7 +1047,9 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F01103-BK",
       "sourceCredit": "Onderdeel van Reisalbum met foto's van bezienswaardigheden in Sydney.",
       "width": 1185,
-      "height": 1600
+      "height": 1600,
+      "caption": "The collier Werfa beside an ocean steamer, probably in Sydney harbour.",
+      "focus": "50% 45%"
     },
     {
       "file": "rijks-james-ii-faversham-1689.jpg",
@@ -1034,7 +1063,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/NG-1087-11",
       "sourceCredit": "De vluchtende Engelse koning Jacobus II wordt in Faversham door zeelieden herkend, mishandeld en gearresteerd, 20 december 1688. Plaat L in de serie 'Engelants schouwtoneel' over de Glorious Revolution en gebeurtenissen uit de voorafgaande jaren 1685-1689 (eerste deel). Met onderschriften in het Nederlands en Frans.",
       "width": 1600,
-      "height": 1081
+      "height": 1081,
+      "caption": "James II, in flight, is recognised and arrested by seamen at Faversham, December 1688. Print by Pieter Pickaert, 1689."
     },
     {
       "file": "rijks-canterbury-street.jpg",
@@ -1048,7 +1078,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F80288",
       "sourceCredit": "",
       "width": 1600,
-      "height": 991
+      "height": 991,
+      "caption": "A street in Canterbury, photograph by John Muir Wood."
     },
     {
       "file": "rijks-singapore-harbour-1.jpg",
@@ -1062,7 +1093,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-37",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1219
+      "height": 1219,
+      "caption": "Singapore harbour."
     },
     {
       "file": "rijks-singapore-harbour-2.jpg",
@@ -1076,7 +1108,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-39",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1243
+      "height": 1243,
+      "caption": "The inner harbour, Singapore."
     },
     {
       "file": "rijks-singapore-harbour-3.jpg",
@@ -1090,7 +1123,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-00-5018-41",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1291
+      "height": 1291,
+      "caption": "A kampong in Singapore, seen from the water."
     },
     {
       "file": "rijks-london-boardmen.jpg",
@@ -1104,7 +1138,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F25490-A",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1023
+      "height": 1023,
+      "caption": "A sandwich-board man in a London street, photograph by John Thomson."
     },
     {
       "file": "rijks-street-locksmith.jpg",
@@ -1118,7 +1153,8 @@
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F25491-B",
       "sourceCredit": "",
       "width": 1600,
-      "height": 1028
+      "height": 1028,
+      "caption": "A street locksmith in London, photograph by John Thomson."
     },
     {
       "file": "fishing-boat-beach-1779.jpg",
@@ -1148,7 +1184,8 @@
       "height": 1600,
       "caption": "A fisherman's wife from Newhaven selling fish in an Edinburgh market, 1830s. Not Devon; the trade Ellen Nathan followed at Teignmouth.",
       "commons": "https://wellcomecollection.org/works/fzds84yh/images?id=V0039557",
-      "sourceCredit": ""
+      "sourceCredit": "",
+      "focus": "50% 58%"
     },
     {
       "file": "childrens-ward-portsmouth-1902.jpg",
@@ -1223,7 +1260,8 @@
       "height": 1600,
       "caption": "Auctioneer selling fish at Billingsgate Market, London, 1870.",
       "commons": "https://wellcomecollection.org/works/q2uyea8y/images?id=V0016235",
-      "sourceCredit": ""
+      "sourceCredit": "",
+      "focus": "50% 40%"
     },
     {
       "file": "letter-from-emigrants-1891.jpg",
@@ -1253,7 +1291,8 @@
       "height": 799,
       "caption": "The lighthouse at Teignmouth, photograph by Francis Bedford, 1860s–1880s.",
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F04616",
-      "sourceCredit": ""
+      "sourceCredit": "",
+      "crop": "left-half"
     },
     {
       "file": "rijks-teignmouth-ness-rocks.jpg",
@@ -1268,7 +1307,8 @@
       "height": 806,
       "caption": "Rocks along the coast at the Ness, Teignmouth, photograph by Francis Bedford, 1860s–1880s.",
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F04617",
-      "sourceCredit": ""
+      "sourceCredit": "",
+      "crop": "left-half"
     },
     {
       "file": "rijks-sidmouth-bridge.jpg",
@@ -1283,7 +1323,8 @@
       "height": 808,
       "caption": "The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s.",
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F04628",
-      "sourceCredit": ""
+      "sourceCredit": "",
+      "crop": "left-half"
     },
     {
       "file": "rijks-dartmoor-cottage-1861.jpg",
@@ -1298,7 +1339,8 @@
       "height": 781,
       "caption": "A moorland cottage on Dartmoor, Devon, 1861.",
       "commons": "https://www.rijksmuseum.nl/en/collection/RP-F-F14319",
-      "sourceCredit": ""
+      "sourceCredit": "",
+      "crop": "left-half"
     },
     {
       "file": "rijks-torquay-harbour.jpg",

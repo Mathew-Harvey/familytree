@@ -2,7 +2,7 @@
  * The jobs people did. Content from data/trades.json.
  */
 
-import { esc, figure, filmGrid, gallery, reel } from "./media.js";
+import { creditFor, esc, filmGrid, gallery, imageAttrs, reel, thumbFor } from "./media.js";
 
 function peopleChips(ids, archive, personLink, label, badge) {
   const present = (ids || []).filter((id) => archive.byId.has(id));
@@ -15,14 +15,17 @@ export function renderTrades(archive, content, personLink) {
     return `<section class="page-head"><h1>Trades</h1><p>The trades file did not load. This page needs <code>data/trades.json</code>.</p></section>`;
   }
   const cards = content.trades.map((trade) => {
-    const image = (trade.images || [])[0];
-    const names = [...(trade.recordedFor || []), ...(trade.inferredFor || [])].filter((id) => archive.byId.has(id)).map((id) => archive.byId.get(id).displayName);
+    const image = thumbFor(trade.images);
+    const nameOf = (id) => archive.byId.get(id).displayName;
+    const recorded = (trade.recordedFor || []).filter((id) => archive.byId.has(id)).map(nameOf);
+    const inferred = (trade.inferredFor || []).filter((id) => archive.byId.has(id) && !(trade.recordedFor || []).includes(id)).map(nameOf);
     return `<a class="card trade-card" href="#/trade/${esc(trade.id)}">
-      ${image ? `<img src="assets/images/${esc(image)}" alt="" loading="lazy" decoding="async">` : ""}
+      ${image ? `<img src="assets/images/${esc(image)}" alt="" ${imageAttrs(creditFor(image))} loading="lazy" decoding="async">` : ""}
       <div>
         <p class="kicker">${esc(trade.era)}</p>
         <h2>${esc(trade.title)}</h2>
-        <p>${esc(names.join(", ") || "Nobody recorded")}</p>
+        <p>${recorded.length ? `<span class="trade-who">In the record:</span> ${esc(recorded.join(", "))}` : "Nobody in the record"}</p>
+        ${inferred.length ? `<p class="trade-inferred"><span class="trade-who">Inferred, not recorded:</span> ${esc(inferred.join(", "))}</p>` : ""}
       </div>
     </a>`;
   }).join("");

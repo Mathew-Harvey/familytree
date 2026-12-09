@@ -21,9 +21,7 @@
         "light": "Electric, everywhere, all night.",
         "news": "Arrives in seconds."
       },
-      "images": [
-        "christchurch-square-c1910.jpg"
-      ],
+      "images": [],
       "films": [
         {
           "kind": "youtube",
@@ -59,8 +57,7 @@
         "news": "The nine o'clock news, the morning paper."
       },
       "images": [
-        "whitstable-harbour-1999.jpg",
-        "christchurch-tram-shelter-c1910.jpg"
+        "whitstable-harbour-1999.jpg"
       ],
       "films": [
         {

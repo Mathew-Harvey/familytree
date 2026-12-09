@@ -829,3 +829,12 @@ Added for the Holmes, Nathan, Radford, Isaac Harvey, Glenn and Stevens entries. 
 - Licence: Public Domain Mark 1.0 (http://creativecommons.org/publicdomain/mark/1.0/)
 - Holding institution: Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana)
 - Source page: https://digitaltmuseum.org/021018795368
+
+## Software
+
+### assets/vendor/leaflet-1.9.4/
+
+- Leaflet 1.9.4 (`leaflet.js`, `leaflet.css` and its control images), from the npm package `leaflet@1.9.4`, unchanged.
+- Licence: BSD 2-Clause. Copyright (c) 2010-2023, Volodymyr Agafonkin; Copyright (c) 2010-2011, CloudMade. The full text is in `assets/vendor/leaflet-1.9.4/LICENSE`.
+- Source: https://leafletjs.com/ and https://github.com/Leaflet/Leaflet
+- Map tiles are not stored here. They load from OpenStreetMap (© OpenStreetMap contributors, ODbL) when the map page opens.
