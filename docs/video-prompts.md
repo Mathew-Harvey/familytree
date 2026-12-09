@@ -24,7 +24,7 @@ What the site's film says, from the record:
 - I died in Christchurch on 16 August 2010, in my seventies.
 - I'm Elodie's great-grandfather.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/christchurch-high-street-1970.jpg`: High Street, Christchurch, 1970. wilford peloquin. Wikimedia Commons. CC BY 2.0.
 
 **Prompt**
 
@@ -59,7 +59,7 @@ What the site's film says, from the record:
 - I died in Christchurch on 31 October 2026, in my eighties.
 - I'm Elodie's great-grandmother.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/totnes-ashburton-branch-train-1954.jpg`: The Ashburton branch train arriving at Totnes, Devon, 1954. Ben Brooksbank. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -162,7 +162,7 @@ What the site's film says, from the record:
 - I died in the Canterbury district, Kent, in 1993, in my eighties.
 - I'm Elodie's great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/canterbury-west-gate-1904.jpg`: The West Gate, Canterbury, 1904. Wikimedia Commons. Public domain.
+Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-bomb-site-1942.jpg`: Canterbury Cathedral seen across a bomb site, 1942. Dennis Flanders. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -263,7 +263,7 @@ What the site's film says, from the record:
 - I died on 20 September 2022, in my seventies.
 - I'm Elodie's grandfather.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-strike-1945.jpg`: Striking car workers block Sandwich Street, Windsor, Ontario, 1945. Cec Southward (d. 1993) for The Windsor Star. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -824,7 +824,7 @@ What the site's film says, from the record:
 - I died in 1917, in my seventies.
 - I'm Elodie's 3× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/haymakers-1857.jpg`: Haymakers eating in the shade of a hay-rick, etching by J. J. Veyrassat, about 1857. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/womenswold-the-street-2007.jpg`: The Street, Womenswold, Kent, with St Margaret's church behind, 2007. Nick Smith. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -1154,7 +1154,7 @@ What the site's film says, from the record:
 - I married Charles Nathan in Newton Abbot, Devon, in March 1886.
 - I'm Elodie's 3× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1895.jpg`: St Leonard's Tower, Newton Abbot, about 1895. …trialsanderrors. Wikimedia Commons. CC BY 2.0.
+Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkeley-park-c1860.jpg`: Beaumaris from Sir Richard Bulkeley's park, Anglesey, about 1860. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -1187,7 +1187,7 @@ What the site's film says, from the record:
 - My son Charles was born in East Teignmouth, Devon, about 1865. _(probable)_
 - I'm Elodie's 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/fishwife-newhaven-1830s.jpg`: A fisherman's wife from Newhaven selling fish in an Edinburgh market, 1830s. Not Devon; the trade Ellen Nathan followed at Teignmouth. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-lighthouse.jpg`: The lighthouse at Teignmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -1220,7 +1220,7 @@ What the site's film says, from the record:
 - My son Charles was born in East Teignmouth, Devon, about 1865. _(probable)_
 - I'm Elodie's 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/fishwife-newhaven-1830s.jpg`: A fisherman's wife from Newhaven selling fish in an Edinburgh market, 1830s. Not Devon; the trade Ellen Nathan followed at Teignmouth. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-lighthouse.jpg`: The lighthouse at Teignmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -1253,11 +1253,11 @@ What the site's film says, from the record:
 - My world: the Reform Act, 1832.
 - I'm Elodie's 5× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/fishwife-newhaven-1830s.jpg`: A fisherman's wife from Newhaven selling fish in an Edinburgh market, 1830s. Not Devon; the trade Ellen Nathan followed at Teignmouth. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind, around 1836. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. A basket of fish beside her. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A south Devon town by the sea: red earth, green hills, around 1836. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. A basket of fish beside her. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -1352,7 +1352,7 @@ What the site's film says, from the record:
 - My son William Quested was born in Woodnesborough, Kent, on 16 January 1832.
 - I'm Elodie's 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-farm-family-interior-1821.jpg`: A farmhouse kitchen: a mother feeds a child on her lap while her husband stands behind. Print by Christiaan Josi, 1821. Josi, Christiaan. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/womenswold-the-street-2007.jpg`: The Street, Womenswold, Kent, with St Margaret's church behind, 2007. Nick Smith. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -1750,7 +1750,7 @@ What the site's film says, from the record:
 - I died in the Dr. Everett Chalmers Hospital, Fredericton, on 28 May 2005, in my eighties.
 - I'm Elodie's great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-1902.jpg`: Iron Bound Cove on the Salmon River, on the trip from Chipman to Saint John, New Brunswick, 1902. Edwin Lester Brittain. Wikimedia Commons. CC BY-SA 4.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -1783,7 +1783,7 @@ What the site's film says, from the record:
 - I died in 1984, in my sixties.
 - I'm Elodie's great-grandfather.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-strike-1945.jpg`: Striking car workers block Sandwich Street, Windsor, Ontario, 1945. Cec Southward (d. 1993) for The Windsor Star. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -1816,7 +1816,7 @@ What the site's film says, from the record:
 - I died in Chipman, Queens County, on 22 January 1952, in my sixties.
 - I'm Elodie's great-great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
@@ -1915,7 +1915,7 @@ What the site's film says, from the record:
 - I died in New Brunswick in 1922, in my seventies.
 - I'm Elodie's 3× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`: The brig Lagertha, built at Clifton, New Brunswick, in 1864. Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
@@ -2016,7 +2016,7 @@ What the site's film says, from the record:
 - I died in Queens County, New Brunswick, in 1995, in my eighties.
 - I'm Elodie's great-great-aunt.
 
-Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-1902.jpg`: Iron Bound Cove on the Salmon River, on the trip from Chipman to Saint John, New Brunswick, 1902. Edwin Lester Brittain. Wikimedia Commons. CC BY-SA 4.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2051,7 +2051,7 @@ What the site's film says, from the record:
 - I died in Chipman, Queens County, on 22 January 1990, aged about 80.
 - I'm Elodie's great-great-uncle.
 
-Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
@@ -2086,7 +2086,7 @@ What the site's film says, from the record:
 - I died in Fredericton, York County, on 12 February 2009, in my nineties.
 - I'm Elodie's great-great-aunt.
 
-Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/nb-jemseg-river-steamer-1902.jpg`: A steamer entering the Jemseg River, New Brunswick, 1902. Edwin Lester Brittain. Wikimedia Commons. CC BY-SA 4.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2121,7 +2121,7 @@ What the site's film says, from the record:
 - I died in Oeo, Taranaki, on 8 December 2004, in my nineties.
 - I'm Elodie's great-great-aunt.
 
-Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-1902.jpg`: Iron Bound Cove on the Salmon River, on the trip from Chipman to Saint John, New Brunswick, 1902. Edwin Lester Brittain. Wikimedia Commons. CC BY-SA 4.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2154,7 +2154,7 @@ What the site's film says, from the record:
 - I died in New Brunswick in 1989, in my seventies.
 - I'm Elodie's great-great-uncle.
 
-Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-1902.jpg`: Iron Bound Cove on the Salmon River, on the trip from Chipman to Saint John, New Brunswick, 1902. Edwin Lester Brittain. Wikimedia Commons. CC BY-SA 4.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2189,7 +2189,7 @@ What the site's film says, from the record:
 - I died in Quispamsis, Kings County, on 31 October 2012, in my eighties.
 - I'm Elodie's great-great-uncle.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-1902.jpg`: Iron Bound Cove on the Salmon River, on the trip from Chipman to Saint John, New Brunswick, 1902. Edwin Lester Brittain. Wikimedia Commons. CC BY-SA 4.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2224,7 +2224,7 @@ What the site's film says, from the record:
 - I died in Vancouver, British Columbia, on 3 January 2020, in my nineties.
 - I'm Elodie's great-great-aunt.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/nb-jemseg-river-steamer-1902.jpg`: A steamer entering the Jemseg River, New Brunswick, 1902. Edwin Lester Brittain. Wikimedia Commons. CC BY-SA 4.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2257,11 +2257,11 @@ What the site's film says, from the record:
 - My world: the 1900s.
 - I'm Elodie's great-great-aunt.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`: The brig Lagertha, built at Clifton, New Brunswick, in 1864. Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1883. An ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1883. An ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2290,11 +2290,11 @@ What the site's film says, from the record:
 - My world: the 1900s.
 - I'm Elodie's great-great-uncle.
 
-Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1883. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1883. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2389,11 +2389,11 @@ What the site's film says, from the record:
 - My world: the Canterbury & Whitstable Railway, 1830.
 - I'm Elodie's 5× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/womenswold-the-street-2007.jpg`: The Street, Womenswold, Kent, with St Margaret's church behind, 2007. Nick Smith. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A street or field of the time and region, around 1807. An ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse, around 1807. An ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2455,7 +2455,7 @@ What the site's film says, from the record:
 - My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-uncle.
 
-Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/womenswold-the-street-2007.jpg`: The Street, Womenswold, Kent, with St Margaret's church behind, 2007. Nick Smith. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2490,7 +2490,7 @@ What the site's film says, from the record:
 - I probably died in 2018, in my seventies. _(probable)_
 - I'm Elodie's birth great-grandfather.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/stayner-ontario-2012.jpg`: Stayner, Ontario, 2012. P199. Wikimedia Commons. CC BY-SA 3.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2802,7 +2802,7 @@ What the site's film says, from the record:
 - My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-grandfather.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkeley-park-c1860.jpg`: Beaumaris from Sir Richard Bulkeley's park, Anglesey, about 1860. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -2835,7 +2835,7 @@ What the site's film says, from the record:
 - My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-grandmother.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkeley-park-c1860.jpg`: Beaumaris from Sir Richard Bulkeley's park, Anglesey, about 1860. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -2868,7 +2868,7 @@ What the site's film says, from the record:
 - I died in Shrewsbury, Shropshire, in 1958, in my seventies.
 - I'm Elodie's birth 3× great-grandfather.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-church-2003.jpg`: St Michael's church, Forden, Montgomeryshire, 2003. Gordon Cragg. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2901,7 +2901,7 @@ What the site's film says, from the record:
 - I died in Shrewsbury, Shropshire, in 1983, in my nineties.
 - I'm Elodie's birth 3× great-grandmother.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-church-2003.jpg`: St Michael's church, Forden, Montgomeryshire, 2003. Gordon Cragg. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2934,7 +2934,7 @@ What the site's film says, from the record:
 - I married Marjorie T V Griffiths in Hay, Brecknockshire, in 1935.
 - I'm Elodie's birth great-great-grandfather.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-church-2003.jpg`: St Michael's church, Forden, Montgomeryshire, 2003. Gordon Cragg. Wikimedia Commons. CC BY-SA 2.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 
@@ -2967,7 +2967,7 @@ What the site's film says, from the record:
 - I died in Hay, Brecknockshire, in 1964, in my forties.
 - I'm Elodie's birth great-great-grandmother.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/swindon-town-station-early-1900s.jpg`: Swindon Town station on the Midland and South Western Junction Railway, early 1900s. Valentine's Series. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -3066,7 +3066,7 @@ What the site's film says, from the record:
 - I died in Swindon, Wiltshire, between October and December 1948, in my sixties.
 - I'm Elodie's birth 3× great-grandfather.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/swindon-town-station-early-1900s.jpg`: Swindon Town station on the Midland and South Western Junction Railway, early 1900s. Valentine's Series. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -3099,7 +3099,7 @@ What the site's film says, from the record:
 - I died in Swindon, Wiltshire, between October and December 1975, in my eighties.
 - I'm Elodie's birth 3× great-grandmother.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/swindon-town-station-early-1900s.jpg`: Swindon Town station on the Midland and South Western Junction Railway, early 1900s. Valentine's Series. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -3132,7 +3132,7 @@ What the site's film says, from the record:
 - I was probably a shoemaker. _(probable)_
 - I'm Elodie's birth 4× great-grandfather.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/bristol-clifton-suspension-bridge-1860s.jpg`: Clifton Suspension Bridge and Leigh Woods, Bristol, late 1860s. pellethepoet from Sydney, Australia. Wikimedia Commons. CC BY 2.0.
 
 **Prompt**
 
@@ -3165,7 +3165,7 @@ What the site's film says, from the record:
 - My son Albert William was born in Wincanton, Somerset, about 1886.
 - I'm Elodie's birth 4× great-grandmother.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/bristol-clifton-suspension-bridge-1860s.jpg`: Clifton Suspension Bridge and Leigh Woods, Bristol, late 1860s. pellethepoet from Sydney, Australia. Wikimedia Commons. CC BY 2.0.
 
 **Prompt**
 
@@ -3299,7 +3299,7 @@ What the site's film says, from the record:
 - I died in Kingston, Ontario, on 11 January 2023, in my eighties.
 - I'm Elodie's great-aunt.
 
-No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+Start frame (optional, for image-to-video): `assets/images/kingston-ontario-princess-street-2016.jpg`: Princess Street, Kingston, Ontario, 2016. Putitdownsorawww. Wikimedia Commons. CC BY-SA 4.0. Share-alike: a video made from it must carry the same licence and credit.
 
 **Prompt**
 

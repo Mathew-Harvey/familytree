@@ -21,7 +21,12 @@
         "light": "Electric, everywhere, all night.",
         "news": "Arrives in seconds."
       },
-      "images": [],
+      "images": [
+        "christchurch-botanic-gardens-footbridge-2019.jpg",
+        "lyttelton-port-2024.jpg",
+        "whitstable-wheelers-oyster-bar-2017.jpg",
+        "kingston-ontario-princess-street-2016.jpg"
+      ],
       "films": [
         {
           "kind": "youtube",
@@ -57,7 +62,11 @@
         "news": "The nine o'clock news, the morning paper."
       },
       "images": [
-        "whitstable-harbour-1999.jpg"
+        "whitstable-harbour-1999.jpg",
+        "christchurch-cathedral-square-2005.jpg",
+        "christchurch-avon-punting-2007.jpg",
+        "canterbury-falstaff-west-gate-1968.jpg",
+        "christchurch-high-street-1970.jpg"
       ],
       "films": [
         {
@@ -127,7 +136,10 @@
       "images": [
         "singapore-harbour-junks.jpg",
         "whitstable-harbour-1999.jpg",
-        "childrens-ward-portsmouth-1902.jpg"
+        "childrens-ward-portsmouth-1902.jpg",
+        "totnes-station-1958.jpg",
+        "singapore-raffles-square-c1963.jpg",
+        "whitstable-harbour-station-1960s.jpg"
       ],
       "films": [
         {
@@ -250,7 +262,8 @@
         "hop-picking-2.jpg",
         "canterbury-west-gate-1904.jpg",
         "childrens-ward-nurses.jpg",
-        "rijks-torquay-harbour.jpg"
+        "rijks-torquay-harbour.jpg",
+        "canterbury-cathedral-bomb-site-1942.jpg"
       ],
       "films": [
         {
@@ -390,7 +403,8 @@
         "canterbury-cathedral-1890.jpg",
         "rijks-sidmouth-bridge.jpg",
         "teignmouth-ness.jpg",
-        "nb-ship-struan.jpg"
+        "nb-ship-struan.jpg",
+        "nb-iron-bound-cove-1902.jpg"
       ],
       "films": [
         {

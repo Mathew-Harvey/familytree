@@ -58,6 +58,11 @@ const PLACES = [
   { key: "cirencester", place: /cirencester/i, picture: /cirencester/i },
   { key: "swanage", place: /swanage/i, picture: /swanage/i },
   { key: "beaumaris", place: /beaumaris|anglesey/i, picture: /beaumaris|anglesey/i },
+  { key: "forden", place: /forden/i, picture: /forden/i },
+  { key: "stayner", place: /stayner/i, picture: /stayner/i },
+  { key: "womenswold", place: /womenswold/i, picture: /womenswold/i },
+  { key: "barham", place: /barham/i, picture: /barham/i },
+  { key: "auckland", place: /auckland/i, picture: /auckland/i, nz: true },
   // Places only pictures name: a picture of one is never a stand-in for somewhere else.
   { key: "sydney", place: /sydney/i, picture: /sydney/i },
   { key: "edinburgh", place: /edinburgh|newhaven/i, picture: /edinburgh|newhaven/i },
@@ -72,16 +77,23 @@ const PLACES = [
   { key: "tanjong", place: /katong/i, picture: /katong/i },
 ];
 const REGIONS = [
-  { key: "kent-country", place: /womenswold|barham|lyminge|tunstall|bekesbourne|woodnesborough|eastry|\bash\b|blean|harbledown|bridge registration/i, picture: /hop|haymakers|threshing|farm on the english coast|farmhouse kitchen/i },
+  { key: "kent-country", place: /womenswold|barham|lyminge|tunstall|bekesbourne|woodnesborough|eastry|\bash\b|blean|harbledown|bridge registration/i, picture: /hop|haymakers|threshing|farm on the english coast|farmhouse kitchen|\boast\b/i },
   { key: "kent-coast", place: /whitstable|seasalter|blean registration|margate|dover|herne|faversham/i, picture: /whitstable|oyster|dredg|margate|dover|smuggl|lifeboat|collier|sailor/i },
   { key: "devon", place: /devon|teignmouth|sidmouth|newton abbot|totnes|salcombe|exeter|torquay|east teignmouth|dartmoor/i, picture: /teignmouth|sidmouth|totnes|torquay|exeter|newton abbot|dartmoor/i },
-  { key: "new-brunswick", place: /chipman|saint john|new brunswick|queens county|fredericton|quispamsis|nova scotia/i, picture: /new brunswick|st lawrence|emigrants/i },
-  { key: "canada", place: /canada|ontario|windsor|kingston|stayner|vancouver|british columbia/i, picture: /canada|vancouver|st lawrence|emigrants/i },
-  { key: "nz", place: NZ, picture: /new zealand|christchurch|lyttelton|dunedin/i, nz: true },
+  { key: "new-brunswick", place: /chipman|saint john|new brunswick|queens county|fredericton|quispamsis|nova scotia/i, picture: /new brunswick|nova scotia|halifax|st lawrence|emigrants/i },
+  { key: "nz", place: NZ, picture: /new zealand|christchurch|lyttelton|dunedin|auckland/i, nz: true },
   { key: "welsh-border", place: /wales|\bhay\b|brecknock|forden|montgomery|shrewsbury|shropshire|anglesey|beaumaris/i, picture: /wales|welsh|hay[- ]on[- ]wye|brecon|shrewsbury|anglesey|beaumaris|snowdon|montgomery/i },
-  { key: "west-country", place: /swindon|wiltshire|bristol|gloucester|cirencester|somerset|wincanton|dorset|swanage/i, picture: /swindon|wiltshire|bristol|gloucester|cirencester|somerset|wincanton|dorset|swanage/i },
-  { key: "home-counties", place: /london|hertford|waltham|epsom|surrey|greenwich|middlesex/i, picture: /london|hertford|waltham|epsom|surrey|greenwich|thames/i },
+  { key: "west-country", place: /swindon|wiltshire|bristol|gloucester|cirencester|somerset|wincanton|dorset|swanage/i, picture: /swindon|wiltshire|bristol|gloucester|cirencester|somerset|wincanton|dorset|swanage|poole/i },
+  { key: "home-counties", place: /london|hertford|waltham|epsom|surrey|greenwich|middlesex/i, picture: /london|hertford|waltham|epsom|surrey|dorking|guildford|greenwich|thames/i },
+  // Broad: a county or a country. A picture that names only these fits anyone who lived
+  // there, but counts for less than a town or a district, and only in a world shot.
+  // The first broad one a picture names is the one it is judged by: Toronto is Ontario's, not all Canada's.
+  { key: "kent", place: /\bkent\b/i, picture: /\bkent\b|tenterden|hadlow/i, broad: true },
+  { key: "ontario", place: /ontario|windsor|kingston|stayner|simcoe/i, picture: /ontario|toronto/i, broad: true },
+  { key: "canada", place: /canada|ontario|windsor|kingston|stayner|vancouver|british columbia/i, picture: /canada|ontario|toronto|vancouver|st lawrence|emigrants/i, broad: true },
+  { key: "england", place: /england/i, picture: /\bengland\b|lincoln|poole|dorking|guildford|tenterden|hadlow|\bkent\b/i, broad: true },
 ];
+const BROAD = new Set(REGIONS.filter((entry) => entry.broad).map((entry) => entry.key));
 
 // What a silhouette wears, by era and sex. Coarse on purpose: a figure of the time, not of them.
 const COSTUME = {
@@ -225,8 +237,9 @@ export function placeKeys(place) {
 }
 
 function picturePlaces(meta) {
-  const text = pictureText(meta);
-  const nz = /new zealand|christchurch|lyttelton|dunedin/i.test(text);
+  // "Not Devon; the trade she followed at Teignmouth" names where a picture is not.
+  const text = pictureText(meta).replace(/\bNot [^.]*(?:\.|$)/g, " ");
+  const nz = /new zealand|christchurch|lyttelton|dunedin|auckland/i.test(text);
   return {
     exact: new Set(PLACES.filter((entry) => entry.picture.test(text) && (nz ? entry.nz || !entry.notNZ : !entry.nz)).map((entry) => entry.key)),
     region: new Set(REGIONS.filter((entry) => entry.picture.test(text) && (nz ? entry.nz : !entry.nz)).map((entry) => entry.key)),
@@ -239,11 +252,15 @@ function hash(text) {
 
 // Some pictures belong to one kind of moment: a wedding to a marriage, a ward to a
 // hospital, a churchyard to a burial. Elsewhere they would say something untrue.
+// A church or a saint's name; "St" alone is often a street ("High St").
+const CHURCH = /church|chapel|cathedral|cosmus|alphege|\bsaint\b|\bst\.? (?:michael|margaret|john|peter|mary|alphege|cosmus|james|nicholas|paul|andrew|george|mildred|dunstan|martin|cuthbert|alban|luke|mark|matthew|thomas)/i;
 const THEMES = [
   { test: /wedding|newly wed/i, fits: ["marriage"], otherwise: -3 },
   { test: /hospital|ward|nurse|influenza|pensioner/i, fits: ["death"], unless: /hospital|infirmary/i, otherwise: -4 },
-  { test: /undertaker|funeral|grave|cemetery/i, fits: ["death", "burial"], otherwise: -2.5 },
-  { test: /church|\bst\b|cosmus|alphege|michael|cathedral/i, fits: ["marriage", "death", "burial", "birth"], otherwise: -0.5 },
+  { test: /undertaker|funeral/i, fits: ["death", "burial"], otherwise: -2.5 },
+  // A cemetery says where someone lies: only for a burial, or where the record names one.
+  { test: /\bgraves?\b|gravestone|cemetery|churchyard/i, fits: ["burial"], unless: /cemetery|churchyard|\bgrave/i, otherwise: -4 },
+  { test: CHURCH, fits: ["marriage", "death", "burial", "birth"], otherwise: -0.5 },
   // A sheet of tradesmen, a caricature, a smuggler, a workshop: scenes of work, not of a birth or a wedding.
   { test: /men of many trades|trades and professions/i, fits: ["work"], otherwise: -3.5 },
   { test: /sailor smoking|smuggler at each stage/i, fits: ["work", "world"], otherwise: -4 },
@@ -260,7 +277,7 @@ const FACT_BEATS = new Set(["birth", "marriage", "death", "burial", "child", "an
  * picture must be of the beat's own time.
  */
 function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys, content }) {
-  const own = FACT_BEATS.has(beat.kind) ? beat.keys : personKeys;
+  const own = FACT_BEATS.has(beat.kind) ? beat.keys : beat.near || personKeys;
   const window = FACT_BEATS.has(beat.kind) || !span ? [beat.year - 30, beat.year + 15] : [span.start - 10, span.end + 5];
   const rank = (meta, { strict }) => {
     if (meta.thumb === false) return null;
@@ -270,25 +287,37 @@ function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys
     const forLife = Boolean(life?.images?.includes(meta.file));
     const forTrade = Boolean(beat.trades?.some((trade) => trade.images?.includes(meta.file)));
     const exact = own.exact.some((key) => where.exact.has(key));
-    const region = own.region.some((key) => where.region.has(key));
+    // A district outranks a county or country: only a picture that names no district is judged by those.
+    const narrow = [...where.region].filter((key) => !BROAD.has(key));
+    const nearest = REGIONS.find((entry) => entry.broad && where.region.has(entry.key));
+    const judged = narrow.length ? narrow : nearest ? [nearest.key] : [];
+    const region = own.region.some((key) => narrow.includes(key));
+    const broad = !narrow.length && Boolean(nearest) && own.region.includes(nearest.key);
     // A picture of somewhere else is not used, however good.
-    if (where.exact.size && !exact && !(beat.kind === "work" && forTrade && !where.exact.size)) return null;
+    // A picture of their trade may come from elsewhere: it shows the work, captioned as such.
+    if (where.exact.size && !exact && !(beat.kind === "work" && forTrade)) return null;
     let modern = false;
     if (year !== null) {
       const timely = year >= window[0] && year <= window[1];
       modern = year >= 1960 && beat.year < year - 40;
-      const church = modern && exact && /church|\bst\b|cosmus|alphege|michael/i.test(pictureText(meta)) && FACT_BEATS.has(beat.kind);
+      const church = modern && exact && CHURCH.test(pictureText(meta)) && FACT_BEATS.has(beat.kind);
       if (!timely && !church) return null;
+      // The world of a year is pictured near that year, not decades from it.
+      if (beat.kind === "world" && Math.abs(year - beat.year) > 25) return null;
     } else if (strict && !(inEra || forLife || forTrade)) return null;
     let score = 0;
     if (exact) score += beat.kind === "work" ? 2 : 5;
     else if (region) score += 2.2;
-    else if (where.region.size && !region) score -= 1.5;
+    else if (broad) score += FACT_BEATS.has(beat.kind) ? 0.4 : 1.4;
+    else if (narrow.length) score -= 1.5;
     if (forTrade) score += beat.kind === "work" ? 7 : 2;
     if (forLife) score += 2.5;
     if (inEra) score += 2;
     // Near the year counts; for work, a picture of the trade near the year they did it beats a later one.
-    if (year !== null) score += beat.kind === "work" ? Math.max(-2, 2 - Math.abs(year - beat.year) / 15) : Math.max(0, 1 - Math.abs(year - beat.year) / 40);
+    if (year !== null) {
+      const gap = Math.abs(year - beat.year);
+      score += beat.kind === "work" ? Math.max(-2, 2 - gap / 15) : beat.kind === "world" ? Math.max(-1, 1 - gap / 20) : Math.max(0, 1 - gap / 40);
+    }
     const text = pictureText(meta);
     for (const theme of THEMES) {
       if (!theme.test.test(text)) continue;
@@ -298,7 +327,7 @@ function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys
       else if (theme.fits.includes(beat.kind)) score += 0.8;
     }
     // A region the person never lived in is not their world.
-    if (where.region.size && !personKeys.region.some((key) => where.region.has(key))) {
+    if (judged.length && !personKeys.region.some((key) => judged.includes(key))) {
       if (!forTrade) return null;
     }
     if (strict && score < 2) return null;
@@ -353,7 +382,8 @@ const SCENES = [
   { test: /stayner|simcoe/i, land: "flat", water: "", town: "village", label: "farm country in Simcoe County, Ontario" },
   { test: /windsor,? ontario/i, land: "flat", water: "river", town: "town", label: "Windsor, Ontario, on the Detroit River" },
   { test: /kingston/i, land: "flat", water: "sea", town: "town", label: "Kingston, on Lake Ontario" },
-  { test: /ontario|canada/i, land: "forest", water: "", town: "village", label: "Ontario" },
+  { test: /ontario/i, land: "forest", water: "", town: "village", label: "Ontario" },
+  { test: /canada/i, land: "forest", water: "", town: "village", label: "Canada" },
   { test: /\bhay\b|brecknock|forden|montgomery|shrewsbury|shropshire/i, land: "hills", water: "river", town: "village", label: "the hills of the Welsh border" },
   { test: /wales/i, land: "hills", water: "", town: "village", label: "the hills of Wales" },
   { test: /totnes|newton abbot|exeter|dartmoor|devon/i, land: "hills", water: "river", town: "village", label: "the Devon hills" },
@@ -1056,6 +1086,11 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
   for (let i = 0; i < 3; i += 1) {
     const beat = plan[i];
     beat.keys = placeKeys(beat.kind === "world" ? anyPlace : beat.place);
+    // A world or work shot is pictured where they were nearest that year, as far as the file shows.
+    if (!FACT_BEATS.has(beat.kind)) {
+      const near = beat.kind === "world" || !beat.place ? placeNear(beat.year) : beat.place;
+      beat.near = near ? placeKeys(near) : null;
+    }
     const era = eraForYear(content, beat.year) || eraForYear(content, firstYear);
     let picked = choosePicture(beat, { pictures, life, era, used, seed: `${person.id}${i}`, span, personKeys, content });
     if (picked?.again && (againCount >= 1 || shots.length < 2)) picked = null;

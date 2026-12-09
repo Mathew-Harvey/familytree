@@ -830,6 +830,545 @@ Added for the Holmes, Nathan, Radford, Isaac Harvey, Glenn and Stevens entries. 
 - Holding institution: Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana)
 - Source page: https://digitaltmuseum.org/021018795368
 
+### christchurch-colombo-street-1930s.jpg
+
+- Commons title: Colombo Street, 1930s.jpg
+- Creator: Photographer unidentified
+- Date on the file: 1930s
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AColombo_Street%2C_1930s.jpg
+- Credit line: https://christchurchcitylibraries.com/Heritage/Photos/Disc4/IMG0052.asp
+
+### christchurch-high-street-1940s.jpg
+
+- Commons title: High Street, Christchurch, 1940s.jpg
+- Creator: Photographer unidentified
+- Date on the file: between 1945 and 1950
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AHigh_Street%2C_Christchurch%2C_1940s.jpg
+- Credit line: http://christchurchcitylibraries.com/heritage/photos/disc16/IMG0077.asp
+
+### christchurch-ballantynes-crowd-1947.jpg
+
+- Commons title: Crowd of people outside ruins of J. Ballantyne and Company Dunstable House building (AM 81666-1).jpg
+- Creator: Collins, Tudor Washington, 1898-1970, photographer
+- Date on the file: 1947
+- Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ACrowd_of_people_outside_ruins_of_J._Ballantyne_and_Company_Dunstable_House_building_%28AM_81666-1%29.jpg
+- Credit line: Auckland War Memorial Museum
+
+### christchurch-high-street-1970.jpg
+
+- Commons title: 528 High St Christchurch New Zealand 1970 (51212756588).jpg
+- Creator: wilford peloquin
+- Date on the file: 2021-05-30 05:34
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3A528_High_St_Christchurch_New_Zealand_1970_%2851212756588%29.jpg
+- Credit line: 528 High St Christchurch New Zealand 1970
+
+### christchurch-sign-of-the-takahe-1968.jpg
+
+- Commons title: Sign of the Takahe, Christchurch, New Zealand, 1968 - Flickr - PhillipC.jpg
+- Creator: Phillip Capper from Wellington, New Zealand
+- Date on the file: 2011-06-02 21:26
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ASign_of_the_Takahe%2C_Christchurch%2C_New_Zealand%2C_1968_-_Flickr_-_PhillipC.jpg
+- Credit line: Sign of the Takahe, Christchurch, New Zealand, 1968
+
+### christchurch-cathedral-square-chess-2005.jpg
+
+- Commons title: Chess in Cathedral Square, Christchurch.jpg
+- Creator: katymcc
+- Date on the file: 2005-02-15
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AChess_in_Cathedral_Square%2C_Christchurch.jpg
+- Credit line: https://www.flickr.com/photos/katymcc/5472581211/
+
+### christchurch-cathedral-square-2005.jpg
+
+- Commons title: Christchurch Square (Christchurch, New Zealand).jpg
+- Creator: Mr. Tickle
+- Date on the file: 2005-03
+- Licence: CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/)
+- Source: https://commons.wikimedia.org/wiki/File%3AChristchurch_Square_%28Christchurch%2C_New_Zealand%29.jpg
+- Credit line: Own work
+
+### christchurch-tram-worcester-street-2007.jpg
+
+- Commons title: A tram in Worcester St, Christchurch, NZ (4279974924).jpg
+- Creator: Robert Cutts from Bristol, England, UK
+- Date on the file: 2007-01-16 15:23
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AA_tram_in_Worcester_St%2C_Christchurch%2C_NZ_%284279974924%29.jpg
+- Credit line: A tram in Worcester St, Christchurch, NZ
+
+### christchurch-avon-punting-2007.jpg
+
+- Commons title: Punting on the River Avon, Christchurch, NZ.jpg
+- Creator: Robert Cutts
+- Date on the file: 2007-01-18 09:24:28
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3APunting_on_the_River_Avon%2C_Christchurch%2C_NZ.jpg
+- Credit line: Flickr : Punting on the River Avon, Christchurch, NZ
+
+### christchurch-botanic-gardens-footbridge-2019.jpg
+
+- Commons title: Footbridge to Christchurch Botanic Gardens, Christchurch, New Zealand.jpg
+- Creator: Michal Klajban
+- Date on the file: 2019-08-22 17:44:38
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AFootbridge_to_Christchurch_Botanic_Gardens%2C_Christchurch%2C_New_Zealand.jpg
+- Credit line: Own work
+
+### swanage-beach-1890s.jpg
+
+- Commons title: Beach, Swanage, England-LCCN2002708138.jpg
+- Creator: Photochrom Print Collection
+- Date on the file: between 1890 and 1900
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3ABeach%2C_Swanage%2C_England-LCCN2002708138.jpg
+- Credit line: Library of Congress Catalog: http://lccn.loc.gov/2002708138
+
+### windsor-ontario-uaw-strike-1945.jpg
+
+- Commons title: Cec Southward, UAW Strike on Sandwich, 1945-11-06.jpg
+- Creator: Cec Southward (d. 1993) for The Windsor Star
+- Date on the file: Taken on 6 November 1945
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3ACec_Southward%2C_UAW_Strike_on_Sandwich%2C_1945-11-06.jpg
+- Credit line: Scanned from postcard in own collection.
+
+### kingston-ontario-king-street-2014.jpg
+
+- Commons title: Kingston Ontario - Canada - Downtown Commercial Area - King Street (50963309856).jpg
+- Creator: Onasill ~ Bill - 103 Million Views - Thank You
+- Date on the file: 2014-07-23 11:43
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AKingston_Ontario_-_Canada_-_Downtown_Commercial_Area_-_King_Street_%2850963309856%29.jpg
+- Credit line: Kingston Ontario - Canada - Downtown Commercial Area - King Street
+
+### kingston-ontario-princess-street-2016.jpg
+
+- Commons title: Architecture of Princess Street in downtown Kingston.jpg
+- Creator: Putitdownsorawww
+- Date on the file: 2016-03-22 17:10:11
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AArchitecture_of_Princess_Street_in_downtown_Kingston.jpg
+- Credit line: Own work
+
+### stayner-ontario-2012.jpg
+
+- Commons title: Stayner ON.JPG
+- Creator: P199
+- Date on the file: 2012-05
+- Licence: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AStayner_ON.JPG
+- Credit line: Own work
+
+### vancouver-skyline-1960s.jpg
+
+- Commons title: Vancouver skyline from a sailboat in the 1960s.jpg
+- Creator: gordon hunter from Nanaimo, BC, Canada
+- Date on the file: 1960s
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AVancouver_skyline_from_a_sailboat_in_the_1960s.jpg
+- Credit line: Vancouver skyline in the 1960's Uploaded by Arsenikk
+
+### vancouver-robson-street-trolleybus-late-1970s.jpg
+
+- Commons title: Vancouver trolleybus 2302 eastbound on Robson Street, late 1970s.jpg
+- Creator: Barry Lewis
+- Date on the file: Taken in 1970s
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AVancouver_trolleybus_2302_eastbound_on_Robson_Street%2C_late_1970s.jpg
+- Credit line: Vancouver Trolleybus - 1
+
+### vancouver-waterfront-station-1974.jpg
+
+- Commons title: Waterfront Station, Vancouver, 1974.jpg
+- Creator: Miranda.Kopetzky
+- Date on the file: 1974-08
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AWaterfront_Station%2C_Vancouver%2C_1974.jpg
+- Credit line: Own work
+
+### vancouver-skyline-seaplane-2015.jpg
+
+- Commons title: Skyline with seaplane - Vancouver, Canada - DSC09323.JPG
+- Creator: Daderot
+- Date on the file: Taken on 22 June 2015, 12:37:58
+- Licence: CC0 (http://creativecommons.org/publicdomain/zero/1.0/deed.en)
+- Source: https://commons.wikimedia.org/wiki/File%3ASkyline_with_seaplane_-_Vancouver%2C_Canada_-_DSC09323.JPG
+- Credit line: Own work
+
+### christchurch-merivale-shops-1983.jpg
+
+- Commons title: Merivale Shopping Centre (1983).jpg
+- Creator: Archives New Zealand
+- Date on the file: 2017-04-03
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AMerivale_Shopping_Centre_%281983%29.jpg
+- Credit line: Archives New Zealand https://www.flickr.com/photos/archivesnz/33420596630/in/album-72157685976965806/
+
+### lyttelton-wharves-1968.jpg
+
+- Commons title: Lyttelton New Zealand 1968.jpg
+- Creator: Phillip Capper from Wellington, New Zealand
+- Date on the file: 2005-05-21 20:37:11
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ALyttelton_New_Zealand_1968.jpg
+- Credit line: Flickr
+
+### lyttelton-port-2024.jpg
+
+- Commons title: Lyttelton Port 2024-09-02.jpg
+- Creator: Tom Ackroyd
+- Date on the file: 2024-09-02 08:44:01
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ALyttelton_Port_2024-09-02.jpg
+- Credit line: Own work
+
+### christchurch-memorial-park-cemetery-2024.jpg
+
+- Commons title: Memorial Park Cemetery, Christchurch, New Zealand 01.jpg
+- Creator: Michal Klajban
+- Date on the file: 2024-10-28 07:25:50
+- Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AMemorial_Park_Cemetery%2C_Christchurch%2C_New_Zealand_01.jpg
+- Credit line: Own work
+
+### totnes-station-1958.jpg
+
+- Commons title: Totnes station, with 2-6-2T banker geograph-2551558-by-Ben-Brooksbank.jpg
+- Creator: Ben Brooksbank
+- Date on the file: 1958-07-24
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ATotnes_station%2C_with_2-6-2T_banker_geograph-2551558-by-Ben-Brooksbank.jpg
+- Credit line: From geograph.org.uk
+
+### totnes-ashburton-branch-train-1954.jpg
+
+- Commons title: Totnes with auto-train from Ashburton geograph-2591475-by-Ben-Brooksbank.jpg
+- Creator: Ben Brooksbank
+- Date on the file: 1954-08-30
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ATotnes_with_auto-train_from_Ashburton_geograph-2591475-by-Ben-Brooksbank.jpg
+- Credit line: From geograph.org.uk
+
+### swanage-general-view-1890s.jpg
+
+- Commons title: General view, Swanage, England-LCCN2002708135.jpg
+- Creator: Photochrom Print Collection
+- Date on the file: between 1890 and 1900
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AGeneral_view%2C_Swanage%2C_England-LCCN2002708135.jpg
+- Credit line: Library of Congress Catalog: http://lccn.loc.gov/2002708135
+
+### swindon-works-a-shop-1953.jpg
+
+- Commons title: Swindon 3 Loco Works 2088334 f3fad217.jpg
+- Creator: Ben Brooksbank
+- Date on the file: Taken on 22 February 1953
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ASwindon_3_Loco_Works_2088334_f3fad217.jpg
+- Credit line: From geograph.org.uk
+
+### swindon-town-station-early-1900s.jpg
+
+- Commons title: Swindon (MSWJ) Railway Station.jpg
+- Creator: Valentine's Series
+- Date on the file: Early 1900s
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3ASwindon_%28MSWJ%29_Railway_Station.jpg
+- Credit line: old postcard (front)
+
+### swindon-works-1979.jpg
+
+- Commons title: Swindon Works in May 1979.jpg
+- Creator: The Basingstoker
+- Date on the file: Unknown date
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ASwindon_Works_in_May_1979.jpg
+- Credit line: https://www.flickr.com/photos/15507655@N05/49727770218/
+
+### beaumaris-from-bulkeley-park-c1860.jpg
+
+- Commons title: Tref Biwmaris o Barc Syr Richard Bulkeley.jpeg
+- Creator: Unknown author
+- Date on the file: circa 1860
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3ATref_Biwmaris_o_Barc_Syr_Richard_Bulkeley.jpeg
+- Credit line: This image is available from the National Library of Wales You can view this image in its original context on the NLW Catalogue
+
+### bristol-clifton-suspension-bridge-1860s.jpg
+
+- Commons title: 2405. Clifton - Suspension Bridge and Leigh Woods, No. 2 by Francis Bedford (late 1860s) (20931138342).jpg
+- Creator: pellethepoet from Sydney, Australia
+- Date on the file: 1867-01-01 00:00
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3A2405._Clifton_-_Suspension_Bridge_and_Leigh_Woods%2C_No._2_by_Francis_Bedford_%28late_1860s%29_%2820931138342%29.jpg
+- Credit line: 2405. Clifton - Suspension Bridge and Leigh Woods, No. 2 by Francis Bedford (late 1860s)
+
+### womenswold-the-street-2007.jpg
+
+- Commons title: View along The Street, Womenswold - geograph.org.uk - 643245.jpg
+- Creator: Nick Smith
+- Date on the file: 2007-12-28
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AView_along_The_Street%2C_Womenswold_-_geograph.org.uk_-_643245.jpg
+- Credit line: From geograph.org.uk
+
+### barham-church-2010.jpg
+
+- Commons title: Church of St John the Baptist, Barham - geograph.org.uk - 1966597.jpg
+- Creator: Oast House Archive
+- Date on the file: 2010-07-17
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AChurch_of_St_John_the_Baptist%2C_Barham_-_geograph.org.uk_-_1966597.jpg
+- Credit line: Geograph Britain and Ireland
+
+### whitstable-harbour-station-1960s.jpg
+
+- Commons title: Whitstable Harbour railway station (1960s).JPG
+- Creator: Lamberhurst
+- Date on the file: 1960s
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AWhitstable_Harbour_railway_station_%281960s%29.JPG
+- Credit line: Own work
+
+### nb-iron-bound-cove-1902.jpg
+
+- Commons title: View of Iron Bound Cove, New Brunswick (PR2004-002.29.6-406).jpg
+- Creator: Edwin Lester Brittain
+- Date on the file: 14 July 1902
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AView_of_Iron_Bound_Cove%2C_New_Brunswick_%28PR2004-002.29.6-406%29.jpg
+- Credit line: Canadian Museum of History
+
+### nb-salmon-river-bend-1902.jpg
+
+- Commons title: View of bend in the Salmon River, New Brunswick (PR2004-002.29.5-405).jpg
+- Creator: Edwin Lester Brittain
+- Date on the file: 12 July 1902
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AView_of_bend_in_the_Salmon_River%2C_New_Brunswick_%28PR2004-002.29.5-405%29.jpg
+- Credit line: Canadian Museum of History
+
+### nb-jemseg-river-steamer-1902.jpg
+
+- Commons title: View of the Jemseg River, New Brunswick (PR2004-002.30.2-409).jpg
+- Creator: Edwin Lester Brittain
+- Date on the file: 14 July 1902
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AView_of_the_Jemseg_River%2C_New_Brunswick_%28PR2004-002.30.2-409%29.jpg
+- Credit line: Canadian Museum of History
+
+### saint-john-harbour-beacon-1879.jpg
+
+- Commons title: Beacon Light, Saint John Harbour - Henry Sandham.jpg
+- Creator: Henry Sandham
+- Date on the file: 1879
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3ABeacon_Light%2C_Saint_John_Harbour_-_Henry_Sandham.jpg
+- Credit line: National Gallery of Canada (archived link)
+
+### halifax-port-1830s.jpg
+
+- Commons title: The Port of Halifax (1830 - 1840 ) Unknown Canadian painter.jpg
+- Creator: Unknown author
+- Date on the file: between 1830 and 1840
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AThe_Port_of_Halifax_%281830_-_1840_%29_Unknown_Canadian_painter.jpg
+
+### canterbury-cathedral-bomb-site-1942.jpg
+
+- Commons title: Canterbury Cathedral, 1942 (Art.IWM ART LD 5945).jpg
+- Creator: Dennis Flanders
+- Date on the file: 1942
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3ACanterbury_Cathedral%2C_1942_%28Art.IWM_ART_LD_5945%29.jpg
+- Credit line: http://www.iwm.org.uk/collections/item/object/9357
+
+### canterbury-falstaff-west-gate-1968.jpg
+
+- Commons title: The Falstaff Inn and West Gate in 1968 - geograph.org.uk - 2514547.jpg
+- Creator: John Baker
+- Date on the file: 1968
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AThe_Falstaff_Inn_and_West_Gate_in_1968_-_geograph.org.uk_-_2514547.jpg
+- Credit line: Geograph Britain and Ireland
+
+### kent-canterbury-hospital-entrance-2009.jpg
+
+- Commons title: Kent and Canterbury Hospital - geograph.org.uk - 1334535.jpg
+- Creator: Andy Parrett
+- Date on the file: 2009-06-01
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AKent_and_Canterbury_Hospital_-_geograph.org.uk_-_1334535.jpg
+- Credit line: From geograph.org.uk
+
+### kent-hadlow-oast-fire-1908.jpg
+
+- Commons title: Postcard after fire at Castle Farm oast, Hadlow.jpg
+- Creator: Unknown author
+- Date on the file: 8 September 1908
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3APostcard_after_fire_at_Castle_Farm_oast%2C_Hadlow.jpg
+- Credit line: Contemporary postcard, publisher unidentified.
+
+### singapore-street-c1963.jpg
+
+- Commons title: SG Singapore street scene - 1963 (W63-K26-26).jpg
+- Creator: David Pirmann
+- Date on the file: 2021-08-11 07:25:20
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ASG_Singapore_street_scene_-_1963_%28W63-K26-26%29.jpg
+- Credit line: https://www.flickr.com/photos/dpirmann/51761932410/
+
+### singapore-raffles-square-c1963.jpg
+
+- Commons title: SG Singapore Raffles Square - 1963 (W63-K27-15).jpg
+- Creator: David Pirmann
+- Date on the file: 2021-08-11 08:51:10
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ASG_Singapore_Raffles_Square_-_1963_%28W63-K27-15%29.jpg
+- Credit line: https://www.flickr.com/photos/dpirmann/51761718779/
+
+### singapore-keppel-harbour-ferry-1951.jpg
+
+- Commons title: Blakang Mati Ferry 1951.jpg
+- Creator: Tfitzp
+- Date on the file: 1951-07-07
+- Licence: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ABlakang_Mati_Ferry_1951.jpg
+- Credit line: Own work
+
+### england-lincoln-high-street-1956.jpg
+
+- Commons title: Lincoln, 1956- north up High Street to Cathedral (geograph 4596005).jpg
+- Creator: Ben Brooksbank
+- Date on the file: 1956-05-21
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ALincoln%2C_1956-_north_up_High_Street_to_Cathedral_%28geograph_4596005%29.jpg
+- Credit line: From geograph.org.uk
+
+### england-gloucester-westgate-street-1962.jpg
+
+- Commons title: Westgate Street, Gloucester in 1962 - geograph.org.uk - 2230825.jpg
+- Creator: John Baker
+- Date on the file: 1962-08
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AWestgate_Street%2C_Gloucester_in_1962_-_geograph.org.uk_-_2230825.jpg
+- Credit line: Geograph Britain and Ireland
+
+### england-poole-high-street-c1975.jpg
+
+- Commons title: Poole High Street c.1975 - geograph.org.uk - 7327394.jpg
+- Creator: Ronald Searle
+- Date on the file: 1975
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3APoole_High_Street_c.1975_-_geograph.org.uk_-_7327394.jpg
+- Credit line: Geograph Britain and Ireland
+
+### kent-tenterden-high-street-1985.jpg
+
+- Commons title: High Street (A28), Tenterden in 1985 - geograph.org.uk - 2973506.jpg
+- Creator: John Baker
+- Date on the file: 1985-09-30
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AHigh_Street_%28A28%29%2C_Tenterden_in_1985_-_geograph.org.uk_-_2973506.jpg
+- Credit line: Geograph Britain and Ireland
+
+### england-dorking-high-street-1985.jpg
+
+- Commons title: Dorking High Street in 1985 (1) - geograph.org.uk - 7820485.jpg
+- Creator: Peter Shimmon
+- Date on the file: 1985-09
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ADorking_High_Street_in_1985_%281%29_-_geograph.org.uk_-_7820485.jpg
+- Credit line: Geograph Britain and Ireland
+
+### nz-auckland-queen-street-1980s.jpg
+
+- Commons title: Queen Street, Auckland Central in the 1980s.jpg
+- Creator: Young, Eric William, 1913-1991
+- Date on the file: 1980s
+- Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AQueen_Street%2C_Auckland_Central_in_the_1980s.jpg
+- Credit line: https://kura.aucklandlibraries.govt.nz/digital/collection/photos/id/309424/rec/53
+
+### nz-auckland-waterfront-1950s.jpg
+
+- Commons title: Wynyard Quarter Tank Farm In The 1950s.jpg
+- Creator: Unknown author (National Library of New Zealand, Alexander Turnbull Library)
+- Date on the file: 1950s , i.e. latest 1959.
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AWynyard_Quarter_Tank_Farm_In_The_1950s.jpg
+- Credit line: National Library of New Zealand (Alexander Turnbull Library) .
+
+### canada-toronto-c1997.jpg
+
+- Commons title: Toronto (31578796923).jpg
+- Creator: VV Nincic from Toronto, Canada
+- Date on the file: circa 1997–98
+- Licence: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AToronto_%2831578796923%29.jpg
+- Credit line: Toronto
+
+### shrewsbury-station-1965.jpg
+
+- Commons title: Shrewsbury (General) Station south end, with two BR 4-6-0s, 1965 - geograph.org.uk - 4267615.jpg
+- Creator: Ben Brooksbank
+- Date on the file: 1965-09-16
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AShrewsbury_%28General%29_Station_south_end%2C_with_two_BR_4-6-0s%2C_1965_-_geograph.org.uk_-_4267615.jpg
+- Credit line: Geograph Britain and Ireland
+
+### shrewsbury-barker-street-1969.jpg
+
+- Commons title: Shrewsbury Rowley's Mansion Barker Street 2095045 e745b52e.jpg
+- Creator: Ben Brooksbank
+- Date on the file: 1969-08-29
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AShrewsbury_Rowley%27s_Mansion_Barker_Street_2095045_e745b52e.jpg
+- Credit line: From geograph.org.uk
+
+### england-guildford-high-street-1995.jpg
+
+- Commons title: The top end of High Street, Guildford, in 1995 - geograph.org.uk - 2046555.jpg
+- Creator: David Gearing
+- Date on the file: 1995-05
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AThe_top_end_of_High_Street%2C_Guildford%2C_in_1995_-_geograph.org.uk_-_2046555.jpg
+- Credit line: Geograph Britain and Ireland
+
+### whitstable-wheelers-oyster-bar-2017.jpg
+
+- Commons title: Wheelers Oyster Bar, High St, Whitstable - geograph.org.uk - 5599170.jpg
+- Creator: Robert Eva
+- Date on the file: 2017-11-09
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AWheelers_Oyster_Bar%2C_High_St%2C_Whitstable_-_geograph.org.uk_-_5599170.jpg
+- Credit line: Geograph Britain and Ireland
+
+### whitstable-oyster-shells-2011.jpg
+
+- Commons title: Whitstable, oyster shells piled high - geograph.org.uk - 2507722.jpg
+- Creator: Chris Downer
+- Date on the file: 2011-07-09
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3AWhitstable%2C_oyster_shells_piled_high_-_geograph.org.uk_-_2507722.jpg
+- Credit line: Geograph Britain and Ireland
+
+### forden-st-michaels-church-2003.jpg
+
+- Commons title: St Michaels, Forden - geograph.org.uk - 1163084.jpg
+- Creator: Gordon Cragg
+- Date on the file: 2003-08
+- Licence: CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0)
+- Source: https://commons.wikimedia.org/wiki/File%3ASt_Michaels%2C_Forden_-_geograph.org.uk_-_1163084.jpg
+- Credit line: From geograph.org.uk
+
 ## Software
 
 ### assets/vendor/leaflet-1.9.4/
