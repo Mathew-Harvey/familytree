@@ -1197,7 +1197,9 @@ body.in-tree #nav-toggle { color: #f4eee4; border-color: rgba(255, 255, 255, 0.2
   outline-offset: -3px;
 }
 .tree-app .tree-viewport:active { cursor: grabbing; }
-.tree-app .tree-world { transform-origin: 0 0; will-change: transform; }
+.tree-app .tree-world { transform-origin: 0 0; }
+/* Only while moving: a lasting will-change keeps the first bitmap, and zoomed text blurs. */
+.tree-app .tree-world.is-moving, .tree-app .tree-viewport.is-dragging .tree-world { will-change: transform; }
 .tree-app .tree-world.is-animating { transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.26, 1); }
 .tree-app .tree-svg { overflow: visible; display: block; }
 

@@ -229,7 +229,9 @@ export function mountFan(container, archive, content, focusId, generations, { se
       out.push(`<tspan x="${tx.toFixed(1)}" dy="${-fs * 0.45 * lines.length}">${esc(name)}</tspan>`);
       lines.forEach((line, i) => out.push(`<tspan class="${i === 0 && !person.living ? "fan-years" : "fan-detail"}" x="${tx.toFixed(1)}" dy="${fs * 1.2}" font-size="${(fs * 0.8).toFixed(1)}">${esc(line)}</tspan>`));
       out.push(`</text>`);
-    } else if (arcAtInner >= fs * 1.15) {
+    } else if (arcAtInner >= 1.6) {
+      // Deep rings get smaller type, sized to the slice (less its outline), so a name reads once zoomed in.
+      const fs = Math.min(FONT[slot.ring] || 6, (arcAtInner - 1) / 1.2);
       const maxChars = Math.floor(radial / (fs * 0.52));
       const name = fitName(person.displayName, maxChars);
       const left = mid > Math.PI / 2;

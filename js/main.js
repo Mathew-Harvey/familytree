@@ -1274,7 +1274,8 @@ function wireFan(focusArg, selectedArg) {
   };
   const pz = createPanZoom(viewport, world, {
     min: 0.2,
-    max: 5,
+    // Deep rings carry small type: let the reader zoom far enough to read it.
+    max: gens > 8 ? 24 : gens > 6 ? 14 : 5,
     freeArea: freeAreaFor(app, viewport),
     onTap: (event) => {
       if (!event.target.closest(".fan-sector, .fan-centre") && app.dataset.drawer === "open") close();
