@@ -1,0 +1,133 @@
+import { readFileSync } from "node:fs";
+import { attachNarratives, buildArchive, geography } from "./gedcom.js";
+import { layoutTree } from "./tree.js";
+
+const ged = readFileSync(new URL("../data/tree-public.ged", import.meta.url), "utf8");
+const peopleMd = readFileSync(new URL("../data/people-public.md", import.meta.url), "utf8");
+const archive = attachNarratives(buildArchive(ged), peopleMd);
+let failed = 0;
+
+function assert(condition, message) {
+  if (!condition) {
+    failed += 1;
+    console.error("FAIL", message);
+  }
+}
+
+assert(archive.people.length === 50, `people ${archive.people.length}`);
+assert(archive.families.length === 22, `families ${archive.families.length}`);
+assert(archive.sources.length === 12, `sources ${archive.sources.length}`);
+assert(!archive.warnings.length, archive.warnings.join("; "));
+
+const elodie = archive.byId.get(archive.rootId);
+assert(elodie?.givn === "Elodie" && elodie.living && elodie.displayName === "Elodie", "elodie");
+
+const brian = archive.people.find((person) => person.surn === "Bishop");
+const brianNote = brian.notes.join(" ");
+assert(brianNote.includes("when the children were young"), "CONC join when");
+assert(brianNote.includes("is verified"), brianNote.slice(-40));
+assert(brian.aka.includes("Brian Anthony Bishop"), brian.aka.join("|"));
+assert(brian.publicFacts.find((fact) => fact.tag === "DEAT").confidence === "confirmed", "brian death");
+assert(brian.publicFacts.find((fact) => fact.tag === "BURI").confidence === "confirmed", "brian burial");
+assert(brian.publicFacts.find((fact) => fact.tag === "BIRT").confidence === "confirmed", "brian birth");
+assert(brian.publicFacts.find((fact) => fact.tag === "OCCU").confidence === "guess", "brian occupation");
+
+const skye = archive.people.find((person) => person.givn === "Skye");
+const pedis = skye.parents.map((parent) => parent.pedi).sort();
+assert(pedis.filter((pedi) => pedi === "adopted").length === 2, `adopted parents ${pedis}`);
+assert(pedis.filter((pedi) => pedi === "birth").length === 2, `birth parents ${pedis}`);
+
+for (const person of archive.people) {
+  if (!person.living) continue;
+  assert(person.displayName === person.givn, `${person.id} display ${person.displayName}`);
+  assert(!person.surn, `${person.givn} kept a surname`);
+  assert(person.publicFacts.length === 0, `${person.givn} has public facts`);
+  assert(!/\d{4}/.test(person.years), `${person.givn} years ${person.years}`);
+}
+
+const wallace = archive.people.find((person) => person.givn === "Wallace" && person.surn === "Harvey");
+assert(wallace.displayName === "Wallace Harvey", wallace.displayName);
+assert(!wallace.displayName.includes("Charles"), "no added middle name");
+assert(wallace.publicFacts.find((fact) => fact.tag === "DEAT").confidence === "confirmed", "wallace death");
+assert(wallace.publicFacts.find((fact) => fact.tag === "EVEN").confidence === "confirmed", "degree");
+assert(wallace.narrative?.body.includes("Seasalter Company"), "books from people.md");
+
+const mary = archive.people.find((person) => person.surn === "Regan");
+assert(mary.publicFacts.find((fact) => fact.tag === "BIRT").confidence === "probable", "mary birth");
+assert(mary.publicFacts.find((fact) => fact.tag === "DEAT").date.display === "31 October 2026", mary.publicFacts.find((fact) => fact.tag === "DEAT").date.display);
+
+const phil = archive.people.find((person) => person.givn === "Phil");
+assert(!phil.living && phil.displayName === "Phil Harvey", phil.displayName);
+const thomas = archive.people.find((person) => person.displayName === "Thomas Philip Harvey");
+assert(thomas && !thomas.living, "thomas philip");
+assert(thomas.publicFacts.find((fact) => fact.tag === "BIRT").confidence === "probable", "thomas birth");
+assert(thomas.publicFacts.find((fact) => fact.tag === "DEAT").confidence === "confirmed", "thomas death");
+assert(thomas.publicFacts.find((fact) => fact.tag === "MARR").confidence === "probable", "thomas marriage");
+assert(thomas.narrative?.body.includes("Whitstable Cemetery"), "thomas narrative");
+
+const julia = archive.people.find((person) => person.displayName === "Julia Camburn");
+assert(julia && !julia.living && julia.publicFacts.find((fact) => fact.tag === "BIRT").confidence === "probable", "julia");
+
+const camburn = archive.people.find((person) => person.displayName === "Wallace Camburn");
+assert(camburn && !camburn.living, "wallace camburn");
+assert(camburn.publicFacts.find((fact) => fact.tag === "BIRT").confidence === "confirmed", "camburn birth");
+
+const olderJames = archive.people.find((person) => person.displayName === "James Camburn" && person.qualifier === "born 1778");
+assert(olderJames && olderJames.publicFacts.find((fact) => fact.tag === "BIRT").confidence === "guess", "james wikitree guess");
+assert(!archive.people.some((person) => /holmes|nathan/i.test(person.displayName)), "no invented devon line");
+
+const mathew = archive.people.find((person) => person.givn === "Mathew");
+const matthew = archive.people.find((person) => person.givn === "Matthew");
+assert(mathew.displayName === "Mathew" && matthew.displayName === "Matthew", "spelling");
+
+const full = layoutTree(archive, "full");
+assert(full.nodes.length === 50, `nodes ${full.nodes.length}`);
+const elodieNode = full.nodes.find((node) => node.id === elodie.id);
+const mathewNode = full.nodes.find((node) => node.id === mathew.id);
+assert(elodieNode.y > mathewNode.y, "Elodie is below her father");
+
+for (let i = 0; i < full.nodes.length; i++) {
+  for (let j = i + 1; j < full.nodes.length; j++) {
+    const a = full.nodes[i];
+    const b = full.nodes[j];
+    const overlap = a.x < b.x + b.w - 1 && a.x + a.w - 1 > b.x && a.y < b.y + b.h - 1 && a.y + a.h - 1 > b.y;
+    if (overlap) assert(false, `overlap ${a.id} ${b.id}`);
+  }
+}
+
+const direct = layoutTree(archive, "direct");
+assert(direct.nodes.some((node) => node.id === skye.id), "skye on direct tree");
+for (const parent of skye.parents) {
+  assert(direct.nodes.some((node) => node.id === parent.id), `direct parent ${parent.id}`);
+}
+assert(direct.links.some((link) => link.pedi === "birth"), "birth link");
+assert(direct.links.some((link) => link.pedi === "adopted"), "adopted link");
+assert(full.links.some((link) => link.kind === "step"), "step link");
+
+const geo = geography(archive);
+assert(geo.markers.some((marker) => marker.id === "whitstable"), "whitstable marker");
+assert(geo.markers.some((marker) => marker.id === "blean"), "blean");
+assert(geo.markers.some((marker) => marker.id === "seasalter"), "seasalter");
+assert(geo.markers.some((marker) => marker.id === "harbledown"), "harbledown");
+assert(geo.paths.some((path) => path.personId === thomas.id), "thomas path");
+assert(!geo.paths.some((path) => path.points.some((point) => point.id === "teignmouth")), "teignmouth not a family path");
+assert(geo.markers.some((marker) => marker.id === "singapore" && marker.unverified), "singapore unverified");
+assert(geo.paths.some((path) => path.personId === wallace.id), "wallace path");
+assert(!geo.paths.some((path) => /vancouver|dunedin|totnes|australia|canada/i.test(JSON.stringify(path))), "no invented route");
+for (const marker of geo.markers) {
+  for (const hit of marker.hits) {
+    assert(!archive.byId.get(hit.personId).living, `living place ${hit.name}`);
+  }
+}
+
+const unknowns = archive.people.filter((person) => person.givn === "Unknown");
+assert(unknowns.length === 2 && unknowns.every((person) => person.living && person.qualifier), "unknowns disambiguated");
+
+console.log(failed ? `${failed} failed` : "OK", {
+  people: archive.people.length,
+  fullLinks: full.links.length,
+  directNodes: direct.nodes.length,
+  steps: full.links.filter((link) => link.kind === "step").length,
+  paths: geo.paths.map((path) => path.name),
+});
+process.exit(failed ? 1 : 0);

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For Elodie · The family record</title>
+  <meta name="description" content="A public, redacted family record for Elodie. The tree, the dates, and the places come only from the archive in this site.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>
+        <span class="brand-kicker">For Elodie</span>
+        <span class="brand-title">The family record</span>
+      </span>
+    </a>
+    <button type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Primary">
+      <a href="#/" data-nav="home">Record</a>
+      <a href="#/tree" data-nav="tree">Tree</a>
+      <a href="#/people" data-nav="people">People</a>
+      <a href="#/timeline" data-nav="timeline">Timeline</a>
+      <a href="#/map" data-nav="map">Map</a>
+      <a href="#/worlds" data-nav="worlds">Their world</a>
+      <a href="#/stories" data-nav="stories">Stories</a>
+    </nav>
+  </header>
+  <main id="content" tabindex="-1">
+    <p class="loading">Reading the archive…</p>
+  </main>
+  <footer class="colophon">
+    <p>A public redacted copy. Living people appear by given name only. Place chapters are general history, not claims about a person.</p>
+    <p>
+      <a href="#/about">How it works</a> ·
+      <a href="#/sources">Sources</a> ·
+      <a href="#/questions">Open questions</a> ·
+      <a href="#/credits">Picture credits</a>
+    </p>
+  </footer>
+  <noscript>
+    <p>This record needs JavaScript so the browser can read the GEDCOM file. The files themselves are in the <code>data</code> folder.</p>
+  </noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
