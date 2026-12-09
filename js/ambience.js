@@ -9,6 +9,9 @@ let master = null;
 let scenes = null;
 let current = null;
 let enabled = false;
+let strike = null;
+let bellTimer = null;
+let suspendTimer = null;
 
 function noiseBuffer(context, seconds = 3) {
   const length = Math.floor(context.sampleRate * seconds);
@@ -101,7 +104,7 @@ function build(context) {
 
   // Bell: a faint church bell, struck now and then, for the oldest eras.
   const bell = make();
-  const strike = () => {
+  strike = () => {
     if (!enabled || !current || !current.bell) return;
     const osc = context.createOscillator();
     osc.type = "sine";
@@ -123,7 +126,6 @@ function build(context) {
     osc.stop(context.currentTime + 6.5);
     partial.stop(context.currentTime + 6.5);
   };
-  setInterval(strike, 23000);
   bell.gain.value = 1;
 
   scenes = { sea, wind, town, engine };
@@ -154,6 +156,35 @@ export function setScene(palette) {
   for (const [name, gain] of Object.entries(scenes)) fadeTo(gain, current[name] || 0, 3);
 }
 
+/** The bell is struck every 23 seconds, only while the ambience is audible. */
+function startBell() {
+  if (!bellTimer && strike) bellTimer = setInterval(strike, 23000);
+}
+
+function stopBell() {
+  if (bellTimer) clearInterval(bellTimer);
+  bellTimer = null;
+}
+
+function wake() {
+  if (suspendTimer) clearTimeout(suspendTimer);
+  suspendTimer = null;
+  if (ctx && ctx.state === "suspended") ctx.resume();
+  startBell();
+}
+
+/** Fade out, then stop the audio clock so nothing runs in the background. */
+function sleep(seconds) {
+  stopBell();
+  if (!master) return;
+  fadeTo(master, 0, seconds);
+  if (suspendTimer) clearTimeout(suspendTimer);
+  suspendTimer = setTimeout(() => {
+    suspendTimer = null;
+    if (ctx && ctx.state === "running") ctx.suspend();
+  }, seconds * 1000 + 150);
+}
+
 export function enableAmbience(palette) {
   if (!ctx) {
     const Context = window.AudioContext || window.webkitAudioContext;
@@ -162,7 +193,7 @@ export function enableAmbience(palette) {
     build(ctx);
   }
   enabled = true;
-  ctx.resume();
+  wake();
   setScene(palette || "sepia");
   fadeTo(master, 0.7, 2);
   return true;
@@ -170,13 +201,16 @@ export function enableAmbience(palette) {
 
 export function disableAmbience() {
   enabled = false;
-  if (master) fadeTo(master, 0, 1.2);
+  sleep(1.2);
 }
 
 export function pauseAmbience() {
-  if (master && enabled) fadeTo(master, 0, 0.8);
+  if (master && enabled) sleep(0.8);
 }
 
 export function resumeAmbience() {
-  if (master && enabled) fadeTo(master, 0.7, 1.5);
+  if (master && enabled) {
+    wake();
+    fadeTo(master, 0.7, 1.5);
+  }
 }

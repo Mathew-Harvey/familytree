@@ -3,9 +3,9 @@ import { CHAPTERS, chapterById } from "./worlds.js";
 import { fitTree, monogram, mountTree, nodeDetail, shortPlace, visibleIds } from "./tree.js";
 import { buildKinship } from "./kinship.js";
 import { DEPTH_LABELS, REGIONS, ancestorDepth, birthFact, birthPlaceOf, depthOf, mountFan, regionOf } from "./fan.js";
-import { mountMap } from "./map.js";
+import { mapAreas, mountMap, peopleAt, unmountMap } from "./map.js";
 import { eraForYear, loadContent, lifespan, tradesFor } from "./content.js";
-import { esc, figure, filmBlock, reel, setCredits, wireFilmPlayer, wireReels } from "./media.js";
+import { esc, figure, filmBlock, reel, setCredits, setSwitch, switchButton, trackHeaderHeight, wireFilmPlayer, wireReels } from "./media.js";
 import { renderJourney, unwireJourney, wireJourney } from "./journey.js";
 import { renderTrade, renderTrades } from "./trades.js";
 import { renderLifelines } from "./lifelines.js";
@@ -266,15 +266,33 @@ function recordedNames(chapter) {
     if (chapter.kind === "atlas") return `<p class="place-flag">Nobody in this archive is recorded in ${esc(chapter.title)}. This is general history.</p>`;
     return `<p class="place-flag">No current fact in the file points at this chapter.</p>`;
   }
-  const hits = markers.flatMap((marker) => marker.hits);
-  const names = hits.map((hit) => `${personLink(hit.personId)} <span class="fine">${esc(hit.fact)}${hit.date ? `, ${esc(hit.date)}` : ""} · ${esc(hit.confidence)}</span>`).join("<br>");
+  // One link per person, however many of their facts name the place. The facts are in the link's tooltip.
+  const people = new Map();
+  let facts = 0;
+  for (const marker of markers) {
+    for (const person of peopleAt(marker)) {
+      if (!people.has(person.personId)) people.set(person.personId, []);
+      people.get(person.personId).push(...person.facts.map((hit) => `${hit.fact.toLowerCase()}${hit.date ? ` ${hit.date}` : ""} (${hit.confidence})`));
+      facts += person.facts.length;
+    }
+  }
+  const names = [...people.entries()].map(([id, list]) => {
+    const person = p(id);
+    if (!person) return "";
+    const extra = person.qualifier ? ` (${person.qualifier})` : "";
+    return `<a href="#/person/${encodeURIComponent(id)}" title="${esc(list.join("; "))}">${esc(person.displayName)}${esc(extra)}</a>`;
+  }).filter(Boolean);
+  const count = `${facts} ${facts === 1 ? "fact" : "facts"} about ${people.size} ${people.size === 1 ? "person" : "people"}`;
+  const list = names.length > 8
+    ? `<details class="place-names"><summary>Show the ${people.size} names</summary><p>${names.join(", ")}</p></details>`
+    : ` <span class="place-names">${names.join(", ")}</span>`;
   if (markers.every((marker) => marker.unverified)) {
-    return `<p class="place-flag place-flag-guess">Named only in an unverified note. ${names}</p>`;
+    return `<div class="place-flag place-flag-guess"><p><strong>Named only in an unverified note</strong>: ${count}.${names.length > 8 ? "" : list}</p>${names.length > 8 ? list : ""}</div>`;
   }
   if (markers.every((marker) => marker.countryOnly)) {
-    return `<p class="place-flag">The file gives the country and no town. ${names}</p>`;
+    return `<div class="place-flag"><p><strong>The file gives the country and no town</strong>: ${count}.${names.length > 8 ? "" : list}</p>${names.length > 8 ? list : ""}</div>`;
   }
-  return `<p class="place-flag">Recorded in the file. ${names}</p>`;
+  return `<div class="place-flag"><p><strong>Recorded here in the file</strong>: ${count}.${names.length > 8 ? "" : list}</p>${names.length > 8 ? list : ""}</div>`;
 }
 
 function chapterHtml(chapter) {
@@ -289,6 +307,7 @@ function chapterHtml(chapter) {
     </section>`).join("");
   return `<article class="chapter" data-tone="${esc(chapter.tone)}">
     <div class="read-progress" hidden><span></span></div>
+    <div class="chapter-top">
     <header class="chapter-hero">
       <p class="kicker">General history · ${esc(chapter.years)}</p>
       <h1>${esc(chapter.title)}</h1>
@@ -296,12 +315,13 @@ function chapterHtml(chapter) {
       <p>${esc(chapter.intro)}</p>
       ${recordedNames(chapter)}
       <div class="chapter-tools">
-        <button type="button" class="button button-quiet" id="photo-tone">${document.body.classList.contains("photos-natural") ? "Tone the photographs" : "Full colour photographs"}</button>
-        <button type="button" class="button button-quiet" id="shore-toggle" aria-pressed="${shoreOn ? "true" : "false"}">${shoreOn ? "Shore sound on" : "Shore sound off"}</button>
+        ${switchButton("photo-tone", "Pictures in full colour", document.body.classList.contains("photos-natural"))}
+        ${switchButton("shore-toggle", "Shore sound", shoreOn)}
       </div>
       <p class="fine">Shore sound is a short recording of waves, off until you ask for it. It is not a historical recording of the place. <a href="#/credits">Credits</a>.</p>
     </header>
     ${filmBlock(chapter.film)}
+    </div>
     ${sections}
     ${filmBlock(chapter.film2)}
     <p class="back-line"><a href="#/worlds">All places</a> · <a href="#/map">Map</a></p>
@@ -309,21 +329,36 @@ function chapterHtml(chapter) {
 }
 
 function familyEvents() {
+  // A marriage is on both spouses' records. It is one event here, naming both.
   const events = [];
+  const marriages = new Map();
   for (const person of archive.people) {
     if (person.living) continue;
     for (const fact of person.publicFacts) {
       if (!fact.date?.sort) continue;
-      events.push({
-        sort: fact.date.sort,
-        year: String(fact.date.year),
-        title: `${person.displayName} — ${fact.label.toLowerCase()}`,
-        text: [fact.date.display, fact.place, fact.value].filter(Boolean).join(" · "),
-        confidence: fact.confidence,
-        href: `#/person/${encodeURIComponent(person.id)}`,
-        kind: "family",
-      });
+      if (fact.tag === "MARR") {
+        const key = `${fact.date.sort}|${fact.place || ""}`;
+        const known = marriages.get(key);
+        if (known) {
+          if (!known.people.includes(person)) known.people.push(person);
+          continue;
+        }
+        const event = { sort: fact.date.sort, year: String(fact.date.year), fact, people: [person], confidence: fact.confidence, kind: "family" };
+        marriages.set(key, event);
+        events.push(event);
+        continue;
+      }
+      events.push({ sort: fact.date.sort, year: String(fact.date.year), fact, people: [person], confidence: fact.confidence, kind: "family" });
     }
+  }
+  // Where only one spouse's copy carries the date, name the other from the family record,
+  // but never a living spouse: no dates are shown against the living.
+  for (const event of marriages.values()) {
+    if (event.people.length > 1) continue;
+    const [person] = event.people;
+    const family = archive.families.find((item) => item.marriage?.date?.sort === event.sort && (item.husb === person.id || item.wife === person.id));
+    const other = family && p(family.husb === person.id ? family.wife : family.husb);
+    if (other && !other.living) event.people.push(other);
   }
   return events.sort((a, b) => a.sort - b.sort);
 }
@@ -376,70 +411,113 @@ function onThisDayHtml() {
       if (Math.abs(dist) <= 3) hits.push({ person, fact, verb, dist, date });
     }
   }
-  if (!hits.length) return "";
   hits.sort((a, b) => Math.abs(a.dist) - Math.abs(b.dist) || a.date.year - b.date.year);
   const exact = hits.filter((hit) => hit.dist === 0);
-  const list = (exact.length ? exact : hits).slice(0, 8);
+  const list = (exact.length >= 2 ? exact : hits).slice(0, 8);
+  // One date is not a strip.
+  if (list.length < 2) return "";
+  const onlyToday = list.every((hit) => hit.dist === 0);
   const longDate = today.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
-  const title = exact.length ? `On this day, ${longDate}` : "This week in the family";
-  const items = list.map((hit) => {
+  const title = onlyToday ? `On this day, ${longDate}` : "This week in the family";
+  const item = (hit) => {
     const spouse = hit.fact.tag === "MARR" && hit.person.spouses.length === 1 ? p(hit.person.spouses[0].id) : null;
     const who = spouse ? `${hit.person.displayName} and ${spouse.displayName}` : hit.person.displayName;
-    const ago = today.getFullYear() - hit.date.year;
-    const when = hit.dist === 0 ? "" : ` · ${hit.date.display}`;
-    return `<li><a href="#/person/${encodeURIComponent(hit.person.id)}"><span class="today-year">${hit.date.year}</span><span class="today-what">${esc(who)} ${hit.verb}${hit.fact.place ? `, ${esc(shortPlace(hit.fact.place))}` : ""}<span class="today-ago">${ago} years ago${esc(when)}</span></span></a></li>`;
-  }).join("");
+    // The anniversary can fall in next year (late December) or last year (early January).
+    const anniversary = new Date(today.getFullYear(), today.getMonth(), today.getDate() + hit.dist);
+    const ago = anniversary.getFullYear() - hit.date.year;
+    const when = hit.dist === 0 ? `${ago} years ago today` : `${ago} years on ${anniversary.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`;
+    return `<a href="#/person/${encodeURIComponent(hit.person.id)}"><span class="today-year">${hit.date.year}</span><span class="today-what">${esc(who)} ${hit.verb}${hit.fact.place ? `, ${esc(shortPlace(hit.fact.place))}` : ""}<span class="today-ago">${esc(when)}</span></span></a>`;
+  };
+  if (list.length === 2) {
+    return `<section class="today today-line" aria-label="${esc(title)}">
+      <p class="kicker">${esc(title)}</p>
+      <ul class="today-list">${list.map((hit) => `<li>${item(hit)}</li>`).join("")}</ul>
+    </section>`;
+  }
   return `<section class="today" aria-label="${esc(title)}">
-    <div><p class="kicker">${esc(title)}</p><h2>${exact.length ? "Anniversaries" : "Dates within a few days"}</h2><p class="fine">Only dates the file gives in full.</p></div>
-    <ul class="today-list">${items}</ul>
+    <div><p class="kicker">${esc(title)}</p><h2>${onlyToday ? "Anniversaries" : "Dates within a few days"}</h2><p class="fine">Only dates the file gives in full.</p></div>
+    <ul class="today-list">${list.map((hit) => `<li>${item(hit)}</li>`).join("")}</ul>
   </section>`;
 }
 
 function renderHome() {
   const living = archive.people.filter((person) => person.living).length;
   const deceased = archive.people.length - living;
-  const sourced = archive.people.reduce((sum, person) => sum + person.publicFacts.filter((fact) => fact.confidence === "confirmed").length, 0);
+  // A marriage sits on both spouses' records: count it once.
+  const counted = new Set();
+  let confirmed = 0;
+  for (const person of archive.people) {
+    for (const fact of person.publicFacts) {
+      if (fact.confidence !== "confirmed") continue;
+      if (fact.tag === "MARR") {
+        const key = `${fact.date?.sort ?? fact.date?.display ?? ""}|${fact.place || ""}`;
+        if (counted.has(key)) continue;
+        counted.add(key);
+      }
+      confirmed += 1;
+    }
+  }
   const spans = archive.people.map(lifespan).filter(Boolean);
-  const earliest = spans.length ? Math.min(...spans.map((span) => span.start)) : null;
-  const heroReel = ["whitstable-dredging-1891.jpg", "singapore-c1880-2.jpg", "canterbury-cathedral-1890.jpg", "rijks-james-ii-faversham-1689.jpg", "whitstable-harbour-1999.jpg"];
-  const eraStrip = content.eras.map((era) => `<a class="era-stop era-stop-${esc(era.palette)}" href="#/journey/${esc(era.id)}">
+  const earliest = spans.length ? Math.min(...spans.map((span) => span.recordedStart)) : null;
+  const latest = content.eras[0]?.to ?? new Date().getFullYear();
+  // Generations on file: the longest line of parent links up from Elodie.
+  const depth = new Map([[archive.rootId, 0]]);
+  const queue = [archive.rootId];
+  while (queue.length) {
+    const id = queue.shift();
+    for (const parent of p(id)?.parents || []) {
+      if (depth.has(parent.id)) continue;
+      depth.set(parent.id, depth.get(id) + 1);
+      queue.push(parent.id);
+    }
+  }
+  const generations = Math.max(0, ...depth.values());
+  // Large landscape pictures only: the hero is screen-wide.
+  const heroReel = ["canterbury-cathedral-1890.jpg", "singapore-c1880-2.jpg", "lyttelton-nz.jpg", "christchurch-square-c1910.jpg"];
+  const eraStrip = content.eras.map((era) => {
+    const image = (era.images || [])[0];
+    return `<a class="era-stop era-stop-${esc(era.palette)}" data-palette="${esc(era.palette)}" href="#/journey/${esc(era.id)}">
+      ${image ? `<img src="assets/images/${esc(image)}" alt="" loading="lazy" decoding="async">` : ""}
       <span class="era-stop-years">${esc(era.years)}</span>
       <span class="era-stop-title">${esc(era.title)}</span>
-    </a>`).join("");
+    </a>`;
+  }).join("");
   const tradeStrip = content.trades.slice(0, 7).map((trade) => `<a class="chip" href="#/trade/${esc(trade.id)}">${esc(trade.title)}</a>`).join("");
+  const card = (href, title, text) => `<a class="card" href="${href}"><h2>${title}</h2><p>${text}</p><span class="card-cue" aria-hidden="true">Open <span class="card-arrow">→</span></span></a>`;
   return `<section class="hero hero-reel">
     <div class="hero-backdrop">${reelHtml(heroReel)}</div>
     <div class="hero-copy">
-      <p class="eyebrow">For Elodie</p>
+      <p class="eyebrow">${esc(latest)} back to ${esc(earliest ?? "")}${generations ? ` · ${generations} generations on file` : ""}</p>
       <h1>Where you come from</h1>
-      <p class="lede">A record of your family made only from the archive set aside for you, and around it, as far as pictures and film can take it, the world each of them lived in: the oyster town, the carpenter's yard, the service cookhouse, the garden city. Where a date is missing, it is missing here. Where a story is only a story, it says so.</p>
+      <p class="lede">A record of your family made only from the archive set aside for you, and around it the world each of them lived in: the oyster town, the carpenter's yard, the service cookhouse, the garden city.</p>
       <div class="hero-actions">
         <a class="button" href="#/journey">Walk back through time</a>
         <a class="button button-quiet" href="#/tree">Open the tree</a>
         <a class="button button-quiet" href="#/lifelines">Lifelines</a>
       </div>
+      <p class="hero-note">Where a date is missing, it is missing here. Where a story is only a story, it says so.</p>
     </div>
   </section>
-  <section class="stat-row" aria-label="What the archive holds">
-    <p class="stat"><strong>${archive.people.length}</strong><span>people in the file</span></p>
-    <p class="stat"><strong>${deceased}</strong><span>deceased, shown in full</span></p>
-    <p class="stat"><strong>${earliest ?? "—"}</strong><span>the earliest year named</span></p>
-    <p class="stat"><strong>${sourced}</strong><span>facts marked confirmed</span></p>
-  </section>
   ${onThisDayHtml()}
+  <section class="stat-row" aria-label="What the record holds">
+    <p class="stat"><strong>${archive.people.length}</strong><span>people in the family record</span></p>
+    <p class="stat"><strong>${deceased}</strong><span>who have died, and are shown in full</span></p>
+    <p class="stat"><strong>${earliest ?? "—"}</strong><span>the earliest year anyone is recorded</span></p>
+    <p class="stat"><strong>${confirmed}</strong><span>facts backed by a record</span></p>
+  </section>
   <section class="era-strip-wrap">
     <p class="kicker">Nine stops, from now to the 1670s</p>
     <div class="era-strip">${eraStrip}</div>
   </section>
-  <section class="card-grid">
-    <a class="card" href="#/journey"><h2>The walk back</h2><p>Scroll from Elodie's Christchurch to a Kentish parish under William III. Colour fades to sepia to engraving. Every era says who in the family was alive, with film of the time.</p></a>
-    <a class="card" href="#/trades"><h2>The trades</h2><p>Mariner, carpenter, builder and undertaker, farmer at Ash, RAF cook, chef lecturer, historian. What a day was like, what it paid, what it risked.</p></a>
-    <a class="card" href="#/tree"><h2>The tree</h2><p>Elodie at the foot, close family around her. Cards are tinted by the era of a birth. Choose anyone and their line to Elodie lights up.</p></a>
-    <a class="card" href="#/fan"><h2>The fan</h2><p>Every known ancestor in a half-circle, one ring a generation, coloured by era, by birthplace, or by how much the file knows.</p></a>
-    <a class="card" href="#/people"><h2>The people</h2><p>Everyone in the file as a wall of cards: kinship to Elodie, trade, era and how much is recorded, with filters by line, era and place.</p></a>
-    <a class="card" href="#/lifelines"><h2>Lifelines</h2><p>Every dated life on one chart, 1670 to 2030, coloured by how sure the dates are.</p></a>
-    <a class="card" href="#/worlds"><h2>Places</h2><p>Whitstable, Canterbury, Christchurch, Singapore and the villages: photographs, film and the life of each town.</p></a>
-    <a class="card" href="#/story/wallace"><h2>Two stories</h2><p>Wallace Harvey, Whitstable's historian, and Brian Bishop, the chef with a family story about Singapore and the bomb.</p></a>
+  <section class="card-grid card-grid-home">
+    ${card("#/journey", "The walk back", "Scroll from Elodie's Christchurch to a Kentish parish under William III. Colour fades to sepia to engraving. Every era says who in the family was alive, with film of the time.")}
+    ${card("#/trades", "The trades", "Mariner, carpenter, builder and undertaker, farmer at Ash, RAF cook, chef lecturer, historian. What a day was like, what it paid, what it risked.")}
+    ${card("#/tree", "The tree", "Elodie at the foot, close family around her. Cards are tinted by the era of a birth. Choose anyone and their line to Elodie lights up.")}
+    ${card("#/fan", "The fan", "Every known ancestor in a half-circle, one ring a generation, coloured by era, by birthplace, or by how much the file knows.")}
+    ${card("#/people", "The people", "Everyone in the file as a wall of cards: kinship to Elodie, trade, era and how much is recorded, with filters by line, era and place.")}
+    ${card("#/lifelines", "Lifelines", "Every dated life on one chart, 1670 to 2030, with what is recorded drawn solid and what is assumed drawn faint.")}
+    ${card("#/worlds", "Places", "Whitstable, Canterbury, Christchurch, Singapore and the villages: photographs, film and the life of each town.")}
+    ${card("#/stories", "Two stories", "Wallace Harvey, Whitstable's historian, and Brian Bishop, the chef with a family story about Singapore and the bomb.")}
   </section>
   <section class="how">
     <h2>How to read it</h2>
@@ -449,7 +527,8 @@ function renderHome() {
       <li><strong>Guess</strong> means the note says guess, or the only citation is a user-contributed tree, or the file calls it an unverified family story.</li>
       <li><strong>Inference</strong>, on the "Life and times" of a person and on the trades, is what the time, place and trade let us reasonably assume. It is always labelled, always says why, and is never shown as a fact.</li>
     </ol>
-    <p class="fine">Living people stay as the file has them: a given name, and the word Living. Replacing <code>data/tree-public.ged</code> redraws the site. The trades in the file so far: ${tradeStrip}</p>
+    <p class="fine">Living people stay as the file has them: a given name, and the word Living. <a href="#/about">How the record is kept</a>.</p>
+    <p class="fine">The trades in the file so far: ${tradeStrip}</p>
   </section>`;
 }
 
@@ -698,21 +777,30 @@ function kinLine(person, className) {
 }
 
 function renderTimeline() {
+  const first = 1670;
+  const last = new Date().getFullYear();
   return `<section class="page-head">
     <p class="kicker">Two kinds of event</p>
     <h1>Timeline</h1>
     <p>Family dates come from the GEDCOM. World dates are general history, placed here so a life can be seen against its century. A world event is never a claim that someone in the family was there.</p>
-    <div class="timeline-tools">
-      <div class="segmented" role="group" aria-label="Which events">
-        <button type="button" class="filter-btn is-on" data-filter="all">All</button>
-        <button type="button" class="filter-btn" data-filter="family">Family</button>
-        <button type="button" class="filter-btn" data-filter="world">World</button>
-      </div>
-      <label class="slider-label" for="year-slider">Show up to <span id="year-readout">2026</span></label>
-      <input id="year-slider" type="range" min="1670" max="2026" value="2026" step="1">
-    </div>
   </section>
-  <div class="timeline" id="timeline"></div>
+  <div class="tl-wrap" id="tl-wrap">
+    <div class="timeline-tools" id="tl-tools">
+      <div class="segmented" role="group" aria-label="Which events">
+        <button type="button" class="filter-btn is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="family" aria-pressed="false">Family</button>
+        <button type="button" class="filter-btn" data-filter="world" aria-pressed="false">World</button>
+      </div>
+      <div class="tl-range" role="group" aria-label="Years">
+        <label for="tl-from">From</label>
+        <input id="tl-from" type="number" inputmode="numeric" min="${first}" max="${last}" step="1" value="${first}">
+        <label for="tl-to">to</label>
+        <input id="tl-to" type="number" inputmode="numeric" min="${first}" max="${last}" step="1" value="${last}">
+      </div>
+      <p class="tl-count" id="tl-count" aria-live="polite"></p>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
   <section>
     <h2>No date in the file</h2>
     <ul class="open-list" id="undated"></ul>
@@ -721,32 +809,41 @@ function renderTimeline() {
 
 function renderMapPage() {
   const geo = geography(archive);
+  const areas = mapAreas(geo.markers);
   const recorded = geo.markers.map((marker) => {
-    const people = marker.hits.map((hit) => personLink(hit.personId)).join(", ");
+    const people = peopleAt(marker).map((person) => personLink(person.personId)).join(", ");
     const kind = marker.unverified ? "unverified story" : marker.countryOnly ? "country only, no town" : "recorded place";
     return `<li><strong>${esc(marker.label)}</strong> <span class="fine">${kind}</span><br>${people}</li>`;
   }).join("");
-  const pathList = geo.paths.map((path) => `<li><strong>${esc(path.name)}</strong> — ${path.points.map((point) => esc(point.label)).join(" → ")}. Places recorded for this person, not a traced journey.</li>`).join("");
-  const atlas = ATLAS_LINKS();
+  const pathList = geo.paths.map((path) => `<li><strong>${esc(path.name)}</strong>: ${path.points.map((point) => esc(point.label)).join(" → ")}</li>`).join("");
+  const atlas = CHAPTERS.filter((chapter) => chapter.kind === "atlas").map((chapter) => `<li><a href="#/world/${chapter.id}">${esc(chapter.title)}</a></li>`).join("");
+  const areaButtons = [
+    ...areas.map((area, index) => `<button type="button" class="filter-btn ${index === 0 ? "is-on" : ""}" data-map-area="${esc(area.id)}" aria-pressed="${index === 0 ? "true" : "false"}">${esc(area.label)}${area.unverified ? " (story)" : ""} <span class="fine">${area.people.size}</span></button>`),
+    `<button type="button" class="filter-btn" data-map-area="all" aria-pressed="false">Everywhere</button>`,
+  ].join("");
   return `<section class="page-head">
     <p class="kicker">Only the places in the file</p>
     <h1>Map</h1>
     <p>Markers are places named on a fact that the gazetteer knows, plus Singapore, which appears only in an unverified note and has no line. A line joins two such places recorded for the same deceased person, in the order of those facts. It is not a route. Towns the file names that are not in the gazetteer stay on the person page.</p>
-    <label class="check-line"><input type="checkbox" id="atlas-toggle"> Show atlas places <span class="fine">Exeter, Torbay, Epsom, Dunedin. General history. Not family places.</span></label>
+    <ul class="map-key" aria-label="Key">
+      <li><i class="map-swatch map-swatch-place"></i> A place in the file (bigger: more people)</li>
+      <li><i class="map-swatch map-swatch-line"></i> Places of one person, joined in order</li>
+      <li><i class="map-swatch map-swatch-country"></i> Country only, no town</li>
+      <li><i class="map-swatch map-swatch-story"></i> Unverified family story</li>
+      <li><i class="map-swatch map-swatch-atlas"></i> Atlas place, general history</li>
+    </ul>
+    <div class="map-tools">
+      <div class="segmented map-areas" role="group" aria-label="Show on the map">${areaButtons}</div>
+      <label class="map-toggle" for="atlas-toggle"><input type="checkbox" id="atlas-toggle"> <span>Show atlas places <span class="fine">Exeter, Torbay, Epsom, Dunedin. General history, not family places.</span></span></label>
+    </div>
   </section>
   <div id="map-canvas" class="map-canvas" role="region" aria-label="Map of recorded places"></div>
   <p id="map-error" class="fine" hidden></p>
   <div class="map-lists">
     <section><h2>In the archive</h2><ul>${recorded}</ul></section>
-    <section><h2>Lines</h2><ul>${pathList || "<li>No person has two different places to join.</li>"}</ul></section>
-    <section><h2>Atlas, when switched on</h2><ul>${atlas}</ul></section>
+    <section><h2>Lines</h2><p class="fine">Each line joins the places recorded for one person, in the order of the facts. None is a traced journey.</p><ul>${pathList || "<li>No person has two different places to join.</li>"}</ul></section>
+    <section><h2>Atlas, when switched on</h2><p class="fine">General history. Nobody in the file is recorded in these places.</p><ul>${atlas}</ul></section>
   </div>`;
-}
-
-function ATLAS_LINKS() {
-  return CHAPTERS.filter((chapter) => chapter.kind === "atlas")
-    .map((chapter) => `<li><a href="#/world/${chapter.id}">${esc(chapter.title)}</a> — general history, not a family place.</li>`)
-    .join("");
 }
 
 function renderWorlds() {
@@ -1441,39 +1538,79 @@ function wireTree(selectedId) {
 }
 
 function wireTimeline() {
+  trackHeaderHeight();
   const family = familyEvents();
   const world = WORLD_EVENTS.map((event) => ({ ...event, kind: "world" }));
   const all = [...family, ...world].sort((a, b) => a.sort - b.sort);
   const list = document.querySelector("#timeline");
-  const slider = document.querySelector("#year-slider");
-  const readout = document.querySelector("#year-readout");
+  const wrap = document.querySelector("#tl-wrap");
+  const tools = document.querySelector("#tl-tools");
+  const fromInput = document.querySelector("#tl-from");
+  const toInput = document.querySelector("#tl-to");
+  const count = document.querySelector("#tl-count");
+  const lo = Number(fromInput.min);
+  const hi = Number(toInput.max);
   let filter = "all";
+  // Decade headings stick under the sticky filter bar.
+  const syncTools = () => wrap.style.setProperty("--tl-tools-h", `${tools.offsetHeight}px`);
+  syncTools();
+  const observer = "ResizeObserver" in window ? new ResizeObserver(syncTools) : null;
+  observer?.observe(tools);
+  const names = (people) => people.map((person) => personLink(person.id)).join(" and ");
+  const row = (event, showYear) => {
+    const year = `<span class="tl-year">${showYear ? esc(event.year) : `<span class="visually-hidden">${esc(event.year)}</span>`}</span>`;
+    if (event.kind === "world") {
+      const chapter = event.chapter ? ` <a class="tl-chapter" href="#/world/${event.chapter}">Place chapter</a>` : "";
+      return `<li class="tl-event tl-world">${year}<span class="tl-body"><span class="tl-tag">World</span> <strong class="tl-title">${esc(event.title)}</strong> <span class="tl-meta">${esc(event.text)}</span>${chapter}</span></li>`;
+    }
+    const { fact } = event;
+    const verb = FACT_VERBS[fact.tag] || fact.label.toLowerCase();
+    const detail = [fact.date.display !== String(fact.date.year) ? fact.date.display : "", fact.place, fact.tag === "MARR" ? "" : fact.value].filter(Boolean).join(" · ");
+    return `<li class="tl-event tl-family">${year}<span class="tl-body"><span class="tl-title">${names(event.people)} ${esc(verb)}</span>${detail ? ` <span class="tl-meta">${esc(detail)}</span>` : ""} ${badge(event.confidence)}</span></li>`;
+  };
   const draw = () => {
-    const limit = Number(slider.value);
-    readout.textContent = String(limit);
-    list.innerHTML = all.map((event) => {
-      const hidden = (filter !== "all" && event.kind !== filter) || Math.floor(event.sort / 10000) > limit;
-      const body = event.href ? `<a href="${event.href}">${esc(event.title)}</a>` : esc(event.title);
-      const chapter = event.chapter ? ` <a class="fine" href="#/world/${event.chapter}">Place chapter</a>` : "";
-      return `<article class="event event-${event.kind}" ${hidden ? "hidden" : ""}>
-        <p class="event-year">${esc(event.year)}</p>
-        <div>
-          <h2>${body}${event.confidence ? ` ${badge(event.confidence)}` : ""}</h2>
-          <p>${esc(event.text)}${chapter}</p>
-          <p class="fine">${event.kind === "family" ? "From the archive" : "World history"}</p>
-        </div>
-      </article>`;
-    }).join("");
+    let from = Math.round(Number(fromInput.value) || lo);
+    let to = Math.round(Number(toInput.value) || hi);
+    from = Math.min(Math.max(lo, from), hi);
+    to = Math.min(Math.max(lo, to), hi);
+    if (from > to) [from, to] = [to, from];
+    const shown = all.filter((event) => {
+      const year = Math.floor(event.sort / 10000);
+      return (filter === "all" || event.kind === filter) && year >= from && year <= to;
+    });
+    const decades = new Map();
+    for (const event of shown) {
+      const decade = Math.floor(Math.floor(event.sort / 10000) / 10) * 10;
+      if (!decades.has(decade)) decades.set(decade, []);
+      decades.get(decade).push(event);
+    }
+    list.innerHTML = shown.length ? [...decades.entries()].map(([decade, events]) => {
+      let previous = "";
+      const rows = events.map((event) => {
+        const html = row(event, event.year !== previous);
+        previous = event.year;
+        return html;
+      }).join("");
+      return `<section class="tl-decade" aria-labelledby="tl-${decade}"><h2 class="tl-decade-head" id="tl-${decade}">${decade}s</h2><ol class="tl-list">${rows}</ol></section>`;
+    }).join("") : `<p class="tl-empty">No events between ${from} and ${to} for this choice.</p>`;
+    count.textContent = `${shown.length} ${shown.length === 1 ? "event" : "events"}, ${from} to ${to}`;
   };
   document.querySelectorAll(".filter-btn").forEach((button) => {
     button.addEventListener("click", () => {
       filter = button.dataset.filter;
-      document.querySelectorAll(".filter-btn").forEach((item) => item.classList.toggle("is-on", item === button));
+      document.querySelectorAll(".filter-btn").forEach((item) => {
+        item.classList.toggle("is-on", item === button);
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      });
       draw();
     });
   });
-  slider.addEventListener("input", draw);
+  fromInput.addEventListener("change", draw);
+  toInput.addEventListener("change", draw);
+  fromInput.addEventListener("input", () => { if (String(fromInput.value).length === 4) draw(); });
+  toInput.addEventListener("input", () => { if (String(toInput.value).length === 4) draw(); });
   draw();
+  window.addEventListener("hashchange", () => observer?.disconnect(), { once: true });
   const undated = document.querySelector("#undated");
   const people = undatedDeaths();
   undated.innerHTML = people.length
@@ -1482,16 +1619,31 @@ function wireTimeline() {
 }
 
 async function wireMap() {
+  trackHeaderHeight();
   const canvas = document.querySelector("#map-canvas");
   const error = document.querySelector("#map-error");
   const toggle = document.querySelector("#atlas-toggle");
+  const areaButtons = [...document.querySelectorAll("[data-map-area]")];
   try {
     const handle = await mountMap(canvas, archive);
+    // Left the page while the library loaded: drop the map at once.
+    if (!canvas.isConnected) return unmountMap();
     toggle.addEventListener("change", () => handle.setAtlas(toggle.checked));
-    requestAnimationFrame(() => handle.map.invalidateSize());
+    areaButtons.forEach((button) => button.addEventListener("click", () => {
+      areaButtons.forEach((item) => {
+        item.classList.toggle("is-on", item === button);
+        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+      });
+      handle.show(button.dataset.mapArea);
+    }));
+    requestAnimationFrame(() => handle.show());
+    // One Leaflet map at a time: remove this one when the route changes.
+    window.addEventListener("hashchange", () => {
+      if (!canvas.isConnected) unmountMap();
+    }, { once: true });
   } catch (err) {
     error.hidden = false;
-    error.textContent = "The map tiles did not load. The lists below are the same places, in words.";
+    error.textContent = "The map did not load. The lists below are the same places, in words.";
   }
 }
 
@@ -1502,19 +1654,18 @@ function wireChapter() {
     document.removeEventListener("scroll", chapterScroll);
     chapterScroll = null;
   }
+  trackHeaderHeight();
   const tone = document.querySelector("#photo-tone");
   const shoreButton = document.querySelector("#shore-toggle");
   tone?.addEventListener("click", () => {
-    document.body.classList.toggle("photos-natural");
-    const natural = document.body.classList.contains("photos-natural");
+    const natural = document.body.classList.toggle("photos-natural");
     localStorage.setItem("photos-natural", natural ? "1" : "0");
-    tone.textContent = natural ? "Tone the photographs" : "Full colour photographs";
+    setSwitch(tone, natural);
   });
   shoreButton?.addEventListener("click", () => {
     shoreOn = !shoreOn;
     sessionStorage.setItem("shore", shoreOn ? "on" : "off");
-    shoreButton.setAttribute("aria-pressed", shoreOn ? "true" : "false");
-    shoreButton.textContent = shoreOn ? "Shore sound on" : "Shore sound off";
+    setSwitch(shoreButton, shoreOn);
     if (shoreOn) playShore();
     else pauseShore();
   });
@@ -1523,7 +1674,13 @@ function wireChapter() {
   const progress = article?.querySelector(".read-progress");
   if (progress && bar && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     progress.hidden = false;
+    const stop = () => {
+      document.removeEventListener("scroll", onScroll);
+      if (chapterScroll === onScroll) chapterScroll = null;
+    };
     const onScroll = () => {
+      // The listener removes itself once the chapter is no longer on the page.
+      if (!article.isConnected) return stop();
       const rect = article.getBoundingClientRect();
       const total = article.offsetHeight - window.innerHeight;
       const seen = Math.min(1, Math.max(0, -rect.top / (total || 1)));
@@ -1531,6 +1688,7 @@ function wireChapter() {
     };
     chapterScroll = onScroll;
     document.addEventListener("scroll", chapterScroll, { passive: true });
+    window.addEventListener("hashchange", () => { if (!article.isConnected) stop(); }, { once: true });
     onScroll();
   }
 }

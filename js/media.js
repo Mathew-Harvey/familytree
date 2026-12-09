@@ -2,6 +2,11 @@
  * Pictures and films, shared by every page.
  * Every picture is general history, credited from assets/credits.json.
  * Films are embedded only when play is pressed.
+ *
+ * Optional fields on a credits.json entry:
+ * - focus: a CSS object-position ("50% 20%") so a cropped thumbnail or backdrop keeps the subject.
+ * - crop: "left-half" for a stereograph card, so only one of its two photographs is shown.
+ * - thumb: false when the picture makes no sense as a small cropped thumbnail (a sheet of frames).
  */
 
 let credits = null;
@@ -20,11 +25,33 @@ export function esc(value) {
   }[char]));
 }
 
-function creditLine(meta) {
+/** Width the picture needs before it can fill a screen-wide backdrop without turning to mush. */
+const BACKDROP_MIN_WIDTH = 1400;
+
+/** Attributes for an <img> that keep its subject in view when it is cropped. */
+export function imageAttrs(meta) {
   if (!meta) return "";
+  const parts = [];
+  if (meta.focus) parts.push(`style="object-position:${esc(meta.focus)}"`);
+  if (meta.crop) parts.push(`data-crop="${esc(meta.crop)}"`);
+  return parts.join(" ");
+}
+
+/** The first picture in a list that works as a small cropped thumbnail. */
+export function thumbFor(files) {
+  const list = (files || []).filter(creditFor);
+  return list.find((file) => creditFor(file).thumb !== false) || list[0] || null;
+}
+
+function creditText(meta) {
   const who = meta.creator && meta.creator !== "Wellcome Collection" ? `${meta.creator}. ` : "";
   const where = meta.source ? `${meta.source}. ` : "";
-  return `<span class="credit-line">${esc(who)}${esc(where)}${esc(meta.license)}.</span>`;
+  return `${who}${where}${meta.license}.`;
+}
+
+function creditLine(meta) {
+  if (!meta) return "";
+  return `<span class="credit-line">${esc(creditText(meta))}</span>`;
 }
 
 export function figure(file, alt, caption, { className = "plate", lazy = true } = {}) {
@@ -33,8 +60,8 @@ export function figure(file, alt, caption, { className = "plate", lazy = true } 
   const dims = meta ? `width="${meta.width}" height="${meta.height}"` : "";
   const text = caption || meta?.caption || meta?.title || "";
   return `<figure class="${esc(className)}">
-    <img src="assets/images/${esc(file)}" alt="${esc(alt || meta?.caption || meta?.title || "")}" ${dims} ${lazy ? 'loading="lazy"' : ""} decoding="async">
-    <figcaption>${esc(text)} ${creditLine(meta)}</figcaption>
+    <img src="assets/images/${esc(file)}" alt="${esc(alt || meta?.caption || meta?.title || "")}" ${dims} ${imageAttrs(meta)} ${lazy ? 'loading="lazy"' : ""} decoding="async">
+    <figcaption><span class="caption-text">${esc(text)}</span> ${creditLine(meta)}</figcaption>
   </figure>`;
 }
 
@@ -44,18 +71,22 @@ export function gallery(files, { className = "gallery" } = {}) {
   return `<div class="${esc(className)}">${items.map((file) => figure(file, "", "", { className: "plate plate-small" })).join("")}</div>`;
 }
 
-/** A slow pan-and-zoom reel of several pictures. JS cycles the layers; CSS does the motion. */
-export function reel(files, { id = "" } = {}) {
+/**
+ * A slow pan-and-zoom reel of several pictures. JS cycles the layers; CSS does the motion.
+ * With backdrop: true, a picture too small or too tall to fill the screen is shown whole, as a plate.
+ */
+export function reel(files, { id = "", backdrop = false } = {}) {
   const items = (files || []).filter(creditFor);
   if (!items.length) return "";
   const layers = items.map((file, index) => {
     const meta = creditFor(file);
-    return `<img class="reel-layer ${index === 0 ? "is-on" : ""}" src="assets/images/${esc(file)}" alt="" data-title="${esc(meta.caption || meta.title)}" data-credit="${esc(`${meta.creator && meta.creator !== "Wellcome Collection" ? `${meta.creator}. ` : ""}${meta.source || ""}. ${meta.license}.`)}" loading="lazy" decoding="async" aria-hidden="true">`;
+    const plate = backdrop && (meta.width < BACKDROP_MIN_WIDTH || meta.height > meta.width || Boolean(meta.crop));
+    return `<img class="reel-layer ${index === 0 ? "is-on" : ""} ${plate ? "is-plate" : ""}" src="assets/images/${esc(file)}" alt="" ${imageAttrs(meta)} data-title="${esc(meta.caption || meta.title)}" data-credit="${esc(creditText(meta))}" ${index === 0 ? "" : 'loading="lazy"'} decoding="async" aria-hidden="true">`;
   }).join("");
   const first = creditFor(items[0]);
   return `<div class="reel" ${id ? `id="${esc(id)}"` : ""} data-count="${items.length}">
     ${layers}
-    <p class="reel-caption" aria-live="off"><span class="reel-title">${esc(first.caption || first.title)}</span> <span class="credit-line">${esc(first.source || "")}. ${esc(first.license)}.</span></p>
+    <p class="reel-caption" aria-live="off"><span class="reel-title">${esc(first.caption || first.title)}</span> <span class="credit-line">${esc(creditText(first))}</span></p>
   </div>`;
 }
 
@@ -85,11 +116,11 @@ export function filmBlock(film, { className = "film" } = {}) {
   const attr = film.kind === "youtube" ? `data-youtube="${esc(film.id)}"` : `data-archive="${esc(film.id)}"`;
   const poster = film.kind === "youtube" ? `style="background-image:url('https://i.ytimg.com/vi/${esc(film.id)}/hqdefault.jpg')"` : "";
   return `<figure class="${esc(className)}">
-    <button type="button" class="film-play" ${attr} ${poster} data-title="${esc(film.title)}">
+    <button type="button" class="film-play" ${attr} ${poster} data-title="${esc(film.title)}" aria-label="Play the film: ${esc(film.title)}">
       <span class="film-play-icon" aria-hidden="true"></span>
-      <span class="film-play-text">Play · ${esc(film.title)}</span>
+      ${film.kind === "youtube" ? "" : `<span class="film-play-text" aria-hidden="true">Internet Archive film</span>`}
     </button>
-    <figcaption><strong>${esc(film.source || "")}.</strong> ${esc(film.caption || "")}</figcaption>
+    <figcaption><span class="film-title">${esc(film.title)}</span> <span class="film-source">${esc(film.source || "")}.</span> ${esc(film.caption || "")}</figcaption>
   </figure>`;
 }
 
@@ -123,4 +154,36 @@ export function wireFilmPlayer(onPlay) {
     }
     button.replaceWith(frame);
   });
+}
+
+/**
+ * An on/off switch. The label stays the same; the state is aria-pressed, shown as a track and the word On or Off.
+ */
+export function switchButton(id, label, on) {
+  return `<button type="button" class="switch" id="${esc(id)}" aria-pressed="${on ? "true" : "false"}">
+    <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+    <span class="switch-label">${esc(label)}</span>
+    <span class="switch-state" aria-hidden="true">${on ? "On" : "Off"}</span>
+  </button>`;
+}
+
+export function setSwitch(button, on) {
+  if (!button) return;
+  button.setAttribute("aria-pressed", on ? "true" : "false");
+  const state = button.querySelector(".switch-state");
+  if (state) state.textContent = on ? "On" : "Off";
+}
+
+let headerObserver = null;
+
+/** Keeps --site-header-h on <html> equal to the sticky header's height, so pinned bars sit just under it. */
+export function trackHeaderHeight() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const set = () => document.documentElement.style.setProperty("--site-header-h", `${header.offsetHeight}px`);
+  set();
+  if (!headerObserver && "ResizeObserver" in window) {
+    headerObserver = new ResizeObserver(set);
+    headerObserver.observe(header);
+  }
 }

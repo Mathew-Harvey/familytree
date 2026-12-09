@@ -32,10 +32,16 @@ export function lifeHtml(person, content, { badge }) {
       <p class="fine">${esc(life.vignette.note || "A scene, not a record.")}</p>
     </section>` : "";
   const world = (life?.world || []).map((item) => {
-    const age = span && span.from !== null && item.year >= span.from ? ` <span class="fine">aged ${item.year - span.from}</span>` : "";
+    // An age only inside the recorded life: never past a death, or past the last dated fact when no death is recorded.
+    const lastYear = span ? (span.to ?? span.buried ?? span.recordedEnd) : null;
+    const age = span && span.from !== null && item.year >= span.from && item.year <= lastYear ? ` <span class="fine">aged ${item.year - span.from}</span>` : "";
     return `<li><span class="event-year">${esc(item.year)}</span><span>${esc(item.text)}${age}</span></li>`;
   }).join("");
-  const quotes = (life?.quotes || []).map((quote) => `<blockquote class="period-quote">${esc(quote.text)}<footer>${esc(quote.source)}${quote.year ? `, ${esc(quote.year)}` : ""}</footer></blockquote>`).join("");
+  const quotes = (life?.quotes || []).map((quote) => {
+    // Some sources already carry their year ("Collard, 1902"); do not print it twice.
+    const year = quote.year && !String(quote.source || "").includes(String(quote.year)) ? `, ${esc(quote.year)}` : "";
+    return `<blockquote class="period-quote">${esc(quote.text)}<footer>${esc(quote.source)}${year}</footer></blockquote>`;
+  }).join("");
   return `<section class="life-and-times">
     <p class="kicker">Life and times</p>
     <h2>${esc(life?.headline || `${person.displayName} in their time`)}</h2>
