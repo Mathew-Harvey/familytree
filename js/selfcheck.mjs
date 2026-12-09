@@ -14,9 +14,9 @@ function assert(condition, message) {
   }
 }
 
-assert(archive.people.length === 99, `people ${archive.people.length}`);
-assert(archive.families.length === 34, `families ${archive.families.length}`);
-assert(archive.sources.length === 41, `sources ${archive.sources.length}`);
+assert(archive.people.length === 121, `people ${archive.people.length}`);
+assert(archive.families.length === 43, `families ${archive.families.length}`);
+assert(archive.sources.length === 48, `sources ${archive.sources.length}`);
 assert(!archive.warnings.length, archive.warnings.join("; "));
 
 const elodie = archive.byId.get(archive.rootId);
@@ -90,7 +90,7 @@ const matthew = archive.people.find((person) => person.givn === "Matthew");
 assert(mathew.displayName === "Mathew" && matthew.displayName === "Matthew", "spelling");
 
 const full = layoutTree(archive, "full");
-assert(full.nodes.length === 99, `nodes ${full.nodes.length}`);
+assert(full.nodes.length === 121, `nodes ${full.nodes.length}`);
 const elodieNode = full.nodes.find((node) => node.id === elodie.id);
 const mathewNode = full.nodes.find((node) => node.id === mathew.id);
 assert(elodieNode.y > mathewNode.y, "Elodie is below her father");
