@@ -1395,20 +1395,24 @@ let figureLayer = null;
 let rimLayer = null;
 function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, rim = "#f0c07e", lean = 0, ground = true }) {
   if (alpha <= 0) return;
-  const W = ctx.canvas.width;
-  const H = ctx.canvas.height;
+  // The figure is cut on a layer just big enough for it (hat, waving hand and lean included),
+  // not the whole frame: the glow and the blur behind it cost by the pixel, every frame.
+  const bx = Math.floor(x - h * 0.8);
+  const by = Math.floor(feet - h * 1.35);
+  const W = Math.ceil(h * 1.6);
+  const H = Math.ceil(h * 1.47);
   figureLayer ||= document.createElement("canvas");
   rimLayer ||= document.createElement("canvas");
   for (const layer of [figureLayer, rimLayer]) {
-    if (layer.width !== W || layer.height !== H) {
-      layer.width = W;
-      layer.height = H;
+    if (layer.width < W || layer.height < H) {
+      layer.width = Math.max(layer.width, W);
+      layer.height = Math.max(layer.height, H);
     }
   }
   const f = figureLayer.getContext("2d");
   f.setTransform(1, 0, 0, 1, 0, 0);
-  f.clearRect(0, 0, W, H);
-  f.translate(x, feet);
+  f.clearRect(0, 0, figureLayer.width, figureLayer.height);
+  f.translate(x - bx, feet - by);
   f.rotate(lean);
   f.scale(h, -h);
   // From here on: units of height, y up from the feet, the face to the right.
@@ -1667,7 +1671,7 @@ function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, 
   const r = rimLayer.getContext("2d");
   r.setTransform(1, 0, 0, 1, 0, 0);
   r.globalCompositeOperation = "source-over";
-  r.clearRect(0, 0, W, H);
+  r.clearRect(0, 0, rimLayer.width, rimLayer.height);
   r.drawImage(figureLayer, 0, 0);
   r.globalCompositeOperation = "source-in";
   r.fillStyle = rim;
@@ -1689,20 +1693,20 @@ function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, 
   ctx.shadowColor = rim;
   ctx.shadowBlur = Math.max(4, h * 0.05);
   ctx.globalAlpha = alpha * 0.55;
-  ctx.drawImage(rimLayer, 0, 0);
+  ctx.drawImage(rimLayer, 0, 0, W, H, bx, by, W, H);
   ctx.shadowBlur = 0;
   ctx.globalAlpha = alpha * 0.9;
   const edge = Math.max(1, h * 0.006);
-  ctx.drawImage(rimLayer, -edge * 0.6, -edge);
+  ctx.drawImage(rimLayer, 0, 0, W, H, bx - edge * 0.6, by - edge, W, H);
   ctx.globalAlpha = alpha;
   // The cut itself: near-black, warmed a touch, so it reads as paper rather than a hole.
   r.globalCompositeOperation = "source-in";
-  const fill = r.createLinearGradient(0, feet - h, 0, feet);
+  const fill = r.createLinearGradient(0, feet - h - by, 0, feet - by);
   fill.addColorStop(0, "#2a1d14");
   fill.addColorStop(1, "#0d0906");
   r.fillStyle = fill;
   r.fillRect(0, 0, W, H);
-  ctx.drawImage(rimLayer, 0, 0);
+  ctx.drawImage(rimLayer, 0, 0, W, H, bx, by, W, H);
   ctx.restore();
 }
 
