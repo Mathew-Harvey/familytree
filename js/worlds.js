@@ -254,7 +254,7 @@ export const CHAPTERS = [
       {
         theme: "What the word does not say",
         heading: "A country is not a house",
-        text: "England in those years contained fishing towns, cathedral cities, railway junctions, and resorts. Several of them have their own chapters on this site, because the wider record asked for a portrait of those places. They are general history. They are pinned to a person only when that person’s own facts name the town. The chapters on Whitstable, Blean, and Seasalter are pinned that way. Totnes, Newton Abbot, Exeter, Torbay, Teignmouth, and Epsom are not.",
+        text: "England in those years contained fishing towns, cathedral cities, railway junctions, and resorts. Several of them have their own chapters on this site, because the wider record asked for a portrait of those places. They are general history. They are pinned to a person only when that person’s own facts name the town. Whitstable, Blean, Seasalter, Totnes, Newton Abbot, and Teignmouth are pinned that way. Exeter, Torbay, and Epsom are not.",
       },
       {
         theme: "Food, work, homes, transport",
@@ -374,8 +374,9 @@ export const CHAPTERS = [
     region: "Devon, England",
     years: "About 1890–1905",
     tone: "sepia",
-    kind: "atlas",
-    intro: "Teignmouth is a fishing port and resort at the mouth of the Teign, on the south Devon coast. Nothing in this public file records Teignmouth, Devon, or a Holmes or Nathan line. Those names are not added here. This chapter is general history of the port at the turn of the twentieth century.",
+    kind: "recorded",
+    placeId: "teignmouth",
+    intro: "Teignmouth is a fishing port and resort at the mouth of the Teign, on the south Devon coast. The file records Teignmouth on the Nathan line: births, and a household of fishermen. This chapter is general history of the port around 1890–1905. The photographs are not of those houses.",
     sections: [
       {
         theme: "The harbour",
@@ -391,7 +392,7 @@ export const CHAPTERS = [
         image: "teignmouth-ness.jpg",
         alt: "A photochrom view from the Ness above Teignmouth, between 1890 and 1900.",
         caption: "View from the Ness, Teignmouth, between 1890 and 1900. Photochrom Print Collection, Library of Congress. Public domain. The headland and the town, not a family house.",
-        text: "The Ness is the red headland at the mouth of the river. From it the town, the beach, and the shipping sit in one view. Edwardian Devon, in the decade after these prints, kept the same harbour and added more visitors. This site already has atlas chapters for Totnes, Newton Abbot, Exeter, and Torbay, for the same reason: the wider coast was asked for, and the family file does not name it. No film of Teignmouth is embedded.",
+        text: "The Ness is the red headland at the mouth of the river. From it the town, the beach, and the shipping sit in one view. Edwardian Devon, in the decade after these prints, kept the same harbour and added more visitors. Totnes and Newton Abbot are named in the file as well, in their own chapters. Exeter and Torbay are not places on a fact here. No film of Teignmouth is embedded.",
       },
     ],
   },
@@ -401,8 +402,9 @@ export const CHAPTERS = [
     region: "Devon, England",
     years: "About 1890–1900",
     tone: "sepia",
-    kind: "atlas",
-    intro: "Totnes is a Devon town on the River Dart, under a Norman castle, with a steep main street. Nothing in the family file records Totnes. These photographs are here as general history of the place.",
+    kind: "recorded",
+    placeId: "totnes",
+    intro: "Totnes is a Devon town on the River Dart, under a Norman castle, with a steep main street. The file records a birth in the Totnes registration district. These photographs are general history of the town in the 1890s, not a claim that the birth was on one of these streets.",
     sections: [
       {
         theme: "The town",
@@ -426,7 +428,7 @@ export const CHAPTERS = [
         image: "totnes-landing.jpg",
         alt: "The landing place at Totnes, photochrom about 1890 to 1900.",
         caption: "The landing place, Totnes, about 1890–1900. Photochrom, Library of Congress. Public domain.",
-        text: "The landing took the river traffic. The railway took passengers and goods toward Exeter and Plymouth. The market fed the town: dairy, bread, river fish, and what the South Hams farms sent in. No film of Totnes is embedded here. No person in this archive is recorded in the town.",
+        text: "The landing took the river traffic. The railway took passengers and goods toward Exeter and Plymouth. The market fed the town: dairy, bread, river fish, and what the South Hams farms sent in. No film of Totnes is embedded here. The family fact is a registration district, not one of these buildings.",
       },
     ],
   },
@@ -436,8 +438,9 @@ export const CHAPTERS = [
     region: "Devon, England",
     years: "About 1895",
     tone: "sepia",
-    kind: "atlas",
-    intro: "Newton Abbot is a Devon market town that the railway turned into a junction. Nothing in the family file records it. This is general history.",
+    kind: "recorded",
+    placeId: "newton-abbot",
+    intro: "Newton Abbot is a Devon market town that the railway turned into a junction. The file records a marriage there. This chapter is general history of the town, not of that wedding.",
     sections: [
       {
         theme: "The town",
@@ -450,7 +453,7 @@ export const CHAPTERS = [
       {
         theme: "Homes, food, transport",
         heading: "A junction town",
-        text: "Railway families and shopkeepers lived in the streets the photograph looks down. Food was a market-town table. Transport was the point of the place: trains toward Exeter, Torquay, and Plymouth. The tools of the 1890s here were the telegraph at the station, gas light, and the local paper. No person in this archive is recorded at Newton Abbot, and no film is embedded.",
+        text: "Railway families and shopkeepers lived in the streets the photograph looks down. Food was a market-town table. Transport was the point of the place: trains toward Exeter, Torquay, and Plymouth. The tools of the 1890s here were the telegraph at the station, gas light, and the local paper. The marriage in the file is an index entry for the registration district, not an address on this street. No film is embedded.",
       },
     ],
   },
@@ -568,8 +571,9 @@ export const CHAPTERS = [
     region: "British Columbia, Canada",
     years: "About 1900–1907",
     tone: "sepia",
-    kind: "atlas",
-    intro: "Vancouver is the terminal city on Burrard Inlet. Nothing in the family file records it. Canada is not a stop on any path this site draws. These pictures and the film are general history of the city at the start of the twentieth century.",
+    kind: "recorded",
+    placeId: "vancouver",
+    intro: "Vancouver is the terminal city on Burrard Inlet. The file records a death there in 2020. These pictures and the film are general history of the city at the start of the twentieth century, not of that later death.",
     film: {
       kind: "archive",
       id: "vancouver-in-1907-1080p",
@@ -592,7 +596,7 @@ export const CHAPTERS = [
         image: "vancouver-streetcar.jpg",
         alt: "A streetcar passing the Inns of Court and the Bank of Hamilton, Vancouver, 1905.",
         caption: "A streetcar by the Inns of Court and the Bank of Hamilton, Vancouver, 1905. Photograph by Philip Timms. Public domain.",
-        text: "Streetcars, wooden paving, and brick blocks were the downtown of 1905. Philip Timms’s photograph shows one car passing the Inns of Court and the Bank of Hamilton. The film embedded here is later footage of the same kind of street, restored and colourised long afterwards. Homes were the frame houses of the new neighbourhoods. Work was timber, the port, the railway, and the shops. Food was a port city’s: the markets, the canneries around the inlet, and the hotel dining rooms. No person in this archive is recorded in Vancouver.",
+        text: "Streetcars, wooden paving, and brick blocks were the downtown of 1905. Philip Timms’s photograph shows one car passing the Inns of Court and the Bank of Hamilton. The film embedded here is later footage of the same kind of street, restored and colourised long afterwards. Homes were the frame houses of the new neighbourhoods. Work was timber, the port, the railway, and the shops. Food was a port city’s: the markets, the canneries around the inlet, and the hotel dining rooms. A death in the file names Vancouver. It does not describe a house or a ship.",
       },
       {
         theme: "The liner",
@@ -600,7 +604,7 @@ export const CHAPTERS = [
         image: "vancouver-empress.jpg",
         alt: "The liner Empress of Japan leaving Vancouver, about 1900.",
         caption: "RMS Empress of Japan leaving Vancouver, about 1900. Major Matthews collection. Public domain.",
-        text: "The Empress ships were how the city pictured its connection to Asia. The photograph is a departure, about 1900. It is not a family sailing. This archive does not record a journey to Canada.",
+        text: "The Empress ships were how the city pictured its connection to Asia. The photograph is a departure, about 1900. It is not a family sailing. The file names Vancouver as a place of death, not as a journey.",
       },
     ],
   },

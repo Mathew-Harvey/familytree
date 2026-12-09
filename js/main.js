@@ -385,7 +385,7 @@ function renderHome() {
   <section class="stat-row" aria-label="What the archive holds">
     <p class="stat"><strong>${archive.people.length}</strong><span>people in the file</span></p>
     <p class="stat"><strong>${living}</strong><span>living, by given name only</span></p>
-    <p class="stat"><strong>${deceased}</strong><span>with a death in the file</span></p>
+    <p class="stat"><strong>${deceased}</strong><span>deceased, shown in full</span></p>
     <p class="stat"><strong>${sourced}</strong><span>facts marked confirmed</span></p>
   </section>
   <section class="era-panel" data-tone="sepia">
@@ -508,8 +508,8 @@ function renderMapPage() {
   return `<section class="page-head">
     <p class="kicker">Only the places in the file</p>
     <h1>Map</h1>
-    <p>Markers are places named on a fact, plus Singapore, which appears only in an unverified note and has no line. A line joins two places recorded for the same deceased person, in the order of those facts. It is not a route. The archive does not name Canada or Australia, so no path runs through them.</p>
-    <label class="check-line"><input type="checkbox" id="atlas-toggle"> Show atlas places <span class="fine">Totnes, Newton Abbot, Exeter, Torbay, Teignmouth, Epsom, Dunedin, Vancouver. General history. Not family places.</span></label>
+    <p>Markers are places named on a fact that the gazetteer knows, plus Singapore, which appears only in an unverified note and has no line. A line joins two such places recorded for the same deceased person, in the order of those facts. It is not a route. Towns the file names that are not in the gazetteer stay on the person page.</p>
+    <label class="check-line"><input type="checkbox" id="atlas-toggle"> Show atlas places <span class="fine">Exeter, Torbay, Epsom, Dunedin. General history. Not family places.</span></label>
   </section>
   <div id="map-canvas" class="map-canvas" role="region" aria-label="Map of recorded places"></div>
   <p id="map-error" class="fine" hidden></p>
@@ -521,17 +521,9 @@ function renderMapPage() {
 }
 
 function ATLAS_LINKS() {
-  const places = [
-    ["totnes", "Totnes"],
-    ["newton-abbot", "Newton Abbot"],
-    ["exeter", "Exeter"],
-    ["torbay", "Torbay"],
-    ["teignmouth", "Teignmouth"],
-    ["epsom", "Epsom"],
-    ["dunedin", "Dunedin"],
-    ["vancouver", "Vancouver"],
-  ];
-  return places.map(([id, label]) => `<li><a href="#/world/${id}">${label}</a> — not recorded as a family place.</li>`).join("");
+  return CHAPTERS.filter((chapter) => chapter.kind === "atlas")
+    .map((chapter) => `<li><a href="#/world/${chapter.id}">${esc(chapter.title)}</a> — general history, not a family place.</li>`)
+    .join("");
 }
 
 function renderWorlds() {
@@ -616,7 +608,7 @@ function renderAbout() {
     <h1>How the record works</h1>
     <p>The browser reads <code>data/tree-public.ged</code> when the page loads. People, links, dates, and places come from that file. The written entries come from <code>data/people-public.md</code>. Nothing is typed in by hand as a relative.</p>
     <h2>Living people</h2>
-    <p>Anyone whose note says Living, and anyone with no death recorded and no note that says Deceased, is shown by given name only. Surnames, dates, and places on those records are not displayed, even if a future file accidentally still holds them.</p>
+    <p>Anyone whose note says Living is shown by given name only. Dates, places, and a surname on that record are not displayed, even if a future file still holds them. A surname the public file kept is shown. So is a death, including <code>DEAT Y</code>, a note that says deceased, or a birth or baptism before 1900.</p>
     <h2>Confidence</h2>
     <p>Confirmed, probable, and guess are read from the wording already in the file. “Confirmed” in a note, or a source cited on the line, is confirmed. “Per family”, or a line with no source, is probable. A note that says the story is not verified is a guess.</p>
     <h2>Adopted, birth, and step</h2>

@@ -58,8 +58,8 @@
 2 SOUR @S9@
 1 OCCU Cook/chef in the air force; later chef lecturer
 1 NOTE Family stories (told by family): he was a cook or chef in the air force (probably the RAF) and later a chef lecturer at a polytechnic; the family lived in Singapore for a while whe
-2 CONC n the children were young ; he was present at British nuclear tests; he died of bowel cancer, which the family links to the radiation. None of these is verifi
-2 CONC ed by a record found so far.
+2 CONC n the children were young ; he was present at British nuclear tests; he died of bowel cancer, which the family links to the radiation. None of these is verified by a record found s
+2 CONC o far.
 1 FAMS @F2@
 1 FAMC @F16@
 0 @I6@ INDI
@@ -67,14 +67,26 @@
 2 GIVN Mary
 2 SURN Regan
 1 SEX F
+1 NAME Mary /Holmes/
+2 GIVN Mary
+2 SURN Holmes
+2 TYPE birth
+2 NOTE Maiden name Holmes: probable, leaning confirmed (Mat thinks so: 'yeah I think so', 9 Dec 2026). Basis: FreeBMD marriage Brian A Bishop and Mary Holmes, Totnes, Jun quarter 1956
 1 BIRT
-2 PLAC England
+2 DATE BET OCT 1937 AND DEC 1937
+2 PLAC Totnes registration district, Devon, England
+2 SOUR @S3@
+3 NOTE Birth link CONFIRMED (Mat + FreeBMD, 9 Dec 2026): FreeBMD birth Dec quarter 1937, Mary Holmes, mother's maiden name Nathan, Totnes Quarter only; exact date not known.
+2 SOUR @S1@
+3 NOTE Mat: born in England.
 1 DEAT
 2 DATE 31 OCT 2026
 2 PLAC Christchurch, New Zealand
 2 SOUR @S2@
 3 PAGE Published 4 Nov 2026
-3 NOTE Death notice: "Passed away peacefully on Saturday, October 31, Christchurch." Confirmed by family.
+3 NOTE "Passed away peacefully on Saturday, October 31, Christchurch." Confidence: confirmed. Mat confirmed on 9 Dec 2026 that this notice is his grandmother.
+2 SOUR @S1@
+3 NOTE Mat said she died "this year" in Christchurch; confirmed 9 Dec 2026 that the Press notice is hers.
 1 BURI
 2 TYPE Cremation
 2 SOUR @S2@
@@ -82,6 +94,10 @@
 1 FAMS @F2@
 1 FAMS @F3@
 1 FAMC @F15@
+1 NOTE Maiden name Holmes: probable, leaning confirmed (Mat thinks so: 'yeah I think so', 9 Dec 2026). Children: Jennie/Jenny and Karen. Birth lead (low confidence, a guess): FreeBMD Mary
+2 CONC  Holmes, Dec quarter 1937, Totnes, mother's maiden name Nathan, vol 5b page 183 (aged 18 at the 1956 marriage); possible parents Ernest C Holmes and a Nathan, married Dec quarter 1
+2 CONC 924, Newton Abbot, vol 5b page 279. Only plain 'Mary' Holmes birth in a Devon district found in 1925-1938 (Mary E Holmes, Tiverton 1930 Q4, is the other Devon one); not verified, n
+2 CONC o emigration record found.
 0 @I7@ INDI
 1 NAME Phil /Harvey/
 2 GIVN Phil
@@ -149,15 +165,33 @@
 1 FAMS @F4@
 1 FAMC @F7@
 0 @I15@ INDI
-1 NAME Florence /Harvey/
-2 GIVN Florence
+1 NAME Florence Josephine /Harvey/
+2 GIVN Florence Josephine
 2 SURN Harvey
+1 NAME Florence Josephine /Child/
+2 GIVN Florence Josephine
+2 SURN Child
+2 TYPE birth
 1 SEX F
+1 BIRT
+2 DATE 7 JUN 1910
+2 SOUR @S3@
+3 NOTE Date of birth 7 Jun 1910 from the FreeBMD death index (1993). Probable birth registration: Florence Josephine Child, Jun quarter 1910, Epsom district, Surrey, page 34 (volume not s
+4 CONC hown in the index). Not confirmed against a birth certificate; her parents are not yet identified.
+2 SOUR @S17@
+3 NOTE GRO online birth index, searched by Mat Harvey 9 Dec 2026: CHILD, Florence Josephine, mother's maiden name CHILD, 1910 Jun quarter, Epsom 02A/34. The mother's maiden name is the sa
+4 CONC me as the surname. Two readings, neither assumed: (a) a birth outside marriage, the mother being a Miss Child; (b) both parents surnamed Child (for example cousins). The index does
+4 CONC  not show the father's name.
 1 DEAT
 2 DATE 1993
+2 PLAC Canterbury district, Kent, England
 2 SOUR @S5@
-3 NOTE "Florence, his wife, died in 1993" (obituary of her husband).
+3 NOTE 'Florence, his wife, died in 1993' (Archaeologia Cantiana 122). Confirmed (year).
+2 SOUR @S3@
+3 NOTE FreeBMD death Mar quarter 1993, Florence Josephine Harvey, born 7 Jun 1910, Canterbury district, reference 5601C/292. Probable match (no spouse shown in the death index).
 1 FAMS @F4@
+1 NOTE Paternal grandmother of Mat Harvey, wife of Wallace C Harvey; confirmed by Mat on 9 Dec 2026. Marriage: FreeBMD Dec quarter 1934, Blean, vol 2a page 2825 (Wallace C Harvey and Flor
+2 CONC ence J Child). Identity as Florence J Child: confirmed (Mat + FreeBMD + KAS obituary). Full middle name, birth date and birth district: probable. Parents unknown.
 0 @I16@ INDI
 1 NAME Rosemary //
 2 GIVN Rosemary
@@ -173,28 +207,46 @@
 2 DATE 1882
 2 PLAC Bridge registration district (east of Canterbury), Kent, England
 2 SOUR @S3@
-3 NOTE FreeBMD birth Jun quarter 1882, Thomas Philip Harvey, Bridge, vol 2a page 789. It is the only Thomas Philip Harvey birth in the index for 1880-1884. Fits 'age 42' at his 
-4 CONC 1925 death and the 1883 on his Find a Grave memorial. Parents not found (the index shows no mother's maiden name before Sep 1911). Confidence: probable.
+3 NOTE FreeBMD birth Jun quarter 1882, Thomas Philip Harvey, Bridge, vol 2a page 789. It is the only Thomas Philip Harvey birth in the index for 1880-1884. Fits 'age 42' at his 1925 death
+4 CONC  and the 1883 on his Find a Grave memorial. Parents not found (the index shows no mother's maiden name before Sep 1911). Confidence: probable.
+2 SOUR @S17@
+3 NOTE GRO online birth index, searched by Mat Harvey 9 Dec 2026: HARVEY, Thomas Philip, mother's maiden name JENNER, 1882 Jun quarter, Bridge 02A/789. Confirms the birth registration and
+4 CONC  gives his mother's maiden name: Jenner. Confidence: confirmed (registration).
+2 SOUR @S18@
+3 NOTE 1891 census, Wymynswold: 'Thomas P Harvey', born 1883 Kent. CONFLICT: GRO/FreeBMD registration is Jun quarter 1882; the 1891, 1901 and 1911 censuses (and Find a Grave) give 1883. P
+4 CONC robably born early 1883 and registered late, or a census age slip; unresolved.
+2 SOUR @S19@
+3 NOTE 1911 census, Whitstable: 'Thomas Harvey', born 1883 Wymeswold (Womenswold), Kent; married 1906; wife Julia; children Wallace and Fanny. CONFLICT: FreeBMD marriage is Sep quarter 1905, Blean 2a/1964; unresolved.
+2 SOUR @S20@
+3 NOTE 1901 census, Bridge: 'Philip Harvey', born 1883 Wymynswould. The name used differs between censuses (1901 Philip; 1911 Thomas; GRO Thomas Philip).
 1 DEAT
 2 DATE 6 FEB 1925
 2 PLAC Eastry registration district, Kent, England (death registered); buried Whitstable
 2 SOUR @S3@
 3 NOTE FreeBMD death Mar quarter 1925, Thomas P Harvey, age 42, Eastry, vol 2a page 1471.
 2 SOUR @S14@
-3 NOTE Find a Grave: Thomas Philip Harvey, born 1883, died 6 Feb 1925 aged 42, buried Whitstable Cemetery plot 2 grave S-87 ('death date listed may be the interment date'). Two 
-4 CONC independent indexes agree on early 1925, age 42, and the middle name Philip. Confidence: confirmed that a Thomas Philip Harvey died then; probable that he is Wallace's fa
-4 CONC ther.
+3 NOTE Find a Grave: Thomas Philip Harvey, born 1883, died 6 Feb 1925 aged 42, buried Whitstable Cemetery plot 2 grave S-87 ('death date listed may be the interment date'). Two independen
+4 CONC t indexes agree on early 1925, age 42, and the middle name Philip. Confidence: confirmed that a Thomas Philip Harvey died then; probable that he is Wallace's father.
 1 BURI
 2 PLAC Whitstable Cemetery, Whitstable, Kent, England (plot 2, grave S-87)
 2 SOUR @S14@
 1 FAMS @F7@
-1 NOTE Father of Wallace Harvey (b. 1906); probable (marriage Sep quarter 1905 to Julia Camburn, about 8 months before Wallace's birth; the Canterbury Cathedral Archives catalog
-2 CONC ue says Wallace's father died before the family returned to Whitstable in 1927). Confidence: probable.
-1 NOTE RESOLVED IN PART (previously a conflict): the two independent indexes (FreeBMD, Find a Grave) both put his death in early 1925, and he is buried at Whitstable, so the 192
-2 CONC 7 in the Canterbury Cathedral Archives text most likely dates the family's return to Whitstable, not his death. The wording 'after the death of Wallace's father' is still
-2 CONC  unexplained; not proven.
-1 NOTE Family details: the family lived in Whitstable (1906), then moved to a farm at Paramour Street, Ash, in 1917 (CCA-U467). Parents of Thomas Philip are NOT f
-2 CONC ound: see the open questions (no free census for the Bridge district 1881-1911 was reachable; name-pattern lead only).
+1 FAMC @F23@
+1 NOTE Father of Wallace Harvey (b. 1906); probable (marriage Sep quarter 1905 to Julia Camburn, about 8 months before Wallace's birth; the Canterbury Cathedral Archives catalogue says Wa
+2 CONC llace's father died before the family returned to Whitstable in 1927). Confidence: probable.
+1 NOTE RESOLVED IN PART (previously a conflict): the two independent indexes (FreeBMD, Find a Grave) both put his death in early 1925, and he is buried at Whitstable, so the 1927 in the C
+2 CONC anterbury Cathedral Archives text most likely dates the family's return to Whitstable, not his death. The wording 'after the death of Wallace's father' is still unexplained; not pr
+2 CONC oven.
+1 NOTE Family details: the family lived in Whitstable (1906), then moved to a farm at Paramour Street, Ash, in 1917 (CCA-U467). Parents of Thomas Philip are NOT found: see the open questi
+2 CONC ons (no free census for the Bridge district 1881-1911 was reachable; name-pattern lead only).
+1 NOTE Parents (Round 7): the GRO online birth index gives his mother's maiden name as JENNER, and the 1891 census (Wymynswold) lists him as son of Charles and Fanny Harvey, with siblings
+2 CONC  Frank, Ruth R, Israel, Grace A and Charles A. So his parents are Charles Harvey and Fanny (nee Jenner): confidence probable (two sources agree; not seen on a certificate). Birthpl
+2 CONC ace Womenswold (Wymynswold / Wymeswold), Kent, near Barham, in the Bridge registration district: probable (1901 and 1911 census birthplaces).
+1 NOTE ROUND 8: parents CONFIRMED. The marriage of Charles Harvey and Fanny Jenner, 26 November 1876, Womenswold (FamilySearch ark 1:1:NNXQ-V2Z; banns ark 1:1:QGNN-P5NL), together with th
+2 CONC e GRO index mother's maiden name Jenner and the 1881/1891 censuses of Charles and Fanny with son Thomas P, identifies his parents. A FamilySearch christening entry (ark 1:1:NTG2-84
+2 CONC 4) names father Charles and mother Fanny for a child Thomas Philip Harvey (no date in the export).
+1 SOUR @S28@
+1 SOUR @S31@
 0 @I18@ INDI
 1 NAME Julia /Camburn/
 2 GIVN Julia
@@ -204,13 +256,13 @@
 2 DATE 1876
 2 PLAC Blean registration district (Whitstable), Kent, England
 2 SOUR @S3@
-3 NOTE FreeBMD birth Mar quarter 1876, Julia Camburn, Blean, vol 2a page 807. It is the only Julia Camburn birth in the index for 1870-1895, and it falls about 8-9 months after 
-4 CONC the marriage of Wallace Camburn (Jun quarter 1875, Blean). Confidence: probable.
+3 NOTE FreeBMD birth Mar quarter 1876, Julia Camburn, Blean, vol 2a page 807. It is the only Julia Camburn birth in the index for 1870-1895, and it falls about 8-9 months after the marria
+4 CONC ge of Wallace Camburn (Jun quarter 1875, Blean). Confidence: probable.
 1 FAMC @F17@
 1 FAMS @F7@
-1 NOTE Mother of Wallace Harvey (b. 1906). FreeBMD Sep quarter 1905, Blean, vol 2a page 1964: Julia Camburn married Thomas Philip Harvey. The Canterbury Cathedral Archives catal
-2 CONC ogue (CCA-U467) says Wallace Harvey worked for his grandfather Wallace Camburn, a builder and undertaker, and that his uncles sold him the business in 1945. Parentage (Wa
-2 CONC llace Camburn and Fanny Kemp): probable. Death unknown; she was an adult in 1905, so presumed deceased. Confidence: probable.
+1 NOTE Mother of Wallace Harvey (b. 1906). FreeBMD Sep quarter 1905, Blean, vol 2a page 1964: Julia Camburn married Thomas Philip Harvey. The Canterbury Cathedral Archives catalogue (CCA-
+2 CONC U467) says Wallace Harvey worked for his grandfather Wallace Camburn, a builder and undertaker, and that his uncles sold him the business in 1945. Parentage (Wallace Camburn and Fa
+2 CONC nny Kemp): probable. Death unknown; she was an adult in 1905, so presumed deceased. Confidence: probable.
 0 @F1@ FAM
 1 HUSB @I3@
 1 WIFE @I4@
@@ -264,11 +316,20 @@
 1 FAMS @F9@
 1 NOTE Living
 0 @I21@ INDI
-1 NAME Glenn //
-2 GIVN Glenn
+1 NAME Glenn Robert /Stevens/
+2 GIVN Glenn Robert
+2 SURN Stevens
 1 SEX M
+1 BIRT
+2 DATE 7 JUL 1945
+2 PLAC Windsor, Ontario, Canada
+2 SOUR @S36@
+1 DEAT
+2 DATE 20 SEP 2022
+2 SOUR @S36@
 1 FAMS @F9@
-1 NOTE Living
+1 FAMC @F30@
+1 NOTE Confirmed by his obituary, which names his parents, his sister and the family he leaves.
 0 @I22@ INDI
 1 NAME Alison //
 2 GIVN Alison
@@ -361,17 +422,63 @@
 1 CHIL @I30@
 1 CHIL @I31@
 0 @I32@ INDI
-1 NAME Ernest //
-2 GIVN Ernest
+1 NAME Ernest /Holmes/
+2 GIVN Ernest C
+2 SURN Holmes
 1 SEX M
 1 FAMS @F15@
-1 NOTE Living
+1 NOTE Mary's father, per FreeBMD marriage Dec quarter 1924, Newton Abbot, vol 5b page 279: Ernest C Holmes and Charlotte L M Nathan (FreeBMD). Confidence: probable, leaning confirmed (Mat recognised the names Peter and Jean, 9 Dec 2026).
+1 NOTE Full name probable: Ernest Charles Holmes. Birth registration candidate: FreeBMD Jun quarter 1900, St Thomas district (Devon, Exeter area), vol 5b page 48. Death index: FreeBMD Mar
+2 CONC  quarter 1978, ERNEST CHARLES HOLMES, born 4 Mar 1900, Torbay district (21/2626). A 4 Mar 1900 birth fits a June-quarter 1900 registration. Another candidate birth: Ernest Charles 
+2 CONC Holmes, Sep quarter 1899, Plymouth, 5b/241 (does not fit the 4 Mar 1900 date). Parents not found. Confidence: probable.
+1 SOUR @S3@
+2 NOTE FreeBMD marriage Dec 1924 Newton Abbot 5b/279; birth Jun 1900 St Thomas 5b/48; death Mar 1978 Torbay 21/2626.
+1 NOTE Round 6b superseded, 9 Dec 2026 (Perth). Round 6b listed guess-level St Thomas/Exeter Holmes couples with other maiden names (Pollard, Havill, Smale, Melluish, Cockeram, Pyne). The
+2 CONC se are WITHDRAWN: the GRO online birth index (searched by Mat Harvey, 9 Dec 2026) gives Ernest's mother's maiden name as RADFORD. Birth registration confirmed: HOLMES, Ernest Charl
+2 CONC es, mother's maiden name RADFORD, 1900 June quarter, St Thomas 05B/48. Parents: @I58@ William Henry Holmes and @I59@ Eliza (nee Radford) Holmes, married 26 Jan 1891, Sidmouth (Free
+2 CONC REG parish register; FreeBMD Mar quarter 1891, Honiton 5b/63). Confidence: probable. The Plymouth birth candidate (Sep quarter 1899, parents Arthur and Ellen, as on FamilySearch) i
+2 CONC s unlikely: it is a Plymouth registration and a 1899 event, while the St Thomas 1900 registration with mother Radford is confirmed.
+1 NOTE Round 7c (9 Dec 2026, Perth): 1911 census confirms the parents. FamilySearch search results CSV exported by Mat (query: Ernest, surname Holmes, born 1899-1901, Devon, mother's give
+2 CONC n name Eliza;file 863f...csv, 100 result rows) includes the 1911 census, St Thomas, Devon (FamilySearch ark 1:1:XW93-Q1Z): 'Earnest Holmes', son, born 1900, birthplace given as St 
+2 CONC Thomas The Apostle'sChurch, Exeter, Devon; father William Holmes, mother Eliza Holmes; other household members listed: Frank, William, Fredrick, Olive, Edward, Phyllis Holmes. Toge
+2 CONC ther with the GRO index mother'smaiden name RADFORD and the only Devon Holmes x Radford marriage (26 Jan 1891, Sidmouth), this makes @I58@ William and @I59@ Eliza (nee Radford) the
+2 CONC  parents: upgraded from probable to PROBABLE,LEANING CONFIRMED. The CSV gives no ages, address or occupations; the image was not opened (FamilySearch returns 403 to automated fetch
+2 CONC ). Same CSV: death registration index 1978, Devon, 'ErnestCharles Holmes', born 4 March 1900 (ark 1:1:QVZS-LQ1P), consistent with the FreeBMD death. The 1899 Devon baptism 'Ernest 
+2 CONC Charles Holmes' (ark 1:1:KCS8-LFM) has no parents in the CSV; it couldbe this Ernest (born March 1900, so a 1899 baptism is unlikely) and is left unlinked (guess). Possible sibling
+2 CONC s, NOT added to the tree (the 1911 list has no ages or birthplaces): Frank (FreeBMDbirth Dec quarter 1891, St Thomas 5b/55), William ('William Radford Holmes', Dec quarter 1892, Ho
+2 CONC niton 5b/22), Olive (Olive May, Jun quarter 1898, St Thomas 5b/61), Edward (Edward Sydney, Junquarter 1904), Phyllis (Phyllis Edith, Dec quarter 1908), Frederick (Frederick Thomas 
+2 CONC O, Jun quarter 1909, St Thomas 5b/62): all guess.
+1 SOUR @S42@
+1 FAMC @F24@
 0 @I33@ INDI
-1 NAME Charlotte //
-2 GIVN Charlotte
+1 NAME Charlotte /Nathan/
+2 GIVN Charlotte L M
+2 SURN Nathan
+1 NAME Charlotte /Holmes/
+2 GIVN Charlotte Laura
+2 SURN Holmes
+2 TYPE married
+1 NAME Charlotte Laura May /Nathan/
+2 GIVN Charlotte Laura May
+2 SURN Nathan
+2 TYPE birth
 1 SEX F
 1 FAMS @F15@
-1 NOTE Living
+1 NOTE Mary's mother, nee Nathan; married Ernest C Holmes, Dec quarter 1924, Newton Abbot, vol 5b page 279 (FreeBMD). Confidence: probable, leaning confirmed (Mat recognised the names Peter and Jean, 9 Dec 2026).
+1 NOTE Full names probable: birth FreeBMD Jun quarter 1901, Charlotte Laura M Nathan, Newton Abbot district, vol 5b page 90. Death index: FreeBMD Mar quarter 1981, HOLMES, 'CHARLOTTE LAUR
+2 CONC A [NM]', born 9 May 1901, Torbay district (21/2495); a 9 May 1901 birth fits a June-quarter 1901 registration. Both Ernest and Charlotte died in the Torbay district (1978, 1981). P
+2 CONC arents not found.
+1 NOTE The Newton Abbot registration district included Teignmouth, where FreeCEN shows a long-established Nathan family of fishermen (1871, 1891: Philip and Ellen Nathan, Teign Villa, Ivy
+2 CONC  Lane, East Teignmouth; sons incl. John Willes Nathan). No record ties Charlotte to them. Susser, 'The Jews of South-West England', lists Jewish communities at Teignmouth (1812-183
+2 CONC 5) and Newton Abbot (1786-1839), but nothing links this Nathan family to them. Jewish or Cornish origin: not established.
+1 SOUR @S3@
+2 NOTE FreeBMD birth Jun 1901 Newton Abbot 5b/90; marriage Dec 1924 5b/279; death Mar 1981 Torbay 21/2495.
+1 NOTE Round 6b superseded, 9 Dec 2026 (Perth). The Round 6b guess that Charlotte's father was John Mills/Willes Nathan and her mother Annie Morris is DISPROVEN: the GRO online birth inde
+2 CONC x (searched by Mat Harvey, 9 Dec 2026) gives NATHAN, Charlotte Laura MAY, mother's maiden name HOPE, 1901 June quarter, Newton Abbot 05B/90. Her third name is May. Parents: @I60@ C
+2 CONC harles Nathan (fisherman, Teignmouth) and @I61@ Annie (nee Hope) Nathan, married Mar quarter 1886, Newton Abbot 5b/254 (FreeBMD). Supported by the 1911 census (Teignmouth): Charlot
+2 CONC te Nathan, born 1902 Teignmouth, parents Annie and Charles (FamilySearch ark 1:1:XW97-HFZ, as relayed to Grok Bot). Confidence: probable, leaning confirmed. Charles is probably the
+2 CONC  son of @I62@ Philip and @I63@ Ellen Nathan (1871 census, Ivy Lane, East Teignmouth); see their entries.
+1 FAMC @F25@
 0 @I34@ INDI
 1 NAME Peter //
 2 GIVN Peter
@@ -390,6 +497,12 @@
 1 CHIL @I34@
 1 CHIL @I35@
 1 CHIL @I6@
+1 MARR
+2 DATE DEC 1924
+2 PLAC Newton Abbot, Devon, England
+2 SOUR @S3@
+3 NOTE FreeBMD marriage Dec quarter 1924, Newton Abbot, vol 5b page 279: Ernest C Holmes and Charlotte L M Nathan (both sides on the same page).
+1 NOTE Children with mother's maiden name Nathan (FreeBMD) Mary 1937 Q4 Totnes 5b/183. Confidence: probable, leaning confirmed (Mat recognised Peter and Jean, 9 Dec 2026).
 0 @I36@ INDI
 1 NAME Anthony //
 2 GIVN Anthony
@@ -424,8 +537,7 @@
 2 SOUR @S3@
 3 NOTE FreeBMD birth Sep quarter 1852, Wallace Camburn, Blean, vol 2a page 476 (the only Wallace Camburn birth in the index 1837-1880).
 2 SOUR @S13@
-3 NOTE 1871 census: age 18, born Whitstable, son of William and Elizabeth Camburn (so born between 3 Apr 1852 and 2 Apr 1853). Find a Grave gives 1853. Confidence: confirmed (ce
-4 CONC nsus and index agree; the Find a Grave year is one year out).
+3 NOTE 1871 census: age 18, born Whitstable Find a Grave gives 1853. Confidence: confirmed (census and index agree; the Find a Grave year is one year out).
 1 DEAT
 2 DATE 28 MAY 1943
 2 PLAC Whitstable (registered Bridge district), Kent, England
@@ -441,8 +553,8 @@
 2 SOUR @S6@
 1 FAMS @F17@
 1 FAMC @F18@
-1 NOTE Maternal grandfather of Wallace Harvey (CCA-U467: 'his grandfather Wallace Camburn, a builder and undertaker'). Julia as his daughter: probable. Parents William Camburn a
-2 CONC nd Elizabeth (nee Carr): the 1871 census lists him as their son (confirmed), and the William there is probably William Camburn (1807-1890) of Whitstable (probable).
+1 NOTE Maternal grandfather of Wallace Harvey (CCA-U467: 'his grandfather Wallace Camburn, a builder and undertaker'). Julia as his daughter: probable. Parents William Camburn and Elizabe
+2 CONC th (nee Carr): the 1871 census lists him as their son (confirmed), and the William there is probably William Camburn (1807-1890) of Whitstable (probable).
 0 @I40@ INDI
 1 NAME Fanny /Kemp/
 2 GIVN Fanny
@@ -455,8 +567,8 @@
 1 BIRT
 2 DATE ABT 1854
 2 SOUR @S14@
-3 NOTE Find a Grave: born 1854, died aged 76 (so born between about Q4 1853 and Q3 1854). Candidate birth registration: Fanny Kemp, Dec quarter 1853, Blean, vol 2a page 488 (Fre
-4 CONC eBMD; the given name is read from the grouped entry). Not confirmed. Confidence: guess for the exact birth; probable for 'about 1854'.
+3 NOTE Find a Grave: born 1854, died aged 76 (so born between about Q4 1853 and Q3 1854). Candidate birth registration: Fanny Kemp, Dec quarter 1853, Blean, vol 2a page 488 (FreeBMD; the 
+4 CONC given name is read from the grouped entry). Not confirmed. Confidence: guess for the exact birth; probable for 'about 1854'.
 1 DEAT
 2 DATE 9 SEP 1930
 2 PLAC Whitstable (registered Blean district), Kent, England
@@ -468,9 +580,9 @@
 2 PLAC Whitstable Cemetery, Whitstable, Kent, England (plot 3, grave A-82)
 2 SOUR @S14@
 1 FAMS @F17@
-1 NOTE Wife of Wallace Camburn (m. 1875): Find a Grave lists her as 'Fanny Kemp Camburn', spouse Wallace Camburn, m. 1875. In FreeBMD the 1875 page lists two couples (Boughton /
-2 CONC  Kemp and Camburn / Woodland), so the index alone cannot say whether Wallace's bride was Fanny Kemp or Frances Sarah Woodland; the Find a Grave memorial settles it to Fan
-2 CONC ny Kemp (probable). Mother of Julia: probable. Her parents are not found. Kemp is an old Whitstable family name (see the Camburn line: the Kemps of Whitstable).
+1 NOTE Wife of Wallace Camburn (m. 1875): Find a Grave lists her as 'Fanny Kemp Camburn', spouse Wallace Camburn, m. 1875. In FreeBMD the 1875 page lists two couples (Boughton / Kemp and 
+2 CONC Camburn / Woodland), so the index alone cannot say whether Wallace's bride was Fanny Kemp or Frances Sarah Woodland; the Find a Grave memorial settles it to Fanny Kemp (probable). 
+2 CONC Mother of Julia: probable. Her parents are not found. Kemp is an old Whitstable family name (see the Camburn line: the Kemps of Whitstable).
 0 @I41@ INDI
 1 NAME William /Camburn/
 2 GIVN William
@@ -480,8 +592,7 @@
 2 DATE 14 APR 1807
 2 PLAC Whitstable, Kent, England
 2 SOUR @S16@
-3 NOTE WikiTree Camburn-121: born 14 Apr 1807 Whitstable (no baptism entry cited). The year agrees with the 1871 census (age 63) and the GRO death age (83). Year: probable; day 
-4 CONC and month: guess.
+3 NOTE WikiTree Camburn-121: born 14 Apr 1807 Whitstable (no baptism entry cited). The year agrees with the 1871 census (age 63) and the GRO death age (83). Year: probable; day and month: guess.
 1 DEAT
 2 DATE MAY 1890
 2 PLAC Whitstable, Kent, England
@@ -496,11 +607,11 @@
 2 SOUR @S13@
 1 FAMS @F18@
 1 FAMC @F19@
-1 NOTE Father of Wallace Camburn: the 1871 census household (William 63, mariner, with wife Elizabeth 63 and son Wallace 18) is confirmed. That this William is the William (1807
-2 CONC -1890) buried at Whitstable is probable (same age, same town, wife Elizabeth). Confidence: probable.
-1 NOTE CONFLICT (his parents): WikiTree Camburn-121 makes him the son of James Camburn (1778-1844) and Elizabeth Kemp (1781-1856). WikiTree Camburn-157 lists a 'William Camburn 
-2 CONC (1808- )' as a son of William Camburn (1783-1871) and Sarah Harris (married Swalecliffe 18 Dec 1806; FreeREG confirms that marriage). Both fit a birth in 1807. A Whitstab
-2 CONC le baptism entry for 1807 naming the father would settle it. Parent links below are at confidence guess.
+1 NOTE Father of Wallace Camburn: the 1871 census household (William 63, mariner, with wife Elizabeth 63 and son Wallace 18) is confirmed. That this William is the William (1807-1890) bur
+2 CONC ied at Whitstable is probable (same age, same town, wife Elizabeth). Confidence: probable.
+1 NOTE CONFLICT (his parents): WikiTree Camburn-121 makes him the son of James Camburn (1778-1844) and Elizabeth Kemp (1781-1856). WikiTree Camburn-157 lists a 'William Camburn (1808- )' 
+2 CONC as a son of William Camburn (1783-1871) and Sarah Harris (married Swalecliffe 18 Dec 1806; FreeREG confirms that marriage). Both fit a birth in 1807. A Whitstable baptism entry for
+2 CONC  1807 naming the father would settle it. Parent links below are at confidence guess.
 0 @I42@ INDI
 1 NAME Elizabeth /Carr/
 2 GIVN Elizabeth
@@ -514,16 +625,14 @@
 2 DATE ABT 1808
 2 PLAC Whitstable, Kent, England
 2 SOUR @S13@
-3 NOTE 1871 census: Elizabeth Camburn, wife, 63, born Whitstable. Confidence: confirmed (age and place); maiden name below.
+3 NOTE Confidence: confirmed (age and place); maiden name below.
 1 DEAT
 2 DATE 1886
 2 PLAC Whitstable (registered Blean district), Kent, England
 2 SOUR @S3@
-3 NOTE FreeBMD death Jun quarter 1886, Elizabeth Camburn, age 78, Blean, vol 2a page 461. Candidate only (another Elizabeth Camburn, age 78, died Sep quarter 1893, Blean page 54
-4 CONC 2). WikiTree Carr-16181 also gives 1886. Confidence: probable.
+3 NOTE WikiTree Carr-16181 also gives 1886. Confidence: probable.
 1 FAMS @F18@
-1 NOTE Wife of William Camburn (1807-1890) and mother of Wallace (1871 census, confirmed). Maiden name Carr: from WikiTree only (Carr-16181, no source cited); WikiTree names a s
-2 CONC on Thomas Carr Camburn. Confidence: guess for the surname.
+1 NOTE Wife of William Camburn (1807-1890) and mother of Wallace (1871 census, confirmed). Maiden name Carr: from WikiTree only (Carr-16181, no source cited); WikiTree names a son Thomas Carr Camburn. Confidence: guess for the surname.
 0 @I43@ INDI
 1 NAME James /Camburn/
 2 GIVN James
@@ -539,8 +648,8 @@
 2 SOUR @S16@
 1 FAMS @F19@
 1 FAMC @F20@
-1 NOTE WikiTree Camburn-10 (cites Kent extracted parish records and the Tyler Index to Parish Registers). Married Elizabeth Kemp in 1801 at Whitstable (WikiTree). Not seen in a 
-2 CONC primary record. Confidence: guess. Brother William (1783-1871, WikiTree Camburn-157) and sister Mary (1776-1838) are not added.
+1 NOTE WikiTree Camburn-10 (cites Kent extracted parish records and the Tyler Index to Parish Registers). Married Elizabeth Kemp in 1801 at Whitstable (WikiTree). Not seen in a primary re
+2 CONC cord. Confidence: guess. Brother William (1783-1871, WikiTree Camburn-157) and sister Mary (1776-1838) are not added.
 0 @I44@ INDI
 1 NAME Elizabeth /Kemp/
 2 GIVN Elizabeth
@@ -555,8 +664,8 @@
 2 PLAC Whitstable, Kent, England
 2 SOUR @S16@
 1 FAMS @F19@
-1 NOTE WikiTree Kemp-10282. Wife of James Camburn (1778-1844), married 1801 (WikiTree). Her father is shown only as an unnamed WikiTree profile. Note James's mother was also an 
-2 CONC Elizabeth Kemp (b. 1747): two women of that name, probably cousins. Confidence: guess.
+1 NOTE WikiTree Kemp-10282. Wife of James Camburn (1778-1844), married 1801 (WikiTree). Her father is shown only as an unnamed WikiTree profile. Note James's mother was also an Elizabeth 
+2 CONC Kemp (b. 1747): two women of that name, probably cousins. Confidence: guess.
 0 @I45@ INDI
 1 NAME James /Camburn/
 2 GIVN James
@@ -572,8 +681,7 @@
 2 SOUR @S16@
 1 FAMS @F20@
 1 FAMC @F21@
-1 NOTE WikiTree Camburn-11. Married Elizabeth Kemp, 27 Apr 1775, Whitstable (WikiTree). Siblings Robert (1738-1784) and William (1741-) listed by WikiTree, not added. Confidence
-2 CONC : guess.
+1 NOTE WikiTree Camburn-11. Married Elizabeth Kemp, 27 Apr 1775, Whitstable (WikiTree). Siblings Robert (1738-1784) and William (1741-) listed by WikiTree, not added. Confidence: guess.
 0 @I46@ INDI
 1 NAME Elizabeth /Kemp/
 2 GIVN Elizabeth
@@ -588,8 +696,7 @@
 2 PLAC Whitstable, Kent, England
 2 SOUR @S16@
 1 FAMS @F20@
-1 NOTE WikiTree Kemp-1152. Daughter of Michael Kemp (1724-1788, Whitstable) and Mary Chandler (about 1718-about 1782, Harbledown) per WikiTree (those two are not added). Confide
-2 CONC nce: guess.
+1 NOTE WikiTree Kemp-1152. Daughter of Michael Kemp (1724-1788, Whitstable) and Mary Chandler (about 1718-about 1782, Harbledown) per WikiTree (those two are not added). Confidence: guess.
 0 @I47@ INDI
 1 NAME Robert /Camburn/
 2 GIVN Robert
@@ -609,8 +716,8 @@
 2 SOUR @S15@
 1 FAMS @F21@
 1 FAMC @F22@
-1 NOTE WikiTree Camburn-12 (died 13 Feb 1780, Seasalter). FreeREG has the burial of a Robert Camburn at Blean on 13 Feb 1780, which agrees with that date: probable for the death
-2 CONC . Birth 1692 and the marriage (Ann Baker, 29 Nov 1727, Seasalter) rest on WikiTree only: guess. Earliest Camburn in this tree with a primary record: this burial.
+1 NOTE WikiTree Camburn-12 (died 13 Feb 1780, Seasalter). FreeREG has the burial of a Robert Camburn at Blean on 13 Feb 1780, which agrees with that date: probable for the death. Birth 16
+2 CONC 92 and the marriage (Ann Baker, 29 Nov 1727, Seasalter) rest on WikiTree only: guess. Earliest Camburn in this tree with a primary record: this burial.
 0 @I48@ INDI
 1 NAME Ann /Baker/
 2 GIVN Ann
@@ -625,8 +732,7 @@
 2 PLAC Blean, Kent, England
 2 SOUR @S16@
 1 FAMS @F21@
-1 NOTE WikiTree Baker-8207; married Robert Camburn 29 Nov 1727 at Seasalter (WikiTree). Parents shown only as placeholders (Richard Baker, about 1680, and an unnamed Ann). Confi
-2 CONC dence: guess.
+1 NOTE WikiTree Baker-8207; married Robert Camburn 29 Nov 1727 at Seasalter (WikiTree). Parents shown only as placeholders (Richard Baker, about 1680, and an unnamed Ann). Confidence: guess.
 0 @I49@ INDI
 1 NAME Robert /Camburn/
 2 GIVN Robert
@@ -641,8 +747,8 @@
 2 PLAC Harbledown, Kent, England
 2 SOUR @S16@
 1 FAMS @F22@
-1 NOTE WikiTree Camburn-13. CONFLICT/DOUBT: WikiTree makes him the father of Robert (b. 1692, Whitstable), which would put his age at 19 and the mother's (Mary Davy, b. 1677) at
-2 CONC  15 at the birth, and the family at Harbledown while the son was born at Whitstable. Treated as an unreliable link. Confidence: guess.
+1 NOTE WikiTree Camburn-13. CONFLICT/DOUBT: WikiTree makes him the father of Robert (b. 1692, Whitstable), which would put his age at 19 and the mother's (Mary Davy, b. 1677) at 15 at the
+2 CONC  birth, and the family at Harbledown while the son was born at Whitstable. Treated as an unreliable link. Confidence: guess.
 0 @I50@ INDI
 1 NAME Mary /Davy/
 2 GIVN Mary
@@ -667,10 +773,10 @@
 2 PLAC Blean, Kent, England
 2 SOUR @S3@
 2 SOUR @S14@
-1 NOTE FreeBMD marriage Jun quarter 1875, Blean, vol 2a page 1115: Wallace Camburn (the same page also lists Fanny Kemp, John Boughton and Frances Sarah Woodland, so the pairing
-2 CONC  in the index alone is ambiguous). Find a Grave: Wallace Camburn and Fanny Kemp Camburn, m. 1875. Confidence: probable. Other children of this couple are not identified: 1876
-2 CONC -1895 Blean births to Camburn (e.g. Theodore 1876, John 1876, Edward James 1878, Frank 1880) cannot be assigned without a mother's maiden name (index shows it only from S
-2 CONC ep 1911). The 1945 'uncles' in CCA-U467 are presumably Julia's brothers.
+1 NOTE FreeBMD marriage Jun quarter 1875, Blean, vol 2a page 1115: Wallace Camburn (the same page also lists Fanny Kemp, John Boughton and Frances Sarah Woodland, so the pairing in the in
+2 CONC dex alone is ambiguous). Find a Grave: Wallace Camburn and Fanny Kemp Camburn, m. 1875. Confidence: probable. Other children of this couple are not identified: 1876-1895 Blean birt
+2 CONC hs to Camburn (e.g. Theodore 1876, John 1876, Edward James 1878, Frank 1880) cannot be assigned without a mother's maiden name (index shows it only from Sep 1911). The 1945 'uncles
+2 CONC ' in CCA-U467 are presumably Julia's brothers.
 0 @F18@ FAM
 1 HUSB @I41@
 1 WIFE @I42@
@@ -708,11 +814,945 @@
 1 WIFE @I50@
 1 CHIL @I47@
 1 NOTE WikiTree only; doubtful (ages at the birth would be 19 and 15). Confidence: guess.
+0 @I51@ INDI
+1 NAME Charles /Harvey/
+2 GIVN Charles
+2 SURN Harvey
+1 SEX M
+1 FAMS @F23@
+1 NOTE Father of Thomas Philip Harvey: probable. Sources: 1891 census, Wymynswold, household of Charles and Fanny Harvey (FamilySearch ark 1:1:QK8X-FW2, as relayed by Mat); GRO online bir
+2 CONC th index gives Thomas Philip's mother's maiden name as Jenner (searched by Mat 9 Dec 2026); FreeBMD marriage Dec quarter 1876, Canterbury, vol 2a page 1306, lists Charles Harvey an
+2 CONC d Fanny Jenner on the same index page.
+1 SOUR @S18@
+1 SOUR @S17@
+1 SOUR @S3@
+1 SOUR @S21@
+1 NOTE Marriage candidate: FreeBMD marriages Dec quarter 1876, Canterbury, vol 2a page 1306: the page lists Haley William Charles, HARVEY Charles, Jenner Fanny, Phillips Emma (two marriag
+2 CONC es). The index does not show which man married which woman, so the pairing Charles Harvey x Fanny Jenner is probable, not confirmed. It is the only Kent Harvey x Jenner pair in 185
+2 CONC 0-1890.
+1 NOTE Candidate for his own origin (GUESS): FreeCEN 1871 census, Barham / Womenswold, Telegraph Cottages: Rebecca Harvey, head, widow, 58, born Lyminge; Charles, son, unmarried, 27, agri
+2 CONC cultural labourer, born Womenswold; Ruth, daughter, 20. A Charles born about 1844 at Womenswold fits a marriage in 1876 and children born 1878-1883, but nothing yet ties this Charl
+2 CONC es to the husband of Fanny. Not linked. FreeBMD birth candidates: Charles Harvey, Jun quarter 1843, Bridge 5/38; Sep quarter 1843, Canterbury 5/70. Death candidate: Charles Harvey,
+2 CONC  age 74, Eastry, Dec quarter 1917, 2a/1296.
+1 BIRT
+2 DATE ABT 1843
+2 PLAC Womenswold, Kent, England
+2 SOUR @S29@
+3 NOTE 1851 census born 1843; 1861, 1871 and 1901 born 1844; 1891 born 1843; all Womenswold (or Kent). FreeBMD birth Jun quarter 1843, Charles HARVEY, Bridge, vol 5 page 38 (a Sep quarter
+4 CONC  1843Canterbury 5/70 entry also exists). Confidence: probable (year 1843-44).
+1 FAMC @F29@
+1 DEAT
+2 DATE 1917
+2 SOUR @S32@
+3 NOTE Candidate: death registered Dec quarter 1917, Eastry, age 74; Find a Grave: died 5 Oct 1917, buried Hamilton Road Cemetery, Deal. Not confirmed as this Charles.
+1 NOTE ROUND 8 UPDATE: marriage to Fanny Jenner CONFIRMED: 26 November 1876, Womenswold, Kent (FamilySearch England Marriages collection, ark 1:1:NNXQ-V2Z; banns in the Canterbury Parish 
+2 CONC Registers,ark 1:1:QGNN-P5NL). The earlier pairing caveat on the FreeBMD index page is resolved. Parents: Isaac and Rebecca Harvey, Womenswold (1851 and 1861 censuses, FamilySearch 
+2 CONC CSV): probable.
+1 SOUR @S28@
+1 NOTE Later life: head of household in Womenswold in 1881, 1891 and 1901; in 1911 head in Whitstable, with Israel, Ruth and Olive Warner (and Eva Warner), and no wife listed, which sugge
+2 CONC sts Fannyhad died by then (guess). A daughter Olive Weston (b. 1888, Bridge) is listed in 1901 as 'Olive W'.
+1 SOUR @S30@
+0 @I52@ INDI
+1 NAME Fanny /Jenner/
+2 GIVN Fanny
+2 SURN Jenner
+1 SEX F
+1 NAME Fanny /Harvey/
+2 GIVN Fanny
+2 SURN Harvey
+2 TYPE married
+1 FAMS @F23@
+1 NOTE Mother of Thomas Philip Harvey, nee Jenner: probable. GRO online birth index (searched by Mat 9 Dec 2026) gives his mother's maiden name as Jenner; the 1891 census names his mother
+2 CONC  Fanny. Marriage: FreeBMD Dec quarter 1876, Canterbury, vol 2a page 1306 (Fanny Jenner on the same page as Charles Harvey; pairing probable, see Charles).
+1 SOUR @S17@
+1 SOUR @S18@
+1 SOUR @S3@
+1 NOTE Her own birth and parents not found. No Fanny Jenner birth in the Bridge/Canterbury districts in FreeBMD 1840-1865. FreeCEN Kent Fanny Jenner entries (b. about 1848) are at Penshur
+2 CONC st and Orlestone/Aldington in west/south Kent, not linked. Death candidates only: Fanny Harvey, age 62, Blean, Dec quarter 1908, 2a/548 (born about 1846); Fanny M Harvey, age 87, E
+2 CONC astry, Mar quarter 1930, 2a/1500.
+1 NOTE ROUND 8 UPDATE: marriage to Charles Harvey CONFIRMED: 26 November 1876, Womenswold (FamilySearch ark 1:1:NNXQ-V2Z and banns ark 1:1:QGNN-P5NL). As Thomas Philip's mother she is now
+2 CONC confirmed, with the GRO index (mother's maiden name Jenner) and the censuses.
+1 SOUR @S28@
+1 NOTE Her own origin: CANDIDATE, probable at most. Fanny Jenner, born 1846, daughter of Samuel and Eliza Jenner: christened 29 Mar 1846, Tunstall (ark 1:1:CNMF-TW6Z); 1851 census Ickham 
+2 CONC withparents Samuel and Eliza (SGRC-4GN); 1861 Howletts, near Bridge (M7PF-YTN); 1871 servant in Barham, next to Womenswold (VF8G-33J). Fit: born 1846 means about 30 at the Nov 1876
+2 CONC  marriage, anda death of Fanny Harvey aged 62 in Blean, Dec quarter 1908 (FreeBMD 2a/548) would fit born about 1846. Against: several other Kent Fanny Jenners were born 1845-1858 (
+2 CONC Penshurst, Orlestone/HamStreet, Cranbrook), and Fanny's own age in the 1881/1891 Harvey households is not in the CSV export. Not linked.
+1 SOUR @S33@
+0 @I53@ INDI
+1 NAME Charles Albert /Harvey/
+2 GIVN Charles Albert
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 1878
+2 PLAC Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Dec quarter 1878, Charles Albert Harvey, Bridge, vol 2a page 765. The index shows no mother's maiden name before Sep 1911, so the link to this family rests on name, d
+4 CONC istrict and the 1891 census sibling list. Confidence: probable.
+1 FAMC @F23@
+1 NOTE Probable sibling of Thomas Philip Harvey: named 'Charles A' among the children of Charles and Fanny Harvey in the 1891 census, Wymynswold (FamilySearch, as relayed by Mat), and a B
+2 CONC ridge-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
+1 SOUR @S18@
+0 @I54@ INDI
+1 NAME Grace Alice /Harvey/
+2 GIVN Grace Alice
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE 1880
+2 PLAC Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Mar quarter 1880, Grace Alice Harvey, Bridge, vol 2a page 771. The index shows no mother's maiden name before Sep 1911, so the link to this family rests on name, dist
+4 CONC rict and the 1891 census sibling list. Confidence: probable.
+1 FAMC @F23@
+1 NOTE Probable sibling of Thomas Philip Harvey: named 'Grace A' among the children of Charles and Fanny Harvey in the 1891 census, Wymynswold (FamilySearch, as relayed by Mat), and a Bri
+2 CONC dge-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
+1 SOUR @S18@
+0 @I55@ INDI
+1 NAME Frank Richard /Harvey/
+2 GIVN Frank Richard
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 1881
+2 PLAC Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Jun quarter 1881, Frank Richard Harvey, Bridge, vol 2a page 779. The index shows no mother's maiden name before Sep 1911, so the link to this family rests on name, di
+4 CONC strict and the 1891 census sibling list. Confidence: probable.
+1 FAMC @F23@
+1 NOTE Probable sibling of Thomas Philip Harvey: named 'Frank' among the children of Charles and Fanny Harvey in the 1891 census, Wymynswold (FamilySearch, as relayed by Mat), and a Bridg
+2 CONC e-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
+1 SOUR @S18@
+0 @I56@ INDI
+1 NAME Ruth Rebecca /Harvey/
+2 GIVN Ruth Rebecca
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE 1881
+2 PLAC Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Jun quarter 1881, Ruth Rebecca Harvey, Bridge, vol 2a page 783. The index shows no mother's maiden name before Sep 1911, so the link to this family rests on name, dis
+4 CONC trict and the 1891 census sibling list. Confidence: probable.
+1 FAMC @F23@
+1 NOTE Probable sibling of Thomas Philip Harvey: named 'Ruth R' among the children of Charles and Fanny Harvey in the 1891 census, Wymynswold (FamilySearch, as relayed by Mat), and a Brid
+2 CONC ge-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
+1 SOUR @S18@
+0 @I57@ INDI
+1 NAME Israel /Harvey/
+2 GIVN Israel
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 1883
+2 PLAC Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Sep quarter 1883, Israel Harvey, Bridge, vol 2a page 777. The index shows no mother's maiden name before Sep 1911, so the link to this family rests on name, district 
+4 CONC and the 1891 census sibling list. Confidence: probable.
+1 FAMC @F23@
+1 NOTE Probable sibling of Thomas Philip Harvey: named 'Israel' among the children of Charles and Fanny Harvey in the 1891 census, Wymynswold (FamilySearch, as relayed by Mat), and a Brid
+2 CONC ge-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
+1 SOUR @S18@
+1 NOTE Possible death: FreeBMD death Mar quarter 1919, Israel Harvey, age 35, Bridge, vol 2a page 1643 (born about 1883-84). Candidate only.
+0 @I58@ INDI
+1 NAME William Henry /Holmes/
+2 GIVN William Henry
+2 SURN Holmes
+1 SEX M
+1 FAMS @F24@
+1 NOTE Father of @I32@ Ernest Charles Holmes: probable. Evidence: the GRO online birth index (searched by Mat Harvey, 9 Dec 2026) gives Ernest's mother's maiden name as RADFORD (1900 June
+2 CONC  quarter, St Thomas 05B/48); the only Holmes x Radford marriage in Devon 1878-1900 in FreeBMD is Mar quarter 1891, Honiton, 5b/63, and FreeREG Devon shows that marriage as 26 Jan 1
+2 CONC 891, Sidmouth, St Giles and St Nicholas: groom 24, bachelor, brick layer, father William Holmes, brick layer.
+1 SOUR @S22@
+1 SOUR @S17@
+1 SOUR @S3@
+1 NOTE Born about 1866-67 (age 24 at marriage, Jan 1891): probable. His own baptism and parents not found: FreeREG Sidmouth has William Henry (bapt. 14 Apr 1854, son of Robert and Carolin
+2 CONC e, carpenter) and William (bapt. 4 Nov 1863, son of Robert and Caroline), but the 1891 marriage gives his father as William, a brick layer, so these do not fit. FreeCEN Devon 1871 
+2 CONC does not appear to cover Sidmouth. The 1891 census Devon has no William H Holmes of the right age in Sidmouth; none linked.
+0 @I59@ INDI
+1 NAME Eliza /Radford/
+2 GIVN Eliza
+2 SURN Radford
+1 NAME Eliza /Holmes/
+2 GIVN Eliza
+2 SURN Holmes
+2 TYPE married
+1 SEX F
+1 BAPM
+2 DATE 29 APR 1868
+2 PLAC Sidmouth, St Giles and St Nicholas, Devon, England
+1 FAMS @F24@
+1 FAMC @F26@
+1 NOTE Mother of @I32@ Ernest Charles Holmes, nee Radford: probable. GRO online birth index (searched by Mat Harvey, 9 Dec 2026): Ernest's mother's maiden name RADFORD. Married 26 Jan 189
+2 CONC 1, Sidmouth (FreeREG; FreeBMD Mar 1891 Honiton 5b/63). Baptism 29 Apr 1868, Sidmouth; parents William and Elizabeth (FreeREG).
+1 SOUR @S17@
+1 SOUR @S22@
+1 SOUR @S23@
+0 @I60@ INDI
+1 NAME Charles /Nathan/
+2 GIVN Charles
+2 SURN Nathan
+1 SEX M
+1 BIRT
+2 DATE ABT 1865
+2 PLAC East Teignmouth, Devon, England
+1 FAMS @F25@
+1 FAMC @F27@
+1 NOTE Father of @I33@ Charlotte Laura May Nathan: probable, leaning confirmed. Evidence: GRO online birth index (searched by Mat Harvey, 9 Dec 2026) gives her mother's maiden name as HOP
+2 CONC E; the only Nathan x Hope marriage in FreeBMD 1878-1901 is Mar quarter 1886, Newton Abbot, 5b/254 (page lists HOPE Annie, NATHAN Charles, ROOK Thomas, Scott Mary Ann); the 1911 cen
+2 CONC sus, Teignmouth (FamilySearch ark 1:1:XW97-HFZ, as relayed) names her parents Annie and Charles. Charles was a fisherman, born East Teignmouth: 1891 census, Park Street, West Teign
+2 CONC mouth (age 26, wife Annie 25, born Beaumaris). Death candidate: FreeBMD death Sep quarter 1939, Charles Nathan, age 73, Newton Abbot 5b/181 (born about 1866): probable.
+1 SOUR @S17@
+1 SOUR @S3@
+1 SOUR @S26@
+1 SOUR @S27@
+0 @I61@ INDI
+1 NAME Annie /Hope/
+2 GIVN Annie
+2 SURN Hope
+1 NAME Annie /Nathan/
+2 GIVN Annie
+2 SURN Nathan
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE ABT 1866
+2 PLAC Beaumaris, Anglesey, Wales
+1 FAMS @F25@
+1 NOTE Mother of @I33@ Charlotte Laura May Nathan, nee Hope: probable, leaning confirmed. GRO online birth index (searched by Mat Harvey, 9 Dec 2026): mother's maiden name HOPE. FreeBMD m
+2 CONC arriage Mar quarter 1886, Newton Abbot, 5b/254: Annie Hope on the same page as Charles Nathan. 1891 census West Teignmouth: Annie, wife of Charles, 25, born Beaumaris, North Wales.
+2 CONC  1911 census, Teignmouth (FamilySearch, as relayed): mother Annie. Birthplace from the census only; her own birth and parents not found (FreeCEN has no Hope household at Beaumaris)
+2 CONC . Death candidate: FreeBMD death Jun quarter 1919, Annie Nathan, age 57, Newton Abbot 5b/137 (born about 1862): guess, age differs from the census.
+1 SOUR @S17@
+1 SOUR @S3@
+1 SOUR @S26@
+1 SOUR @S27@
+0 @I62@ INDI
+1 NAME Philip /Nathan/
+2 GIVN Philip
+2 SURN Nathan
+1 SEX M
+1 BIRT
+2 DATE ABT 1832
+2 PLAC Teignmouth, Devon, England
+1 FAMS @F27@
+1 FAMC @F28@
+1 NOTE Father of @I60@ Charles Nathan: probable. FreeCEN 1871, Ivy Lane, Teign Villa, East Teignmouth: Philip, head, 37, fisherman, born Teignmouth, blind; son Charles, 5. 1861 census: Ph
+2 CONC ilip, 27, fisherman, blind, with wife Ellen and sons William 3 and Samuel 1. 1851 census, Park Street, West Teignmouth: Philip, 19, hawker, son of Rebecca. 1841: Philip, 9, son of 
+2 CONC Rebecca. Ages: 19 (1851), 27 (1861), 37 (1871) are consistent.
+1 SOUR @S25@
+0 @I63@ INDI
+1 NAME Ellen /Nathan/
+2 GIVN Ellen
+2 SURN Nathan
+1 SEX F
+1 BIRT
+2 DATE ABT 1834
+2 PLAC Swanage, Dorset, England
+1 FAMS @F27@
+1 NOTE Mother of @I60@ Charles Nathan: probable. FreeCEN 1871 East Teignmouth: Ellen, wife of Philip, 36, dealer in fish, born Swanage, Dorset. Maiden name not found. Death candidate: Fre
+2 CONC eBMD death Jun quarter 1914, Ellen Nathan, age 80, Newton Abbot 5b/129 (born about 1834): guess.
+1 SOUR @S25@
+1 SOUR @S3@
+0 @I64@ INDI
+1 NAME Rebecca /Nathan/
+2 GIVN Rebecca
+2 SURN Nathan
+1 SEX F
+1 BIRT
+2 DATE ABT 1806
+1 FAMS @F28@
+1 NOTE Mother of @I62@ Philip Nathan: probable. FreeCEN 1841, East Hayes, West Teignmouth: Rebecca, 35, tailoress, with Samuel 12, Philip 9, Sarah Ann 5, William Henry 2. 1851, Park Stree
+2 CONC t, West Teignmouth: Rebecca, head, 42, 'hawker's wife', born Bristol (1841 says born Devon: conflict), sons Samuel 22, Philip 19, William 12. Her husband is not named in either cen
+2 CONC sus (1841 no relationship column; 1851 she is 'hawker's wife', possibly widowed: unknown). Born about 1806-1809.
+1 SOUR @S3@
+0 @I65@ INDI
+1 NAME William /Radford/
+2 GIVN William
+2 SURN Radford
+1 SEX M
+1 BIRT
+2 DATE ABT 1829
+2 PLAC Sidmouth, Devon, England
+1 FAMS @F26@
+1 NOTE Father of @I59@ Eliza Radford: probable. FreeREG: Eliza's baptism 29 Apr 1868, Sidmouth, father William, painter; the 1891 marriage of Eliza says her father was a painter, named Wi
+2 CONC lliam. FreeCEN 1881, Mill St, Sidmouth: William, head, 52, painter, born Sidmouth; wife Elizabeth 52, born Salcombe Regis.
+1 SOUR @S23@
+1 SOUR @S22@
+1 SOUR @S24@
+0 @I66@ INDI
+1 NAME Elizabeth /Radford/
+2 GIVN Elizabeth
+2 SURN Radford
+1 SEX F
+1 BIRT
+2 DATE ABT 1829
+2 PLAC Salcombe Regis, Devon, England
+1 FAMS @F26@
+1 NOTE Mother of @I59@ Eliza Radford: probable. FreeREG baptisms of Eliza (1868) and Emily (1869), Sidmouth: mother Elizabeth; Maiden name not found.
+1 SOUR @S23@
+1 SOUR @S24@
+0 @F24@ FAM
+1 HUSB @I58@
+1 WIFE @I59@
+1 CHIL @I32@
+1 MARR
+2 DATE 26 JAN 1891
+2 PLAC Sidmouth, St Giles and St Nicholas, Devon, England
+2 SOUR @S22@
+3 NOTE FreeREG: register entry 361. FreeBMD Mar quarter 1891, Honiton 5b/63.
+1 NOTE Parents of @I32@ Ernest (b. 1900, St Thomas district). Possible sibling: FreeBMD birth Dec quarter 1892, Honiton, 5b/22, 'William Radford Holmes' (mother's maiden name not indexed before 1911): guess.
+1 NOTE Round 7c (9 Dec 2026, Perth): 1911 census (FamilySearch ark 1:1:XW93-Q1Z, from Mat's CSV export) shows 'Earnest Holmes', born 1900, St Thomas, Devon, son of William and Eliza Holme
+2 CONC s: parentslink upgraded to probable, leaning confirmed.
+0 @F25@ FAM
+1 HUSB @I60@
+1 WIFE @I61@
+1 CHIL @I33@
+1 MARR
+2 DATE MAR 1886
+2 PLAC Newton Abbot, Devon, England
+2 SOUR @S3@
+3 NOTE FreeBMD marriage Mar quarter 1886, Newton Abbot 5b/254: HOPE Annie, NATHAN Charles (and ROOK Thomas, Scott Mary Ann on the same page).
+1 NOTE Parents of @I33@ Charlotte (b. 1901). Possible siblings (FreeBMD births, Newton Abbot; mother's maiden name not indexed before Sep 1911, so not linked): Emily Hope Nathan, Jun 1886
+2 CONC , 5b/113 (the middle name Hope fits); Emily 4 and Ada E 3 in the 1891 census household; also Ada Eliza, Jun 1888. Guess.
+0 @F27@ FAM
+1 HUSB @I62@
+1 WIFE @I63@
+1 CHIL @I60@
+1 NOTE Parents of @I60@ Charles: probable (1871 census: son Charles, 5). Other children in the 1871 census: William D (14), John Willes (8), Ellen (3), Emily (2 months). Marriage of Phili
+2 CONC p and Ellen not found in FreeBMD Newton Abbot 1850-1865.
+0 @F28@ FAM
+1 WIFE @I64@
+1 CHIL @I62@
+1 NOTE Mother of @I62@ Philip (and of Samuel, Sarah Ann, William Henry): probable. Father unknown. No HUSB line because no husband is named.
+0 @F26@ FAM
+1 HUSB @I65@
+1 WIFE @I66@
+1 CHIL @I59@
+1 NOTE Parents of @I59@ Eliza: probable. Other children in 1881: Thomas, Susan, Ellen, George, Emily, Emma.
+0 @I67@ INDI
+1 NAME Isaac /Harvey/
+2 GIVN Isaac
+2 SURN Harvey
+1 SEX M
+1 FAMS @F29@
+1 NOTE Father of Charles Harvey (b. about 1843-44, Womenswold): probable. The 1851 census (FamilySearch ark 1:1:SGRC-HWQ) names Charles's father Isaac and mother Rebecca; the 1861 census 
+2 CONC (M7PF-RTR) lists Isaac and Rebecca in the household. His own birth, baptism and parents are NOT found: FreeREG Kent has no Isaac Harvey baptism in east Kent 1795-1820, and FreeCEN 
+2 CONC Kent has no Isaac Harvey.
+1 SOUR @S29@
+1 NOTE Death candidate: FreeBMD death Mar quarter 1869, Isaac Harvey, age 62, Bridge, vol 2a page 440 (born about 1806-07). Fits a widowed Rebecca in 1871; not confirmed.
+1 NOTE Marriage candidate: FreeREG marriage 20 Aug 1831, Woodnesborough, Kent, Isaac John HARVEY (bachelor) and Rebecca DRAYSON (spinster), by banns. Rebecca, widow of an agricultural lab
+2 CONC ourer, was born at Lyminge (1871 census), and a Rebecca Drayson was baptised at Lyminge on 25 Sep 1814, daughter of Daniel and Mercy. One of Isaac and Rebecca's daughters is named 
+2 CONC Mercy. These fit, but nothing yet names the Womenswold Isaac as 'Isaac John' or gives his wife's maiden name. Probable at most; not linked by a record.
+1 SOUR @S34@
+1 BIRT
+2 DATE ABT 1807
+2 PLAC Lyminge or Womenswold, Kent, England
+2 SOUR @S43@
+3 NOTE FamilySearch censuses: 1851 Womenswold, born 1807 Womenswold; 1861 Womenswold, born 1807 Lyminge; 1841 Womenswold, born 1811 (rounded). FreeBMD death Mar quarter 1869, Bridge 2a/44
+4 CONC 0, age 62 also gives about 1807. CONFLICT: birthplace Lyminge (1861) vs Womenswold (1851); unresolved. Confidence: year about 1807 probable.
+1 NOTE ROUND 9: The new CSV (Mat's search for an Isaac Harvey christening, Kent, 1800-1815) contains NO baptism of Isaac. It does give his census birthplace, and it includes the 1831 Wood
+2 CONC nesborough marriage (Canterbury Parish Registers, ark 1:1:QGN2-8LK6). His parents are still not found.
+1 NOTE ROUND 9, Drayson link: FreeREG baptism of William Quested Harvey, 16 Jan 1832, Woodnesborough, father ISAAC JOHN (labourer), mother REBECCA, five months after the Woodnesborough ma
+2 CONC rriage of 20 Aug 1831 between Isaac John Harvey and Rebecca Drayson. The 1841 census of Isaac's household at Womenswold lists a William. So the groom of 1831 is very probably the s
+2 CONC ame Isaac ('Isaac John'), and Rebecca's maiden name Drayson is now PROBABLE (up from probable-at-most). Not confirmed: no record yet says in one place that the Womenswold Isaac's w
+2 CONC ife was born Drayson.
+1 SOUR @S44@
+0 @I68@ INDI
+1 NAME Rebecca /Drayson/
+2 GIVN Rebecca
+2 SURN Drayson
+1 SEX F
+1 NAME Rebecca /Harvey/
+2 GIVN Rebecca
+2 SURN Harvey
+2 TYPE married
+1 FAMS @F29@
+1 BIRT
+2 DATE ABT 1813
+2 PLAC Lyminge, Kent, England
+2 SOUR @S21@
+3 NOTE FreeCEN 1871 census, Barham / Womenswold, Telegraph Cottages: 'Rebacca' Harvey, head, widow, 58, widow of agricultural labourer, born Lyminge. Birth year about 1813.
+1 NOTE Mother of Charles Harvey: probable (1851 census names Charles's mother Rebecca; 1871 household: Rebecca, widow, with son Charles and daughter Ruth). Maiden name DRAYSON: guess/prob
+2 CONC able. FreeREG: baptism of Rebecca Drayson, Lyminge, 25 Sep 1814, daughter of Daniel (labourer) and Mercy; marriage 20 Aug 1831, Woodnesborough, Isaac John Harvey and Rebecca Drayso
+2 CONC n. The birthplace Lyminge and the daughter named Mercy fit, but no record yet ties these to the Womenswold Rebecca.
+1 SOUR @S29@
+1 SOUR @S34@
+1 NOTE Death not found. Candidates in FreeBMD: Rebecca Harvey, Dec quarter 1880, Bridge 2a/422 (no age); age 78, Blean, Mar quarter 1884, 2a/505 (born about 1806, too early).
+1 NOTE ROUND 9: maiden name DRAYSON now PROBABLE (was guess/probable). The Woodnesborough baptism of 16 Jan 1832 names the parents of William Quested Harvey as Isaac John and Rebecca, and
+2 CONC  the 1831 Woodnesborough marriage is Isaac John Harvey and Rebecca Drayson. Her own baptism: FreeREG Lyminge, 25 Sep 1814, daughter of Daniel (labourer) and Mercy; that identificat
+2 CONC ion is still a guess (birthplace Lyminge fits the 1871 census, but nothing else links it).
+1 SOUR @S44@
+0 @I69@ INDI
+1 NAME Eliza /Harvey/
+2 GIVN Eliza
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE ABOUT 1837-1840
+2 PLAC Womenswold / Barham area, Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Jun quarter 1840, Eliza, Bridge, vol 5 (page not shown). Guess.
+1 FAMC @F29@
+1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 census (FamilySearch CSV export). Probable.
+1 SOUR @S29@
+0 @I70@ INDI
+1 NAME Mercy /Harvey/
+2 GIVN Mercy
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE 1839
+2 PLAC Womenswold / Barham area, Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Jun quarter 1839, Mercy Harvey, Bridge, vol 5 page 20. Probable.
+1 FAMC @F29@
+1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 census (FamilySearch CSV export). Probable.
+1 SOUR @S29@
+1 NOTE FreeCEN 1861 census, Birchington, Powell Arms: Mercy Harvey, servant (barmaid), 22, born Barham, with Sarah A Harvey, servant, 15, born Womenswold. Probable same sisters.
+1 SOUR @S35@
+0 @I71@ INDI
+1 NAME Thomas /Harvey/
+2 GIVN Thomas
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 1840
+2 PLAC Womenswold / Barham area, Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Dec quarter 1840, Thomas, Bridge, vol 5 page 38. Probable.
+1 FAMC @F29@
+1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 census (FamilySearch CSV export). Probable.
+1 SOUR @S29@
+0 @I72@ INDI
+1 NAME John /Harvey/
+2 GIVN John
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 1842
+2 PLAC Womenswold / Barham area, Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Mar quarter 1842, John Harvey, Bridge, vol 5 page 39. Probable.
+1 FAMC @F29@
+1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 and 1861 census (FamilySearch CSV export). Probable.
+1 SOUR @S29@
+0 @I73@ INDI
+1 NAME James Head /Harvey/
+2 GIVN James Head
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 1845
+2 PLAC Womenswold / Barham area, Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Mar quarter 1845, Bridge, vol 5 page 39: two entries on the page, 'James Head' and 'James Mead' HARVEY. Which is the sibling is not known. Guess.
+1 FAMC @F29@
+1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 census (FamilySearch CSV export). Probable.
+1 SOUR @S29@
+0 @I74@ INDI
+1 NAME Sarah Ann /Harvey/
+2 GIVN Sarah Ann
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE 1846
+2 PLAC Womenswold / Barham area, Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Jun quarter 1846, Sarah Ann Harvey, Bridge, vol 5 page 36. Probable.
+1 FAMC @F29@
+1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 census (FamilySearch CSV export). Probable.
+1 SOUR @S29@
+0 @I75@ INDI
+1 NAME Rebecca /Harvey/
+2 GIVN Rebecca
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE 1849
+2 PLAC Womenswold / Barham area, Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Jun quarter 1849, Rebecca HARVEY, Bridge, vol 5 page 41. Probable.
+1 FAMC @F29@
+1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 census (FamilySearch CSV export). Probable.
+1 SOUR @S29@
+0 @I76@ INDI
+1 NAME Ruth /Harvey/
+2 GIVN Ruth
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE 1851
+2 PLAC Womenswold / Barham area, Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Mar quarter 1851, Ruth Harvey, Bridge, vol 5 page 50. Probable.
+1 FAMC @F29@
+1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851, 1861 and 1871 census (FamilySearch CSV export). Probable.
+1 SOUR @S29@
+0 @I77@ INDI
+1 NAME Israel /Harvey/
+2 GIVN Israel
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 1855
+2 PLAC Womenswold / Barham area, Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Jun quarter 1855, Israel HARVEY, Bridge, vol 2a page 485. Probable.
+1 FAMC @F29@
+1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1861 census (FamilySearch CSV export). Probable.
+1 SOUR @S29@
+0 @I78@ INDI
+1 NAME Olive Weston /Harvey/
+2 GIVN Olive Weston
+2 SURN Harvey
+1 SEX F
+1 NAME Olive /Warner/
+2 GIVN Olive
+2 SURN Warner
+2 TYPE married
+1 BIRT
+2 DATE 1888
+2 PLAC Bridge registration district, Kent, England
+2 SOUR @S3@
+3 NOTE FreeBMD birth Mar quarter 1888, Olive Weston Harvey, Bridge, vol 2a page 833.
+1 FAMC @F23@
+1 NOTE Younger daughter of Charles and Fanny: probable. 1901 census, Womenswold: child 'Olive W Harvey' of Charles and Fanny (FamilySearch ark 1:1:X9FZ-R8Z). 1911 census, Whitstable: 'Oli
+2 CONC ve Warner', child, in Charles's household, with Eva Warner (XW69-7WL).
+1 SOUR @S30@
+0 @F29@ FAM
+1 HUSB @I67@
+1 WIFE @I68@
+1 CHIL @I98@
+1 CHIL @I99@
+1 CHIL @I69@
+1 CHIL @I70@
+1 CHIL @I71@
+1 CHIL @I72@
+1 CHIL @I73@
+1 CHIL @I74@
+1 CHIL @I75@
+1 CHIL @I76@
+1 CHIL @I51@
+1 CHIL @I77@
+1 NOTE Parents of Charles Harvey (b. about 1843-44, Womenswold): probable (1851 and 1861 censuses, FamilySearch CSV). The sons and daughters are listed roughly in birth order; sibling lin
+2 CONC ks probable (1851/1861census household lists plus Bridge-district birth registrations). Marriage: Woodnesborough 20 Aug 1831, Isaac John Harvey and Rebecca Drayson (FreeREG; Family
+2 CONC Search Canterbury Parish Registers ark 1:1:QGN2-8LK6); PROBABLE (round 9: son William Quested baptised there Jan 1832, parents Isaac John and Rebecca).
+1 SOUR @S29@
+0 @F23@ FAM
+1 HUSB @I51@
+1 WIFE @I52@
+1 CHIL @I53@
+1 CHIL @I54@
+1 CHIL @I55@
+1 CHIL @I56@
+1 CHIL @I17@
+1 CHIL @I57@
+1 CHIL @I78@
+1 MARR
+2 DATE 26 NOV 1876
+2 PLAC Womenswold, Kent, England
+2 SOUR @S28@
+2 SOUR @S3@
+3 NOTE FreeBMD marriages Dec quarter 1876, Canterbury, vol 2a page 1306: index page lists Haley William Charles, HARVEY Charles, Jenner Fanny, Phillips Emma. The pairing is not shown in the index: probable.
+1 NOTE Parents of Thomas Philip Harvey (b. 1882, Bridge): probable (GRO online birth index: mother's maiden name Jenner; 1891 census Wymynswold: parents Charles and Fanny Harvey). The son
+2 CONC s and daughters are listed in birt h order by registration. Sibling links are probable.
+1 NOTE ROUND 8: marriage CONFIRMED 26 Nov 1876, Womenswold (FamilySearch). The FreeBMD index reference Dec quarter 1876, Canterbury 2a/1306 is consistent (the civil registration reference
+2 CONC ). A younger daughter Olive Weston (b. 1888) is added as probable.
+0 @I79@ INDI
+1 NAME Ferne Rita /Glenn/
+2 GIVN Ferne Rita
+2 SURN Glenn
+1 NAME Ferne Rita /Stevens/
+2 GIVN Ferne Rita
+2 SURN Stevens
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1920
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S38@
+3 NOTE Birth year only (age 84-85 at death). Place of birth per her obituary: born in Chipman, NB.
+1 DEAT
+2 DATE 28 MAY 2005
+2 PLAC Dr. Everett Chalmers Hospital, Fredericton, New Brunswick, Canada
+2 SOUR @S37@
+1 FAMS @F30@
+1 FAMC @F31@
+1 NOTE Registered nurse (RN): began nursing in Woodstock NB, then several years in Windsor, Ontario; returned to the Victoria Public Hospital, Fredericton, in 1960, became Head Nurse of P
+2 CONC ediatrics and continued at the Dr. Everett Chalmers Hospital until retirement (obituary 2005). Confirmed.
+1 NOTE Confidence: death and family CONFIRMED (obituary names her parents, husband, son Glenn and the grandchildren). Birth year 1920 is probable (Find a Grave, from age only).
+1 NOTE Conflict: the obituary says interment at the Chipman United Church Cemetery; Find a Grave places her at Red Bank Cemetery, Redbank, Queens County. Not resolved.
+0 @I80@ INDI
+1 NAME George Colman /Stevens/
+2 GIVN George Colman
+2 SURN Stevens
+1 SEX M
+1 BIRT
+2 DATE 1920
+2 SOUR @S38@
+3 NOTE Birth year only (age 63-64 at death).
+1 DEAT
+2 DATE 1984
+2 SOUR @S38@
+1 FAMS @F30@
+1 NOTE Husband of Ferne Rita Glenn; father of Glenn Stevens. Confidence: that George Stevens (named as 'the late George Stevens' in Ferne's 2005 obituary and as father in Glenn's 2022 obi
+2 CONC tuary) is this Find a Grave 'George Colman Stevens, 1920-1984' is PROBABLE: the Find a Grave memorial is linked to Ferne's as spouse, with the same cemetery, but gives no sources. 
+2 CONC Parents, birth place and marriage not found.
+0 @I81@ INDI
+1 NAME Leslie David /Glenn/
+2 GIVN Leslie David
+2 SURN Glenn
+1 SEX M
+1 BIRT
+2 DATE 25 FEB 1883
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S39@
+1 DEAT
+2 DATE 22 JAN 1952
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S39@
+1 FAMS @F31@
+1 FAMC @F32@
+1 NOTE Father of Ferne Rita Glenn (named as 'Leslie' Glenn in the obituaries of Ferne, Tillie and Otty: CONFIRMED). His dates are probable: Find a Grave (user-contributed); his memorial l
+2 CONC ists children matching the siblings named in the obituaries. Marriage to Bella Carlin: 24 Jun 1907, Saint John NB per Bella's memorial; 24 Jul 1907 per his own memorial (conflict, 
+2 CONC month unresolved).
+0 @I82@ INDI
+1 NAME Isobel /Carlin/
+2 GIVN Isobel
+2 SURN Carlin
+1 NAME Isobel /Glenn/
+2 GIVN Isobel
+2 SURN Glenn
+2 TYPE married
+1 NAME Bella /Carlin/
+2 GIVN Bella
+2 SURN Carlin
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE 13 SEP 1889
+2 PLAC Saint John, Saint John County, New Brunswick, Canada
+2 SOUR @S39@
+1 DEAT
+2 DATE 12 MAR 1960
+2 PLAC Saint John, Saint John County, New Brunswick, Canada
+2 SOUR @S39@
+1 FAMS @F31@
+1 NOTE Called Bella; also written Isabel, Isabelle, Isabell and 'Bella Isabel Carlen' in the Find a Grave notes. 'Bella (Carlin) Glenn' is named as Ferne's mother in the obituaries (CONFI
+2 CONC RMED). Her birth and death dates are probable (Find a Grave only). Her parents are not known (not found in free sources).
+0 @I83@ INDI
+1 NAME Joseph John Josiah /Glenn/
+2 GIVN Joseph John Josiah
+2 SURN Glenn
+1 SEX M
+1 BIRT
+2 DATE NOV 1849
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S40@
+1 DEAT
+2 DATE 1929
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S40@
+1 FAMS @F32@
+1 FAMC @F33@
+1 NOTE Father of Leslie David Glenn: PROBABLE (Find a Grave family links only; no record seen). Dates probable at best.
+0 @I84@ INDI
+1 NAME Jennie /Fulton/
+2 GIVN Jennie
+2 SURN Fulton
+1 NAME Jennie /Glenn/
+2 GIVN Jennie
+2 SURN Glenn
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1850
+2 PLAC Canada
+2 SOUR @S40@
+1 DEAT
+2 DATE 1922
+2 PLAC New Brunswick, Canada
+2 SOUR @S40@
+1 FAMS @F32@
+1 NOTE Mother of Leslie David Glenn: PROBABLE (Find a Grave family links only). Maiden name Fulton is from Find a Grave. Conflict: a separate Find a Grave memorial 'Janie Fulton Glenn' (1
+2 CONC 35936334), born 1849 and said to have died in the 1940s, may be the same woman or a duplicate; the death year differs (1922 vs the 1940s). Not resolved.
+0 @I85@ INDI
+1 NAME Matthew /Glenn/
+2 GIVN Matthew
+2 SURN Glenn
+1 SEX M
+1 BIRT
+2 DATE 1816
+2 PLAC Ireland
+2 SOUR @S40@
+1 DEAT
+2 DATE 12 SEP 1911
+2 SOUR @S40@
+1 FAMS @F33@
+1 NOTE Father of Joseph John Josiah Glenn: GUESS-to-probable (single Find a Grave family link, no record seen). Verify in the 1851-1901 Chipman censuses (Library and Archives Canada; not reachable from this box).
+0 @I86@ INDI
+1 NAME Isabella /Whitney/
+2 GIVN Isabella
+2 SURN Whitney
+1 NAME Isabella /Glenn/
+2 GIVN Isabella
+2 SURN Glenn
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1816
+2 PLAC Nova Scotia, Canada
+2 SOUR @S40@
+1 DEAT
+2 DATE 22 JAN 1903
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S40@
+1 FAMS @F33@
+1 NOTE Wife of Matthew Glenn; mother of Joseph John Josiah Glenn: GUESS-to-probable (Find a Grave family links only). Maiden name Whitney from Find a Grave.
+0 @I87@ INDI
+1 NAME Cheryl //
+2 GIVN Cheryl
+1 SEX F
+1 FAMS @F34@
+1 FAMC @F30@
+1 NOTE Living
+0 @I88@ INDI
+1 NAME Whitney //
+2 GIVN Whitney
+1 SEX F
+1 FAMC @F34@
+1 NOTE Living
+0 @I89@ INDI
+1 NAME Bernice Rena /Glenn/
+2 GIVN Bernice Rena
+2 SURN Glenn
+1 NAME Bernice Rena /McLeod/
+2 GIVN Bernice Rena
+2 SURN McLeod
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 16 MAY 1908
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S39@
+1 DEAT
+2 DATE 1995
+2 PLAC Queens County, New Brunswick, Canada
+2 SOUR @S39@
+1 FAMC @F31@
+1 NOTE Child of Leslie David and Bella (Carlin) Glenn, sibling of Ferne Rita Stevens (named in her 2005 obituary; CONFIRMED). Married name McLeod (obituary of Ferne). Find a Grave memoria
+2 CONC l 135947135. Dates from Find a Grave are probable unless an obituary is cited.
+0 @I90@ INDI
+1 NAME Hollie Josiah /Glenn/
+2 GIVN Hollie Josiah
+2 SURN Glenn
+1 SEX M
+1 BIRT
+2 DATE 7 MAR 1910
+2 PLAC New Brunswick, Canada
+2 SOUR @S39@
+1 DEAT
+2 DATE 22 JAN 1990
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S39@
+1 FAMC @F31@
+1 NOTE Child of Leslie David and Bella (Carlin) Glenn, sibling of Ferne Rita Stevens (named in her 2005 obituary; CONFIRMED). Written Holly, Hollie in the obituaries. Find a Grave memoria
+2 CONC l 136453492. Dates from Find a Grave are probable unless an obituary is cited.
+0 @I91@ INDI
+1 NAME Matilda Jane /Glenn/
+2 GIVN Matilda Jane
+2 SURN Glenn
+1 NAME Matilda Jane /Boyd/
+2 GIVN Matilda Jane
+2 SURN Boyd
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 11 AUG 1911
+2 PLAC New Brunswick, Canada
+2 SOUR @S41@
+1 DEAT
+2 DATE 12 FEB 2009
+2 PLAC Fredericton, York County, New Brunswick, Canada
+2 SOUR @S41@
+1 FAMC @F31@
+1 NOTE Child of Leslie David and Bella (Carlin) Glenn, sibling of Ferne Rita Stevens (named in her 2005 obituary; CONFIRMED). Called Tillie. Died aged 97 at York Manor Nursing Home, Frede
+2 CONC ricton (obituary: CONFIRMED). Married name Boyd. Dates from Find a Grave are probable unless an obituary is cited.
+0 @I92@ INDI
+1 NAME Muriel Annie /Glenn/
+2 GIVN Muriel Annie
+2 SURN Glenn
+1 NAME Muriel Annie /Boyd/
+2 GIVN Muriel Annie
+2 SURN Boyd
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 19 AUG 1913
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S39@
+1 DEAT
+2 DATE 8 DEC 2004
+2 PLAC Oeo, Taranaki, New Zealand
+2 SOUR @S39@
+1 FAMC @F31@
+1 NOTE Child of Leslie David and Bella (Carlin) Glenn, sibling of Ferne Rita Stevens (named in her 2005 obituary; CONFIRMED). Married name Boyd. Find a Grave memorial 135906700 (died in N
+2 CONC ew Zealand, buried Red Bank). Named as predeceased in Ferne's obituary (consistent). Dates from Find a Grave are probable unless an obituary is cited.
+0 @I93@ INDI
+1 NAME Everett Leslie /Glenn/
+2 GIVN Everett Leslie
+2 SURN Glenn
+1 SEX M
+1 BIRT
+2 DATE 4 MAR 1916
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S39@
+1 DEAT
+2 DATE 1989
+2 PLAC New Brunswick, Canada
+2 SOUR @S39@
+1 FAMC @F31@
+1 NOTE Child of Leslie David and Bella (Carlin) Glenn, sibling of Ferne Rita Stevens (named in her 2005 obituary; CONFIRMED). Written Everett, Everette. Find a Grave memorial 100919646 (b
+2 CONC uried Fredericton). Dates from Find a Grave are probable unless an obituary is cited.
+0 @I94@ INDI
+1 NAME Otty Edwin /Glenn/
+2 GIVN Otty Edwin
+2 SURN Glenn
+1 SEX M
+1 BIRT
+2 DATE 7 SEP 1923
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S41@
+1 DEAT
+2 DATE 31 OCT 2012
+2 PLAC Quispamsis, Kings County, New Brunswick, Canada
+2 SOUR @S41@
+1 FAMC @F31@
+1 NOTE Child of Leslie David and Bella (Carlin) Glenn, sibling of Ferne Rita Stevens (named in her 2005 obituary; CONFIRMED). Obituary 2012 (CONFIRMED): son of Leslie and Bella Glenn; bor
+2 CONC n in Chipman; died at Embassy Hall, Quispamsis. Find a Grave memorial 289080157. Dates from Find a Grave are probable unless an obituary is cited.
+0 @I95@ INDI
+1 NAME Juanita Constance /Glenn/
+2 GIVN Juanita Constance
+2 SURN Glenn
+1 NAME Juanita Constance /Ladd/
+2 GIVN Juanita Constance
+2 SURN Ladd
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1929
+2 PLAC Queens County, New Brunswick, Canada
+2 SOUR @S39@
+1 DEAT
+2 DATE 3 JAN 2020
+2 PLAC Vancouver, British Columbia, Canada
+2 SOUR @S39@
+1 FAMC @F31@
+1 NOTE Child of Leslie David and Bella (Carlin) Glenn, sibling of Ferne Rita Stevens (named in her 2005 obituary; CONFIRMED). Youngest child; married name Ladd. Conflict: the obituary tex
+2 CONC t copied onto Find a Grave 135942208 says she died on 3 Jan 2020 in Vancouver BC; the memorial's own place field says Chipman. Date and Vancouver taken from the obituary text. Date
+2 CONC s from Find a Grave are probable unless an obituary is cited.
+0 @I96@ INDI
+1 NAME Helen /Glenn/
+2 GIVN Helen
+2 SURN Glenn
+1 NAME Helen /Carpenter/
+2 GIVN Helen
+2 SURN Carpenter
+2 TYPE married
+1 SEX F
+1 DEAT Y
+2 SOUR @S37@
+3 NOTE Named as deceased in the obituary text (death date not given).
+1 FAMC @F31@
+1 NOTE Child of Leslie David and Bella (Carlin) Glenn, sibling of Ferne Rita Stevens (named in her 2005 obituary; CONFIRMED). Named in Ferne's 2005 obituary as sister Helen Carpenter of H
+2 CONC ampton NB and in Otty's 2012 obituary as already predeceased. Dates not found. Dates from Find a Grave are probable unless an obituary is cited.
+0 @I97@ INDI
+1 NAME Vernon /Glenn/
+2 GIVN Vernon
+2 SURN Glenn
+1 SEX M
+1 DEAT Y
+2 SOUR @S37@
+3 NOTE Named as deceased in the obituary text (death date not given).
+1 FAMC @F31@
+1 NOTE Child of Leslie David and Bella (Carlin) Glenn, sibling of Ferne Rita Stevens (named in her 2005 obituary; CONFIRMED). Named as a deceased brother in Ferne's 2005 obituary. Dates n
+2 CONC ot found. Dates from Find a Grave are probable unless an obituary is cited.
+0 @F30@ FAM
+1 HUSB @I80@
+1 WIFE @I79@
+1 CHIL @I21@
+1 CHIL @I87@
+1 NOTE George and Ferne Stevens, parents of Glenn and Cheryl (obituaries of Ferne 2005 and Glenn 2022; CONFIRMED). Marriage date and place not found; Ferne nursed in Windsor, Ontario, and Glenn was born there in 1945.
+0 @F31@ FAM
+1 HUSB @I81@
+1 WIFE @I82@
+1 CHIL @I89@
+1 CHIL @I90@
+1 CHIL @I91@
+1 CHIL @I92@
+1 CHIL @I93@
+1 CHIL @I79@
+1 CHIL @I94@
+1 CHIL @I95@
+1 CHIL @I96@
+1 CHIL @I97@
+1 MARR
+2 DATE 24 JUN 1907
+2 PLAC Saint John, Saint John County, New Brunswick, Canada
+2 SOUR @S39@
+3 NOTE Month conflict: 24 Jun 1907 on Bella's memorial, 24 Jul 1907 on Leslie's.
+1 NOTE Ten children named in the obituaries of Ferne (2005), Tillie (2009) and Otty (2012). Birth order here follows Find a Grave dates where known; Helen and Vernon have no dates.
+0 @F32@ FAM
+1 HUSB @I83@
+1 WIFE @I84@
+1 CHIL @I81@
+1 NOTE Probable (Find a Grave family links). Leslie's siblings per Find a Grave: Lionel Bertram Glenn (b. 1885) and George Thomas Glenn (1887-1962); not added.
+0 @F33@ FAM
+1 HUSB @I85@
+1 WIFE @I86@
+1 CHIL @I83@
+1 NOTE Guess-to-probable (Find a Grave family links only). Joseph's sister per Find a Grave: Mary Jane Glenn Paschal (1846-1931); not added.
+0 @F34@ FAM
+1 WIFE @I87@
+1 CHIL @I88@
+0 @I98@ INDI
+1 NAME William Quested /Harvey/
+2 GIVN William Quested
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 16 JAN 1832
+2 PLAC Woodnesborough, Kent, England (baptism)
+2 SOUR @S44@
+3 NOTE Baptised 16 Jan 1832, Woodnesborough; father Isaac John (labourer), mother Rebecca.
+1 FAMC @F29@
+1 NOTE Eldest known son of Isaac and Rebecca: probable. The 1841 census of Isaac Harvey's household at Womenswold lists a William (FamilySearch ark 1:1:MQKK-X9L). The 1851 census export r
+2 CONC ow for Isaac (SGRC-H7B) names only his spouse Rebecca, so it neither confirms nor rules out William.
+1 SOUR @S43@
+0 @I99@ INDI
+1 NAME Mary /Harvey/
+2 GIVN Mary
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE ABT 1834
+2 PLAC Kent, England
+2 NOTE Year is a guess from position in the 1841 household list; no birth registration or baptism found.
+1 FAMC @F29@
+1 NOTE Listed among the Harveys in Isaac's household, 1841 census, Womenswold (FamilySearch ark 1:1:MQKK-X9L). Guess: could be a daughter, or another relative.
+1 SOUR @S43@
 0 @S2@ SOUR
 1 TITL The Press (Christchurch) death notice: REGAN, Mary, published 4 Nov 2026
 1 PUBL The Press, Christchurch, New Zealand, 4 November 2026
 1 TEXT REGAN, Mary: Passed away peacefully on Saturday, October 31, Christchurch. ... In keeping with Mary's wishes, a private cremation has been held.
 1 NOTE Online copy: https://deaths.press.co.nz/nz/obituaries/the-press-nz/name/mary-regan-obituary?id=62899235
+0 @S43@ SOUR
+1 TITL FamilySearch (search by the family, 9 Dec 2026; CSV export): censuses 1841, 1851 and 1861, Womenswold, Kent, Isaac Harvey; marriage 20 Aug 1831, Woodnesborough
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:M7PF-RTG
+0 @S44@ SOUR
+1 TITL FreeREG, Kent parish register, Woodnesborough: baptism of William Quested Harvey, 16 Jan 1832, father Isaac John, mother Rebecca
+1 PUBL https://www.freereg.org.uk/search_records/65c17446f493fdda28e46e44/william-quested-harvey-baptism-kent-woodnesborough-1832-01-16
 0 @S4@ SOUR
 1 TITL Kent Archaeological Society magazine no. 50 (2001), obituary: Wallace Harvey, M.A.
 1 PUBL https://www.kentarchaeology.org.uk/magazine/50/06-wallace-harvey-ma
@@ -743,7 +1783,96 @@
 0 @S16@ SOUR
 1 TITL WikiTree (secondary, user-contributed trees) - Camburn-121, Camburn-10, Camburn-11, Camburn-12, Camburn-13
 1 PUBL https://www.wikitree.com/wiki/Camburn-121
+0 @S17@ SOUR
+1 TITL GRO online birth index (General Register Office, England and Wales), searched by Mat Harvey 9 Dec 2026
+1 PUBL https://www.gro.gov.uk/gro/content/certificates/indexes_search.asp
+0 @S18@ SOUR
+1 TITL FamilySearch: 1891 census, Womenswold (Wymynswold), Kent, household of Charles and Fanny Harvey
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:QK8X-FW2
+0 @S19@ SOUR
+1 TITL FamilySearch: 1911 census, Whitstable, Kent, household of Thomas and Julia Harvey
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:XW69-74P
+0 @S20@ SOUR
+1 TITL FamilySearch: 1901 census, Bridge, Kent, Philip Harvey
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:X9FZ-PL6
+0 @S21@ SOUR
+1 TITL FreeCEN, 1871 census, Barham / Womenswold, Kent, household of Rebecca Harvey (widow)
+1 PUBL https://www.freecen.org.uk/search_records/5f4fa4fdf4040b7020c3eaa4/charles-harvey-1871-kent-barham-1844-
+0 @S28@ SOUR
+1 TITL FamilySearch: marriage of Charles Harvey and Fanny Jenner, 26 Nov 1876, Womenswold, Kent (FamilySearch England Marriages collection; Canterbury Parish Registers banns)
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:NNXQ-V2Z
+0 @S29@ SOUR
+1 TITL FamilySearch: 1851, 1861 and 1871 censuses, Womenswold, Kent, household of Isaac and Rebecca Harvey
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:SGRC-HWQ
+0 @S30@ SOUR
+1 TITL FamilySearch: 1881, 1891, 1901 censuses, Womenswold, and 1911 census, Whitstable, Charles Harvey as head
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:Q27W-FV3R
+0 @S31@ SOUR
+1 TITL FamilySearch: christening of Thomas Philip Harvey, father Charles, mother Fanny (England, Births and Christenings, 1538-1975)
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:NTG2-844
+0 @S32@ SOUR
+1 TITL FamilySearch / Find a Grave: death of a Charles Harvey, 1917, Eastry / Deal, Kent (candidate)
+1 PUBL https://www.findagrave.com/memorial/255247130/charles-harvey
+0 @S33@ SOUR
+1 TITL FamilySearch: Fanny Jenner candidates, born about 1846, daughter of Samuel and Eliza Jenner (Tunstall christening 1846; censuses 1851 Ickham, 1861 Howletts, 1871 Barham)
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:CNMF-TW6Z
+0 @S34@ SOUR
+1 TITL FreeREG, Kent parish registers: baptism of Rebecca Drayson, Lyminge, 25 Sep 1814; marriage of Isaac John Harvey and Rebecca Drayson, Woodnesborough, 20 Aug 1831
+1 PUBL https://www.freereg.org.uk/search_records/683b2ef48655740fb98fdad9/rebecca-drayson-baptism-kent-lyminge-1814-09-25
+0 @S35@ SOUR
+1 TITL FreeCEN, 1861 census, Birchington, Kent: Mercy Harvey and Sarah A Harvey, servants at the Powell Arms
+1 PUBL https://www.freecen.org.uk/search_records/67c5832ab18f7cd639e0b22f/mercy-harvey-1861-kent-birchington-1839-
+0 @S36@ SOUR
+1 TITL Obituary: Glenn Robert Stevens (7 Jul 1945 - 20 Sep 2022), Echovita, funeral arrangements by Carruthers & Davidson Funeral Home
+1 PUBL https://www.echovita.com/ca/obituaries/on/stayner/glenn-stevens-15258352
+0 @S37@ SOUR
+1 TITL Obituary: Ferne Rita Stevens, RN, died 28 May 2005, Fredericton NB (The Daily Gleaner, 30 May 2005)
+1 PUBL https://www.inmemoriam.ca/view-announcement-132920-ferne-rita-stevens.html
+0 @S38@ SOUR
+1 TITL Find a Grave: Ferne Rita Glenn Stevens (1920-2005), memorial 190543641; George Colman Stevens (1920-1984), memorial 190543640 (Red Bank Cemetery, Queens County, NB)
+1 PUBL https://www.findagrave.com/memorial/190543641/ferne-rita-stevens
+0 @S39@ SOUR
+1 TITL Find a Grave: Glenn family, Red Bank Cemetery, Queens County, NB: Leslie David Glenn 136453170; Isobel 'Bella' Carlin Glenn 136453153; and children 136453492 (Hollie), 135947135 (B
+2 CONC ernice), 135906884 (Tillie), 135906700 (Muriel), 100919646 (Everett), 289080157 (Otty), 135942208 (Juanita)
+1 PUBL https://www.findagrave.com/memorial/136453170/leslie-david-glenn
+0 @S40@ SOUR
+1 TITL Find a Grave (user-built family links, no record cited): Joseph John Josiah Glenn 136453572; Jennie Fulton Glenn 269047485; Matthew Glenn 209336863; Isabella Whitney Glenn 209334976
+1 PUBL https://www.findagrave.com/memorial/136453572/joseph-john-josiah-glenn
+0 @S41@ SOUR
+1 TITL Obituaries naming Leslie and Bella (Carlin) Glenn as parents: Matilda (Tillie) Jane Boyd, d. 12 Feb 2009 (InMemoriam 119009); Otty Edwin Glenn, d. 31 Oct 2012 (InMemoriam 329565)
+1 PUBL https://www.inmemoriam.ca/view-announcement-119009-matilda-tillie-jane-boyd.html
 0 @S7@ SOUR
 1 TITL Times Higher Education, Honorary degrees, 4 Aug 1995
 1 PUBL https://www.timeshighereducation.com/features/honorary-degrees/94846.article
+0 @S1@ SOUR
+1 TITL Mat Harvey, family recollection
+1 TEXT Told to Grok Bot on 9 Dec 2026. Mat described the grandparent dates as guesses.
+0 @S22@ SOUR FreeREG, Devon parish register: marriage of William Henry HOLMES and Eliza RADFORD, Sidmouth, St Giles and St Nicholas, 26 Jan 1891, register entry 361
+1 PUBL https://www.freereg.org.uk/search_records/5efd958df493fd963581714e/william-henry-holmes-eliza-radford-marriage-devon-sidmouth-1891-01-26
+1 NOTE Groom: 24, bachelor, brick layer, of Sidmouth; father William Holmes, brick layer. Bride: 22, spinster, of Sidmouth; father William Radford, painter. Witnesses: William Denner, Emi
+2 CONC ly Radford. In the transcription the bride's father's name and surname fields are swapped ('WILLIAM' / 'Radford').
+0 @S23@ SOUR FreeREG, Devon parish register, baptisms, Sidmouth, St Giles and St Nicholas: (a) Eliza RADFORD, 29 Apr 1868, entry 990; (b) Emily RADFORD, 27 Oct 1869, entry 1112
+1 PUBL (a) https://www.freereg.org.uk/search_records/5d973b03f493fd6bd1d5a706/eliza-radford-baptism-devon-sidmouth-1868-04-29 ; (b) https://www.freereg.org.uk/search_records/5d973b03f493f
+2 CONC d6bd1d5a6fb/emily-radford-baptism-devon-sidmouth-1869-10-27
+1 NOTE Both: father William Radford, painter; mother Elizabeth; abode Eastern Town, Sidmouth.
+0 @S24@ SOUR FreeCEN, 1881 census, Sidmouth, Devon (Honiton district), RG11/2135: Mill St, household of William Radford (52, painter)
+1 PUBL https://www.freecen.org.uk/search_records/62af4ee1f493fd4136a7c24d/eliza-radford-1881-devon-sidmouth-1869-
+1 NOTE William, head, 52, painter, born Sidmouth; children Thomas 27 (painter), Susan 21, Ellen 17, George 14, Eliza 12, Emily 11, Emma 8; all children born Sidmouth.
+0 @S25@ SOUR FreeCEN, 1871 census, East Teignmouth, Devon, RG10/2071, Ivy Lane, Teign Villa: household of Philip Nathan (37, fisherman, blind)
+1 PUBL https://www.freecen.org.uk/search_records/64f4e956f493fda30d35ed6d/charles-nathan-1871-devon-east-teignmouth-1866-
+1 NOTE Philip, head, 37, fisherman, born Teignmouth, blind; Ellen, wife, 36, dealer in fish, born Swanage, Dorset; sons William D 14, John Willes 8, Charles 5 (scholar); daughters Ellen 3, Emily 2 months.
+0 @S26@ SOUR FreeCEN, 1891 census, West Teignmouth, Devon, Park Street: household of Charles Nathan (26, fisherman)
+1 PUBL https://www.freecen.org.uk/search_records/5902dcb7e9379091b1a8aef8/charles-nathan-1891-devon-newton-abbot-1865-
+1 NOTE Charles, head, 26, fisherman, born East Teignmouth; Annie, wife, 25, born Beaumaris, North Wales; daughters Emily 4 and Ada E 3, born West Teignmouth.
+0 @S27@ SOUR FamilySearch (search by Mat Harvey, logged in), as relayed to Grok Bot 9 Dec 2026: (a) 1911 census, Teignmouth: Charlotte Nathan, born 1902 Teignmouth, parents Annie and Charl
+1 CONC es Nathan; (b) Devon parish register baptism, 1899, for an Ernest Charles Holmes (details not seen)
+1 PUBL (a) https://www.familysearch.org/ark:/61903/1:1:XW97-HFZ ; (b) https://www.familysearch.org/ark:/61903/1:1:KCS8-LFM
+1 NOTE The FamilySearch pages return HTTP 403 to automated fetch, so they were not opened by Grok Bot; content as relayed. The 1911 census birth year 1902 conflicts with the GRO/FreeBMD J
+2 CONC une-quarter 1901 registration and the death-index birth date 9 May 1901.
+0 @S42@ SOUR
+1 TITL FamilySearch search results CSV exported by Mat Harvey (logged in), 9 Dec 2026: query 'Ernest Holmes, born 1899-1901, Devon, mother Eliza' (file 863f195a...csv, 100 result rows)
+1 PUBL (a) 1911 census, St Thomas, Devon: https://www.familysearch.org/ark:/61903/1:1:XW93-Q1Z ; (b) England and Wales Death Registration Index, 1978, Devon, Ernest Charles Holmes born 4 
+2 CONC March 1900: https://www.familysearch.org/ark:/61903/1:1:QVZS-LQ1P ; (c) Devon parish register baptism 1899, Ernest Charles Holmes: https://www.familysearch.org/ark:/61903/1:1:KCS8-
+2 CONC LFM
+1 NOTE Read by Grok Bot on 9 Dec 2026. FamilySearch record pages return HTTP 403 to automated fetch, so only the CSV export was used.
 0 TRLR

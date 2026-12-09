@@ -29,7 +29,7 @@ This repository holds a **redacted** copy of a private family tree.
 
 The tree roots at the person whose given name is Elodie. Names, parent links, `PEDI adopted` and `PEDI birth`, spouses, and step links are all read from the GEDCOM. Do not add a person in the JavaScript. If they are not in the file, they are not on the site.
 
-Living people are shown by given name only. The page drops dates and places for them even if a future export still contains some. A person the file calls Living stays redacted. Someone born before 1900 is shown in full, which is how this archive treats a long-dead ancestor when no death record has been found. Anyone else with no death, and no note that says deceased, stays given-name only.
+Living people are shown by given name only. A note that starts with Living is the flag, and the page drops dates, places, and a surname for that person even if a future export still contains some. A surname the public file kept is shown: that export already removed the surnames of living people. A death (including `DEAT Y`), a note that says deceased, or a birth or baptism before 1900 is shown in full as well. Someone with only a given name, and none of those, stays given-name only.
 
 ### Confidence
 
@@ -72,9 +72,9 @@ Drag the chart, scroll to zoom, or use the buttons. Plus and minus work when the
 
 ### The map
 
-A line is drawn only between places named for the same deceased person, in the order of those facts. The line is not a journey. Singapore is a marker with no line, because it appears only in an unverified note. The archive does not name Canada or Australia, so no path runs through them.
+A line is drawn only between places named for the same deceased person, in the order of those facts, and only when both are in the gazetteer. The line is not a journey. Singapore is a marker with no line, because it appears only in an unverified note. Totnes, Teignmouth, Newton Abbot, Sidmouth, and Vancouver are named in the file and are family places. Australia and Dunedin are not named, so no path runs through them.
 
-The atlas switch adds Totnes, Newton Abbot, Exeter, Torbay, Epsom, Dunedin, and Vancouver as general-history places. They are not family places unless a future GEDCOM names them. If it does, add a `placeId` on the matching chapter in `js/worlds.js` only after the gazetteer in `js/gedcom.js` recognises the place string.
+The atlas switch adds Exeter, Torbay, Epsom, and Dunedin as general-history places. They are not family places unless a future GEDCOM names them. If it does, add the place to the gazetteer in `js/gedcom.js` and set `placeId` on the matching chapter in `js/worlds.js`.
 
 ### Their world
 
