@@ -1369,6 +1369,10 @@ Added for the Holmes, Nathan, Radford, Isaac Harvey, Glenn and Stevens entries. 
 - Source: https://commons.wikimedia.org/wiki/File%3ASt_Michaels%2C_Forden_-_geograph.org.uk_-_1163084.jpg
 - Credit line: From geograph.org.uk
 
+## The share card and app icons
+
+`assets/brand/share.jpg`, the picture shown when a link to the site is shared, is made from `canterbury-cathedral-1890.jpg` (above: public domain), cropped, toned and lettered. The icons in `assets/brand/` are the site's own mark.
+
 ## Software
 
 ### assets/vendor/leaflet-1.9.4/

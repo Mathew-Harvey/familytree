@@ -86,6 +86,7 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 | `scripts/validate.mjs` | Checks eras, trades, lives and credits against the GEDCOM and the images folder. |
 | `GROK.md` | The contract for research contributions: files, rules, branches. |
 | `assets/images/` | Photographs stored with the site. |
+| `assets/brand/` | The app icons and the picture shown when a link is shared (`og:image` in `index.html`, which needs the site's full address: change it there if the site moves). |
 | `assets/thumbs/` | 640-pixel copies of the same photographs, for the tiles, faces and lights that show them small. Made by `python3 scripts/thumbs.py`; a missing one falls back to the full picture. |
 | `assets/audio/shore.mp3` | Optional shore sound. Off until someone turns it on. |
 | `assets/CREDITS.md` | Source, licence, and URL for every picture and the sound. |
