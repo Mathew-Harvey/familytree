@@ -78,6 +78,9 @@ const REGIONS = [
   { key: "new-brunswick", place: /chipman|saint john|new brunswick|queens county|fredericton|quispamsis|nova scotia/i, picture: /new brunswick|st lawrence|emigrants/i },
   { key: "canada", place: /canada|ontario|windsor|kingston|stayner|vancouver|british columbia/i, picture: /canada|vancouver|st lawrence|emigrants/i },
   { key: "nz", place: NZ, picture: /new zealand|christchurch|lyttelton|dunedin/i, nz: true },
+  { key: "welsh-border", place: /wales|\bhay\b|brecknock|forden|montgomery|shrewsbury|shropshire|anglesey|beaumaris/i, picture: /wales|welsh|hay[- ]on[- ]wye|brecon|shrewsbury|anglesey|beaumaris|snowdon|montgomery/i },
+  { key: "west-country", place: /swindon|wiltshire|bristol|gloucester|cirencester|somerset|wincanton|dorset|swanage/i, picture: /swindon|wiltshire|bristol|gloucester|cirencester|somerset|wincanton|dorset|swanage/i },
+  { key: "home-counties", place: /london|hertford|waltham|epsom|surrey|greenwich|middlesex/i, picture: /london|hertford|waltham|epsom|surrey|greenwich|thames/i },
 ];
 
 // What a silhouette wears, by era and sex. Coarse on purpose: a figure of the time, not of them.
@@ -241,6 +244,12 @@ const THEMES = [
   { test: /hospital|ward|nurse|influenza|pensioner/i, fits: ["death"], unless: /hospital|infirmary/i, otherwise: -4 },
   { test: /undertaker|funeral|grave|cemetery/i, fits: ["death", "burial"], otherwise: -2.5 },
   { test: /church|\bst\b|cosmus|alphege|michael|cathedral/i, fits: ["marriage", "death", "burial", "birth"], otherwise: -0.5 },
+  // A sheet of tradesmen, a caricature, a smuggler, a workshop: scenes of work, not of a birth or a wedding.
+  { test: /men of many trades|trades and professions/i, fits: ["work"], otherwise: -3.5 },
+  { test: /sailor smoking|smuggler at each stage/i, fits: ["work", "world"], otherwise: -4 },
+  { test: /carpenter/i, fits: ["work"], otherwise: -2.5 },
+  // A children's ward is no picture for a grown-up's death.
+  { test: /children's ward|with two children/i, fits: [], unless: /hospital|infirmary/i, otherwise: -5 },
 ];
 
 const FACT_BEATS = new Set(["birth", "marriage", "death", "burial", "child", "anchor", "honour"]);
@@ -289,14 +298,20 @@ function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys
       else if (theme.fits.includes(beat.kind)) score += 0.8;
     }
     // A region the person never lived in is not their world.
-    if (where.region.size && personKeys.region.length && !personKeys.region.some((key) => where.region.has(key))) {
+    if (where.region.size && !personKeys.region.some((key) => where.region.has(key))) {
       if (!forTrade) return null;
     }
     if (strict && score < 2) return null;
     if (!strict && score < -1) return null;
     return { meta, score: score + (hash(`${seed}${meta.file}`) % 100) / 1000, modern };
   };
-  const best = (list) => list.filter(Boolean).sort((a, b) => b.score - a.score)[0] || null;
+  // Among pictures nearly as good as the best, each person gets their own, so siblings' films differ.
+  const best = (list) => {
+    const sorted = list.filter(Boolean).sort((a, b) => b.score - a.score);
+    if (!sorted.length) return null;
+    const near = sorted.filter((item) => item.score >= sorted[0].score - 0.9);
+    return near[hash(`${seed}|${near.length}`) % near.length];
+  };
   const fresh = pictures.filter((meta) => !used.has(meta.file));
   let picked = best(fresh.map((meta) => rank(meta, { strict: true })));
   if (picked) return picked;
@@ -311,9 +326,8 @@ function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys
   }
   // Last: a picture already shown, framed again.
   const again = best(pictures.filter((meta) => used.has(meta.file)).map((meta) => rank(meta, { strict: false })));
-  if (again) return { ...again, again: true };
-  const first = pictures.find((meta) => used.has(meta.file));
-  return first ? { meta: first, score: 0, modern: false, again: true } : null;
+  // Otherwise nothing: the film paints the scene rather than show a picture of another time.
+  return again ? { ...again, again: true } : null;
 }
 
 // ---- Painted stand-ins --------------------------------------------------------------
@@ -356,12 +370,17 @@ function periodOf(year) {
 }
 
 /** A painted scene for a place and year: its file key (read by the painter) and its label. */
-export function sceneFor(place, year, seed) {
+export function sceneFor(place, year, seed, kind = "world") {
   const text = String(place || "");
   const entry = SCENES.find((item) => item.test.test(text)) || { land: "low", water: "", town: "village", label: "" };
   const town = cleanPlace(text).replace(/^the /, "").split(",")[0].replace(/ district$/, "").trim();
-  const label = (entry.label || town || "a place the file does not name").replace("{place}", town || "the town");
-  const spec = [entry.land, entry.water || "-", entry.town, entry.oast ? "oast" : entry.palms ? "palms" : "-", periodOf(year), hash(`${seed}${text}`) % 100000];
+  const label = text ? (entry.label || town || "").replace("{place}", town || "the town") : "";
+  const seedValue = hash(`${seed}${text}`) % 100000;
+  // The light follows the moment: morning for a birth, dusk or night for a death, the day between.
+  const mood = kind === "birth" ? "morning"
+    : kind === "death" || kind === "burial" ? (seedValue % 2 ? "dusk" : "night")
+      : ["day", "dusk", "overcast"][seedValue % 3];
+  const spec = [entry.land, entry.water || "-", entry.town, entry.oast ? "oast" : entry.palms ? "palms" : "-", periodOf(year), seedValue, mood];
   return { file: `painted:${spec.join(":")}`, label };
 }
 
@@ -378,7 +397,14 @@ function rng(seed) {
 
 /** Paint the scene a `painted:` key describes, at dusk, onto a new canvas. */
 function paintScene(key) {
-  const [, land, water, town, extra, period, seedText] = key.split(":");
+  const [, land, water, town, extra, period, seedText, mood = "dusk"] = key.split(":");
+  const LIGHT = {
+    morning: { sky: ["#3c5a86", "#8fa6c4", "#f1c9a0", "#fbe6c2"], sun: [0.25, 0.12], glow: "255,240,210", sea: ["#f3dcc0", "#9aa6bb", "#4e5f78"], ground: ["#68664c", "#3e3c2a"], lit: 0.15, cloud: "255,225,200" },
+    day: { sky: ["#4d7bb0", "#8db2d6", "#cfdbe0", "#e8e6d6"], sun: [0.3, 0.3], glow: "255,250,230", sea: ["#d8dfe0", "#8aa3b8", "#3f5870"], ground: ["#6d7050", "#40422c"], lit: 0, cloud: "255,255,255" },
+    overcast: { sky: ["#6f7680", "#959ba2", "#b8b8b0", "#cfcbbd"], sun: [0.4, 0.2], glow: "235,232,220", sea: ["#c4c3b8", "#868c92", "#47505a"], ground: ["#5e604a", "#37382a"], lit: 0.1, cloud: "120,125,132" },
+    dusk: { sky: ["#1c2440", "#58597a", "#d99a70", "#f5cf96"], sun: [0.06, 0.05], glow: "255,236,190", sea: ["#e9c29a", "#8a8095", "#3d4459"], ground: ["#5c5a46", "#3b3828"], lit: 0.45, cloud: "255,200,160" },
+    night: { sky: ["#05081a", "#111a36", "#2a3456", "#3c4664"], sun: [0.32, 0.1], glow: "220,230,255", sea: ["#59647e", "#2c3450", "#141a2c"], ground: ["#23251e", "#141510"], lit: 0.8, cloud: "120,130,170", moon: true },
+  }[mood] || null;
   const rand = rng(Number(seedText) || 7);
   const W = 1000;
   const H = 1000;
@@ -388,29 +414,47 @@ function paintScene(key) {
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const horizon = H * (land === "mountains" ? 0.6 : 0.58);
   const shore = water === "sea" ? H * 0.76 : horizon;
+  const light = LIGHT;
+  // Far land takes the colour of the air: bluer by day, nearly black at night.
+  const air = { day: ["#8fa2b8", 0.25], morning: ["#c8b0b8", 0.15], overcast: ["#9a9ea4", 0.3], night: ["#0a0f22", 0.62] }[mood];
+  const tint = (hex) => {
+    if (!air) return hex;
+    const a = parseInt(hex.slice(1), 16);
+    const b = parseInt(air[0].slice(1), 16);
+    const mix = (shift) => Math.round(((a >> shift) & 255) * (1 - air[1]) + ((b >> shift) & 255) * air[1]);
+    return `rgb(${mix(16)},${mix(8)},${mix(0)})`;
+  };
   const sunX = W * (0.6 + rand() * 0.2);
-  const sunY = horizon - H * (0.05 + rand() * 0.05);
+  const sunY = horizon - H * (light.sun[0] + rand() * light.sun[1]);
 
-  // Sky: night blue above, warm at the horizon, a low sun, long clouds.
+  // Sky by the light of the moment, a sun or a moon, long clouds.
   const sky = ctx.createLinearGradient(0, 0, 0, horizon);
-  sky.addColorStop(0, "#1c2440");
-  sky.addColorStop(0.45, "#58597a");
-  sky.addColorStop(0.8, "#d99a70");
-  sky.addColorStop(1, "#f5cf96");
+  sky.addColorStop(0, light.sky[0]);
+  sky.addColorStop(0.45, light.sky[1]);
+  sky.addColorStop(0.8, light.sky[2]);
+  sky.addColorStop(1, light.sky[3]);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, horizon + 2);
-  const sunGlow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, W * 0.42);
-  sunGlow.addColorStop(0, "rgba(255,236,190,0.95)");
-  sunGlow.addColorStop(0.08, "rgba(255,214,150,0.65)");
-  sunGlow.addColorStop(0.4, "rgba(240,160,110,0.18)");
-  sunGlow.addColorStop(1, "rgba(240,160,110,0)");
-  ctx.fillStyle = sunGlow;
-  ctx.fillRect(0, 0, W, horizon);
-  ctx.fillStyle = "#fff4d8";
-  ctx.beginPath();
-  ctx.arc(sunX, sunY, W * 0.028, 0, Math.PI * 2);
-  ctx.fill();
-  for (let i = 0; i < 7; i += 1) {
+  if (light.moon) {
+    for (let i = 0; i < 140; i += 1) {
+      ctx.fillStyle = `rgba(255,255,255,${0.25 + rand() * 0.6})`;
+      ctx.fillRect(rand() * W, rand() * horizon * 0.85, 1.5 + rand() * 1.2, 1.5 + rand() * 1.2);
+    }
+  }
+  if (mood !== "overcast") {
+    const sunGlow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, W * (light.moon ? 0.25 : 0.42));
+    sunGlow.addColorStop(0, `rgba(${light.glow},0.95)`);
+    sunGlow.addColorStop(0.08, `rgba(${light.glow},0.6)`);
+    sunGlow.addColorStop(0.4, `rgba(${light.glow},0.14)`);
+    sunGlow.addColorStop(1, `rgba(${light.glow},0)`);
+    ctx.fillStyle = sunGlow;
+    ctx.fillRect(0, 0, W, horizon);
+    ctx.fillStyle = light.moon ? "#f2f0e6" : "#fff4d8";
+    ctx.beginPath();
+    ctx.arc(sunX, sunY, W * (light.moon ? 0.022 : 0.028), 0, Math.PI * 2);
+    ctx.fill();
+  }
+  for (let i = 0; i < (mood === "overcast" ? 14 : 7); i += 1) {
     const cx = rand() * W;
     const cy = H * (0.08 + rand() * 0.34);
     const rx = W * (0.12 + rand() * 0.22);
@@ -419,8 +463,8 @@ function paintScene(key) {
     ctx.translate(cx, cy);
     ctx.scale(1, ry / rx);
     const cloud = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
-    const lit = cy > H * 0.25 ? "255,200,160" : "190,170,190";
-    cloud.addColorStop(0, `rgba(${lit},0.42)`);
+    const lit = mood === "dusk" ? (cy > H * 0.25 ? "255,200,160" : "190,170,190") : light.cloud;
+    cloud.addColorStop(0, `rgba(${lit},${mood === "overcast" ? 0.6 : 0.42})`);
     cloud.addColorStop(1, `rgba(${lit},0)`);
     ctx.fillStyle = cloud;
     ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
@@ -457,7 +501,7 @@ function paintScene(key) {
       y = Math.max(horizon - H * 0.3, Math.min(horizon - H * 0.06, y));
       far.push([x, y]);
     }
-    fillRidge(far, horizon + 2, "#6d6f8c");
+    fillRidge(far, horizon + 2, tint("#6d6f8c"));
     ctx.strokeStyle = "rgba(255,240,230,0.55)";
     ctx.lineWidth = 3;
     for (let i = 1; i < far.length - 1; i += 1) {
@@ -469,26 +513,26 @@ function paintScene(key) {
         ctx.stroke();
       }
     }
-    fillRidge(ridge(horizon, H * 0.08, 9, rand() * 6), horizon + 2, "#4a4c66");
+    fillRidge(ridge(horizon, H * 0.08, 9, rand() * 6), horizon + 2, tint("#4a4c66"));
   } else if (land === "hills" || land === "cliffs") {
-    fillRidge(ridge(horizon, H * 0.1, 5, rand() * 6), horizon + 2, "#7a7890");
-    fillRidge(ridge(horizon + 2, H * 0.055, 7, rand() * 6), horizon + 2, "#5a5d66");
+    fillRidge(ridge(horizon, H * 0.1, 5, rand() * 6), horizon + 2, tint("#7a7890"));
+    fillRidge(ridge(horizon + 2, H * 0.055, 7, rand() * 6), horizon + 2, tint("#5a5d66"));
   } else if (land === "forest") {
-    fillRidge(ridge(horizon, H * 0.04, 4, rand() * 6), horizon + 2, "#6a6c80");
+    fillRidge(ridge(horizon, H * 0.04, 4, rand() * 6), horizon + 2, tint("#6a6c80"));
   } else {
-    fillRidge(ridge(horizon, H * 0.018, 6, rand() * 6), horizon + 2, "#77768a");
+    fillRidge(ridge(horizon, H * 0.018, 6, rand() * 6), horizon + 2, tint("#77768a"));
   }
 
   // Water and land below the horizon.
   const groundTop = water === "sea" ? shore : horizon;
   if (water === "sea") {
     const sea = ctx.createLinearGradient(0, horizon, 0, shore);
-    sea.addColorStop(0, "#e9c29a");
-    sea.addColorStop(0.35, "#8a8095");
-    sea.addColorStop(1, "#3d4459");
+    sea.addColorStop(0, light.sea[0]);
+    sea.addColorStop(0.35, light.sea[1]);
+    sea.addColorStop(1, light.sea[2]);
     ctx.fillStyle = sea;
     ctx.fillRect(0, horizon, W, shore - horizon + 2);
-    ctx.strokeStyle = "rgba(255,232,190,0.7)";
+    ctx.strokeStyle = `rgba(${light.glow},${mood === "overcast" ? 0.25 : 0.7})`;
     for (let i = 0; i < 70; i += 1) {
       const d = rand();
       const y = horizon + (shore - horizon) * d * d;
@@ -555,8 +599,8 @@ function paintScene(key) {
     }
   }
   const ground = ctx.createLinearGradient(0, groundTop, 0, H);
-  ground.addColorStop(0, water === "sea" ? "#5b5446" : "#5c5a46");
-  ground.addColorStop(0.35, "#3b3828");
+  ground.addColorStop(0, light.ground[0]);
+  ground.addColorStop(0.35, light.ground[1]);
   ground.addColorStop(1, "#16140e");
   ctx.fillStyle = ground;
   ctx.fillRect(0, groundTop, W, H - groundTop);
@@ -575,8 +619,8 @@ function paintScene(key) {
   if (water === "river") {
     // A river winding in from the distance, holding the sky.
     const river = ctx.createLinearGradient(0, horizon, 0, H);
-    river.addColorStop(0, "rgba(240,200,150,0.95)");
-    river.addColorStop(1, "rgba(110,110,140,0.9)");
+    river.addColorStop(0, light.sea[0]);
+    river.addColorStop(1, light.sea[2]);
     ctx.fillStyle = river;
     const x0 = W * (0.55 + rand() * 0.15);
     ctx.beginPath();
@@ -639,7 +683,7 @@ function paintScene(key) {
     }
     ctx.fillStyle = "#ffcf85";
     for (let k = 0; k < 3; k += 1) {
-      if (rand() < 0.45) ctx.fillRect(x + bw * (0.18 + rand() * 0.6), base - bh * (0.25 + rand() * 0.55), Math.max(2, bw * 0.12), Math.max(2, bh * 0.08));
+      if (rand() < light.lit) ctx.fillRect(x + bw * (0.18 + rand() * 0.6), base - bh * (0.25 + rand() * 0.55), Math.max(2, bw * 0.12), Math.max(2, bh * 0.08));
     }
   }
   if (spireAt != null) {
@@ -822,6 +866,13 @@ function worldEvent(content, year, { lo, hi, where, used }) {
   return { ...event, phrase };
 }
 
+// Era titles that suit anyone of the time; the rest are written from the Kent family's side.
+const GENERIC_ERAS = new Set(["now", "late-century", "postwar", "wars"]);
+const KENT = /kent|whitstable|seasalter|blean|canterbury|harbledown|womenswold|barham|\bash\b|eastry|bridge|herne|faversham|lyminge|tunstall|bekesbourne|woodnesborough|margate|dover/i;
+function eraFits(era, where) {
+  return GENERIC_ERAS.has(era.id) || KENT.test(where || "");
+}
+
 /** "I was born …" as said about someone, for a child who died young. */
 function thirdPerson(line, givenName, sex) {
   if (!line) return line;
@@ -954,6 +1005,8 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
     return Math.round(lo + ((hi - lo) * i) / (count + 1));
   };
   const anyPlace = beats.find((beat) => beat.place)?.place || "";
+  // Where they were around a given year: the place of the nearest fact in time that names one.
+  const placeNear = (year) => beats.filter((beat) => beat.place).sort((a, b) => Math.abs(a.year - year) - Math.abs(b.year - year))[0]?.place || "";
   const personKeys = { exact: [], region: [] };
   for (const beat of beats) {
     const keys = placeKeys(beat.place);
@@ -990,7 +1043,7 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
       usedEvents.add(event.text);
       beat.year = event.year;
       beat.line = `My world: ${event.phrase}.`;
-    } else if (era && !saidEras.has(era.id)) {
+    } else if (era && !saidEras.has(era.id) && eraFits(era, where)) {
       saidEras.add(era.id);
       beat.line = `My world: ${lowerFirst(era.title)}.`;
     } else {
@@ -1008,7 +1061,7 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
     if (picked?.again && (againCount >= 1 || shots.length < 2)) picked = null;
     if (!picked) {
       // No picture of this place and time: a painted stand-in, labelled as one.
-      const scene = sceneFor(beat.place || anyPlace, beat.year, `${person.id}${i}`);
+      const scene = sceneFor(beat.kind === "world" ? placeNear(beat.year) : beat.place, beat.year, `${person.id}${i}`, beat.kind);
       shots.push({
         kind: beat.kind,
         year: beat.year,
@@ -1021,7 +1074,7 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
         line: beat.line,
         say: spoken(beat.line),
         note: beat.note,
-        caption: `Painted for this film: ${scene.label}, ${decadeWords(beat.year)}`,
+        caption: scene.label ? `Painted for this film: ${scene.label}, ${decadeWords(beat.year)}` : `Painted for this film: ${decadeWords(beat.year)}, somewhere the file does not name`,
         credit: "A stand-in. No photograph of this place and time is in the archive yet.",
         commons: "",
         license: "",
@@ -1080,7 +1133,7 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
     kinSay: spoken(kinLine),
     title: {
       year: birth ? (birth.date.qualifier ? `c. ${birth.date.year}` : String(birth.date.year)) : String(firstYear),
-      era: startEra?.title || "",
+      era: startEra && eraFits(startEra, beats.map((beat) => beat.place || "").join(" | ")) ? startEra.title : "",
       place: cleanPlace(beats[0].place || "").replace(/^the /, ""),
     },
     costume: costumeFor((eraForYear(content, adultYear) || startEra || shots[0].era)?.id, person.sex, trade),

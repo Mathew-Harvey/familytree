@@ -127,7 +127,7 @@ What the site's film says, from the record:
 - I died in the Kent and Canterbury Hospital, Canterbury, on 2 November 2000, in my nineties.
 - I'm Elodie's great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/whitstable-harbour-station-c1920.jpg`: Whitstable Harbour station, about 1920. Wikimedia Commons. Public domain.
+Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1891.jpg`: A Whitstable oyster dredger at work, drawn in 1891. Bashford Dean. Wikimedia Commons. Public domain.
 
 **Prompt**
 
@@ -494,7 +494,7 @@ What the site's film says, from the record:
 - I died in Whitstable, Kent, in May 1890, in my eighties.
 - I'm Elodie's 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/sailor-woodcut.jpg`: A sailor smoking on a barrel. Woodcut, early 19th century. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smuggler at each stage of his trade. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -527,7 +527,7 @@ What the site's film says, from the record:
 - I probably died in Whitstable, Kent, in 1886, in my seventies. _(probable)_
 - I'm Elodie's 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smuggler at each stage of his trade. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -725,7 +725,7 @@ What the site's film says, from the record:
 - The file guesses I died in Blean, Kent, on 16 November 1750. _(a guess in the file)_
 - I'm Elodie's 7× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-carpenter-1694.jpg`: The carpenter, from Jan Luyken's book of trades, 1694. Luyken, Jan. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/rijks-william-iii-fishermans-hut-1689.jpg`: William III sleeps in a fisherman's hut on the English coast after landing, November 1688. Print by Pieter Pickaert, 1689. Pickaert, Pieter. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -1220,7 +1220,7 @@ What the site's film says, from the record:
 - My son Charles was born in East Teignmouth, Devon, about 1865. _(probable)_
 - I'm Elodie's 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/fishwife-newhaven-1830s.jpg`: A fisherman's wife from Newhaven selling fish in an Edinburgh market, 1830s. Not Devon; the trade Ellen Nathan followed at Teignmouth. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
@@ -1253,7 +1253,7 @@ What the site's film says, from the record:
 - My world: the Reform Act, 1832.
 - I'm Elodie's 5× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/fishwife-newhaven-1830s.jpg`: A fisherman's wife from Newhaven selling fish in an Edinburgh market, 1830s. Not Devon; the trade Ellen Nathan followed at Teignmouth. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
@@ -1286,7 +1286,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-2.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/rijks-dartmoor-cottage-1861.jpg`: A moorland cottage on Dartmoor, Devon, 1861. Palmer, William. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -1319,7 +1319,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/rijks-dartmoor-cottage-1861.jpg`: A moorland cottage on Dartmoor, Devon, 1861. Palmer, William. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -1948,7 +1948,7 @@ What the site's film says, from the record:
 - I died on 12 September 1911, in my nineties.
 - I'm Elodie's 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`: The brig Lagertha, built at Clifton, New Brunswick, in 1864. Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -1981,7 +1981,7 @@ What the site's film says, from the record:
 - I died in Chipman, Queens County, on 22 January 1903, in my eighties.
 - I'm Elodie's 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`: The brig Lagertha, built at Clifton, New Brunswick, in 1864. Norsk Maritimt Museum, Oslo (via DigitaltMuseum and Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -2016,7 +2016,7 @@ What the site's film says, from the record:
 - I died in Queens County, New Brunswick, in 1995, in my eighties.
 - I'm Elodie's great-great-aunt.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
@@ -2051,7 +2051,7 @@ What the site's film says, from the record:
 - I died in Chipman, Queens County, on 22 January 1990, aged about 80.
 - I'm Elodie's great-great-uncle.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
@@ -2253,15 +2253,15 @@ Great-great-aunt of Elodie. Record id `@I96@`.
 What the site's film says, from the record:
 - Hello. I'm Helen Glenn.
 - The file keeps no dates for me. My father Leslie David was born in Chipman, Queens County, on 25 February 1883.
-- My world: the builder and undertaker's town.
+- My world: the 1890s.
 - My world: the 1900s.
 - I'm Elodie's great-great-aunt.
 
-Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1883. An ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1883. An ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2286,7 +2286,7 @@ Great-great-uncle of Elodie. Record id `@I97@`.
 What the site's film says, from the record:
 - Hello. I'm Vernon Glenn.
 - The file keeps no dates for me. My father Leslie David was born in Chipman, Queens County, on 25 February 1883.
-- My world: the builder and undertaker's town.
+- My world: the 1890s.
 - My world: the 1900s.
 - I'm Elodie's great-great-uncle.
 
@@ -2294,7 +2294,7 @@ Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1883. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1883. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2323,7 +2323,7 @@ What the site's film says, from the record:
 - My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-uncle.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-carpenter-1830.jpg`: A carpenter with a saw in his workshop, his tools on the bench and the wall. Etching by David van der Kellen, 1830. Kellen, David van der (1804-1879). Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -2356,11 +2356,11 @@ What the site's film says, from the record:
 - My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-aunt.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A small-town street in Ontario, Canada, around 1864. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A street or field of the time and region, around 1864. An ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2455,7 +2455,7 @@ What the site's film says, from the record:
 - My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-uncle.
 
-Start frame (optional, for image-to-video): `assets/images/rijks-carpenter-1830.jpg`: A carpenter with a saw in his workshop, his tools on the bench and the wall. Etching by David van der Kellen, 1830. Kellen, David van der (1804-1879). Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -2571,7 +2571,7 @@ What the site's film says, from the record:
 - I probably died in Bekesbourne, Kent, on 14 May 1854, in my thirties. _(probable)_
 - I'm Elodie's 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -2604,7 +2604,7 @@ What the site's film says, from the record:
 - I probably died in Sidmouth, Devon, on 12 May 1861, aged about 60. _(probable)_
 - I'm Elodie's 5× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/rijks-dartmoor-cottage-1861.jpg`: A moorland cottage on Dartmoor, Devon, 1861. Palmer, William. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -2637,7 +2637,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 5× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -2670,7 +2670,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 5× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -2703,7 +2703,7 @@ What the site's film says, from the record:
 - My world: the Great Exhibition, 1851.
 - I'm Elodie's 5× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -2736,7 +2736,7 @@ What the site's film says, from the record:
 - I probably died in Sidmouth, Devon, on 3 April 1846, in my seventies. _(probable)_
 - I'm Elodie's 6× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+Start frame (optional, for image-to-video): `assets/images/rijks-dartmoor-cottage-1861.jpg`: A moorland cottage on Dartmoor, Devon, 1861. Palmer, William. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
 
 **Prompt**
 
@@ -2765,11 +2765,11 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Susan Webber.
 - I married William Radford in Sidmouth, Devon, on 26 January 1797.
-- My world: smugglers, dredgers and the French wars.
+- My world: the 1800s.
 - My world: the 1810s.
 - I'm Elodie's 6× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -2802,7 +2802,7 @@ What the site's film says, from the record:
 - My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -2835,7 +2835,7 @@ What the site's film says, from the record:
 - My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -2868,7 +2868,7 @@ What the site's film says, from the record:
 - I died in Shrewsbury, Shropshire, in 1958, in my seventies.
 - I'm Elodie's birth 3× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -2901,7 +2901,7 @@ What the site's film says, from the record:
 - I died in Shrewsbury, Shropshire, in 1983, in my nineties.
 - I'm Elodie's birth 3× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -3066,7 +3066,7 @@ What the site's film says, from the record:
 - I died in Swindon, Wiltshire, between October and December 1948, in my sixties.
 - I'm Elodie's birth 3× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -3099,7 +3099,7 @@ What the site's film says, from the record:
 - I died in Swindon, Wiltshire, between October and December 1975, in my eighties.
 - I'm Elodie's birth 3× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -3132,7 +3132,7 @@ What the site's film says, from the record:
 - I was probably a shoemaker. _(probable)_
 - I'm Elodie's birth 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -3165,7 +3165,7 @@ What the site's film says, from the record:
 - My son Albert William was born in Wincanton, Somerset, about 1886.
 - I'm Elodie's birth 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -3198,7 +3198,7 @@ What the site's film says, from the record:
 - My daughter Ellen Selina was born in Waltham Cross, Hertfordshire, on 15 October 1886.
 - I'm Elodie's birth 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -3231,7 +3231,7 @@ What the site's film says, from the record:
 - My daughter Rhoda Winifred W was born on 9 August 1889.
 - I'm Elodie's birth 4× great-grandmother.
 
-Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
@@ -3260,15 +3260,15 @@ Birth 4× great-grandfather of Elodie. Record id `@I132@`.
 What the site's film says, from the record:
 - Hello. I'm Maurice Owen.
 - My daughter Rhoda Winifred W was born on 9 August 1889.
-- My world: the builder and undertaker's town.
+- My world: the 1890s.
 - I died before 1891.
 - I'm Elodie's birth 4× great-grandfather.
 
-Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1889. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street or field of the time and region, around 1889. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
