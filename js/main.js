@@ -435,14 +435,14 @@ function renderTree(selectedId) {
       <div class="hud-card hud-title">
         <p class="kicker">Rooted at Elodie</p>
         <h1>The tree</h1>
-        <p class="hud-hint">${shown} of ${archive.people.length} people. Drag to move, scroll to zoom, choose anyone to light up the line between them and Elodie.</p>
+        <p class="hud-hint">${shown} of ${archive.people.length} people. Drag to move, scroll to zoom, choose anyone to light up the line between them and Elodie. Close family shows every direct line plus aunts, uncles and cousins; Everyone shows the whole file.</p>
       </div>
       <div class="hud-card hud-search">
         <input id="tree-search" type="search" placeholder="Find someone…" aria-label="Find someone on the tree" autocomplete="off" spellcheck="false">
         <ul id="tree-results" class="hud-results" role="listbox" hidden></ul>
       </div>
       <div class="hud-card segmented hud-modes" role="group" aria-label="Who to show">
-        <button type="button" class="mode-btn ${mode === "direct" ? "is-on" : ""}" data-mode="direct">Elodie’s lines</button>
+        <button type="button" class="mode-btn ${mode === "direct" ? "is-on" : ""}" data-mode="direct">Close family</button>
         <button type="button" class="mode-btn ${mode === "full" ? "is-on" : ""}" data-mode="full">Everyone</button>
       </div>
     </div>
@@ -490,7 +490,15 @@ function drawerHtml(person) {
   const parents = person.parents.map((parent) => `<li>${personLink(parent.id)}<span class="fine"> ${esc(parent.pedi || "parent")}</span></li>`).join("");
   const spouses = person.spouses.map((spouse) => `<li>${personLink(spouse.id)}</li>`).join("");
   const children = person.children.map((child) => `<li>${personLink(child.id)}</li>`).join("");
-  const facts = person.living ? "" : person.publicFacts.slice(0, 6).map((fact) => `<li><span class="drawer-fact-label">${esc(fact.label || fact.tag)}</span><span>${esc([fact.date?.display, fact.place].filter(Boolean).join(", ") || fact.value || "")}</span>${badge(fact.confidence)}</li>`).join("");
+  const siblings = [];
+  for (const parent of person.parents) {
+    for (const child of p(parent.id)?.children || []) {
+      if (child.id !== person.id && !siblings.includes(child.id)) siblings.push(child.id);
+    }
+  }
+  const siblingHtml = siblings.map((id) => `<li>${personLink(id)}</li>`).join("");
+  const noteCount = person.living ? 0 : person.publicNotes.length;
+  const facts = person.living ? "" : person.publicFacts.map((fact) => `<li><span class="drawer-fact-label">${esc(fact.label || fact.tag)}</span><span>${esc([fact.date?.display, fact.place].filter(Boolean).join(", ") || fact.value || "")}</span>${badge(fact.confidence)}</li>`).join("");
   return `<article class="drawer-person" data-palette="${era ? esc(era.palette) : ""}">
     <p class="kicker">${person.id === archive.rootId ? "The record starts here" : person.living ? "Living" : esc(person.years)}</p>
     <h2>${esc(person.displayName)}</h2>
@@ -503,7 +511,10 @@ function drawerHtml(person) {
       ${parents ? `<div><h3>Parents</h3><ul>${parents}</ul></div>` : ""}
       ${spouses ? `<div><h3>Spouse</h3><ul>${spouses}</ul></div>` : ""}
       ${children ? `<div><h3>Children</h3><ul>${children}</ul></div>` : ""}
+      ${siblingHtml ? `<div><h3>Siblings</h3><ul>${siblingHtml}</ul></div>` : ""}
     </div>
+    ${noteCount ? `<p class="fine">${noteCount} research note${noteCount === 1 ? "" : "s"} in the file, with sources, on the full record.</p>` : ""}
+    ${person.living ? "" : life ? `<p class="fine">The full record adds ${life.known?.length || 0} sourced facts, ${life.inferred?.length || 0} labelled inferences${life.vignette ? ", an imagined scene" : ""}${(life.films || []).length ? " and film of the time" : ""}.</p>` : ""}
     <p class="drawer-actions"><a class="button" href="#/person/${encodeURIComponent(person.id)}">Full record${life ? " and life and times" : ""}</a></p>
   </article>`;
 }

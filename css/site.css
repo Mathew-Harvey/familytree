@@ -1279,6 +1279,7 @@ body.in-tree #nav-toggle { color: #f4eee4; border-color: rgba(255, 255, 255, 0.2
 .tree-app .tree-node-name { font-size: 1rem; line-height: 1.12; font-weight: 600; }
 .tree-app .tree-node-meta { font-size: 0.72rem; color: var(--faded); }
 .tree-app .tree-node-sub { font-size: 0.66rem; color: var(--faded); }
+.tree-app .tree-node-detail { font-size: 0.7rem; color: var(--ink-soft); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Lines */
 .tree-app .link-parent { stroke: rgba(224, 190, 140, 0.55); stroke-width: 2; }

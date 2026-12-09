@@ -6,7 +6,7 @@
 import { generationLabel } from "./gedcom.js";
 
 export const NODE_W = 212;
-export const NODE_H = 92;
+export const NODE_H = 100;
 const INNER = 18;
 const BLOCK_GAP = 72;
 const ROW_GAP = 128;
@@ -35,6 +35,17 @@ export function visibleIds(archive, mode) {
   }
   for (const id of [...show]) {
     for (const step of person(archive, id).steps) show.add(step.id);
+  }
+  // Close family: the children of Elodie's parents and grandparents (aunts, uncles,
+  // siblings), the people they married, and their children (cousins).
+  for (const id of [...show]) {
+    const item = person(archive, id);
+    if (item.gen < 0 || item.gen > 2) continue;
+    for (const child of item.children) {
+      show.add(child.id);
+      for (const spouse of person(archive, child.id).spouses) show.add(spouse.id);
+      for (const grandchild of person(archive, child.id).children) show.add(grandchild.id);
+    }
   }
   return show;
 }
@@ -344,6 +355,26 @@ function monogram(item) {
   return (first + last).toUpperCase();
 }
 
+function shortPlace(place) {
+  if (!place) return "";
+  const parts = String(place).split(",").map((part) => part.trim()).filter(Boolean);
+  const drop = /^(england|united kingdom|uk|canada|new zealand|wales|scotland|ireland)$/i;
+  const kept = parts.filter((part) => !drop.test(part));
+  return kept.slice(0, 2).join(", ") || parts[0] || "";
+}
+
+function nodeDetail(item) {
+  const occupation = item.facts.find((fact) => fact.tag === "OCCU" && fact.value);
+  if (occupation) return occupation.value.split(/[;(]/)[0].trim();
+  const birth = item.facts.find((fact) => fact.tag === "BIRT" && fact.place) || item.facts.find((fact) => (fact.tag === "BAPM" || fact.tag === "CHR") && fact.place);
+  if (birth) return `b. ${shortPlace(birth.place)}`;
+  const death = item.facts.find((fact) => fact.tag === "DEAT" && fact.place);
+  if (death) return `d. ${shortPlace(death.place)}`;
+  const marriage = item.facts.find((fact) => fact.tag === "MARR" && fact.place);
+  if (marriage) return `m. ${shortPlace(marriage.place)}`;
+  return "";
+}
+
 function curve(link) {
   if (link.kind === "couple") {
     return `M ${link.x1} ${link.y1} L ${link.x2} ${link.y2}`;
@@ -405,11 +436,13 @@ export function mountTree(container, archive, mode, onSelect) {
     const birth = item.living ? null : item.publicFacts.find((fact) => fact.tag === "BIRT" && fact.date?.year);
     const born = birth ? ` data-born="${birth.date.year}"` : "";
     const mono = monogram(item);
+    const detail = item.living ? "" : nodeDetail(item);
     foreign.innerHTML = `<a xmlns="http://www.w3.org/1999/xhtml" class="${classes.join(" ")}" href="#/person/${encodeURIComponent(item.id)}" data-id="${escapeHtml(item.id)}" data-gen="${item.gen}"${born} title="${escapeHtml(item.displayName)}, ${escapeHtml(item.years)}">
       <span class="tree-node-mono" aria-hidden="true">${escapeHtml(mono)}</span>
       <span class="tree-node-text">
         <span class="tree-node-name">${escapeHtml(item.displayName)}</span>
         <span class="tree-node-meta">${escapeHtml(item.years)}</span>
+        ${detail ? `<span class="tree-node-detail">${escapeHtml(detail)}</span>` : ""}
         ${qualifier}
       </span>
     </a>`;
