@@ -2232,7 +2232,31 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
   };
 
   // Saving: the same film drawn again, at full size, into a video file.
+  // On a phone that can share files, the finished video goes to the share sheet (Save Video, or a
+  // message to the family) on the next press: the sheet needs a fresh tap, and ten seconds of
+  // drawing outlast the first one.
+  let shareable = null;
+  const shareSaved = async (button) => {
+    const file = shareable;
+    shareable = null;
+    button.textContent = "Save video";
+    try {
+      await navigator.share({ files: [file], title: `${script.name}, ${script.years}` });
+    } catch (error) {
+      if (error?.name !== "AbortError") download(file);
+    }
+  };
+  const download = (blob) => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = blob.name || "film.webm";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+  };
   const save = async (button) => {
+    if (shareable) return shareSaved(button);
     if (typeof MediaRecorder !== "function" || !canvas.captureStream) {
       button.textContent = "Saving needs a newer browser";
       return;
@@ -2263,16 +2287,19 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
     });
     recorder.stop();
     await done;
-    const blob = new Blob(chunks, { type: recorder.mimeType || type || "video/webm" });
-    const ext = /mp4/.test(blob.type) ? "mp4" : "webm";
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = `${script.name.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "")}-${script.years.replace(/[^0-9]+/g, "-").replace(/^-|-$/g, "")}.${ext}`;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+    const kind = (recorder.mimeType || type || "video/webm").split(";")[0];
+    const ext = /mp4/.test(kind) ? "mp4" : "webm";
+    const name = `${script.name.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "")}-${script.years.replace(/[^0-9]+/g, "-").replace(/^-|-$/g, "")}.${ext}`;
+    const file = new File(chunks, name, { type: kind });
     button.disabled = false;
+    const phone = window.matchMedia("(pointer: coarse)").matches;
+    if (phone && navigator.canShare?.({ files: [file] })) {
+      shareable = file;
+      button.textContent = "Share or save it";
+      button.focus();
+      return;
+    }
+    download(file);
     button.textContent = "Save video";
   };
 
