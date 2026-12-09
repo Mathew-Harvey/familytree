@@ -128,6 +128,8 @@ for (const person of archive.people) {
   if (!script) continue;
   const span = lifespan(person);
   const first = script.shots[0];
+  // A painted stand-in is never a start frame: only a real, credited picture is.
+  const startFrame = script.shots.find((shot) => !shot.painted) || null;
   const birthPlace = (person.publicFacts.find((fact) => fact.tag === "BIRT" && fact.place) || person.publicFacts.find((fact) => fact.place))?.place || "";
   const setting = settingFor(birthPlace) || settingFor(script.shots.map((shot) => shot.caption).join(" ")) || "a street or field of the time and region";
   const sex = script.sex;
@@ -157,7 +159,7 @@ ${script.kin ? `${script.kin}. ` : ""}Record id \`${person.id}\`.${young ? "\n\n
 What the site's film says, from the record:
 ${[script.intro, ...script.shots.map((shot) => shot.line + (shot.note ? ` _(${shot.note.toLowerCase()})_` : "")).filter(Boolean), script.kinLine].filter(Boolean).map((line) => `- ${line}`).join("\n")}
 ${young ? "" : `
-Start frame (optional, for image-to-video): \`assets/images/${first.file}\`: ${first.caption}. ${first.credit}${/BY-SA/i.test(first.license) ? " Share-alike: a video made from it must carry the same licence and credit." : ""}
+${startFrame ? `Start frame (optional, for image-to-video): \`assets/images/${startFrame.file}\`: ${startFrame.caption}. ${startFrame.credit}${/BY-SA/i.test(startFrame.license) ? " Share-alike: a video made from it must carry the same licence and credit." : ""}` : "No credited picture of this place and time is in the archive yet: make the clip from the prompt alone."}
 
 **Prompt**
 

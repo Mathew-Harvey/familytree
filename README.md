@@ -120,7 +120,9 @@ Every person with a dated fact has a ten-second film on their page and in Deep t
 
 The lines keep the file's words for certainty: a guess is said as "The file guesses …", a probable fact as "I was probably …". The pictures show the person's time and place, never the person, and the film says so under the screen. The voice is off by default (the speaker button turns it on, using the browser's own speech). Save makes a real 1080 × 1080 video file of the film, where the browser can record a canvas.
 
-Living people have no film. Nobody who died young is given an imagined adult figure.
+Where the archive has no picture of a place and time, the film paints one at dusk: the lie of the land, water, the kind of settlement and the things of the period (sailing smacks, then steamers, telegraph poles, power lines), captioned "Painted for this film" with a note that no photograph is in the archive yet. Where the record runs out, a shot names a dated world event from `data/eras.json` that fell in their lifetime and their part of the world ("My world: the Great Exhibition, 1851.").
+
+Living people have no film. A child who died young has no figure and no words of their own: their film is told about them, in the third person, and ends with a small light rather than a silhouette.
 
 An AI-generated clip can be shown in place of the drawn film. `node scripts/video-prompts.mjs` writes `docs/video-prompts.md`, one prompt per deceased person, with the starting picture, the setting, the clothes, what to avoid, and an ffmpeg line to make a 720 × 720 clip under about 1.5 MB. Put the clip at `assets/films/<id>.mp4` and add an entry to `data/imagined.json`; the site then plays it with the label "Imagined · AI · not a likeness". The validator refuses a clip for a living person, a clip without a note and credit, or a clip over 4 MB.
 

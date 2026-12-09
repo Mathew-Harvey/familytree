@@ -278,7 +278,8 @@ function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys
     if (forTrade) score += beat.kind === "work" ? 7 : 2;
     if (forLife) score += 2.5;
     if (inEra) score += 2;
-    if (year !== null) score += Math.max(0, 1 - Math.abs(year - beat.year) / 40);
+    // Near the year counts; for work, a picture of the trade near the year they did it beats a later one.
+    if (year !== null) score += beat.kind === "work" ? Math.max(-2, 2 - Math.abs(year - beat.year) / 15) : Math.max(0, 1 - Math.abs(year - beat.year) / 40);
     const text = pictureText(meta);
     for (const theme of THEMES) {
       if (!theme.test.test(text)) continue;
@@ -315,6 +316,442 @@ function choosePicture(beat, { pictures, life, era, used, seed, span, personKeys
   return first ? { meta: first, score: 0, modern: false, again: true } : null;
 }
 
+// ---- Painted stand-ins --------------------------------------------------------------
+// Where the archive has no picture of a place and time, the film paints one: the lie of
+// the land, water, the kind of settlement, and the things of the period, at dusk. It is
+// captioned as painted. Labels say only what the record's place name already says.
+const SCENES = [
+  { test: /vancouver|british columbia/i, land: "mountains", water: "sea", town: "city", label: "Vancouver, between the mountains and the sea" },
+  { test: /lyttelton/i, land: "hills", water: "sea", town: "town", label: "Lyttelton harbour" },
+  { test: /christchurch/i, land: "hills", water: "", town: "town", label: "Christchurch, under the Port Hills" },
+  { test: /dunedin/i, land: "hills", water: "sea", town: "town", label: "Dunedin harbour" },
+  { test: /new zealand/i, land: "hills", water: "", town: "village", label: "New Zealand" },
+  { test: /dover/i, land: "cliffs", water: "sea", town: "town", label: "Dover and its cliffs" },
+  { test: /sidmouth|salcombe/i, land: "cliffs", water: "sea", town: "town", label: "Sidmouth and the red cliffs" },
+  { test: /whitstable|seasalter|herne|margate|sheerness|faversham/i, land: "low", water: "sea", town: "town", label: "the north Kent coast" },
+  { test: /teignmouth|torquay|torbay/i, land: "hills", water: "sea", town: "town", label: "the Devon coast" },
+  { test: /swanage/i, land: "hills", water: "sea", town: "town", label: "Swanage bay" },
+  { test: /portsmouth|chatham|sandwich/i, land: "low", water: "sea", town: "town", label: "{place} by the water" },
+  { test: /beaumaris|anglesey/i, land: "mountains", water: "sea", town: "village", label: "Anglesey, across the water from the mountains" },
+  { test: /singapore|katong/i, land: "low", water: "sea", town: "town", palms: true, label: "Singapore by the sea" },
+  { test: /saint john|quispamsis|kings county/i, land: "forest", water: "river", town: "village", label: "the Saint John River country, New Brunswick" },
+  { test: /chipman|queens county|fredericton|new brunswick|nova scotia/i, land: "forest", water: "river", town: "village", label: "the woods and rivers of New Brunswick" },
+  { test: /stayner|simcoe/i, land: "flat", water: "", town: "village", label: "farm country in Simcoe County, Ontario" },
+  { test: /windsor,? ontario/i, land: "flat", water: "river", town: "town", label: "Windsor, Ontario, on the Detroit River" },
+  { test: /kingston/i, land: "flat", water: "sea", town: "town", label: "Kingston, on Lake Ontario" },
+  { test: /ontario|canada/i, land: "forest", water: "", town: "village", label: "Ontario" },
+  { test: /\bhay\b|brecknock|forden|montgomery|shrewsbury|shropshire/i, land: "hills", water: "river", town: "village", label: "the hills of the Welsh border" },
+  { test: /wales/i, land: "hills", water: "", town: "village", label: "the hills of Wales" },
+  { test: /totnes|newton abbot|exeter|dartmoor|devon/i, land: "hills", water: "river", town: "village", label: "the Devon hills" },
+  { test: /canterbury|bristol|swindon|london|cirencester|epsom|greenwich|edinburgh/i, land: "low", water: "", town: "city", label: "{place}" },
+  { test: /kent|womenswold|barham|lyminge|tunstall|bekesbourne|woodnesborough|eastry|\bash\b|blean|harbledown|bridge/i, land: "low", water: "", town: "village", oast: true, label: "the Kent countryside" },
+  { test: /england|wiltshire|gloucester|dorset|somerset/i, land: "low", water: "", town: "village", label: "the English countryside" },
+];
+
+function periodOf(year) {
+  if (!year || year < 1840) return "old";
+  if (year < 1900) return "victorian";
+  if (year < 1950) return "between";
+  return "modern";
+}
+
+/** A painted scene for a place and year: its file key (read by the painter) and its label. */
+export function sceneFor(place, year, seed) {
+  const text = String(place || "");
+  const entry = SCENES.find((item) => item.test.test(text)) || { land: "low", water: "", town: "village", label: "" };
+  const town = cleanPlace(text).replace(/^the /, "").split(",")[0].replace(/ district$/, "").trim();
+  const label = (entry.label || town || "a place the file does not name").replace("{place}", town || "the town");
+  const spec = [entry.land, entry.water || "-", entry.town, entry.oast ? "oast" : entry.palms ? "palms" : "-", periodOf(year), hash(`${seed}${text}`) % 100000];
+  return { file: `painted:${spec.join(":")}`, label };
+}
+
+function rng(seed) {
+  let a = seed >>> 0 || 1;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Paint the scene a `painted:` key describes, at dusk, onto a new canvas. */
+function paintScene(key) {
+  const [, land, water, town, extra, period, seedText] = key.split(":");
+  const rand = rng(Number(seedText) || 7);
+  const W = 1000;
+  const H = 1000;
+  const canvas = document.createElement("canvas");
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const horizon = H * (land === "mountains" ? 0.6 : 0.58);
+  const shore = water === "sea" ? H * 0.76 : horizon;
+  const sunX = W * (0.6 + rand() * 0.2);
+  const sunY = horizon - H * (0.05 + rand() * 0.05);
+
+  // Sky: night blue above, warm at the horizon, a low sun, long clouds.
+  const sky = ctx.createLinearGradient(0, 0, 0, horizon);
+  sky.addColorStop(0, "#1c2440");
+  sky.addColorStop(0.45, "#58597a");
+  sky.addColorStop(0.8, "#d99a70");
+  sky.addColorStop(1, "#f5cf96");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, horizon + 2);
+  const sunGlow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, W * 0.42);
+  sunGlow.addColorStop(0, "rgba(255,236,190,0.95)");
+  sunGlow.addColorStop(0.08, "rgba(255,214,150,0.65)");
+  sunGlow.addColorStop(0.4, "rgba(240,160,110,0.18)");
+  sunGlow.addColorStop(1, "rgba(240,160,110,0)");
+  ctx.fillStyle = sunGlow;
+  ctx.fillRect(0, 0, W, horizon);
+  ctx.fillStyle = "#fff4d8";
+  ctx.beginPath();
+  ctx.arc(sunX, sunY, W * 0.028, 0, Math.PI * 2);
+  ctx.fill();
+  for (let i = 0; i < 7; i += 1) {
+    const cx = rand() * W;
+    const cy = H * (0.08 + rand() * 0.34);
+    const rx = W * (0.12 + rand() * 0.22);
+    const ry = H * (0.012 + rand() * 0.018);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(1, ry / rx);
+    const cloud = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    const lit = cy > H * 0.25 ? "255,200,160" : "190,170,190";
+    cloud.addColorStop(0, `rgba(${lit},0.42)`);
+    cloud.addColorStop(1, `rgba(${lit},0)`);
+    ctx.fillStyle = cloud;
+    ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
+    ctx.restore();
+  }
+
+  // A ridge line from summed waves.
+  const ridge = (base, amp, freq, phase, jag = 0) => {
+    const points = [];
+    for (let x = -10; x <= W + 10; x += 8) {
+      const u = x / W;
+      let y = Math.sin(u * freq + phase) * 0.55 + Math.sin(u * freq * 2.3 + phase * 1.7) * 0.3 + Math.sin(u * freq * 5.1 + phase * 0.6) * 0.15;
+      if (jag) y += (rand() - 0.5) * jag;
+      points.push([x, base - amp * (0.5 + y * 0.5)]);
+    }
+    return points;
+  };
+  const fillRidge = (points, bottom, colour) => {
+    ctx.fillStyle = colour;
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], bottom);
+    for (const [x, y] of points) ctx.lineTo(x, y);
+    ctx.lineTo(points[points.length - 1][0], bottom);
+    ctx.closePath();
+    ctx.fill();
+  };
+
+  // Far land.
+  if (land === "mountains") {
+    const far = [];
+    let y = horizon - H * 0.12;
+    for (let x = -20; x <= W + 20; x += 18) {
+      y += (rand() - 0.5) * H * 0.05;
+      y = Math.max(horizon - H * 0.3, Math.min(horizon - H * 0.06, y));
+      far.push([x, y]);
+    }
+    fillRidge(far, horizon + 2, "#6d6f8c");
+    ctx.strokeStyle = "rgba(255,240,230,0.55)";
+    ctx.lineWidth = 3;
+    for (let i = 1; i < far.length - 1; i += 1) {
+      if (far[i][1] < far[i - 1][1] && far[i][1] < far[i + 1][1] && far[i][1] < horizon - H * 0.16) {
+        ctx.beginPath();
+        ctx.moveTo(far[i][0] - 14, far[i][1] + 12);
+        ctx.lineTo(far[i][0], far[i][1] + 1);
+        ctx.lineTo(far[i][0] + 12, far[i][1] + 10);
+        ctx.stroke();
+      }
+    }
+    fillRidge(ridge(horizon, H * 0.08, 9, rand() * 6), horizon + 2, "#4a4c66");
+  } else if (land === "hills" || land === "cliffs") {
+    fillRidge(ridge(horizon, H * 0.1, 5, rand() * 6), horizon + 2, "#7a7890");
+    fillRidge(ridge(horizon + 2, H * 0.055, 7, rand() * 6), horizon + 2, "#5a5d66");
+  } else if (land === "forest") {
+    fillRidge(ridge(horizon, H * 0.04, 4, rand() * 6), horizon + 2, "#6a6c80");
+  } else {
+    fillRidge(ridge(horizon, H * 0.018, 6, rand() * 6), horizon + 2, "#77768a");
+  }
+
+  // Water and land below the horizon.
+  const groundTop = water === "sea" ? shore : horizon;
+  if (water === "sea") {
+    const sea = ctx.createLinearGradient(0, horizon, 0, shore);
+    sea.addColorStop(0, "#e9c29a");
+    sea.addColorStop(0.35, "#8a8095");
+    sea.addColorStop(1, "#3d4459");
+    ctx.fillStyle = sea;
+    ctx.fillRect(0, horizon, W, shore - horizon + 2);
+    ctx.strokeStyle = "rgba(255,232,190,0.7)";
+    for (let i = 0; i < 70; i += 1) {
+      const d = rand();
+      const y = horizon + (shore - horizon) * d * d;
+      const len = W * (0.01 + d * 0.05) * (0.5 + rand());
+      const x = sunX + (rand() - 0.5) * W * (0.04 + d * 0.22);
+      ctx.globalAlpha = 0.25 + (1 - d) * 0.5;
+      ctx.lineWidth = 1 + d * 2;
+      ctx.beginPath();
+      ctx.moveTo(x - len / 2, y);
+      ctx.lineTo(x + len / 2, y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    if (land === "cliffs") {
+      // Cliffs on the left, catching the last light.
+      ctx.fillStyle = "#b9a58e";
+      ctx.beginPath();
+      ctx.moveTo(0, horizon - H * 0.09);
+      ctx.lineTo(W * 0.24, horizon - H * 0.07);
+      ctx.lineTo(W * 0.3, horizon + H * 0.04);
+      ctx.lineTo(W * 0.34, shore);
+      ctx.lineTo(0, shore);
+      ctx.fill();
+      ctx.fillStyle = "#4b4a3c";
+      ctx.fillRect(0, horizon - H * 0.1, W * 0.25, H * 0.016);
+    }
+    // A boat of the period.
+    const bx = W * (0.62 + rand() * 0.22);
+    const by = horizon + (shore - horizon) * 0.3;
+    const s = H * 0.05;
+    ctx.fillStyle = "#2a2630";
+    ctx.beginPath();
+    ctx.moveTo(bx - s * 0.7, by);
+    ctx.lineTo(bx + s * 0.7, by);
+    ctx.lineTo(bx + s * 0.5, by + s * 0.16);
+    ctx.lineTo(bx - s * 0.55, by + s * 0.16);
+    ctx.fill();
+    if (period === "between") {
+      ctx.fillRect(bx - s * 0.35, by - s * 0.22, s * 0.6, s * 0.22);
+      ctx.fillRect(bx - s * 0.05, by - s * 0.5, s * 0.14, s * 0.3);
+      ctx.fillStyle = "rgba(90,80,90,0.35)";
+      for (let i = 0; i < 6; i += 1) {
+        ctx.beginPath();
+        ctx.arc(bx + s * (0.05 - i * 0.22), by - s * (0.6 + i * 0.08), s * (0.08 + i * 0.03), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else {
+      ctx.fillRect(bx - s * 0.02, by - s * 1.3, s * 0.04, s * 1.3);
+      ctx.beginPath();
+      if (period === "modern") {
+        ctx.moveTo(bx + s * 0.03, by - s * 1.25);
+        ctx.lineTo(bx + s * 0.55, by - s * 0.08);
+        ctx.lineTo(bx + s * 0.03, by - s * 0.08);
+      } else {
+        ctx.moveTo(bx - s * 0.03, by - s * 1.2);
+        ctx.lineTo(bx - s * 0.6, by - s * 0.75);
+        ctx.lineTo(bx - s * 0.62, by - s * 0.1);
+        ctx.lineTo(bx - s * 0.03, by - s * 0.1);
+        ctx.moveTo(bx + s * 0.03, by - s * 1.1);
+        ctx.lineTo(bx + s * 0.45, by - s * 0.1);
+        ctx.lineTo(bx + s * 0.03, by - s * 0.1);
+      }
+      ctx.fill();
+    }
+  }
+  const ground = ctx.createLinearGradient(0, groundTop, 0, H);
+  ground.addColorStop(0, water === "sea" ? "#5b5446" : "#5c5a46");
+  ground.addColorStop(0.35, "#3b3828");
+  ground.addColorStop(1, "#16140e");
+  ctx.fillStyle = ground;
+  ctx.fillRect(0, groundTop, W, H - groundTop);
+  if (water !== "sea") {
+    // Fields running to the horizon.
+    ctx.strokeStyle = "rgba(30,28,18,0.55)";
+    for (let i = 0; i < 7; i += 1) {
+      const y = horizon + (H - horizon) * Math.pow((i + 1) / 8, 1.8);
+      ctx.lineWidth = 1 + i * 0.6;
+      ctx.beginPath();
+      ctx.moveTo(0, y + (rand() - 0.5) * 10);
+      ctx.bezierCurveTo(W * 0.3, y + (rand() - 0.5) * 20, W * 0.7, y + (rand() - 0.5) * 20, W, y + (rand() - 0.5) * 10);
+      ctx.stroke();
+    }
+  }
+  if (water === "river") {
+    // A river winding in from the distance, holding the sky.
+    const river = ctx.createLinearGradient(0, horizon, 0, H);
+    river.addColorStop(0, "rgba(240,200,150,0.95)");
+    river.addColorStop(1, "rgba(110,110,140,0.9)");
+    ctx.fillStyle = river;
+    const x0 = W * (0.55 + rand() * 0.15);
+    ctx.beginPath();
+    ctx.moveTo(x0 - 4, horizon + 1);
+    ctx.bezierCurveTo(x0 - W * 0.2, horizon + H * 0.1, x0 + W * 0.25, horizon + H * 0.2, W * 0.45, H);
+    ctx.lineTo(W * 0.95, H);
+    ctx.bezierCurveTo(x0 + W * 0.4, horizon + H * 0.2, x0 - W * 0.1, horizon + H * 0.1, x0 + 6, horizon + 1);
+    ctx.fill();
+  }
+
+  // Trees along the horizon: spruce in the north woods, rounded crowns elsewhere.
+  const treeLine = (count, y0, size, colour, spruce) => {
+    ctx.fillStyle = colour;
+    for (let i = 0; i < count; i += 1) {
+      const x = rand() * W;
+      const h = size * (0.6 + rand() * 0.8);
+      ctx.beginPath();
+      if (spruce) {
+        ctx.moveTo(x, y0 - h);
+        ctx.lineTo(x + h * 0.22, y0);
+        ctx.lineTo(x - h * 0.22, y0);
+      } else {
+        ctx.ellipse(x, y0 - h * 0.45, h * 0.42, h * 0.45, 0, 0, Math.PI * 2);
+      }
+      ctx.fill();
+    }
+  };
+  if (land === "forest") {
+    treeLine(90, horizon + 3, H * 0.07, "#3c3f44", true);
+    treeLine(50, horizon + H * 0.03, H * 0.1, "#2b2d2c", true);
+  } else if (water !== "sea") {
+    treeLine(26, horizon + 3, H * 0.035, "#4b4a4a", false);
+  }
+
+  // The settlement on the skyline, with lit windows.
+  const settle = { village: [7, 0.035], town: [16, 0.05], city: [26, 0.07] }[town] || [7, 0.035];
+  const left = water === "sea" ? 0 : W * 0.04;
+  const right = water === "sea" ? W * 0.55 : W * 0.96;
+  const base = water === "sea" ? shore - H * 0.005 : horizon + H * 0.012;
+  const smoke = [];
+  const buildings = [];
+  for (let i = 0; i < settle[0]; i += 1) buildings.push(left + (right - left) * ((i + rand() * 0.6) / settle[0]));
+  const spireAt = buildings[Math.floor(buildings.length * (0.3 + rand() * 0.4))];
+  for (const x of buildings) {
+    const tall = period === "modern" && town === "city" && rand() < 0.35;
+    const bw = W * (0.025 + rand() * 0.03);
+    const bh = H * settle[1] * (tall ? 2.6 + rand() * 1.4 : 0.6 + rand() * 0.6);
+    ctx.fillStyle = "#26211d";
+    ctx.fillRect(x, base - bh, bw, bh);
+    if (period !== "modern" || rand() < 0.5) {
+      ctx.beginPath();
+      ctx.moveTo(x - bw * 0.08, base - bh);
+      ctx.lineTo(x + bw / 2, base - bh - bw * 0.45);
+      ctx.lineTo(x + bw * 1.08, base - bh);
+      ctx.fill();
+      if (period !== "modern") {
+        ctx.fillRect(x + bw * 0.7, base - bh - bw * 0.45, bw * 0.12, bw * 0.3);
+        if (period !== "old" && rand() < 0.5) smoke.push([x + bw * 0.76, base - bh - bw * 0.5]);
+      }
+    }
+    ctx.fillStyle = "#ffcf85";
+    for (let k = 0; k < 3; k += 1) {
+      if (rand() < 0.45) ctx.fillRect(x + bw * (0.18 + rand() * 0.6), base - bh * (0.25 + rand() * 0.55), Math.max(2, bw * 0.12), Math.max(2, bh * 0.08));
+    }
+  }
+  if (spireAt != null) {
+    // A church: a stone tower and spire in Britain, a timber spire in Canada, a cathedral in a city.
+    const sw = W * (town === "city" ? 0.04 : 0.026);
+    const sh = H * (town === "city" ? 0.11 : 0.07);
+    ctx.fillStyle = "#211c19";
+    ctx.fillRect(spireAt, base - sh, sw, sh);
+    ctx.beginPath();
+    ctx.moveTo(spireAt - sw * 0.05, base - sh);
+    ctx.lineTo(spireAt + sw / 2, base - sh - sh * 0.9);
+    ctx.lineTo(spireAt + sw * 1.05, base - sh);
+    ctx.fill();
+  }
+  if (extra === "oast") {
+    // An oast house: the round kiln and white cowl of the Kent hop farms.
+    const ox = W * (0.66 + rand() * 0.2);
+    const ow = W * 0.04;
+    const oh = H * 0.05;
+    ctx.fillStyle = "#2a221d";
+    ctx.fillRect(ox, base - oh, ow, oh);
+    ctx.fillRect(ox + ow, base - oh * 0.7, ow * 1.6, oh * 0.7);
+    ctx.beginPath();
+    ctx.moveTo(ox - ow * 0.05, base - oh);
+    ctx.lineTo(ox + ow / 2, base - oh - ow * 1.3);
+    ctx.lineTo(ox + ow * 1.05, base - oh);
+    ctx.fill();
+    ctx.fillStyle = "#e9dfcf";
+    ctx.beginPath();
+    ctx.moveTo(ox + ow * 0.32, base - oh - ow * 1.18);
+    ctx.lineTo(ox + ow * 0.5, base - oh - ow * 1.5);
+    ctx.lineTo(ox + ow * 0.74, base - oh - ow * 1.2);
+    ctx.fill();
+  }
+  if (extra === "palms") {
+    ctx.strokeStyle = "#221d1a";
+    ctx.lineWidth = 5;
+    for (let i = 0; i < 4; i += 1) {
+      const px = W * (0.6 + i * 0.09);
+      const top = shore - H * (0.12 + rand() * 0.06);
+      ctx.beginPath();
+      ctx.moveTo(px, shore + 4);
+      ctx.quadraticCurveTo(px + 10, (shore + top) / 2, px + 6, top);
+      ctx.stroke();
+      for (let f = 0; f < 6; f += 1) {
+        const a = -Math.PI / 2 + (f - 2.5) * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(px + 6, top);
+        ctx.quadraticCurveTo(px + 6 + Math.cos(a) * 30, top + Math.sin(a) * 18, px + 6 + Math.cos(a) * 46, top + 16);
+        ctx.stroke();
+      }
+    }
+  }
+  for (const [x, y] of smoke) {
+    for (let i = 0; i < 5; i += 1) {
+      ctx.fillStyle = `rgba(120,110,120,${0.22 - i * 0.035})`;
+      ctx.beginPath();
+      ctx.arc(x + i * 7, y - i * 9, 4 + i * 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Poles and wires once the telegraph and the grid arrive.
+  if (period === "between" || period === "modern") {
+    ctx.strokeStyle = "#1b1813";
+    ctx.fillStyle = "#1b1813";
+    const poles = [];
+    for (let i = 0; i < 5; i += 1) {
+      const d = i / 4;
+      const x = W * (0.98 - d * 0.42);
+      const y = H * (0.98 - d * 0.3);
+      const h = H * (0.36 - d * 0.27);
+      poles.push([x, y - h, h]);
+      ctx.lineWidth = Math.max(1.5, 7 - d * 5);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y - h);
+      ctx.stroke();
+      ctx.fillRect(x - h * 0.12, y - h * 0.97, h * 0.24, Math.max(1.5, h * 0.018));
+    }
+    ctx.lineWidth = 1.2;
+    for (const off of [-0.1, 0.1]) {
+      ctx.beginPath();
+      for (let i = 0; i < poles.length - 1; i += 1) {
+        const [x1, y1, h1] = poles[i];
+        const [x2, y2, h2] = poles[i + 1];
+        const ax = x1 + off * h1;
+        const ay = y1 + h1 * 0.03;
+        const bx = x2 + off * h2;
+        const by = y2 + h2 * 0.03;
+        ctx.moveTo(ax, ay);
+        ctx.quadraticCurveTo((ax + bx) / 2, Math.max(ay, by) + 12, bx, by);
+      }
+      ctx.stroke();
+    }
+  }
+
+  // Grass in the foreground, darkest at the bottom.
+  ctx.strokeStyle = "rgba(14,12,8,0.75)";
+  for (let i = 0; i < 260; i += 1) {
+    const x = rand() * W;
+    const y = H * (0.86 + rand() * 0.16);
+    const len = H * (0.015 + rand() * 0.035);
+    ctx.lineWidth = 1 + rand() * 1.6;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + (rand() - 0.5) * 10, y - len * 0.6, x + (rand() - 0.5) * 16, y - len);
+    ctx.stroke();
+  }
+  return canvas;
+}
+
 function reframe([fx, fy], i) {
   return [clamp01(fx + (i % 2 ? 0.22 : -0.22)), clamp01(fy + (i % 2 ? -0.08 : 0.08))];
 }
@@ -349,6 +786,64 @@ function spouseFor(archive, person, fact) {
   return null;
 }
 
+// World events from data/eras.json, and where in the world each one matters.
+const EVENT_PLACES = [
+  { test: /whitstable|canterbury|kent|faversham|crab and winkle|oyster/i, place: /kent|whitstable|canterbury|seasalter|blean|herne|faversham|margate|dover|womenswold|barham|lyminge|ash\b|eastry|bridge|harbledown/i },
+  { test: /canada|new brunswick|chipman|halifax/i, place: /canada|ontario|new brunswick|nova scotia|british columbia|vancouver/i },
+  { test: /christchurch|new zealand/i, place: /new zealand|christchurch|lyttelton|dunedin/i },
+  { test: /singapore|malayan/i, place: /singapore|malaya|katong/i },
+  { test: /britain|national service|coronation|general strike|reform act|civil registration|census|education act|queen victoria|dreadnought|great exhibition|grapple|north sea flood|swing riots|jacobite|george ii|glorious revolution|james ii|great storm|act of union|american war|french wars|seven years/i, place: /england|wales|scotland|kent|devon|dorset|wiltshire|gloucester|london|bristol|swindon|shrewsbury|brecknock|montgomery|anglesey/i },
+];
+const THE_EVENT = /^(First|Second|Great|Glorious|Jacobite|American|French|Seven|Moon|Coronation|General|Malayan|North|Salk|Halifax|Canterbury|Reform|Swing|Oyster|Education|Confederation|Act|Christchurch|Census|Last)\b/;
+
+function worldEvent(content, year, { lo, hi, where, used }) {
+  const events = [];
+  for (const era of content.eras || []) {
+    for (const text of era.worldEvents || []) {
+      const decade = text.match(/\b(1[6-9]\d|20[0-2])0s\b/);
+      const found = text.match(/\b(1[6-9]\d{2}|20[0-2]\d)\b/);
+      const at = found ? Number(found[1]) : decade ? Number(`${decade[1]}5`) : null;
+      if (!at || at < lo || at > hi || used.has(text)) continue;
+      const scope = EVENT_PLACES.find((item) => item.test.test(text));
+      if (scope && !scope.place.test(where)) continue;
+      events.push({ text, year: at });
+    }
+  }
+  // Paperwork (a census, registration) only when nothing livelier falls near.
+  const dull = (item) => (/census|civil registration/i.test(item.text) ? 14 : 0);
+  events.sort((a, b) => Math.abs(a.year - year) + dull(a) - (Math.abs(b.year - year) + dull(b)));
+  const event = events.find((item) => Math.abs(item.year - year) <= 25);
+  if (!event) return null;
+  let phrase = event.text.replace(/^Census, (\d{4})$/, "the $1 census");
+  if (phrase !== event.text) return { ...event, phrase };
+  if (/Act\b/.test(phrase) && !/^Act\b/.test(phrase) && !/^(Britain)/.test(phrase)) phrase = `the ${phrase}`;
+  else if (THE_EVENT.test(phrase)) phrase = `the ${phrase === phrase.toUpperCase() ? phrase : phrase.replace(/^Last\b/, "last")}`;
+  else if (/^(Influenza|Civil|A)\b/.test(phrase)) phrase = lowerFirst(phrase);
+  return { ...event, phrase };
+}
+
+/** "I was born …" as said about someone, for a child who died young. */
+function thirdPerson(line, givenName, sex) {
+  if (!line) return line;
+  const she = sex === "F" ? "she" : sex === "M" ? "he" : "they";
+  const her = sex === "F" ? "her" : sex === "M" ? "his" : "their";
+  const cap = (word) => word[0].toUpperCase() + word.slice(1);
+  let text = line
+    .replace(/\bI'm\b/g, `${she} is`)
+    .replace(/\bI was\b/g, `${she} ${she === "they" ? "were" : "was"}`)
+    .replace(/\bI\b/g, she)
+    .replace(/\bMy\b/g, cap(her))
+    .replace(/\bmy\b/g, her)
+    .replace(/\bme\b/g, sex === "F" ? "her" : sex === "M" ? "him" : "them");
+  if (givenName) text = text.replace(new RegExp(`\\b${she}\\b`), givenName);
+  return text[0].toUpperCase() + text.slice(1);
+}
+
+function decadeWords(year) {
+  if (!year) return "a time the file does not date";
+  return year >= 2020 ? "the 2020s" : `the ${Math.floor(year / 10) * 10}s`;
+}
+
 /**
  * The film's plan: three shots, each a beat of the record, a picture of its time and
  * place, and one first-person line. Null for the living, or where nothing in the file
@@ -377,7 +872,8 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
   if (work) {
     const phrase = workPhrase(work.value);
     const text = work.confidence === "guess" ? `The file guesses I was ${phrase}.` : sure(work.confidence, `I was ${phrase}.`);
-    const year = work.date?.year || (span ? Math.round(span.start + Math.min(35, (span.end - span.start) / 2)) : birth?.date?.year ? birth.date.year + 30 : null);
+    const named = String(work.value).match(/\b(1[5-9]\d{2}|20[0-2]\d)\b/);
+    const year = work.date?.year || (named ? Number(named[1]) : null) || (span ? Math.round(span.start + Math.min(35, (span.end - span.start) / 2)) : birth?.date?.year ? birth.date.year + 30 : null);
     if (year) middle.push({ kind: "work", year, place: work.place || birth?.place || "", line: text, note: noteFor(work.confidence), trades: recordedTrades });
   }
   if (honour) {
@@ -447,13 +943,15 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
   const lastYear = beats[beats.length - 1].year;
   const used = new Set();
   const shots = [];
+  let againCount = 0;
   const lifeFrom = span?.start ?? firstYear;
   const lifeTo = Math.min(span?.end ?? lastYear + 30, end?.year ?? 9999, 2026);
-  const worldYear = (i) => {
+  // The world shots fall inside their life: between the beats, or spread across their years.
+  const worldYear = (i, count) => {
     if (beats.length === 2) return Math.round((firstYear + lastYear) / 2);
-    const lo = Math.max(firstYear, lifeFrom);
-    const hi = Math.max(lo, Math.min(lifeTo, lo + 45));
-    return Math.round(lo + ((hi - lo) * i) / 3);
+    const lo = end && beats.length === 1 ? (span?.start ?? end.year - 50) : Math.max(firstYear, lifeFrom);
+    const hi = end && beats.length === 1 ? end.year : Math.max(lo, Math.min(lifeTo, lo + 45));
+    return Math.round(lo + ((hi - lo) * i) / (count + 1));
   };
   const anyPlace = beats.find((beat) => beat.place)?.place || "";
   const personKeys = { exact: [], region: [] };
@@ -462,24 +960,79 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
     personKeys.exact.push(...keys.exact);
     personKeys.region.push(...keys.region);
   }
+  // Where the record runs out, the world of their own years, before the end of their life.
+  const plan = [...beats];
+  while (plan.length < 3) {
+    const world = { kind: "world", year: 0, place: anyPlace, line: "", note: "" };
+    if (end && plan[plan.length - 1] === end) plan.splice(plan.length - 1, 0, world);
+    else plan.push(world);
+  }
+  let worldIndex = 0;
+  const worldCount = plan.filter((beat) => beat.kind === "world").length;
+  for (const beat of plan) {
+    if (beat.kind !== "world") continue;
+    worldIndex += 1;
+    beat.year = worldYear(worldIndex, worldCount);
+    if (end && beat.year > end.year) beat.year = end.year;
+  }
+  // What the world shots say: a dated event of their lifetime and their part of the world,
+  // or the era's own name, never the same line twice.
+  const saidEras = new Set();
+  const usedEvents = new Set();
+  const lifeLo = span?.start ?? (end ? end.year - 60 : firstYear - 10);
+  const lifeHi = end?.year ?? Math.min(lifeTo, lifeLo + 80);
+  const where = beats.map((beat) => beat.place || "").join(" | ");
+  for (const beat of plan) {
+    if (beat.kind !== "world") continue;
+    const event = worldEvent(content, beat.year, { lo: birth ? lifeLo + 5 : Math.max(lifeLo + 5, firstYear), hi: lifeHi, where, used: usedEvents });
+    const era = eraForYear(content, beat.year);
+    if (event) {
+      usedEvents.add(event.text);
+      beat.year = event.year;
+      beat.line = `My world: ${event.phrase}.`;
+    } else if (era && !saidEras.has(era.id)) {
+      saidEras.add(era.id);
+      beat.line = `My world: ${lowerFirst(era.title)}.`;
+    } else {
+      beat.line = `My world: ${decadeWords(beat.year)}.`;
+    }
+  }
+  // In the order they happened; the birth (or the first thing known) still comes first.
+  const firstBeat = plan[0];
+  plan.sort((a, b) => (a === firstBeat ? -1 : b === firstBeat ? 1 : a.year - b.year));
   for (let i = 0; i < 3; i += 1) {
-    const beat = beats[i] || {
-      kind: "world",
-      // Where the record runs out, the world of their own years.
-      year: worldYear(i),
-      place: anyPlace,
-      line: "",
-      note: "",
-    };
+    const beat = plan[i];
     beat.keys = placeKeys(beat.kind === "world" ? anyPlace : beat.place);
     const era = eraForYear(content, beat.year) || eraForYear(content, firstYear);
-    const picked = choosePicture(beat, { pictures, life, era, used, seed: `${person.id}${i}`, span, personKeys, content });
-    if (!picked) continue;
+    let picked = choosePicture(beat, { pictures, life, era, used, seed: `${person.id}${i}`, span, personKeys, content });
+    if (picked?.again && (againCount >= 1 || shots.length < 2)) picked = null;
+    if (!picked) {
+      // No picture of this place and time: a painted stand-in, labelled as one.
+      const scene = sceneFor(beat.place || anyPlace, beat.year, `${person.id}${i}`);
+      shots.push({
+        kind: beat.kind,
+        year: beat.year,
+        file: scene.file,
+        painted: true,
+        focus: [0.5, 0.55],
+        crop: "",
+        palette: era?.palette || "sepia",
+        era: era ? { id: era.id, title: era.title, years: era.years } : null,
+        line: beat.line,
+        say: spoken(beat.line),
+        note: beat.note,
+        caption: `Painted for this film: ${scene.label}, ${decadeWords(beat.year)}`,
+        credit: "A stand-in. No photograph of this place and time is in the archive yet.",
+        commons: "",
+        license: "",
+      });
+      continue;
+    }
+    if (picked.again) againCount += 1;
     used.add(picked.meta.file);
     const pictureYearValue = pictureYear(picked.meta);
     let caption = String(picked.meta.caption || picked.meta.title || "").replace(/\.$/, "");
     if (picked.modern && pictureYearValue && !caption.includes(String(pictureYearValue))) caption += `, photographed ${pictureYearValue}`;
-    if (beat.kind === "world") beat.line = era ? `My world: ${lowerFirst(era.title)}.` : "My world.";
     shots.push({
       kind: beat.kind,
       year: beat.year,
@@ -498,13 +1051,22 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
     });
   }
   if (!shots.length) return null;
+  // A child who died young is not given an imagined grown-up figure, or words of their own.
+  const young = Boolean(span && span.end - span.start < 18);
+  if (young) {
+    shots.forEach((shot, i) => {
+      shot.line = thirdPerson(shot.line, i === 0 ? person.givn || name : "", person.sex);
+      shot.say = spoken(shot.line);
+    });
+  }
   const startEra = eraForYear(content, firstYear) || shots[0].era;
   // They are shown grown: dressed for about thirty, or for the last year the file knows.
   const adultYear = birth ? Math.min(birth.date.year + 30, end?.year ?? 9999) : firstYear;
   const deathEra = end ? eraForYear(content, end.year) : null;
   const trade = recordedTrades[0]?.id || "";
-  const intro = name ? `Hello. I'm ${name}.` : `Hello. The file keeps my surname, ${person.surn || "but not my name"}, and not my first name.`;
-  const kinLine = kinSentence(person, kinship, archive.rootId);
+  const intro = young ? `This is ${name || "a child whose name the file does not keep"}.`
+    : name ? `Hello. I'm ${name}.` : `Hello. The file keeps my surname, ${person.surn || "but not my name"}, and not my first name.`;
+  const kinLine = young ? thirdPerson(kinSentence(person, kinship, archive.rootId), "", person.sex) : kinSentence(person, kinship, archive.rootId);
   const pronoun = person.sex === "F" ? "her" : person.sex === "M" ? "him" : "them";
   return {
     id: person.id,
@@ -527,7 +1089,10 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
     region: placeKeys(anyPlace).region[0] || placeKeys(anyPlace).exact[0] || "",
     voiceLang: voiceLangFor(birth?.place || anyPlace),
     anchor,
-    honesty: `A silhouette stands in for ${pronoun}, and speaks the record's facts, not ${he} own words. The pictures are of ${he} time and place, not of ${pronoun}.`,
+    young,
+    honesty: young
+      ? `The words are the record's. The pictures are of ${he} time and place, not of ${pronoun}.`
+      : `A silhouette stands in for ${pronoun}, and speaks the record's facts, not ${he} own words. The pictures are of ${he} time and place, not of ${pronoun}.`,
     shots,
     imagined: null,
   };
@@ -572,11 +1137,12 @@ function loadImage(src) {
 async function tonedPicture(file, palette, crop) {
   const key = `${file}|${palette}|${crop}`;
   if (toneCache.has(key)) return toneCache.get(key);
-  const job = loadImage(`assets/images/${file}`).then((img) => {
+  const source = file.startsWith("painted:") ? Promise.resolve(paintScene(file)) : loadImage(`assets/images/${file}`);
+  const job = source.then((img) => {
     if (!img) return null;
     const half = crop === "left-half";
-    const sw = half ? img.naturalWidth / 2 : img.naturalWidth;
-    const sh = img.naturalHeight;
+    const sw = half ? (img.naturalWidth || img.width) / 2 : img.naturalWidth || img.width;
+    const sh = img.naturalHeight || img.height;
     const scale = Math.min(1, 1400 / Math.max(sw, sh));
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(sw * scale));
@@ -584,10 +1150,26 @@ async function tonedPicture(file, palette, crop) {
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     ctx.drawImage(img, 0, 0, sw, sh, 0, 0, canvas.width, canvas.height);
     const tone = TONES[palette] || TONES.sepia;
-    if (tone.grey || tone.sepia || tone.sat !== 1 || tone.con !== 1 || tone.bri !== 1) {
+    canvas.brightness = 0.45;
+    {
       try {
         const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
         const px = data.data;
+        // How light the picture is where the words go (the lower right), so the shade under them can match.
+        let sum = 0;
+        let count = 0;
+        const cw = canvas.width;
+        const x0 = Math.floor(cw * 0.4);
+        const y0 = Math.floor(canvas.height * 0.4);
+        for (let y = y0; y < canvas.height * 0.95; y += 6) {
+          for (let x = x0; x < cw; x += 6) {
+            const k = (y * cw + x) * 4;
+            sum += (0.2126 * px[k] + 0.7152 * px[k + 1] + 0.0722 * px[k + 2]) / 255;
+            count += 1;
+          }
+        }
+        if (count) canvas.brightness = sum / count;
+        if (!(tone.grey || tone.sepia || tone.sat !== 1 || tone.con !== 1 || tone.bri !== 1)) throw new Error("no tone");
         for (let i = 0; i < px.length; i += 4) {
           let r = px[i] / 255;
           let g = px[i + 1] / 255;
@@ -1110,7 +1692,7 @@ function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true
   const s0 = plan.shots[0];
   const last = plan.shots[plan.shots.length - 1];
   const enter = ease((t - s0.from) / 0.7);
-  let figureAlpha = t < s0.from ? 0 : enter;
+  let figureAlpha = t < s0.from || script.young ? 0 : enter;
   if (script.endsInDeath && script.shots.length > 1) figureAlpha *= 1 - ease((t - (last.from + 0.6)) / 1.4);
   figureAlpha *= 1 - ease((t - plan.end[0]) / 0.4);
   const waveIn = fade(t, s0.from + 0.2, s0.from + 0.65, s0.from + 2.1, s0.from + 2.6);
@@ -1171,7 +1753,8 @@ function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true
     const shot = script.shots[shotIndex];
     const span = plan.shots[shotIndex];
     const topBand = ctx.createLinearGradient(0, 0, 0, h * 0.24);
-    topBand.addColorStop(0, "rgba(8,6,4,0.62)");
+    const topLift = clamp(((assets.get(shot.file)?.brightness ?? 0.45) - 0.38) * 0.9, 0, 0.25);
+    topBand.addColorStop(0, `rgba(8,6,4,${0.62 + topLift})`);
     topBand.addColorStop(1, "rgba(8,6,4,0)");
     ctx.fillStyle = topBand;
     ctx.fillRect(0, 0, w, h * 0.24);
@@ -1212,8 +1795,10 @@ function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true
       ctx.translate(cx, cy);
       ctx.scale(1, (blockH + lineH * 1.6) / (2 * rx));
       const pool = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
-      pool.addColorStop(0, `rgba(8,6,4,${0.62 * a})`);
-      pool.addColorStop(0.6, `rgba(8,6,4,${0.42 * a})`);
+      // Deeper over a light picture (a map, a snow scene), lighter over a dark one.
+      const lift = clamp(((assets.get(shot.file)?.brightness ?? 0.45) - 0.38) * 1.1, 0, 0.3);
+      pool.addColorStop(0, `rgba(8,6,4,${(0.62 + lift) * a})`);
+      pool.addColorStop(0.6, `rgba(8,6,4,${(0.42 + lift) * a})`);
       pool.addColorStop(1, "rgba(8,6,4,0)");
       ctx.fillStyle = pool;
       ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
@@ -1241,7 +1826,17 @@ function drawFrame(ctx, w, h, t, script, assets, { reduce = false, circle = true
     ctx.globalAlpha = endAlpha;
     ctx.fillStyle = SKY[palette] || SKY.sepia;
     ctx.fillRect(0, 0, w, h);
-    drawCameo(ctx, script.costume, w / 2, h * 0.27, h * 0.105, 1, ink);
+    if (script.young) {
+      // For a child: a small light, not a figure.
+      const light = ctx.createRadialGradient(w / 2, h * 0.27, 0, w / 2, h * 0.27, h * 0.1);
+      light.addColorStop(0, "rgba(255,244,220,0.95)");
+      light.addColorStop(0.18, "rgba(255,226,170,0.55)");
+      light.addColorStop(1, "rgba(255,226,170,0)");
+      ctx.fillStyle = light;
+      ctx.fillRect(w / 2 - h * 0.1, h * 0.17, h * 0.2, h * 0.2);
+    } else {
+      drawCameo(ctx, script.costume, w / 2, h * 0.27, h * 0.105, 1, ink);
+    }
     ctx.textAlign = "center";
     ctx.fillStyle = "#fff8ec";
     const name = fitText(ctx, script.name, (s) => DISPLAY(s, 600), Math.round(w * 0.072), w * 0.72, 2, Math.round(w * 0.045));

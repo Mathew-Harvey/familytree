@@ -264,14 +264,15 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   const freeArea = () => {
     const box = app.getBoundingClientRect();
     const top = (app.querySelector(".tree-hud-top")?.getBoundingClientRect().bottom ?? box.top) - box.top + 10;
-    let right = box.width - 12;
-    let bottom = box.height - 12;
-    if (!card.hidden) {
-      const rect = card.getBoundingClientRect();
-      if (rect.width > box.width * 0.8) bottom = Math.min(bottom, rect.top - box.top - 10);
-      else right = Math.min(right, rect.left - box.left - 16);
-    }
-    return { left: 12, top, right, bottom };
+    const right = box.width - 12;
+    const bottom = box.height - 12;
+    if (card.hidden) return { left: 12, top, right, bottom };
+    // Beside the card or above it, whichever holds the bigger circle.
+    const rect = card.getBoundingClientRect();
+    const beside = { left: 12, top, right: Math.min(right, rect.left - box.left - 16), bottom };
+    const above = { left: 12, top, right, bottom: Math.min(bottom, rect.top - box.top - 10) };
+    const fit = (area) => Math.min(area.right - area.left, area.bottom - area.top - 56);
+    return rect.width > box.width * 0.8 || fit(above) > fit(beside) ? above : beside;
   };
   const placeScreen = () => {
     if (!film) return null;
@@ -409,10 +410,10 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     else graph.resumeAnimation();
   };
   const onKey = (event) => {
-    if (event.key === "Escape" && film) {
-      stopWalk();
-      closeScreen();
-    }
+    if (event.key !== "Escape") return;
+    // Esc ends the tour whether a film is showing or the camera is between stops.
+    if (walking) stopWalk();
+    if (film) closeScreen();
   };
   document.addEventListener("keydown", onKey);
   onLeave(stop);

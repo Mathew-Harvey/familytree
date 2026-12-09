@@ -3676,13 +3676,22 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 }
 .film-screen[data-state="playing"] .film-big span,
 .film-screen[data-state="loading"] .film-big span { opacity: 0; transform: scale(0.85); }
+.film-screen[data-state="ended"] .film-big span {
+  /* Below the end card's name, years and kinship, so none of it is covered. */
+  top: 86%;
+  width: 2.9rem;
+  height: 2.9rem;
+  margin: -1.45rem 0 0 -1.45rem;
+  background: rgba(14, 10, 6, 0.5);
+  box-shadow: 0 0 0 1.5px rgba(255, 248, 236, 0.7);
+}
 .film-screen[data-state="ended"] .film-big span::after {
   /* Ended: the button replays. */
   border: 0;
-  width: 1.3rem;
-  height: 1.3rem;
+  width: 1rem;
+  height: 1rem;
   border-radius: 50%;
-  box-shadow: inset 0 0 0 3px currentColor;
+  box-shadow: inset 0 0 0 2.5px currentColor;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% 50%, 0 50%);
   transform: translate(-50%, -50%) rotate(-45deg);
   left: 50%;

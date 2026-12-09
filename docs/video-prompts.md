@@ -1,6 +1,6 @@
 # Ten-second video prompts
 
-One prompt for each of the 84 people in the file who have died and whom the record can date. Made by `node scripts/video-prompts.mjs` from the same facts as the site's own films; run it again after the GEDCOM changes. There are no prompts for the 32 living people.
+One prompt for each of the 100 people in the file who have died and whom the record can date. Made by `node scripts/video-prompts.mjs` from the same facts as the site's own films; run it again after the GEDCOM changes. There are no prompts for the 32 living people.
 
 How to use them:
 
@@ -11,6 +11,76 @@ How to use them:
 
 No clip is ever made for a living person. For someone within living memory, ask the family first.
 
+## Brian Bishop (1936–2010)
+
+Great-grandfather of Elodie. Record id `@I5@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Brian Bishop.
+- I was born on 24 February 1936.
+- The file guesses I was a cook/chef in the air force, then a chef lecturer. _(a guess in the file)_
+- I died in Christchurch on 16 August 2010, in my seventies.
+- I'm Elodie's great-grandfather.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street in Christchurch, New Zealand, the Port Hills behind, around 1966. An ordinary man, about 35 years old, in everyday clothes of the time, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I5.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I5.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I5": { "video": "assets/films/I5.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Mary Regan (1937–2026)
+
+Great-grandmother of Elodie. Record id `@I6@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Mary Regan.
+- I was born in the Totnes district, Devon, between October and December 1937.
+- My world: Britain joins the EEC, 1973.
+- I died in Christchurch on 31 October 2026, in my eighties.
+- I'm Elodie's great-grandmother.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Fore Street in Totnes, Devon, running down to the River Dart, around 1967. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I6.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I6.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I6": { "video": "assets/films/I6.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
 ## Phil Harvey (Deceased · date not recorded)
 
 Great-uncle of Elodie. Record id `@I7@`.
@@ -18,8 +88,8 @@ Great-uncle of Elodie. Record id `@I7@`.
 What the site's film says, from the record:
 - Hello. I'm Phil Harvey.
 - The file keeps no dates for me. My father Wallace was born in Whitstable, Kent, in 1906.
-- My world: two wars and the years between.
-- My world: two wars and the years between.
+- My world: the First World War, 1914–18.
+- My world: the General Strike, 1926.
 - I'm Elodie's great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1891.jpg`: A Whitstable oyster dredger at work, drawn in 1891. Bashford Dean. Wikimedia Commons. Public domain.
@@ -87,14 +157,16 @@ Great-grandmother of Elodie. Record id `@I15@`.
 
 What the site's film says, from the record:
 - Hello. I'm Florence Josephine Harvey.
-- My world: service and emigration.
+- I was born on 7 June 1910.
+- My world: the North Sea flood, 1953.
+- I died in the Canterbury district, Kent, in 1993, in my eighties.
 - I'm Elodie's great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/canterbury-west-gate-1904.jpg`: The West Gate, Canterbury, 1904. Wikimedia Commons. Public domain.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1940. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs, around 1940. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -152,8 +224,8 @@ Great-great-grandmother of Elodie. Record id `@I18@`.
 What the site's film says, from the record:
 - Hello. I'm Julia Camburn.
 - I was probably born in Whitstable, in the Blean district, Kent, in 1876. _(probable)_
+- My world: the Whitstable Oyster Fishery Company Act, 1896.
 - I probably married Thomas Philip Harvey in Blean, Kent, in September 1905. _(probable)_
-- My world: the builder and undertaker's town.
 - I'm Elodie's great-great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1891.jpg`: A Whitstable oyster dredger at work, drawn in 1891. Bashford Dean. Wikimedia Commons. Public domain.
@@ -178,6 +250,41 @@ Then add to `data/imagined.json` under `people`:
 
 ---
 
+## Glenn Robert Stevens (1945–2022)
+
+Grandfather of Elodie. Record id `@I21@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Glenn Robert Stevens.
+- I was born in Windsor, Ontario, on 7 July 1945.
+- My world: the Moon landing, 1969.
+- I died on 20 September 2022, in my seventies.
+- I'm Elodie's grandfather.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. A street in Windsor, Ontario, around 1975. An ordinary man, about 35 years old, in everyday clothes of the time, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I21.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I21.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I21": { "video": "assets/films/I21.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
 ## Ernest C Holmes (No dates in the file)
 
 Great-great-grandfather of Elodie. Record id `@I32@`.
@@ -185,8 +292,8 @@ Great-great-grandfather of Elodie. Record id `@I32@`.
 What the site's film says, from the record:
 - Hello. I'm Ernest C Holmes.
 - I probably married Charlotte L M Nathan in Newton Abbot, Devon, in December 1924. _(probable)_
-- My world: two wars and the years between.
-- My world: two wars and the years between.
+- My world: the Second World War, 1939–45.
+- My world: National Service, 1949–1960.
 - I'm Elodie's great-great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1895.jpg`: St Leonard's Tower, Newton Abbot, about 1895. …trialsanderrors. Wikimedia Commons. CC BY 2.0.
@@ -218,8 +325,8 @@ Great-great-grandmother of Elodie. Record id `@I33@`.
 What the site's film says, from the record:
 - Hello. I'm Charlotte L M Nathan.
 - I probably married Ernest C Holmes in Newton Abbot, Devon, in December 1924. _(probable)_
-- My world: two wars and the years between.
-- My world: two wars and the years between.
+- My world: the Second World War, 1939–45.
+- My world: National Service, 1949–1960.
 - I'm Elodie's great-great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1895.jpg`: St Leonard's Tower, Newton Abbot, about 1895. …trialsanderrors. Wikimedia Commons. CC BY 2.0.
@@ -240,6 +347,72 @@ Then add to `data/imagined.json` under `people`:
 
 ```json
 "I33": { "video": "assets/films/I33.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## [Unknown] Bishop (Deceased · date not recorded)
+
+Great-great-grandfather of Elodie. Record id `@I37@`.
+
+What the site's film says, from the record:
+- Hello. The file keeps my surname, Bishop, and not my first name.
+- My son Brian was born on 24 February 1936.
+- My world: the Second World War, 1939–45.
+- My world: the Salk polio vaccine, 1955.
+- I'm Elodie's great-great-grandfather.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street or field of the time and region, around 1936. An ordinary man, an adult, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I37.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I37.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I37": { "video": "assets/films/I37.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## [Unknown] Stevenson (Deceased · date not recorded)
+
+Great-great-grandmother of Elodie. Record id `@I38@`.
+
+What the site's film says, from the record:
+- Hello. The file keeps my surname, Stevenson, and not my first name.
+- My son Brian was born on 24 February 1936.
+- My world: the Second World War, 1939–45.
+- My world: the Salk polio vaccine, 1955.
+- I'm Elodie's great-great-grandmother.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street or field of the time and region, around 1936. An ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I38.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I38.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I38": { "video": "assets/films/I38.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
 ```
 
 ---
@@ -283,6 +456,7 @@ Then add to `data/imagined.json` under `people`:
 
 What the site's film says, from the record:
 - Hello. I'm Fanny Kemp.
+- The file guesses I was born about 1854. _(a guess in the file)_
 - I probably married Wallace Camburn in Blean, Kent, in June 1875. _(probable)_
 - I died in Whitstable, Kent, on 9 September 1930.
 - I'm Elodie's 3× great-grandmother.
@@ -480,6 +654,7 @@ Then add to `data/imagined.json` under `people`:
 
 What the site's film says, from the record:
 - Hello. I'm Elizabeth Kemp.
+- The file guesses I was born in Whitstable, Kent, on 30 December 1747. _(a guess in the file)_
 - The file guesses I married James Camburn in Whitstable, Kent, on 27 April 1775. _(a guess in the file)_
 - The file guesses I died in Whitstable, Kent, on 9 November 1816. _(a guess in the file)_
 - I'm Elodie's 6× great-grandmother.
@@ -678,8 +853,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Fanny Jenner.
 - I was born in Tunstall, Kent, about 1846.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I married Charles Harvey in Womenswold, Kent, on 26 November 1876.
-- My world: the mariner's household.
 - I'm Elodie's 3× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: Hop pickers at work. Colour print after A. Hunt, 1850s. Wellcome Collection. Public Domain Mark 1.0.
@@ -711,8 +886,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Charles Albert Harvey.
 - I was probably born in the Bridge district, Kent, in 1878. _(probable)_
-- My world: the builder and undertaker's town.
-- My world: the builder and undertaker's town.
+- My world: the Whitstable Oyster Fishery Company Act, 1896.
+- My world: HMS Dreadnought launched, 1906.
 - I'm Elodie's 3× great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
@@ -744,8 +919,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Grace Alice Harvey.
 - I was probably born in the Bridge district, Kent, in 1880. _(probable)_
-- My world: the builder and undertaker's town.
-- My world: the builder and undertaker's town.
+- My world: the Whitstable Oyster Fishery Company Act, 1896.
+- My world: the First World War, 1914–18.
 - I'm Elodie's 3× great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
@@ -777,8 +952,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Frank Richard Harvey.
 - I was probably born in the Bridge district, Kent, in 1881. _(probable)_
-- My world: the builder and undertaker's town.
-- My world: the builder and undertaker's town.
+- My world: the Whitstable Oyster Fishery Company Act, 1896.
+- My world: the First World War, 1914–18.
 - I'm Elodie's 3× great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
@@ -810,8 +985,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Ruth Rebecca Harvey.
 - I was probably born in the Bridge district, Kent, in 1881. _(probable)_
-- My world: the builder and undertaker's town.
-- My world: the builder and undertaker's town.
+- My world: the Whitstable Oyster Fishery Company Act, 1896.
+- My world: the First World War, 1914–18.
 - I'm Elodie's 3× great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
@@ -843,8 +1018,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Israel Harvey.
 - I was probably born in the Bridge district, Kent, in 1883. _(probable)_
-- My world: the builder and undertaker's town.
-- My world: the builder and undertaker's town.
+- My world: the Whitstable Oyster Fishery Company Act, 1896.
+- My world: the First World War, 1914–18.
 - I'm Elodie's 3× great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
@@ -876,8 +1051,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm William Henry Holmes.
 - I married Eliza Radford in Sidmouth, St Giles and St Nicholas, on 26 January 1891.
-- My world: the builder and undertaker's town.
-- My world: the builder and undertaker's town.
+- My world: Queen Victoria dies, 1901.
+- My world: the First World War, 1914–18.
 - I'm Elodie's 3× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -909,8 +1084,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Eliza Radford.
 - I was probably baptised in Sidmouth, St Giles and St Nicholas, on 29 April 1868. _(probable)_
+- My world: the Education Act, 1880: school to age ten.
 - I married William Henry Holmes in Sidmouth, St Giles and St Nicholas, on 26 January 1891.
-- My world: the builder and undertaker's town.
 - I'm Elodie's 3× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge.jpg`: The bridge over the Sid at Sidmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -942,8 +1117,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Charles Nathan.
 - I was probably born in East Teignmouth, Devon, about 1865. _(probable)_
+- My world: the Education Act, 1880: school to age ten.
 - I married Annie Hope in Newton Abbot, Devon, in March 1886.
-- My world: the builder and undertaker's town.
 - I'm Elodie's 3× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-lighthouse.jpg`: The lighthouse at Teignmouth, photograph by Francis Bedford, 1860s–1880s. Bedford, Francis. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -974,8 +1149,9 @@ Then add to `data/imagined.json` under `people`:
 
 What the site's film says, from the record:
 - Hello. I'm Annie Hope.
+- I was probably born in Beaumaris, Anglesey, about 1866. _(probable)_
+- My world: the Education Act, 1880: school to age ten.
 - I married Charles Nathan in Newton Abbot, Devon, in March 1886.
-- My world: the builder and undertaker's town.
 - I'm Elodie's 3× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1895.jpg`: St Leonard's Tower, Newton Abbot, about 1895. …trialsanderrors. Wikimedia Commons. CC BY 2.0.
@@ -1007,8 +1183,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Philip Nathan.
 - I was probably born in Teignmouth, Devon, about 1832. _(probable)_
+- My world: the Great Exhibition, 1851.
 - My son Charles was born in East Teignmouth, Devon, about 1865. _(probable)_
-- My world: the mariner's household.
 - I'm Elodie's 4× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/fishwife-newhaven-1830s.jpg`: A fisherman's wife from Newhaven selling fish in an Edinburgh market, 1830s. Not Devon; the trade Ellen Nathan followed at Teignmouth. Wellcome Collection. Public Domain Mark.
@@ -1040,8 +1216,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Ellen Nathan.
 - I was probably born in Swanage, Dorset, about 1834. _(probable)_
+- My world: the Great Exhibition, 1851.
 - My son Charles was born in East Teignmouth, Devon, about 1865. _(probable)_
-- My world: the mariner's household.
 - I'm Elodie's 4× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -1074,7 +1250,7 @@ What the site's film says, from the record:
 - Hello. I'm Rebecca Nathan.
 - I was probably born about 1806. _(probable)_
 - My son Philip was born in Teignmouth, Devon, about 1832. _(probable)_
-- My world: smugglers, dredgers and the French wars.
+- My world: the Reform Act, 1832.
 - I'm Elodie's 5× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -1107,7 +1283,7 @@ What the site's film says, from the record:
 - Hello. I'm William Radford.
 - I was probably born in Sidmouth, Devon, about 1829. _(probable)_
 - I married Elizabeth Denner in Salcombe Regis, Devon, on 25 October 1849.
-- My world: the mariner's household.
+- My world: the Great Exhibition, 1851.
 - I'm Elodie's 4× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-2.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -1140,7 +1316,7 @@ What the site's film says, from the record:
 - Hello. I'm Elizabeth Denner.
 - I was probably born in Salcombe Regis, Devon, about 1829. _(probable)_
 - I married William Radford in Salcombe Regis, Devon, on 25 October 1849.
-- My world: the mariner's household.
+- My world: the Great Exhibition, 1851.
 - I'm Elodie's 4× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -1172,8 +1348,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Isaac Harvey.
 - I was probably born in Lyminge or Womenswold, Kent, about 1807. _(probable)_
+- My world: the Swing riots in Kent, 1830.
 - My son William Quested was born in Woodnesborough, Kent, on 16 January 1832.
-- My world: smugglers, dredgers and the French wars.
 - I'm Elodie's 4× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-farm-family-interior-1821.jpg`: A farmhouse kitchen: a mother feeds a child on her lap while her husband stands behind. Print by Christiaan Josi, 1821. Josi, Christiaan. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1205,8 +1381,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Rebecca Drayson.
 - I was born in Lyminge, Kent, about 1813.
+- My world: the Swing riots in Kent, 1830.
 - My son William Quested was born in Woodnesborough, Kent, on 16 January 1832.
-- My world: smugglers, dredgers and the French wars.
 - I'm Elodie's 4× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
@@ -1238,8 +1414,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Eliza Harvey.
 - The file guesses I was born in the Womenswold and Barham area, Bridge district, about 1837–1840. _(a guess in the file)_
-- My world: the mariner's household.
-- My world: the mariner's household.
+- My world: the Great Exhibition, 1851.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1271,8 +1447,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Mercy Harvey.
 - I was probably born in the Womenswold and Barham area, Bridge district, in 1839. _(probable)_
-- My world: the mariner's household.
-- My world: the mariner's household.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
+- My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1304,8 +1480,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Thomas Harvey.
 - I was probably born in the Womenswold and Barham area, Bridge district, in 1840. _(probable)_
-- My world: the mariner's household.
-- My world: the mariner's household.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
+- My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1337,8 +1513,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm John Harvey.
 - I was probably born in the Womenswold and Barham area, Bridge district, in 1842. _(probable)_
-- My world: the mariner's household.
-- My world: the mariner's household.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
+- My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1370,8 +1546,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm James Head Harvey.
 - The file guesses I was born in the Womenswold and Barham area, Bridge district, in 1845. _(a guess in the file)_
-- My world: the mariner's household.
-- My world: the builder and undertaker's town.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
+- My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1403,8 +1579,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Sarah Ann Harvey.
 - I was probably born in the Womenswold and Barham area, Bridge district, in 1846. _(probable)_
-- My world: the mariner's household.
-- My world: the builder and undertaker's town.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
+- My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1436,8 +1612,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Rebecca Harvey.
 - I was probably born in the Womenswold and Barham area, Bridge district, in 1849. _(probable)_
-- My world: the mariner's household.
-- My world: the builder and undertaker's town.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
+- My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1469,8 +1645,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Ruth Harvey.
 - I was probably born in the Womenswold and Barham area, Bridge district, in 1851. _(probable)_
-- My world: the mariner's household.
-- My world: the builder and undertaker's town.
+- My world: the Education Act, 1880: school to age ten.
+- My world: the Whitstable Oyster Fishery Company Act, 1896.
 - I'm Elodie's 4× great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1502,8 +1678,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Israel Harvey.
 - I was probably born in the Womenswold and Barham area, Bridge district, in 1855. _(probable)_
-- My world: the mariner's household.
-- My world: the builder and undertaker's town.
+- My world: the Education Act, 1880: school to age ten.
+- My world: the Whitstable Oyster Fishery Company Act, 1896.
 - I'm Elodie's 4× great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-street.jpg`: A street in Canterbury, photograph by John Muir Wood. Wood, John Muir. Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -1535,8 +1711,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Olive Weston Harvey.
 - I was born in the Bridge district, Kent, in 1888.
-- My world: the builder and undertaker's town.
-- My world: two wars and the years between.
+- My world: Queen Victoria dies, 1901.
+- My world: influenza, 1918–19.
 - I'm Elodie's 3× great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-1890.jpg`: Canterbury Cathedral from the north west, 1890. Miscellaneous Items in High Demand, PPOC, Library of Congress. Wikimedia Commons. Public domain.
@@ -1592,6 +1768,39 @@ Then add to `data/imagined.json` under `people`:
 
 ```json
 "I79": { "video": "assets/films/I79.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## George Colman Stevens (1920–1984)
+
+Great-grandfather of Elodie. Record id `@I80@`.
+
+What the site's film says, from the record:
+- Hello. I'm George Colman Stevens.
+- I was born in 1920.
+- My son Glenn Robert was born in Windsor, Ontario, on 7 July 1945.
+- I died in 1984, in my sixties.
+- I'm Elodie's great-grandfather.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street in Windsor, Ontario, around 1950. An ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I80.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I80.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I80": { "video": "assets/films/I80.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
 ```
 
 ---
@@ -1803,8 +2012,8 @@ Great-great-aunt of Elodie. Record id `@I89@`.
 What the site's film says, from the record:
 - Hello. I'm Bernice Rena Glenn.
 - I was born in Chipman, Queens County, on 16 May 1908.
+- My world: the Salk polio vaccine, 1955.
 - I died in Queens County, New Brunswick, in 1995, in my eighties.
-- My world: service and emigration.
 - I'm Elodie's great-great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
@@ -1838,8 +2047,8 @@ Great-great-uncle of Elodie. Record id `@I90@`.
 What the site's film says, from the record:
 - Hello. I'm Hollie Josiah Glenn.
 - I was born in New Brunswick on 7 March 1910.
+- My world: the Salk polio vaccine, 1955.
 - I died in Chipman, Queens County, on 22 January 1990, aged about 80.
-- My world: service and emigration.
 - I'm Elodie's great-great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
@@ -1873,8 +2082,8 @@ Great-great-aunt of Elodie. Record id `@I91@`.
 What the site's film says, from the record:
 - Hello. I'm Matilda Jane Glenn.
 - I was born in New Brunswick on 11 August 1911.
+- My world: the Salk polio vaccine, 1955.
 - I died in Fredericton, York County, on 12 February 2009, in my nineties.
-- My world: service and emigration.
 - I'm Elodie's great-great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
@@ -1908,8 +2117,8 @@ Great-great-aunt of Elodie. Record id `@I92@`.
 What the site's film says, from the record:
 - Hello. I'm Muriel Annie Glenn.
 - I was born in Chipman, Queens County, on 19 August 1913.
+- My world: the Salk polio vaccine, 1955.
 - I died in Oeo, Taranaki, on 8 December 2004, in my nineties.
-- My world: service and emigration.
 - I'm Elodie's great-great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
@@ -1941,8 +2150,8 @@ Great-great-uncle of Elodie. Record id `@I93@`.
 What the site's film says, from the record:
 - Hello. I'm Everett Leslie Glenn.
 - I was born in Chipman, Queens County, on 4 March 1916.
+- My world: the Salk polio vaccine, 1955.
 - I died in New Brunswick in 1989, in my seventies.
-- My world: service and emigration.
 - I'm Elodie's great-great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
@@ -1967,6 +2176,76 @@ Then add to `data/imagined.json` under `people`:
 
 ---
 
+## Otty Edwin Glenn (1923–2012)
+
+Great-great-uncle of Elodie. Record id `@I94@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Otty Edwin Glenn.
+- I was born in Chipman, Queens County, on 7 September 1923.
+- My world: the Moon landing, 1969.
+- I died in Quispamsis, Kings County, on 31 October 2012, in my eighties.
+- I'm Elodie's great-great-uncle.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods, around 1953. An ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I94.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I94.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I94": { "video": "assets/films/I94.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Juanita Constance Glenn (1929–2020)
+
+Great-great-aunt of Elodie. Record id `@I95@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Juanita Constance Glenn.
+- I was born in Queens County, New Brunswick, in 1929.
+- My world: the Moon landing, 1969.
+- I died in Vancouver, British Columbia, on 3 January 2020, in my nineties.
+- I'm Elodie's great-great-aunt.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A farm by a river in New Brunswick, Canada, spruce woods behind, around 1959. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I95.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I95.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I95": { "video": "assets/films/I95.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
 ## Helen Glenn (Deceased · date not recorded)
 
 Great-great-aunt of Elodie. Record id `@I96@`.
@@ -1975,7 +2254,7 @@ What the site's film says, from the record:
 - Hello. I'm Helen Glenn.
 - The file keeps no dates for me. My father Leslie David was born in Chipman, Queens County, on 25 February 1883.
 - My world: the builder and undertaker's town.
-- My world: the builder and undertaker's town.
+- My world: the 1900s.
 - I'm Elodie's great-great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
@@ -2008,7 +2287,7 @@ What the site's film says, from the record:
 - Hello. I'm Vernon Glenn.
 - The file keeps no dates for me. My father Leslie David was born in Chipman, Queens County, on 25 February 1883.
 - My world: the builder and undertaker's town.
-- My world: the builder and undertaker's town.
+- My world: the 1900s.
 - I'm Elodie's great-great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants-1891.jpg`: A family listens to a letter from emigrants being read aloud, 1891. Wellcome Collection. Public Domain Mark.
@@ -2040,8 +2319,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm William Quested Harvey.
 - I was born in Woodnesborough, Kent, on 16 January 1832.
-- My world: the mariner's household.
-- My world: the mariner's household.
+- My world: the Great Exhibition, 1851.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-carpenter-1830.jpg`: A carpenter with a saw in his workshop, his tools on the bench and the wall. Etching by David van der Kellen, 1830. Kellen, David van der (1804-1879). Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -2073,8 +2352,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Mary Harvey.
 - I was probably born in Kent about 1834. _(probable)_
-- My world: the mariner's household.
-- My world: the mariner's household.
+- My world: the Great Exhibition, 1851.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-aunt.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -2106,8 +2385,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm William Harvey.
 - My son Isaac was born in Lyminge or Womenswold, Kent, about 1807. _(probable)_
-- My world: smugglers, dredgers and the French wars.
-- My world: smugglers, dredgers and the French wars.
+- My world: the Swing riots in Kent, 1830.
+- My world: the Canterbury & Whitstable Railway, 1830.
 - I'm Elodie's 5× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
@@ -2139,8 +2418,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Sarah Beer.
 - My son Isaac was born in Lyminge or Womenswold, Kent, about 1807. _(probable)_
-- My world: smugglers, dredgers and the French wars.
-- My world: smugglers, dredgers and the French wars.
+- My world: the Swing riots in Kent, 1830.
+- My world: the Canterbury & Whitstable Railway, 1830.
 - I'm Elodie's 5× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: Cutting and harvesting hops. Aquatint by W. H. Pyne, about 1804. Wellcome Collection. Public Domain Mark 1.0.
@@ -2172,8 +2451,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Isaac Harvey.
 - I was baptised in Womenswold, Kent, on 20 January 1833.
-- My world: the mariner's household.
-- My world: the mariner's household.
+- My world: the Great Exhibition, 1851.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-uncle.
 
 Start frame (optional, for image-to-video): `assets/images/rijks-carpenter-1830.jpg`: A carpenter with a saw in his workshop, his tools on the bench and the wall. Etching by David van der Kellen, 1830. Kellen, David van der (1804-1879). Rijksmuseum, Amsterdam (via Europeana). Public Domain Mark 1.0.
@@ -2198,6 +2477,56 @@ Then add to `data/imagined.json` under `people`:
 
 ---
 
+## Ernest Millington (1945–2018)
+
+Birth great-grandfather of Elodie. Record id `@I103@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Ernest Millington.
+- I was probably born in Wales in 1945. _(probable)_
+- My daughter Teena was born in 1972. _(probable)_
+- I probably died in 2018, in my seventies. _(probable)_
+- I'm Elodie's birth great-grandfather.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. A village in the hills of mid Wales, around 1975. An ordinary man, about 35 years old, in everyday clothes of the time, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I103.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I103.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I103": { "video": "assets/films/I103.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Teena Millington (1972–1987)
+
+Birth great-aunt of Elodie. Record id `@I104@`.
+
+**No prompt: died young. Left to the family.**
+
+What the site's film says, from the record:
+- This is Teena Millington.
+- Teena was probably born in 1972. _(probable)_
+- Her world: the late twentieth century.
+- She probably died in 1987, aged about 15. _(probable)_
+- She is Elodie's birth great-aunt.
+
+---
+
 ## Samuel Jenner (No dates in the file)
 
 4× great-grandfather of Elodie. Record id `@I107@`.
@@ -2205,8 +2534,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Samuel Jenner.
 - My daughter Fanny was born in Tunstall, Kent, about 1846.
-- My world: the mariner's household.
-- My world: the mariner's household.
+- My world: the Great Exhibition, 1851.
+- My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: Hop pickers at work. Colour print after A. Hunt, 1850s. Wellcome Collection. Public Domain Mark 1.0.
@@ -2304,15 +2633,15 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Harriet Radford.
 - My son William was born in Sidmouth, Devon, about 1829. _(probable)_
-- My world: the mariner's household.
-- My world: the mariner's household.
+- My world: the Reform Act, 1832.
+- My world: the Great Exhibition, 1851.
 - I'm Elodie's 5× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. A south Devon town by the sea: red earth, green hills, around 1829. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. The seafront at Sidmouth, Devon, red cliffs behind, around 1829. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2337,8 +2666,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm William Denner.
 - I married Mary Denner in Salcombe Regis, Devon, on 23 August 1825.
-- My world: smugglers, dredgers and the French wars.
-- My world: the mariner's household.
+- My world: the Reform Act, 1832.
+- My world: the Great Exhibition, 1851.
 - I'm Elodie's 5× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -2370,8 +2699,8 @@ Then add to `data/imagined.json` under `people`:
 What the site's film says, from the record:
 - Hello. I'm Mary Denner.
 - I married William Denner in Salcombe Regis, Devon, on 23 August 1825.
-- My world: smugglers, dredgers and the French wars.
-- My world: the mariner's household.
+- My world: the Reform Act, 1832.
+- My world: the Great Exhibition, 1851.
 - I'm Elodie's 5× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -2437,7 +2766,7 @@ What the site's film says, from the record:
 - Hello. I'm Susan Webber.
 - I married William Radford in Sidmouth, Devon, on 26 January 1797.
 - My world: smugglers, dredgers and the French wars.
-- My world: smugglers, dredgers and the French wars.
+- My world: the 1810s.
 - I'm Elodie's 6× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -2468,15 +2797,16 @@ Then add to `data/imagined.json` under `people`:
 
 What the site's film says, from the record:
 - Hello. I'm Robert Hope.
-- My world: the mariner's household.
-- My world: the builder and undertaker's town.
+- I probably married Elizabeth Davey in Beaumaris, Anglesey, on 22 December 1864. _(probable)_
+- My world: the 1871 census.
+- My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1874. An ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1864. An ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2500,15 +2830,16 @@ Then add to `data/imagined.json` under `people`:
 
 What the site's film says, from the record:
 - Hello. I'm Elizabeth Davey.
-- My world: the mariner's household.
-- My world: the builder and undertaker's town.
+- I probably married Robert Hope in Beaumaris, Anglesey, on 22 December 1864. _(probable)_
+- My world: the 1871 census.
+- My world: the Education Act, 1880: school to age ten.
 - I'm Elodie's 4× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1874. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The seafront at Beaumaris, Anglesey, around 1864. An ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2592,6 +2923,138 @@ Then add to `data/imagined.json` under `people`:
 
 ---
 
+## John C D Millington (born 1913)
+
+Birth great-great-grandfather of Elodie. Record id `@I122@`.
+
+What the site's film says, from the record:
+- Hello. I'm John C D Millington.
+- I was born in Forden, Montgomeryshire, in 1913.
+- My world: the General Strike, 1926.
+- I married Marjorie T V Griffiths in Hay, Brecknockshire, in 1935.
+- I'm Elodie's birth great-great-grandfather.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A village in the hills of mid Wales, around 1943. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I122.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I122.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I122": { "video": "assets/films/I122.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Marjorie T V Griffiths (1915–1964)
+
+Birth great-great-grandmother of Elodie. Record id `@I123@`.
+
+What the site's film says, from the record:
+- Hello. I'm Marjorie T V Griffiths.
+- I was born in Swindon, Wiltshire, in 1915.
+- I married John C D Millington in Hay, Brecknockshire, in 1935.
+- I died in Hay, Brecknockshire, in 1964, in my forties.
+- I'm Elodie's birth great-great-grandmother.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A terraced street in Swindon, Wiltshire, near the railway works, around 1945. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I123.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I123.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I123": { "video": "assets/films/I123.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Evaline Hodges (Deceased · date not recorded)
+
+Great-grandmother of Elodie. Record id `@I124@`.
+
+What the site's film says, from the record:
+- Hello. I'm Evaline Hodges.
+- My daughter Daphne Jean was born on 5 February 1939.
+- My world: the Salk polio vaccine, 1955.
+- My world: the Moon landing, 1969.
+- I'm Elodie's great-grandmother.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street or field of the time and region, around 1939. An ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I124.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I124.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I124": { "video": "assets/films/I124.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Edward Hodges (Deceased · date not recorded)
+
+Great-grandfather of Elodie. Record id `@I125@`.
+
+What the site's film says, from the record:
+- Hello. I'm Edward Hodges.
+- My daughter Daphne Jean was born on 5 February 1939.
+- My world: the Salk polio vaccine, 1955.
+- My world: the Moon landing, 1969.
+- I'm Elodie's great-grandfather.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A street or field of the time and region, around 1939. An ordinary man, an adult, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I125.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I125.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I125": { "video": "assets/films/I125.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
 ## Albert William Griffiths (about 1886–1948)
 
 Birth 3× great-grandfather of Elodie. Record id `@I126@`.
@@ -2607,7 +3070,7 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1916. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A terraced street in Swindon, Wiltshire, near the railway works, around 1916. An ordinary man, about 35 years old, in a flat cap, jacket and waistcoat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2640,7 +3103,7 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1916. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A terraced street in Swindon, Wiltshire, near the railway works, around 1916. An ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2658,13 +3121,48 @@ Then add to `data/imagined.json` under `people`:
 
 ---
 
+## John Griffiths (born about 1861)
+
+Birth 4× great-grandfather of Elodie. Record id `@I128@`.
+
+What the site's film says, from the record:
+- Hello. I'm John Griffiths.
+- I was born in Bristol, Gloucestershire, about 1861.
+- My world: the Education Act, 1880: school to age ten.
+- I was probably a shoemaker. _(probable)_
+- I'm Elodie's birth 4× great-grandfather.
+
+Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. The quays of Bristol harbour, around 1891. An ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I128.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I128.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I128": { "video": "assets/films/I128.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
 ## Alice Unknown (born about 1860)
 
 Birth 4× great-grandmother of Elodie. Record id `@I129@`.
 
 What the site's film says, from the record:
 - Hello. I'm Alice Unknown.
-- My world: the mariner's household.
+- I was born in Bristol, Gloucestershire, about 1860.
+- My world: the Education Act, 1880: school to age ten.
+- My son Albert William was born in Wincanton, Somerset, about 1886.
 - I'm Elodie's birth 4× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
@@ -2696,8 +3194,8 @@ Birth 4× great-grandmother of Elodie. Record id `@I130@`.
 What the site's film says, from the record:
 - Hello. I'm Tomozine Unknown.
 - I was born in Swindon, Wiltshire, about 1847.
+- My world: the Education Act, 1880: school to age ten.
 - My daughter Ellen Selina was born in Waltham Cross, Hertfordshire, on 15 October 1886.
-- My world: the mariner's household.
 - I'm Elodie's birth 4× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -2729,8 +3227,8 @@ Birth 4× great-grandmother of Elodie. Record id `@I131@`.
 What the site's film says, from the record:
 - Hello. I'm Mary M Owen.
 - I was born in Llandyssil, Montgomeryshire, about 1847.
+- My world: the Education Act, 1880: school to age ten.
 - My daughter Rhoda Winifred W was born on 9 August 1889.
-- My world: the mariner's household.
 - I'm Elodie's birth 4× great-grandmother.
 
 Start frame (optional, for image-to-video): `assets/images/trades-etching-1.jpg`: Men of many trades and professions. Coloured etching. Wellcome Collection. Public Domain Mark 1.0.
@@ -2761,15 +3259,16 @@ Birth 4× great-grandfather of Elodie. Record id `@I132@`.
 
 What the site's film says, from the record:
 - Hello. I'm Maurice Owen.
-- I died before 1891.
+- My daughter Rhoda Winifred W was born on 9 August 1889.
 - My world: the builder and undertaker's town.
+- I died before 1891.
 - I'm Elodie's birth 4× great-grandfather.
 
 Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1880.jpg`: A train crossing the St Lawrence in snow, Canada, about 1880. Wellcome Collection. Public Domain Mark.
 
 **Prompt**
 
-> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1891. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+> A ten-second, square (1:1) video in the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. A small-town street in Ontario, Canada, around 1889. An ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat, stands in the middle distance. He turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce himself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
 
 **Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
 
@@ -2783,5 +3282,40 @@ Then add to `data/imagined.json` under `people`:
 
 ```json
 "I132": { "video": "assets/films/I132.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
+```
+
+---
+
+## Daphne Jean Kingsbury (1939–2023)
+
+Great-aunt of Elodie. Record id `@I133@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
+What the site's film says, from the record:
+- Hello. I'm Daphne Jean Kingsbury.
+- I was born on 5 February 1939.
+- My world: the Moon landing, 1969.
+- I died in Kingston, Ontario, on 11 January 2023, in my eighties.
+- I'm Elodie's great-aunt.
+
+No credited picture of this place and time is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A ten-second, square (1:1) video in the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. A limestone street in Kingston, Ontario, around 1969. An ordinary woman, about 35 years old, in everyday clothes of the time, stands in the middle distance. She turns towards the camera, smiles a little, raises one hand in a friendly wave, then lowers it and stands at ease, as if about to introduce herself. The camera moves slowly in. Period-accurate clothes, buildings and objects only. An anonymous face of the time: not a likeness of any real person.
+
+**Avoid:** text, captions, watermarks, modern objects, cars or phones before their time, a close-up portrait, a famous face, cartoon style.
+
+Save as `assets/films/I133.mp4` (ten seconds, square, under 1.5 MB):
+
+```bash
+ffmpeg -i input.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 28 -preset slow -an -movflags +faststart assets/films/I133.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I133": { "video": "assets/films/I133.mp4", "note": "Imagined with an AI video tool from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with <tool>, <month year>." }
 ```
 
