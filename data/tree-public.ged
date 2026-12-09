@@ -142,6 +142,7 @@
 2 GIVN Jenny
 1 SEX F
 1 FAMC @F2@
+1 FAMS @F42@
 1 NOTE Living
 0 @I14@ INDI
 1 NAME Wallace /Harvey/
@@ -364,8 +365,10 @@
 1 CHIL @I19@
 2 PEDI birth
 0 @F11@ FAM
+1 HUSB @I103@
 1 WIFE @I24@
 1 CHIL @I22@
+1 CHIL @I104@
 0 @I25@ INDI
 1 NAME Elodie //
 2 GIVN Elodie
@@ -718,6 +721,9 @@
 1 FAMC @F22@
 1 NOTE WikiTree Camburn-12 (died 13 Feb 1780, Seasalter). FreeREG has the burial of a Robert Camburn at Blean on 13 Feb 1780, which agrees with that date: probable for the death. Birth 16
 2 CONC 92 and the marriage (Ann Baker, 29 Nov 1727, Seasalter) rest on WikiTree only: guess. Earliest Camburn in this tree with a primary record: this burial.
+1 NOTE ROUND 11: FreeREG Kent holds no other Camburn (or Camborne, Cambourne, Camburne at Whitstable, Blean, Seasalter or Herne) before 1790: only the 13 Feb 1780 Blean burial, which give
+2 CONC s no age, so the 1692 birth cannot be tested. Whitstable registers are not indexed on FreeREG. Line stops at Robert Camburn (primary record: burial; birth and parents WikiTree only
+2 CONC : guess).
 0 @I48@ INDI
 1 NAME Ann /Baker/
 2 GIVN Ann
@@ -867,17 +873,32 @@
 1 SOUR @S17@
 1 SOUR @S18@
 1 SOUR @S3@
-1 NOTE Her own birth and parents not found. No Fanny Jenner birth in the Bridge/Canterbury districts in FreeBMD 1840-1865. FreeCEN Kent Fanny Jenner entries (b. about 1848) are at Penshur
-2 CONC st and Orlestone/Aldington in west/south Kent, not linked. Death candidates only: Fanny Harvey, age 62, Blean, Dec quarter 1908, 2a/548 (born about 1846); Fanny M Harvey, age 87, E
-2 CONC astry, Mar quarter 1930, 2a/1500.
+1 NOTE (Superseded by the ROUND 11 note below.) Her own birth and parents not found. No Fanny Jenner birth in the Bridge/Canterbury districts in FreeBMD 1840-1865. FreeCEN Kent Fanny Jenn
+2 CONC er entries (b. about 1848) are at Penshurst and Orlestone/Aldington in west/south Kent, not linked. Death candidates only: Fanny Harvey, age 62, Blean, Dec quarter 1908, 2a/548 (bo
+2 CONC rn about 1846); Fanny M Harvey, age 87, Eastry, Mar quarter 1930, 2a/1500.
 1 NOTE ROUND 8 UPDATE: marriage to Charles Harvey CONFIRMED: 26 November 1876, Womenswold (FamilySearch ark 1:1:NNXQ-V2Z and banns ark 1:1:QGNN-P5NL). As Thomas Philip's mother she is now
 2 CONC confirmed, with the GRO index (mother's maiden name Jenner) and the censuses.
 1 SOUR @S28@
-1 NOTE Her own origin: CANDIDATE, probable at most. Fanny Jenner, born 1846, daughter of Samuel and Eliza Jenner: christened 29 Mar 1846, Tunstall (ark 1:1:CNMF-TW6Z); 1851 census Ickham 
-2 CONC withparents Samuel and Eliza (SGRC-4GN); 1861 Howletts, near Bridge (M7PF-YTN); 1871 servant in Barham, next to Womenswold (VF8G-33J). Fit: born 1846 means about 30 at the Nov 1876
-2 CONC  marriage, anda death of Fanny Harvey aged 62 in Blean, Dec quarter 1908 (FreeBMD 2a/548) would fit born about 1846. Against: several other Kent Fanny Jenners were born 1845-1858 (
-2 CONC Penshurst, Orlestone/HamStreet, Cranbrook), and Fanny's own age in the 1881/1891 Harvey households is not in the CSV export. Not linked.
+1 NOTE (Superseded by the ROUND 11 note below.) Her own origin: CANDIDATE, probable at most. Fanny Jenner, born 1846, daughter of Samuel and Eliza Jenner: christened 29 Mar 1846, Tunstall
+2 CONC  (ark 1:1:CNMF-TW6Z); 1851 census Ickham withparents Samuel and Eliza (SGRC-4GN); 1861 Howletts, near Bridge (M7PF-YTN); 1871 servant in Barham, next to Womenswold (VF8G-33J). Fit:
+2 CONC  born 1846 means about 30 at the Nov 1876 marriage, anda death of Fanny Harvey aged 62 in Blean, Dec quarter 1908 (FreeBMD 2a/548) would fit born about 1846. Against: several other
+2 CONC  Kent Fanny Jenners were born 1845-1858 (Penshurst, Orlestone/HamStreet, Cranbrook), and Fanny's own age in the 1881/1891 Harvey households is not in the CSV export. Not linked.
 1 SOUR @S33@
+1 BIRT
+2 DATE ABT 1846
+2 PLAC Tunstall, Kent, England
+2 SOUR @S33@
+2 SOUR @S62@
+3 NOTE Christened Tunstall 29 Mar 1846 (S33); FreeBMD birth registered Jun quarter 1846, Milton district, 5/411. That she is Charles Harvey's wife: probable.
+1 FAMC @F37@
+1 NOTE ROUND 11: parents Samuel and Eliza Jenner of Howletts, Bekesbourne: PROBABLE (upgraded from candidate). Evidence: (1) Christening 29 Mar 1846 Tunstall, parents Samuel and Eliza (Fa
+2 CONC milySearch, as relayed). (2) FreeBMD: her birth registered Jun quarter 1846, Milton district (Tunstall), 5/411; no other Fanny Jenner was born in Kent 1844-1848 except a Frances at
+2 CONC  Cranbrook, 1848. (3) The Bekesbourne register shows Samuel Jenner, gardener, at Howletts with wife Eliza baptising Thomas 1847, James 1850, Samuel 1852 and Eliza 1854, and the 186
+2 CONC 1 Howletts household lists Fanny with those names. (4) The 1871 census puts a Fanny Jenner b. Tunstall 1846 at Barham, next to Womenswold, five years before the Womenswold marriage
+2 CONC . (5) Fanny Harvey died aged 62, Blean, Dec quarter 1908 (candidate), which also gives about 1846. Gap: Fanny's own age and birthplace in the Harvey households of 1881 and 1891 hav
+2 CONC e not been seen (FreeCEN Kent has no 1881 or 1891). So not confirmed.
+1 SOUR @S59@
+1 SOUR @S62@
 0 @I53@ INDI
 1 NAME Charles Albert /Harvey/
 2 GIVN Charles Albert
@@ -969,6 +990,9 @@
 1 NOTE Born about 1866-67 (age 24 at marriage, Jan 1891): probable. His own baptism and parents not found: FreeREG Sidmouth has William Henry (bapt. 14 Apr 1854, son of Robert and Carolin
 2 CONC e, carpenter) and William (bapt. 4 Nov 1863, son of Robert and Caroline), but the 1891 marriage gives his father as William, a brick layer, so these do not fit. FreeCEN Devon 1871 
 2 CONC does not appear to cover Sidmouth. The 1891 census Devon has no William H Holmes of the right age in Sidmouth; none linked.
+1 NOTE ROUND 11: his parents remain unfound. FreeREG Sidmouth has no baptism of a William Henry Holmes 1864-1869 (the Sidmouth Holmes baptisms of 1865-1869 are John and Ann's, carpenter);
+2 CONC  FreeBMD has no such birth in the Honiton district 1865-1868; FreeCEN 1881 Devon holds only a Willm. H. Holmes, 14, born Alphington, son of a builder from Ashton, who does not fit 
+2 CONC the Sidmouth bricklayer's son (rejected). Stuck.
 0 @I59@ INDI
 1 NAME Eliza /Radford/
 2 GIVN Eliza
@@ -1019,6 +1043,7 @@
 2 DATE ABT 1866
 2 PLAC Beaumaris, Anglesey, Wales
 1 FAMS @F25@
+1 FAMC @F41@
 1 NOTE Mother of @I33@ Charlotte Laura May Nathan, nee Hope: probable, leaning confirmed. GRO online birth index (searched by Mat Harvey, 9 Dec 2026): mother's maiden name HOPE. FreeBMD m
 2 CONC arriage Mar quarter 1886, Newton Abbot, 5b/254: Annie Hope on the same page as Charles Nathan. 1891 census West Teignmouth: Annie, wife of Charles, 25, born Beaumaris, North Wales.
 2 CONC  1911 census, Teignmouth (FamilySearch, as relayed): mother Annie. Birthplace from the census only; her own birth and parents not found (FreeCEN has no Hope household at Beaumaris)
@@ -1027,6 +1052,10 @@
 1 SOUR @S3@
 1 SOUR @S26@
 1 SOUR @S27@
+1 NOTE ROUND 11: probable baptism: Ann Jane Hope, 12 Oct 1865, Beaumaris St Mary and St Nicholas, daughter of Robert Hope, shoemaker PROBABLE only: the 1891 census age 25 and birthplace B
+2 CONC eaumaris fit, and she is the only girl Ann or Annie Hope baptised there 1862-1868; 'Annie' for Ann Jane is plausible but unproven, and the 1919 Annie Nathan death (age 57) would gi
+2 CONC ve about 1862.
+1 SOUR @S61@
 0 @I62@ INDI
 1 NAME Philip /Nathan/
 2 GIVN Philip
@@ -1066,6 +1095,10 @@
 2 CONC t, West Teignmouth: Rebecca, head, 42, 'hawker's wife', born Bristol (1841 says born Devon: conflict), sons Samuel 22, Philip 19, William 12. Her husband is not named in either cen
 2 CONC sus (1841 no relationship column; 1851 she is 'hawker's wife', possibly widowed: unknown). Born about 1806-1809.
 1 SOUR @S3@
+1 NOTE ROUND 11: no Nathan appears in FreeREG Devon for 1825-1860 (Teignmouth Nathan registers are not indexed there), and no Philip or Rebecca Nathan marriage in FreeBMD 1837-1862. A Reb
+2 CONC ecca Nathan death is indexed Jun quarter 1861, Newton Abbot, 5b/83 (age not shown before 1866): guess that it is this Rebecca. Her husband and her origin (Bristol or Devon) remain 
+2 CONC unknown. Line stops here.
+1 SOUR @S62@
 0 @I65@ INDI
 1 NAME William /Radford/
 2 GIVN William
@@ -1075,23 +1108,42 @@
 2 DATE ABT 1829
 2 PLAC Sidmouth, Devon, England
 1 FAMS @F26@
+1 FAMC @F38@
 1 NOTE Father of @I59@ Eliza Radford: probable. FreeREG: Eliza's baptism 29 Apr 1868, Sidmouth, father William, painter; the 1891 marriage of Eliza says her father was a painter, named Wi
 2 CONC lliam. FreeCEN 1881, Mill St, Sidmouth: William, head, 52, painter, born Sidmouth; wife Elizabeth 52, born Salcombe Regis.
 1 SOUR @S23@
 1 SOUR @S22@
 1 SOUR @S24@
+1 BAPM
+2 DATE 24 NOV 1828
+2 PLAC Sidmouth, St Giles and St Nicholas, Devon, England
+2 SOUR @S60@
+1 NOTE ROUND 11: baptised 24 Nov 1828 at Sidmouth, son of William Radford, painter, and Harriet; aged 20, painter, father William Radford, painter (FreeREG). Identity with the 1881 painte
+2 CONC r (age 52, born Sidmouth) and with Eliza's father: PROBABLE, leaning confirmed (name, trade, parish and age agree in all the records; the 1881 age 52 gives 1828-29).
 0 @I66@ INDI
+1 NAME Elizabeth /Denner/
+2 GIVN Elizabeth
+2 SURN Denner
 1 NAME Elizabeth /Radford/
 2 GIVN Elizabeth
 2 SURN Radford
+2 TYPE married
 1 SEX F
 1 BIRT
 2 DATE ABT 1829
 2 PLAC Salcombe Regis, Devon, England
 1 FAMS @F26@
+1 FAMC @F39@
 1 NOTE Mother of @I59@ Eliza Radford: probable. FreeREG baptisms of Eliza (1868) and Emily (1869), Sidmouth: mother Elizabeth; Maiden name not found.
 1 SOUR @S23@
 1 SOUR @S24@
+1 BAPM
+2 DATE 12 OCT 1828
+2 PLAC Salcombe Regis, St Mary and St Peter, Devon, England
+2 SOUR @S60@
+1 NOTE ROUND 11: maiden name DENNER. Baptised 12 Oct 1828 at Salcombe Regis, daughter of William Denner, labourer, and Mary; married William Radford 25 Oct 1849 at Salcombe Regis aged 21 
+2 CONC (bride's father William Denner, labourer). PROBABLE, leaning confirmed: the marriage record and the baptism agree on parish, age and father's name and trade, and the 1881 census sa
+2 CONC ys born Salcombe Regis.
 0 @F24@ FAM
 1 HUSB @I58@
 1 WIFE @I59@
@@ -1129,7 +1181,13 @@
 1 HUSB @I65@
 1 WIFE @I66@
 1 CHIL @I59@
+1 MARR
+2 DATE 25 OCT 1849
+2 PLAC Salcombe Regis, Devon, England
+2 SOUR @S60@
 1 NOTE Parents of @I59@ Eliza: probable. Other children in 1881: Thomas, Susan, Ellen, George, Emily, Emma.
+1 NOTE ROUND 11: marriage 25 Oct 1849, Salcombe Regis (FreeREG; groom 20, painter; bride 21; witnesses William Denner and Harriette Radford). Son Thomas Henry baptised Sidmouth 8 Jan 1854 (the Thomas, 27, painter, of the 1881 census).
+1 SOUR @S60@
 0 @I67@ INDI
 1 NAME Isaac /Harvey/
 2 GIVN Isaac
@@ -1158,6 +1216,15 @@
 2 CONC ame Isaac ('Isaac John'), and Rebecca's maiden name Drayson is now PROBABLE (up from probable-at-most). Not confirmed: no record yet says in one place that the Womenswold Isaac's w
 2 CONC ife was born Drayson.
 1 SOUR @S44@
+1 BAPM
+2 DATE 14 SEP 1806
+2 PLAC Womenswold, Kent, England
+2 SOUR @S45@
+3 NOTE Baptism of Isaac HARVEY, 14 Sep 1806, Womenswold; father William, mother Sarah. Confidence that this is our Isaac: probable (baptism 1806 fits born about 1807; same parish as the 1
+4 CONC 851 census birthplace; but the 1861 census gives Lyminge, and there is no other record linking the baptised child to the adult).
+1 FAMC @F35@
+1 NOTE ROUND 10: parents of Isaac: William and Sarah Harvey, PROBABLE (baptism 1806, Womenswold). Candidate marriage of William and Sarah: FreeREG, Adisham, 1802, banns only, bride Sarah 
+2 CONC BEER of Womenswold (guess). Nothing earlier than William and Sarah is found.
 0 @I68@ INDI
 1 NAME Rebecca /Drayson/
 2 GIVN Rebecca
@@ -1324,6 +1391,7 @@
 1 HUSB @I67@
 1 WIFE @I68@
 1 CHIL @I98@
+1 CHIL @I102@
 1 CHIL @I99@
 1 CHIL @I69@
 1 CHIL @I70@
@@ -1742,17 +1810,333 @@
 1 FAMC @F29@
 1 NOTE Listed among the Harveys in Isaac's household, 1841 census, Womenswold (FamilySearch ark 1:1:MQKK-X9L). Guess: could be a daughter, or another relative.
 1 SOUR @S43@
+0 @I100@ INDI
+1 NAME William //
+2 GIVN William
+1 SEX M
+1 FAMS @F35@
+1 NOTE Living
+0 @I101@ INDI
+1 NAME Sarah //
+2 GIVN Sarah
+1 SEX F
+1 FAMS @F35@
+1 NOTE Living
+0 @I102@ INDI
+1 NAME Isaac //
+2 GIVN Isaac
+1 SEX M
+1 FAMC @F29@
+1 NOTE Living
+0 @F35@ FAM
+1 HUSB @I100@
+1 WIFE @I101@
+1 CHIL @I67@
+0 @I103@ INDI
+1 NAME Ernest /Millington/
+2 GIVN Ernest
+2 SURN Millington
+1 SEX M
+1 BIRT
+2 DATE 1945
+2 PLAC Wales
+1 DEAT
+2 DATE 2018
+1 BURI
+2 PLAC Stayner Union Cemetery, Stayner, Simcoe County, Ontario, Canada
+1 FAMC @F45@
+2 PEDI birth
+1 FAMS @F11@
+1 NOTE Deceased. Named on the shared Millington gravestone in Stayner Union Cemetery.
+0 @I104@ INDI
+1 NAME Teena /Millington/
+2 GIVN Teena
+2 SURN Millington
+1 SEX F
+1 BIRT
+2 DATE 1972
+1 DEAT
+2 DATE 1987
+1 BURI
+2 PLAC Stayner Union Cemetery, Stayner, Simcoe County, Ontario, Canada
+1 FAMC @F11@
+1 NOTE Deceased, aged 15. Named on a heart-shaped stone in Stayner Union Cemetery.
+0 @I107@ INDI
+1 NAME Samuel /Jenner/
+2 GIVN Samuel
+2 SURN Jenner
+1 SEX M
+1 OCCU Gardener
+1 FAMS @F37@
+1 NOTE Father of Fanny (wife of Charles Harvey): probable. Samuel Jenner, gardener, of Howletts, Bekesbourne, named as father in the baptisms of Thomas (1847), James (1850), Samuel (1852)
+2 CONC , Eliza (1854), John Frederick (1856), Harriet Alice (1857) and Charles Henry (1859) (FreeREG Bekesbourne), and in Fanny's 1846 Tunstall christening and the 1851 and 1861 censuses 
+2 CONC (FamilySearch, as relayed). Second marriage: FreeBMD Sep quarter 1855, Bridge, 2a/762, Samuel Jenner; Alice Austen (shown as Casey Alice Austen) is on the same index page and is th
+2 CONC e mother named from 1856 (pairing probable). Death candidate only: Samuel Jenner, age 64, Bridge, Dec quarter 1888, 2a/421 (born about 1824): guess. His birth, parents and first ma
+2 CONC rriage (before 1846) not found; a Samuel Walter Jenner, miller, married Eliza Foreman at Rochester in 1839 (FreeREG) but nothing links him to this Samuel, a gardener.
+1 SOUR @S59@
+1 SOUR @S62@
+0 @I108@ INDI
+1 NAME Eliza /Jenner/
+2 GIVN Eliza
+2 SURN Jenner
+1 SEX F
+1 FAMS @F37@
+1 BIRT
+2 DATE ABT 1819
+1 DEAT
+2 DATE 14 MAY 1854
+2 PLAC Bekesbourne, Kent, England
+1 BURI
+2 DATE 14 MAY 1854
+2 PLAC St Peter, Bekesbourne, Kent, England
+1 NOTE Mother of Fanny: probable. Wife of Samuel Jenner, named as mother in the Bekesbourne baptisms 1847-1854. FreeREG: Eliza Jenner of Howletts buried Bekesbourne 14 May 1854, aged 35 (
+2 CONC so born about 1819); her daughter Eliza was baptised privately on 31 May 1854, so she probably died soon after childbirth (inference, guess). Maiden name and place of marriage not 
+2 CONC found (not in FreeBMD under Jenner x Samuel 1837-1846).
+1 SOUR @S59@
+0 @I109@ INDI
+1 NAME William /Radford/
+2 GIVN William
+2 SURN Radford
+1 SEX M
+1 OCCU Painter
+1 BIRT
+2 DATE ABT 1801
+2 PLAC Sidmouth, Devon, England
+1 DEAT
+2 DATE 12 MAY 1861
+2 PLAC Sidmouth, Devon, England
+1 FAMS @F38@
+1 FAMC @F40@
+1 NOTE Father of William Radford (bapt. 1828): CONFIRMED as father (the 1828 baptism names William Radford, painter; the 1849 marriage names his father William Radford, painter). The iden
+2 CONC tification with the William baptised 10 Aug 1801 (son of William and Susanna) and buried 12 May 1861 aged 60 is PROBABLE: they are the only candidates, the 1846 burial (age 74) is 
+2 CONC too early for a father who was alive in 1849, and an age of 60 in 1861 matches a 1801 baptism.
+1 SOUR @S60@
+0 @I110@ INDI
+1 NAME Harriet /Radford/
+2 GIVN Harriet
+2 SURN Radford
+1 SEX F
+1 FAMS @F38@
+1 NOTE Mother of William Radford (bapt. 1828): probable, from the baptism entry (parents William, painter, and Harriet); a Harriette Radford witnessed William's 1849 marriage. Maiden name
+2 CONC , birth and death not found; no marriage of William Radford and Harriet appears in FreeREG Devon 1815-1828.
+1 SOUR @S60@
+0 @I111@ INDI
+1 NAME William /Denner/
+2 GIVN William
+2 SURN Denner
+1 SEX M
+1 OCCU Labourer
+1 FAMS @F39@
+1 NOTE Probable. Birth and death not searched beyond this.
+1 SOUR @S60@
+0 @I112@ INDI
+1 NAME Mary /Denner/
+2 GIVN Mary
+2 SURN Denner
+1 SEX F
+1 FAMS @F39@
+1 NOTE Mother of Elizabeth Denner, named Mary in the 1828 baptism at Salcombe Regis: probable. Maiden name unknown.
+1 SOUR @S60@
+0 @I113@ INDI
+1 NAME William /Radford/
+2 GIVN William
+2 SURN Radford
+1 SEX M
+1 BIRT
+2 DATE ABT 1772
+1 DEAT
+2 DATE 3 APR 1846
+2 PLAC Sidmouth, Devon, England
+1 FAMS @F40@
+1 NOTE Father of the William Radford baptised 1801: probable, from that baptism (parents William and Susanna). Possible burial: William Radford, Sidmouth, 3 Apr 1846, aged 74 (born about 1772): guess.
+1 SOUR @S60@
+0 @I114@ INDI
+1 NAME Susan /Webber/
+2 GIVN Susan
+2 SURN Webber
+1 SEX F
+1 FAMS @F40@
+1 NOTE Wife of William Radford (marriage Sidmouth 26 Jan 1797, FreeREG); the 1801 baptism names the mother Susanna: probable that Susan and Susanna are the same woman. Birth and death not found.
+1 SOUR @S60@
+0 @I115@ INDI
+1 NAME Robert /Hope/
+2 GIVN Robert
+2 SURN Hope
+1 SEX M
+1 OCCU Shoemaker
+1 FAMS @F41@
+1 NOTE Father of Ann Jane Hope (bapt. Beaumaris 12 Oct 1865), who is the probable Annie Hope of the Nathan marriage: PROBABLE. Robert Hope, shoemaker, of the Green, Beaumaris Birth and death not found.
+1 SOUR @S61@
+0 @I116@ INDI
+1 NAME Elizabeth /Davey/
+2 GIVN Elizabeth
+2 SURN Davey
+1 SEX F
+1 FAMS @F41@
+1 NOTE Mother of Ann Jane Hope (bapt. 1865): probable; married Robert Hope at Beaumaris, 22 Dec 1864 (FreeREG). Birth and death not found.
+1 SOUR @S61@
+0 @I117@ INDI
+1 NAME Trevor //
+2 GIVN Trevor
+1 SEX M
+1 FAMS @F42@
+1 FAMS @F43@
+1 NOTE Living
+0 @I118@ INDI
+1 NAME Charlotte //
+2 GIVN Charlotte
+1 SEX F
+1 FAMC @F43@
+1 NOTE Living
+0 @I119@ INDI
+1 NAME Tori //
+2 GIVN Tori
+1 SEX F
+1 FAMC @F43@
+1 NOTE Living
+0 @F37@ FAM
+1 HUSB @I107@
+1 WIFE @I108@
+1 CHIL @I52@
+1 NOTE Parents of Fanny: probable. Other children baptised at Bekesbourne with mother Eliza: Thomas (1847), James (1850), Samuel (1852), Eliza (1854). Samuel then had John Frederick (1856) Marriage of Samuel and Eliza not found.
+1 SOUR @S59@
+0 @F38@ FAM
+1 HUSB @I109@
+1 WIFE @I110@
+1 CHIL @I65@
+1 NOTE Parents of William Radford (bapt. Sidmouth 24 Nov 1828): probable. Marriage not found. Other children not searched.
+1 SOUR @S60@
+0 @F39@ FAM
+1 HUSB @I111@
+1 WIFE @I112@
+1 CHIL @I66@
+1 NOTE Parents of Elizabeth Denner (bapt. Salcombe Regis 12 Oct 1828): probable. Marriage not searched.
+1 SOUR @S60@
+0 @F40@ FAM
+1 HUSB @I113@
+1 WIFE @I114@
+1 CHIL @I109@
+1 MARR
+2 DATE 26 JAN 1797
+2 PLAC Sidmouth, Devon, England
+2 SOUR @S60@
+1 SOUR @S60@
+1 NOTE Parents of the William Radford baptised 1801: probable.
+0 @F41@ FAM
+1 HUSB @I115@
+1 WIFE @I116@
+1 CHIL @I61@
+1 MARR
+2 DATE 22 DEC 1864
+2 PLAC Beaumaris, Anglesey, Wales
+1 SOUR @S61@
+1 NOTE Parents of Ann Jane Hope (bapt. 12 Oct 1865), the probable Annie Hope of @F25@: probable. The 1891 census gives Annie, age 25, born Beaumaris. Against: the 1919 Annie Nathan death 
+2 CONC candidate (age 57) gives about 1862; no link between this family and Teignmouth has been seen.
+0 @F42@ FAM
+1 HUSB @I117@
+1 WIFE @I13@
+0 @F43@ FAM
+1 HUSB @I117@
+1 CHIL @I118@
+1 CHIL @I119@
+0 @I120@ INDI
+1 NAME Cyril Frederick /Millington/
+2 GIVN Cyril Frederick
+2 SURN Millington
+1 SEX M
+1 BIRT
+2 DATE 1879
+2 PLAC Cirencester, Gloucestershire, England
+2 SOUR @S63@
+1 DEAT
+2 DATE 1958
+2 PLAC Shrewsbury, Shropshire, England
+2 SOUR @S63@
+1 FAMS @F44@
+1 NOTE PROBABLE: matched from the FreeBMD index (birth, marriage and death entries); no census or certificate seen.
+0 @I121@ INDI
+1 NAME Rhoda Winifred W /Owen/
+2 GIVN Rhoda Winifred W
+2 SURN Owen
+1 SEX F
+1 BIRT
+2 DATE 9 AUG 1889
+2 SOUR @S63@
+1 DEAT
+2 DATE 1983
+2 PLAC Shrewsbury, Shropshire, England
+2 SOUR @S63@
+1 FAMS @F44@
+1 NOTE PROBABLE: birth date from the death index; probable birth Rhoda Ward Owen, Sep quarter 1889, West Derby.
+0 @I122@ INDI
+1 NAME John C D /Millington/
+2 GIVN John C D
+2 SURN Millington
+1 SEX M
+1 BIRT
+2 DATE 1913
+2 PLAC Forden, Montgomeryshire, Wales
+2 SOUR @S63@
+1 FAMC @F44@
+1 FAMS @F45@
+1 NOTE PROBABLE. No death record found; born 1913, so he cannot be living. Full names not known.
+0 @I123@ INDI
+1 NAME Marjorie T V /Griffiths/
+2 GIVN Marjorie T V
+2 SURN Griffiths
+1 SEX F
+1 BIRT
+2 DATE 1915
+2 PLAC Swindon, Wiltshire, England
+2 SOUR @S64@
+1 DEAT
+2 DATE 1964
+2 PLAC Hay, Brecknockshire, Wales
+2 SOUR @S64@
+1 FAMS @F45@
+1 NOTE PROBABLE: death from the index (age 49); birth matched by age, first name and initial only.
+0 @F44@ FAM
+1 HUSB @I120@
+1 WIFE @I121@
+1 CHIL @I122@
+1 MARR
+2 DATE 1912
+2 PLAC Forden, Montgomeryshire, Wales
+2 SOUR @S63@
+0 @F45@ FAM
+1 HUSB @I122@
+1 WIFE @I123@
+1 CHIL @I103@
+1 MARR
+2 DATE 1935
+2 PLAC Hay, Brecknockshire, Wales
+2 SOUR @S64@
 0 @S2@ SOUR
 1 TITL The Press (Christchurch) death notice: REGAN, Mary, published 4 Nov 2026
 1 PUBL The Press, Christchurch, New Zealand, 4 November 2026
 1 TEXT REGAN, Mary: Passed away peacefully on Saturday, October 31, Christchurch. ... In keeping with Mary's wishes, a private cremation has been held.
 1 NOTE Online copy: https://deaths.press.co.nz/nz/obituaries/the-press-nz/name/mary-regan-obituary?id=62899235
+0 @S45@ SOUR
+1 TITL FamilySearch (searches by the family, 9 Dec 2026; CSV exports): baptism of Isaac Harvey, 14 Sep 1806, Womenswold, Kent, father William, mother Sarah; baptism of Isaac Harvey, 20 Jan 1833, Womenswold, father Isaac, mother Rebecca
+1 PUBL https://www.familysearch.org/ark:/61903/1:1:QGNJ-PRSV
 0 @S43@ SOUR
 1 TITL FamilySearch (search by the family, 9 Dec 2026; CSV export): censuses 1841, 1851 and 1861, Womenswold, Kent, Isaac Harvey; marriage 20 Aug 1831, Woodnesborough
 1 PUBL https://www.familysearch.org/ark:/61903/1:1:M7PF-RTG
 0 @S44@ SOUR
 1 TITL FreeREG, Kent parish register, Woodnesborough: baptism of William Quested Harvey, 16 Jan 1832, father Isaac John, mother Rebecca
 1 PUBL https://www.freereg.org.uk/search_records/65c17446f493fdda28e46e44/william-quested-harvey-baptism-kent-woodnesborough-1832-01-16
+0 @S59@ SOUR
+1 TITL FreeREG, Kent, Bekesbourne St Peter: baptisms of children of Samuel Jenner, gardener, Howletts, 1847-1859; burial of Eliza Jenner, 14 May 1854
+1 PUBL https://www.freereg.org.uk/search_records/6164bbb4f493fd47c1ce7582
+0 @S60@ SOUR
+1 TITL FreeREG, Devon, Sidmouth and Salcombe Regis registers: Radford and Denner baptisms, marriages and burials
+1 PUBL https://www.freereg.org.uk/search_records/6830d7f18655745677c0855c
+0 @S61@ SOUR
+1 TITL FreeREG, Anglesey, Beaumaris St Mary and St Nicholas; 22 Dec 1864; baptism of Ann Jane Hope, 12 Oct 1865
+1 PUBL https://www.freereg.org.uk/search_records/65c9309cf493fd687b17c054
+0 @S62@ SOUR
+1 TITL FreeBMD index pages: Fanny Jenner birth 1846 (Milton); Samuel Jenner marriage 1855 (Bridge); death candidates
+1 PUBL https://www.freebmd.org.uk/
 0 @S4@ SOUR
 1 TITL Kent Archaeological Society magazine no. 50 (2001), obituary: Wallace Harvey, M.A.
 1 PUBL https://www.kentarchaeology.org.uk/magazine/50/06-wallace-harvey-ma
@@ -1875,4 +2259,14 @@
 2 CONC March 1900: https://www.familysearch.org/ark:/61903/1:1:QVZS-LQ1P ; (c) Devon parish register baptism 1899, Ernest Charles Holmes: https://www.familysearch.org/ark:/61903/1:1:KCS8-
 2 CONC LFM
 1 NOTE Read by Grok Bot on 9 Dec 2026. FamilySearch record pages return HTTP 403 to automated fetch, so only the CSV export was used.
+0 @S63@ SOUR
+1 TITL FreeBMD, England and Wales indexes: Millington births 1879 (Cirencester 6a/405) and 1913 (Forden 11b/275, mother Owen); marriage 1912 Q2 Forden 11b/306; deaths 1958 Q4 Shrewsbury 9
+2 CONC a/185 and 1983 Q2 Shrewsbury 30/227; birth Rhoda Ward Owen 1889 Q3 W. Derby 8b/505
+1 PUBL https://www.freebmd.org.uk/
+1 NOTE Index entries only; searched 9 Dec 2026. Links to Ernest are probable, not proven.
+0 @S64@ SOUR
+1 TITL FreeBMD, England and Wales indexes: marriage John C D Millington x Marjorie T V Griffiths, Sep quarter 1935, Hay, 11b/165; birth Marjorie T Griffiths, Sep quarter 1915, Swindon, mo
+2 CONC ther Kemp, 5a/63; death Marjorie T Millington, age 49, Sep quarter 1964, Hay, 8a/47
+1 PUBL https://www.freebmd.org.uk/
+1 NOTE Index entries only; searched 9 Dec 2026.
 0 TRLR

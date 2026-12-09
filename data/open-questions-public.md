@@ -259,3 +259,54 @@ https://heritage.christchurchcitylibraries.com/Cemeteries/interment.asp?id=14338
 - Mat's CSV has no baptism of Isaac in Kent 1800-1815. Note that the query also had **mother's first name Eliza**, which would exclude baptisms whose mother had another name. Isaac's birthplace is Lyminge (1861 census) or Womenswold (1851 census).
 - Drayson link: now **probable** (Woodnesborough baptism of William Quested, Jan 1832, parents Isaac John and Rebecca; 1841 census lists William).
 - Open: Isaac's parents; which birthplace is right; whether the Lyminge baptism of Rebecca Drayson (1814, parents Daniel and Mercy) is our Rebecca (guess).
+
+## Round 10: Isaac's baptism found (probable); next steps (9 Dec 2026, Perth time)
+- Isaac's baptism: 14 Sep 1806, Womenswold, parents William and Sarah (probable). Conflict: 1861 census birthplace Lyminge.
+- Open: were William and Sarah the couple whose banns were read at Adisham in 1802 (Sarah Beer of Womenswold)? Guess. Who were William's and Sarah's parents? Nothing found.
+- The Isaac trail is not exhausted but is thin: next is the marriage of William and Sarah and their own baptisms (1770s-1780s) in Womenswold, Adisham, Barham and Lyminge.
+- Other lines: the Jenner family (Fanny's origin, Samuel and Eliza Jenner) and Brian Bishop's parents are still open.
+
+## Skye's birth side: research notes
+- Living (given name only; details withheld).
+
+### Questions for Skye (birth side)
+- Living (given name only; details withheld).
+
+## Skye's birth side: research notes
+- Living (given name only; details withheld).
+
+### Questions for Skye / Mat (birth side)
+- Living (given name only; details withheld).
+
+## Skye's birth side: research notes
+- Living (given name only; details withheld).
+
+### Questions for Skye / Mat
+- Living (given name only; details withheld).
+
+## Skye's birth side: research notes
+- Living (given name only; details withheld).
+
+### Questions for Skye / Mat
+- Living (given name only; details withheld).
+
+## Skye's birth side: research notes
+- Living (given name only; details withheld).
+
+## Round 15: Skye's birth side, Mat's three FamilySearch exports, and Donald's possible parents (9 Dec 2026, Perth time)
+- Living (given name only; details withheld).
+
+## Skye's birth side: research notes
+- Living (given name only; details withheld).
+
+## Round 11 (9 Dec 2026, Perth time)
+
+**Stuck (free sources exhausted):**
+1. **William and Sarah Harvey of Womenswold** (Isaac's parents). Needs the Womenswold/Adisham registers (not on FreeREG). Best next free search: none online; the Kent History Centre / Canterbury Cathedral Archives or a FamilySearch search for Harvey baptisms 1803-1820 at Womenswold if Mat wishes.
+2. **Fanny Jenner's identity (probable, not confirmed).** Need her age and birthplace in the 1881 or 1891 census at Womenswold (FamilySearch, Mat), or her death certificate 1908 (Blean 2a/548, if she is that Fanny).
+3. **Samuel Jenner's origin and the Samuel x Eliza marriage** (before 1846, maybe Milton district). A FamilySearch marriage search 1837-1846 for Samuel Jenner in Kent might settle it.
+4. **William Holmes, bricklayer, Sidmouth** (father of William Henry): not found.
+5. **Philip Nathan's parents; Rebecca Nathan's husband**: no free Teignmouth registers online.
+6. **Annie Hope = Ann Jane Hope?** Probable only. A Teignmouth 1891/1901 record giving her birth name would confirm.
+7. **Robert Camburn (d. 1780)**: Whitstable registers not on FreeREG.
+8. **Trevor's surname, and whether Jennie is Charlotte's and Tori's mother** (ask Mat).

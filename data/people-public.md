@@ -231,6 +231,37 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 ## Susan
 - Living (given name only; details withheld).
 
+## Donald
+- Living (given name only; details withheld).
+
+## Mary
+- Living (given name only; details withheld).
+
+## Ernest Bill Millington (1945-2018)
+- **Deceased.** Born 1945, Wales; died 2018. Buried in Stayner Union Cemetery, Stayner, Simcoe County, Ontario.
+- Parents (PROBABLE, FreeBMD index entries only): John C D Millington and Marjorie T V Griffiths, who married in 1935 at Hay.
+- Source: Find a Grave memorial 187322341 (shared Millington gravestone, Stayner Union Cemetery). Details about his living wife and children are withheld.
+
+## Cyril Frederick Millington (1879-1958)
+- Born 1879, Cirencester; died 1958, Shrewsbury. Married Rhoda in 1912, Forden. PROBABLE (FreeBMD index entries only).
+- Source: FreeBMD, https://www.freebmd.org.uk/ (searched 9 Dec 2026).
+
+## Rhoda Winifred W (Owen) Millington (1889-1983)
+- Born 9 August 1889; died 1983, Shrewsbury. PROBABLE (FreeBMD death index gives the date; birth matched as Rhoda Ward Owen, West Derby, 1889).
+- Source: FreeBMD, https://www.freebmd.org.uk/ (searched 9 Dec 2026).
+
+## John C D Millington (born 1913)
+- Born 1913, Forden. No death record found; he cannot be living. PROBABLE (FreeBMD index entries only).
+- Source: FreeBMD, https://www.freebmd.org.uk/ (searched 9 Dec 2026).
+
+## Marjorie T V (Griffiths) Millington (1915-1964)
+- Born about 1915 (probably Swindon); died 1964, Hay (age 49). PROBABLE (FreeBMD index entries only).
+- Source: FreeBMD, https://www.freebmd.org.uk/ (searched 9 Dec 2026).
+
+## Teena Millington (1972-1987)
+- **Deceased**, aged 15. Buried in Stayner Union Cemetery, Stayner, Simcoe County, Ontario.
+- Source: Find a Grave memorial 269493309. Details about her living relatives are withheld.
+
 ## Relatives named, link unknown (NOT in the GEDCOM)
 - Living (given name only; details withheld).
 
@@ -264,10 +295,10 @@ Sources used (all free): FreeBMD (https://www.freebmd.org.uk/), FreeCEN 1871 Whi
 Lineage so far (Wallace Harvey, b. 1906 -> mother's line): Wallace Harvey -> Julia Camburn (b. 1876) -> **Wallace Camburn (1852-1943)** -> **William Camburn (1807-1890)** -> James Camburn (1778-1844) [guess; CONFLICT, see below] -> James Camburn (1745-1797) -> Robert Camburn (1692-1780) -> Robert Camburn (1673-1734) [doubtful].
 
 ### @I39@ Wallace Camburn (Wallace Harvey's maternal grandfather) - CONFIRMED identity, probable as Julia's father
-- Born Sep quarter 1852, Blean, vol 2a page 476 [FreeBMD]; 1871 census age 18 (FreeCEN); Find a Grave says 1853. Confirmed.
+- FreeBMD Bishop marriages with a spouse beginning Ste*, 1920-1960: none in Kent. FreeREG Kent: none of the 160 Bishop marriages 1920-1945 is to a Stevenson or Stephenson, and there is no baptism for Brian (FreeREG Kent barely covers Whitstable in the period).
 - **1871 census** (FreeCEN, RG10/974, 12 Sydenham Street, Whitstable): Wallace, 18, carpenter (out of employ), son of William Camburn (63, mariner) and Elizabeth (63). Confirmed.
 - Married 1875 (Jun quarter, Blean, vol 2a page 1115) to Fanny Kemp (Find a Grave names her; the index page alone is ambiguous between Fanny Kemp and Frances Sarah Woodland). Probable.
-- Died 28 May 1943 aged 90; FreeBMD Jun quarter 1943, Bridge, vol 2a page 1410; buried Whitstable Cemetery, plot 3, grave A-83 (Find a Grave 237731811, https://www.findagrave.com/memorial/237731811/wallace-camburn). Confirmed.
+- Paid way to settle it: GRO certificate for Brian's birth (Blean, Jun quarter 1936, 2a/1791) names both parents. GOV.UK lists GRO certificates at 12.50 GBP each (https://www.gov.uk/order-copy-birth-death-marriage-certificate). Not ordered.
 - Builder and undertaker (CCA-U467, via his grandson Wallace Harvey).
 
 ### @I40@ Fanny Kemp (Mrs Camburn)
@@ -310,10 +341,10 @@ Lineage so far (Wallace Harvey, b. 1906 -> mother's line): Wallace Harvey -> Jul
 - Dates: Rebecca born about 1806-1809 (Bristol per 1851; "Devon" in 1841). This is the earliest Nathan record found. No Jewish or other origin established.
 
 ### @F16@ Brian's parents (Bishop x Stevenson): still unknown
-- FreeBMD Bishop marriages with a spouse beginning Ste*, 1920-1960: none in Kent. FreeREG Kent: none of the 160 Bishop marriages 1920-1945 is to a Stevenson or Stephenson, and there is no baptism for Brian (FreeREG Kent barely covers Whitstable in the period).
+- FreeBMD Bishop marriages with a spouse beginning Ste*, 1920-1960: none in Kent.
 - One near miss only: William G H Bishop x Irene L **Stephens**, Blean, Sep 1931 (2a/3232). "Stephens" is not "Stevenson", no child is linked, and no other Bishop birth appears in Blean 1932-1935. Not a match without a document (guess, under 10%).
 - BNA (British Newspaper Archive) search pages returned a security check, so no newspaper wedding notices were read.
-- Paid way to settle it: GRO certificate for Brian's birth (Blean, Jun quarter 1936, 2a/1791) names both parents. GOV.UK lists GRO certificates at 12.50 GBP each (https://www.gov.uk/order-copy-birth-death-marriage-certificate). Not ordered.
+- Paid way to settle it GOV.UK lists GRO certificates at 12.50 GBP each (https://www.gov.uk/order-copy-birth-death-marriage-certificate). Not ordered.
 
 ## Round 7: Harvey line through Jenner (GRO index and FamilySearch censuses, found by Mat) (9 Dec 2026, Perth time)
 
@@ -541,3 +572,51 @@ Ten children are named in the obituaries of Ferne (2005), Tillie (2009) and Otty
 - Sources @S43@ (FamilySearch CSV: Isaac's censuses and the 1831 marriage) and @S44@ (FreeREG baptism of William Quested).
 - Isaac's birth (about 1807; birthplace conflict) and Round 9 notes on @I67@, @I68@ and @F29@.
 - **Isaac's own parents: still not found, so none added.**
+
+## Round 10: Mat's three FamilySearch searches for Isaac's christening (Lyminge, Womenswold, Barham) (9 Dec 2026, Perth time)
+
+**What each CSV searched** (from the queryUrl in each file; 100 result rows each, all read):
+- `80224743...csv`: Isaac Harvey, keyword Christening, any date 1804-1810, any place **Lyminge**, Kent.
+- `c1f36874...csv`: same, any place **Womenswold**, Kent.
+- `47dc8cb4...csv`: same, any place **Barham**, Kent.
+All three return essentially the same result set (FamilySearch widens the place), and all three contain the same two relevant rows.
+
+**Relevant rows**
+1. **Baptism of Isaac HARVEY, 14 Sep 1806, Womenswold**, father **William**, mother **Sarah** (Canterbury Parish Registers, ark 1:1:QGNJ-PRSV). This fits Isaac born about 1807, and the 1851 census birthplace Womenswold. **Probable** that this is his baptism. The 1861 census gives Lyminge as his birthplace, which is a conflict.
+2. **Baptism of Isaac HARVEY, 20 Jan 1833, Womenswold**, father **Isaac**, mother **Rebecca** (ark 1:1:QGNJ-K8L6). A son of Isaac and Rebecca, so a brother of Charles. Probable.
+- No Lyminge or Barham baptism of an Isaac Harvey is in the exports. No Jenner or other Drayson rows are in them (only the 1831 Woodnesborough marriage of Isaac **John** Harvey and Rebecca Drayson, already known).
+
+**FreeREG:** Adisham, 1802, banns only (read 28 Feb, 7 and 14 Mar 1802): groom **William HARVEY**, bride **Sarah BEER of Womenswold**. Candidate marriage of Isaac's parents: guess. https://www.freereg.org.uk/search_records/5ed89460f493fd09e3f72989/william-harvey-sarah-beer-marriage-kent-adisham-1802-
+
+**Added to tree.ged**
+- @I67@ Isaac: baptism 14 Sep 1806, Womenswold (probable); linked as child to family @F35@.
+- @I100@ William Harvey and @I101@ Sarah (maiden name Beer: guess), parents of Isaac: **probable** (family @F35@).
+- @I102@ Isaac (baptised 20 Jan 1833, Womenswold), son of Isaac and Rebecca: probable, added to @F29@.
+- Sources @S45@ (the three CSVs) and @S46@ (FreeREG Adisham banns).
+
+## Round 11: pushing every open end back with free sources (9 Dec 2026, Perth time)
+
+Free sources only (FreeREG, FreeBMD, FreeCEN). Sources in the tree: S58 (Harvey searches), S59 (Bekesbourne Jenner register), S60 (Sidmouth/Salcombe Regis Radford and Denner), S61 (Beaumaris Hope), S62 (FreeBMD pages).
+
+### Harvey: William and Sarah (parents of Isaac, bapt. 14 Sep 1806 Womenswold) - STUCK at probable
+- FreeREG has no Womenswold register; FreeCEN Kent 1841/1851 holds almost nothing for the parish. No further children, baptisms, deaths or burials of William and Sarah were found.
+- 1802 Adisham banns (William Harvey x Sarah Beer of Womenswold) stay a **guess**. Sarah Beer candidates not linked: baptised Alkham 30 May 1773 (William and Ann Beer); or a daughter of Isaac Beer and Sarah Millen (married Adisham 5 Oct 1780; no baptism indexed). Barham Harvey baptisms 1817 and 1821 (Thomas and Harriet) are a different family.
+- Earliest Harvey ancestor reached: **William Harvey, father of Isaac (b. about 1807), probable**.
+
+### Jenner: Fanny's parents - now PROBABLE
+- Fanny Jenner, christened Tunstall 29 Mar 1846, daughter of Samuel and Eliza: FreeBMD has her birth registered Jun quarter 1846, Milton district (includes Tunstall), 5/411; the Bekesbourne register shows Samuel Jenner, **gardener, of Howletts**, with wife Eliza, baptising Thomas 1847, James 1850, Samuel 1852 and Eliza 1854; the 1861 Howletts household lists Fanny with these names; she is at Barham (next to Womenswold) in 1871. Linked in the tree (@I52@ to @F37@). Not confirmed because her age and birthplace in the 1881/1891 Harvey households have not been seen (FreeCEN Kent has no 1881/1891).
+- Eliza Jenner of Howletts was buried at Bekesbourne 14 May 1854, aged 35 (born about 1819): probable.
+- Earliest Jenner reached: **Samuel Jenner (b. about 1824?), gardener, and Eliza (b. about 1819), probable**. A Samuel Jenner death, age 64, Bridge, Dec quarter 1888 is a guess. Samuel's origin and the Samuel/Eliza marriage not found. A Samuel Walter Jenner (miller) m. Eliza Foreman, Rochester 1839, is **not linked** (no evidence).
+
+### Devon
+- **Radford**: William Radford, painter, bapt. Sidmouth 24 Nov 1828 (son of William, painter, and Harriet); Salcombe Regis (he 20, she 21; his father William Radford, painter; her father William Denner, labourer): probable, leaning confirmed. Elizabeth Denner bapt. Salcombe Regis 12 Oct 1828 (William Denner, labourer, and Mary): probable, leaning confirmed. Son Thomas Henry Radford bapt. 8 Jan 1854. Father William Radford, painter, probably the William bapt. Sidmouth 10 Aug 1801 (William and Susanna) and buried 12 May 1861 aged 60: probable; his parents William Radford x Susan Webber (m. Sidmouth 26 Jan 1797): probable; William senior buried 3 Apr 1846 aged 74: guess. Earliest Radford
+- **Holmes** (William Henry's father William, bricklayer): STUCK. No baptism in Sidmouth 1864-1869, no Honiton-district birth 1865-1868; the only FreeCEN Devon 1881 candidate (Alphington, builder's son) rejected.
+- **Hope**: Annie Hope probably = Ann Jane Hope, bapt. Beaumaris 12 Oct 1865, daughter of Robert Hope, shoemaker; **probable only** (name form Ann Jane vs Annie; the 1919 Annie Nathan death age 57 would give 1862). Earliest Hope: **Robert Hope and Elizabeth Davey, probable**.
+- **Nathan**: STUCK. FreeREG Devon holds no Nathan in 1825-1860; no Philip Nathan marriage in FreeBMD 1850-1862. A Rebecca Nathan death, Jun quarter 1861, Newton Abbot 5b/83, is a guess for Philip's mother. Earliest: Rebecca Nathan (b. about 1806, probable).
+
+### Camburn: STUCK at Robert Camburn
+- FreeREG Kent has only the 13 Feb 1780 Blean burial (no age). Whitstable registers are not on FreeREG. Anything earlier remains WikiTree-only (guess).
+
+### Jennie and Trevor (Mat, told 9 Dec 2026, confirmed)
+who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are living: given names only in the public copy. Recorded as Trevor's daughters (@F43@); whether Jennie is their mother is left open. Trevor's surname and all dates unknown.
+- Emma and Matthew Pound (@F14@, @I28@) with Henry, Charlie and Jemima (@I29@-@I31@): checked, linked correctly (Matthew husband, Emma @I2@ wife, three children FAMC @F14@).
