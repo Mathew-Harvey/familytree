@@ -332,16 +332,160 @@ function undatedDeaths() {
   return archive.people.filter((person) => !person.living && !person.publicFacts.some((fact) => fact.tag === "DEAT" && fact.date));
 }
 
+// The top bar has five places and a More menu. Several routes live under one of them:
+// the tree, the fan, the people, a person, the lifelines and deep time are all "Family".
+const NAV_SECTION = {
+  "": "home", home: "home",
+  tree: "family", fan: "family", people: "family", person: "family", lifelines: "family", constellation: "family",
+  world: "worlds", worlds: "worlds",
+  story: "stories", stories: "stories",
+  trade: "trades", trades: "trades",
+};
+const NAV_PAGE = { "": "home", world: "worlds", story: "stories", trade: "trades" };
+
 function setNav(name) {
-  const map = { world: "worlds", story: "stories", person: "people", home: "home", trade: "trades" };
-  const current = map[name] || name;
+  const section = NAV_SECTION[name] || name;
+  const page = NAV_PAGE[name] || name;
+  let moreCurrent = false;
   document.querySelectorAll("[data-nav]").forEach((link) => {
-    if (link.dataset.nav === current) link.setAttribute("aria-current", "page");
+    const key = link.dataset.nav;
+    if (key === page || (key === "family" && page === "tree")) link.setAttribute("aria-current", "page");
+    else if (key === section) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+    if (link.hasAttribute("aria-current") && link.closest(".nav-more-list")) moreCurrent = true;
+  });
+  document.querySelectorAll("[data-sub], [data-foot]").forEach((link) => {
+    if ((link.dataset.sub || link.dataset.foot) === name) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  if (siteNav) siteNav.dataset.open = "false";
-  if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+  const more = document.querySelector(".nav-more");
+  if (more) more.dataset.current = moreCurrent ? "true" : "false";
+  closeMore(false);
+  closeMenu(false);
 }
+
+const navMoreToggle = document.querySelector("#nav-more-toggle");
+const navMore = document.querySelector(".nav-more");
+const navBackdrop = document.querySelector("#nav-backdrop");
+const siteHeader = document.querySelector(".site-header");
+const narrowNav = window.matchMedia("(max-width: 900px)");
+
+function menuOpen() {
+  return siteNav?.dataset.open === "true";
+}
+
+function openMenu() {
+  if (!siteNav || !navToggle) return;
+  const top = siteHeader ? Math.max(0, siteHeader.getBoundingClientRect().bottom) : 64;
+  document.documentElement.style.setProperty("--nav-top", `${Math.round(top)}px`);
+  siteNav.dataset.open = "true";
+  siteNav.scrollTop = 0;
+  navToggle.setAttribute("aria-expanded", "true");
+  navToggle.setAttribute("aria-label", "Close the menu");
+  navToggle.querySelector(".nav-toggle-text").textContent = "Close";
+  if (navBackdrop) navBackdrop.hidden = false;
+  document.body.classList.add("nav-open");
+  const current = siteNav.querySelector("[aria-current='page']") || siteNav.querySelector("a");
+  current?.focus({ preventScroll: true });
+}
+
+/** Close the phone menu. Focus goes back to the toggle when asked, or to the page when a link inside was used. */
+function closeMenu(restoreFocus = true) {
+  if (!siteNav || !navToggle || !menuOpen()) return;
+  const focusInside = siteNav.contains(document.activeElement);
+  siteNav.dataset.open = "false";
+  navToggle.setAttribute("aria-expanded", "false");
+  navToggle.removeAttribute("aria-label");
+  navToggle.querySelector(".nav-toggle-text").textContent = "Menu";
+  if (navBackdrop) navBackdrop.hidden = true;
+  document.body.classList.remove("nav-open");
+  if (restoreFocus) navToggle.focus();
+  else if (focusInside) main.focus({ preventScroll: true });
+}
+
+function closeMore(restoreFocus = true) {
+  if (!navMoreToggle || navMoreToggle.getAttribute("aria-expanded") !== "true") return;
+  navMoreToggle.setAttribute("aria-expanded", "false");
+  if (restoreFocus) navMoreToggle.focus();
+}
+
+navToggle?.addEventListener("click", () => {
+  if (menuOpen()) closeMenu(true);
+  else openMenu();
+});
+
+navBackdrop?.addEventListener("click", () => closeMenu(true));
+
+navMoreToggle?.addEventListener("click", () => {
+  const open = navMoreToggle.getAttribute("aria-expanded") === "true";
+  navMoreToggle.setAttribute("aria-expanded", open ? "false" : "true");
+  if (!open) navMore.querySelector(".nav-more-list a")?.focus({ preventScroll: true });
+});
+
+navMore?.addEventListener("focusout", (event) => {
+  if (narrowNav.matches) return;
+  if (!navMore.contains(event.relatedTarget)) closeMore(false);
+});
+
+document.addEventListener("click", (event) => {
+  if (navMore && !navMore.contains(event.target)) closeMore(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    if (menuOpen()) {
+      event.preventDefault();
+      closeMenu(true);
+    } else if (navMoreToggle?.getAttribute("aria-expanded") === "true") {
+      event.preventDefault();
+      closeMore(true);
+    }
+    return;
+  }
+  if (event.key !== "Tab" || !menuOpen()) return;
+  // Keep Tab inside the open menu and its toggle.
+  const stops = [navToggle, ...siteNav.querySelectorAll("a, button")].filter((node) => node.offsetParent !== null);
+  const first = stops[0];
+  const last = stops[stops.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
+
+narrowNav.addEventListener("change", () => {
+  closeMenu(false);
+  closeMore(false);
+});
+
+// In-page jumps on the research notes. The hash belongs to the router, so these never set it.
+main.addEventListener("click", (event) => {
+  const jump = event.target.closest("[data-jump]");
+  if (jump) {
+    event.preventDefault();
+    const target = document.getElementById(jump.dataset.jump);
+    if (!target) return;
+    if (target.tagName === "DETAILS") target.open = true;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    (target.querySelector("summary") || target).focus({ preventScroll: true });
+    return;
+  }
+  const all = event.target.closest("[data-md-all]");
+  if (all) {
+    const open = all.dataset.mdAll === "open";
+    main.querySelectorAll("details.md-section").forEach((section) => { section.open = open; });
+  }
+});
+
+// The skip link moves focus without touching the hash, which the router owns.
+document.querySelector("#skip-link")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  main.focus();
+});
 
 function route() {
   const hash = decodeURIComponent((location.hash || "#/").replace(/^#/, ""));
@@ -905,7 +1049,7 @@ function render() {
 }
 
 function missing() {
-  return `<section class="page-head"><h1>Not in this archive</h1><p>That page is not in the file. <a href="#/">Return to the record</a>.</p></section>`;
+  return `<section class="page-head"><p class="kicker">Not found</p><h1>Not in this archive</h1><p>That page is not in the file. <a href="#/">Return to the start of the record</a>, or look through <a href="#/people">everyone in the file</a>.</p></section>`;
 }
 
 function wire(name, arg, rest) {
@@ -1551,12 +1695,6 @@ function pauseShore() {
 wireFilmPlayer(() => {
   pauseShore();
   pauseAmbience();
-});
-
-navToggle?.addEventListener("click", () => {
-  const open = siteNav.dataset.open !== "true";
-  siteNav.dataset.open = open ? "true" : "false";
-  navToggle.setAttribute("aria-expanded", open ? "true" : "false");
 });
 
 window.addEventListener("hashchange", render);
