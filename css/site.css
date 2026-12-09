@@ -1733,15 +1733,15 @@ body.in-wall main { width: min(1800px, calc(100% - 3vw)); }
 .tree-app .tree-viewport:focus-visible { outline: 2px solid rgba(240, 181, 106, 0.6); outline-offset: -2px; }
 
 /* The fan: one colour per era, darkest now to lightest oldest is the paper emerging */
-.fan-app[data-mode="era"] [data-era="now"] .fan-slice { fill: #3a9bb5; }
-.fan-app[data-mode="era"] [data-era="late-century"] .fan-slice { fill: #2c7486; }
-.fan-app[data-mode="era"] [data-era="postwar"] .fan-slice { fill: #b8573c; }
-.fan-app[data-mode="era"] [data-era="wars"] .fan-slice { fill: #6b7681; }
-.fan-app[data-mode="era"] [data-era="edwardian"] .fan-slice { fill: #b07c3c; }
-.fan-app[data-mode="era"] [data-era="victorian"] .fan-slice { fill: #8c5d2e; }
-.fan-app[data-mode="era"] [data-era="georgian"] .fan-slice { fill: #7a5c3c; }
-.fan-app[data-mode="era"] [data-era="early-georgian"] .fan-slice { fill: #5f4832; }
-.fan-app[data-mode="era"] [data-era="stuart"] .fan-slice { fill: #4a3929; }
+.fan-app[data-mode="era"] [data-era="now"] .fan-slice { fill: #277489; }
+.fan-app[data-mode="era"] [data-era="late-century"] .fan-slice { fill: #2a6676; }
+.fan-app[data-mode="era"] [data-era="postwar"] .fan-slice { fill: #a84a33; }
+.fan-app[data-mode="era"] [data-era="wars"] .fan-slice { fill: #58697a; }
+.fan-app[data-mode="era"] [data-era="edwardian"] .fan-slice { fill: #8f6620; }
+.fan-app[data-mode="era"] [data-era="victorian"] .fan-slice { fill: #56703a; }
+.fan-app[data-mode="era"] [data-era="georgian"] .fan-slice { fill: #86475b; }
+.fan-app[data-mode="era"] [data-era="early-georgian"] .fan-slice { fill: #5e4f86; }
+.fan-app[data-mode="era"] [data-era="stuart"] .fan-slice { fill: #5a4632; }
 .fan-app[data-mode="era"] [data-era="none"] .fan-slice, .fan-app[data-mode="region"] [data-region="none"] .fan-slice { fill: #2a221c; stroke-dasharray: 2 3; }
 .fan-app .fan-sector.is-living .fan-slice { fill: #4a4036; }
 .fan-app[data-mode="region"] [data-region="ireland"] .fan-label { fill: #fbf4e8; }

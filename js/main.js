@@ -1178,15 +1178,16 @@ function renderFan(focusArg, selectedArg) {
 }
 
 const ERA_COLOURS = {
-  now: "#3a9bb5",
-  "late-century": "#2c7486",
-  postwar: "#b8573c",
-  wars: "#6b7681",
-  edwardian: "#b07c3c",
-  victorian: "#8c5d2e",
-  georgian: "#7a5c3c",
-  "early-georgian": "#5f4832",
-  stuart: "#4a3929",
+  // One hue per era, so neighbours never share a brown; each keeps light labels at 4.5:1 or better.
+  now: "#277489",
+  "late-century": "#2a6676",
+  postwar: "#a84a33",
+  wars: "#58697a",
+  edwardian: "#8f6620",
+  victorian: "#56703a",
+  georgian: "#86475b",
+  "early-georgian": "#5e4f86",
+  stuart: "#5a4632",
 };
 const REGION_COLOURS = { kent: "#2a7f9b", devon: "#c2603f", canada: "#5f8a3c", nz: "#7a5aa6", australia: "#d9a441", ireland: "#4f9e8a", england: "#8a6232", other: "#6d6258" };
 const DEPTH_COLOURS = ["#3a3028", "#6a4b2e", "#a9742f", "#e0a24a"];
