@@ -10,7 +10,7 @@
     "id": "I19",
     "photo": "family-photos/clip-input/I19.png",
     "sex": "F",
-    "line": "Hello. I'm Skye, a museum curator.",
+    "line": "Hello. I'm Skye, a museum curator and an event manager.",
     "accent": "a Canadian accent"
   },
   {
@@ -24,7 +24,7 @@
     "id": "I1",
     "photo": "family-photos/clip-input/I1.jpg",
     "sex": "M",
-    "line": "Hello. I'm Mathew, a software engineer.",
+    "line": "Hello. I'm Mathew, a marine scientist and a software engineer.",
     "about": "His dog sits beside him, as in the photo, and stays there. Keep his cap, sunglasses and T-shirt as they are.",
     "accent": "an Australian accent"
   },
@@ -71,7 +71,7 @@
     "id": "I4",
     "photo": "family-photos/clip-input/I4.png",
     "sex": "F",
-    "line": "Hello. I'm Karen.",
+    "line": "Hello. I'm Karen, a dog trainer.",
     "accent": "a New Zealand accent"
   },
   {
@@ -136,7 +136,7 @@
     "id": "I3",
     "photo": "family-photos/clip-input/I3.png",
     "sex": "M",
-    "line": "Hello. I'm David.",
+    "line": "Hello. I'm David, a musician and a retired draftsman.",
     "accent": "an English accent"
   },
   {

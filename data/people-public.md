@@ -33,7 +33,7 @@ GEDCOM IDs refer to tree.ged.
 
 ## Mathew
 - Living (given name only; details withheld).
-- Works as a software engineer (Mat, 10 Dec 2026).
+- A marine scientist and a software engineer (Mat, 10 Dec 2026).
 - Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Emma
@@ -42,10 +42,12 @@ GEDCOM IDs refer to tree.ged.
 
 ## David
 - Living (given name only; details withheld).
+- A musician and a retired draftsman (Mat, 10 Dec 2026).
 - Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Karen
 - Living (given name only; details withheld).
+- A dog trainer (Mat, 10 Dec 2026).
 - Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## @I5@ Brian (A / Anthony) Bishop (maternal grandfather)
@@ -223,7 +225,7 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 
 ## Skye
 - Living (given name only; details withheld).
-- A museum curator (Mat, 10 Dec 2026).
+- A museum curator and an event manager (Mat, 10 Dec 2026).
 - Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Carol
