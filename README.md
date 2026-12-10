@@ -86,6 +86,7 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 | `scripts/validate.mjs` | Checks eras, trades, lives and credits against the GEDCOM and the images folder. |
 | `GROK.md` | The contract for research contributions: files, rules, branches. |
 | `assets/images/` | Photographs stored with the site. |
+| `family-photos/` | The family's own photos, from which the photo clips are made, named by record id. In the repository by the family's leave, but not copied to the website. |
 | `assets/brand/` | The app icons and the picture shown when a link is shared (`og:image` in `index.html`, which needs the site's full address: change it there if the site moves). |
 | `assets/thumbs/` | 640-pixel copies of the same photographs, for the tiles, faces and lights that show them small. Made by `python3 scripts/thumbs.py`; a missing one falls back to the full picture. |
 | `assets/audio/shore.mp3` | Optional shore sound. Off until someone turns it on. |
@@ -124,9 +125,9 @@ The lines keep the file's words for certainty: a guess is said as "The file gues
 
 A picture is used only for a place the person was recorded in: a town's picture only for that town, a district's for that district, and one that names only a county or a country (Kent, England, Ontario) only for a world shot. A world shot's picture is within 25 years of the year it speaks of, and is taken from where the person was nearest that year. Where the archive has no picture of a place and time, the film paints one, in the light of the moment (morning for a birth, dusk or night for a death): the lie of the land, water, the kind of settlement and the things of the period (sailing smacks, then steamers, telegraph poles, power lines), captioned "Painted for this film" with a note that no photograph is in the archive yet. Where the record runs out, a shot names a dated world event from `data/eras.json` that fell in their lifetime and their part of the world ("My world: the Great Exhibition, 1851.").
 
-Living people have no film. A child who died young has no figure and no words of their own: their film is told about them, in the third person, and ends with a small light rather than a silhouette.
+Living people have no drawn film: the record holds nothing about them. A child who died young has no figure and no words of their own: their film is told about them, in the third person, and ends with a small light rather than a silhouette.
 
-An AI-generated clip can be shown in place of the drawn film. `node scripts/video-prompts.mjs` writes `docs/video-prompts.md`, one prompt per deceased person, with the starting picture, the setting, the clothes, what to avoid, and an ffmpeg line to make a 720 × 720 clip under about 1.5 MB. Put the clip at `assets/films/<id>.mp4` and add an entry to `data/imagined.json`; the site then plays it with the label "Imagined · AI · not a likeness". The validator refuses a clip for a living person, a clip without a note and credit, or a clip over 4 MB.
+An AI-generated clip can be shown in place of the drawn film. `node scripts/video-prompts.mjs` writes `docs/video-prompts.md`, one prompt per deceased person, with the starting picture, the setting, the clothes, what to avoid, and an ffmpeg line to make a 720 × 720 clip under about 1.5 MB. Put the clip at `assets/films/<id>.mp4` and add an entry to `data/imagined.json`; the site then plays it with the label "Imagined · AI · not a likeness". A clip made from a family photo (`"kind": "photo"`, by `scripts/make-photo-clips.mjs` from `family-photos/`) is labelled "From a family photo · AI", for the living and the dead alike. The validator refuses a clip without a note and credit, or a clip over 4 MB.
 
 Movement follows `prefers-reduced-motion`: with it on, views jump instead of gliding.
 

@@ -4,9 +4,9 @@
  * each on its person's page as kind "photo" in data/imagined.json, where the site labels
  * it "From a family photo · AI". For the living and the dead alike.
  *
- * The photos and the words are the family's and stay out of the repository: they are
- * read from private/photo-clips.json (git-ignored), a list of
- *   { "id": "I20", "photo": "private/clip-input/I20.png", "sex": "F",
+ * The photos and the words are the family's, kept in the repository by their leave (Mat,
+ * 10 Dec 2026) but not on the website: they are read from family-photos/photo-clips.json, a list of
+ *   { "id": "I20", "photo": "family-photos/clip-input/I20.png", "sex": "F",
  *     "line": "Hello. I'm Carol, a retired aesthetician.",
  *     "accent": "a Canadian accent" (optional), "look": "…" (optional, e.g. black and white),
  *     "about": "…" (optional, what is in the photo) }
@@ -141,11 +141,11 @@ async function omniOnce(item, raw, use = model) {
   writeFileSync(raw, Buffer.from(video.data, "base64"));
 }
 
-if (!existsSync(path("private/photo-clips.json"))) {
-  console.log("No private/photo-clips.json: nothing to make.");
+if (!existsSync(path("family-photos/photo-clips.json"))) {
+  console.log("No family-photos/photo-clips.json: nothing to make.");
   process.exit(0);
 }
-const list = JSON.parse(readFileSync(path("private/photo-clips.json"), "utf8"));
+const list = JSON.parse(readFileSync(path("family-photos/photo-clips.json"), "utf8"));
 const imaginedFile = path("data/imagined.json");
 const imagined = JSON.parse(readFileSync(imaginedFile, "utf8"));
 const only = ids("--only");

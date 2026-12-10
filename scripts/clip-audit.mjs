@@ -9,8 +9,8 @@
  *   node scripts/clip-audit.mjs --only I5,I33   just these (the rest are kept from the last run)
  *
  * Needs ffmpeg and a Gemini key (in GEMINI_API_KEY, or added by the session's proxy).
- * Photo clips are compared with their photo only where private/photo-clips.json and its
- * photos are on this machine; the photos are never written anywhere.
+ * Photo clips are compared with their photo, from family-photos/photo-clips.json; the
+ * photos are only read.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -36,7 +36,7 @@ const only = option("--only").split(",").map((id) => id.trim().replace(/@/g, "")
 const archive = buildArchive(read("data/tree-public.ged"));
 const imagined = JSON.parse(read("data/imagined.json")).people;
 const prompts = new Map(JSON.parse(read("docs/flow-prompts.json")).prompts.map((item) => [item.id, item]));
-const photoList = existsSync(path("private/photo-clips.json")) ? new Map(JSON.parse(read("private/photo-clips.json")).map((item) => [item.id, item])) : new Map();
+const photoList = existsSync(path("family-photos/photo-clips.json")) ? new Map(JSON.parse(read("family-photos/photo-clips.json")).map((item) => [item.id, item])) : new Map();
 const before = existsSync(path("docs/clip-audit.json")) ? new Map(JSON.parse(read("docs/clip-audit.json")).rows.map((row) => [row.id, row])) : new Map();
 // Why someone has no clip, where the reason is not in the prompts (living people need a photo).
 const held = (person) => (person.living

@@ -4,5 +4,5 @@
 # Raw clips downloaded by scripts/make-clips.mjs, before compression
 .clips/
 
-# Family photos of living people: never in the public repository
-private/
+# The old name of family-photos/, kept as a link while a run started before the move ends
+/private

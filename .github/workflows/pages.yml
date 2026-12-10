@@ -41,6 +41,7 @@ jobs:
             --exclude _site \
             --exclude .git \
             --exclude .github \
+            --exclude family-photos \
             ./ _site/
 
       - name: Upload Pages artifact

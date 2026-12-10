@@ -1,0 +1,148 @@
+[
+  {
+    "id": "I20",
+    "photo": "family-photos/clip-input/I20.png",
+    "sex": "F",
+    "line": "Hello. I'm Carol, a retired aesthetician.",
+    "accent": "a Canadian accent"
+  },
+  {
+    "id": "I19",
+    "photo": "family-photos/clip-input/I19.png",
+    "sex": "F",
+    "line": "Hello. I'm Skye, a museum curator.",
+    "accent": "a Canadian accent"
+  },
+  {
+    "id": "I22",
+    "photo": "family-photos/clip-input/I22.png",
+    "sex": "F",
+    "line": "Hello. I'm Alison, a pole walking instructor.",
+    "accent": "a Canadian accent"
+  },
+  {
+    "id": "I1",
+    "photo": "family-photos/clip-input/I1.jpg",
+    "sex": "M",
+    "line": "Hello. I'm Mathew, a software engineer.",
+    "about": "His dog sits beside him, as in the photo, and stays there. Keep his cap, sunglasses and T-shirt as they are.",
+    "accent": "an Australian accent"
+  },
+  {
+    "id": "I25",
+    "photo": "family-photos/clip-input/I25.png",
+    "sex": "F",
+    "line": "Hello. I'm Elodie, and I swim for Mandurah.",
+    "about": "She is a girl of about ten, in her swimming club top, holding her medals in both hands, as in the photo; the medals and her hands stay in view all the way through.",
+    "accent": "an Australian accent"
+  },
+  {
+    "id": "I21",
+    "photo": "family-photos/clip-input/I21.png",
+    "sex": "M",
+    "line": "Hello. I'm Glenn Stevens, Windsor born. I kept data centres secure, and made my home at Stayner.",
+    "accent": "a Canadian accent"
+  },
+  {
+    "id": "I6",
+    "photo": "family-photos/clip-input/I6.png",
+    "sex": "F",
+    "line": "Hello. I'm Mary Regan. I was born Mary Holmes in Devon, and made my home in Christchurch.",
+    "accent": "a soft Devon accent, a gentle West Country burr",
+    "about": "She is in her seventies, with short grey-brown hair, a round, kindly face, glasses and a broad, warm smile, in a mint-green cardigan over a white top with a flower on it, as in the photo. Keep her face exactly as it is in the photo: do not make it thinner, older or sterner."
+  },
+  {
+    "id": "I125",
+    "photo": "family-photos/clip-input/I125.png",
+    "sex": "M",
+    "line": "Hello. I'm Ed Hodges, Daphne's father. Here I am, a young army officer.",
+    "look": "the old black-and-white studio portrait it is: keep it black and white, with soft grain",
+    "about": "He is a young officer in army uniform and peaked cap, as in the photo. Keep the cap badge, collar badges and buttons exactly as they are in the photo: do not change them into any other army's insignia. The poppy stays where it is.",
+    "accent": "a Canadian accent"
+  },
+  {
+    "id": "I10",
+    "photo": "family-photos/clip-input/I10.png",
+    "sex": "M",
+    "line": "Hello. I'm Joel. Wallace and Florence Harvey of Whitstable were my in-laws.",
+    "accent": "an English accent"
+  },
+  {
+    "id": "I4",
+    "photo": "family-photos/clip-input/I4.png",
+    "sex": "F",
+    "line": "Hello. I'm Karen.",
+    "accent": "a New Zealand accent"
+  },
+  {
+    "id": "I13",
+    "photo": "family-photos/clip-input/I13.png",
+    "sex": "F",
+    "line": "Hello. I'm Jenny.",
+    "accent": "a New Zealand accent"
+  },
+  {
+    "id": "I118",
+    "photo": "family-photos/clip-input/I118.png",
+    "sex": "F",
+    "line": "Hello. I'm Charlotte.",
+    "accent": "a New Zealand accent"
+  },
+  {
+    "id": "I24",
+    "photo": "family-photos/clip-input/I24.png",
+    "sex": "F",
+    "line": "Hello. I'm Susan.",
+    "accent": "a Canadian accent: the everyday North American English of Canada, not a British accent"
+  },
+  {
+    "id": "I2",
+    "photo": "family-photos/clip-input/I2.png",
+    "sex": "F",
+    "line": "Hello. I'm Emma.",
+    "accent": "an Australian accent"
+  },
+  {
+    "id": "I26",
+    "photo": "family-photos/clip-input/I26.png",
+    "sex": "F",
+    "line": "Hello. I'm Peigi.",
+    "about": "Her name, Peigi, is said like \"Peggy\".",
+    "accent": "a Canadian accent: the everyday North American English of Canada, not a British accent"
+  },
+  {
+    "id": "I27",
+    "photo": "family-photos/clip-input/I27.png",
+    "sex": "F",
+    "line": "Hello. I'm Zoe.",
+    "accent": "a Canadian accent: the everyday North American English of Canada, not a British accent"
+  },
+  {
+    "id": "I9",
+    "photo": "family-photos/clip-input/I9.png",
+    "sex": "F",
+    "line": "Hello. I'm Dot.",
+    "accent": "an English accent"
+  },
+  {
+    "id": "I16",
+    "photo": "family-photos/clip-input/I16.png",
+    "sex": "F",
+    "line": "Hello. I'm Rosemary.",
+    "accent": "an English accent"
+  },
+  {
+    "id": "I3",
+    "photo": "family-photos/clip-input/I3.png",
+    "sex": "M",
+    "line": "Hello. I'm David.",
+    "accent": "an English accent"
+  },
+  {
+    "id": "I136",
+    "photo": "family-photos/clip-input/MIKE.png",
+    "sex": "M",
+    "line": "Hello. I'm Mike.",
+    "accent": "an English accent"
+  }
+]
