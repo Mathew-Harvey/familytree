@@ -235,6 +235,7 @@
 2 GIVN Rosemary
 1 SEX F
 1 FAMC @F4@
+1 FAMS @F52@
 1 NOTE Living
 0 @I17@ INDI
 1 NAME Thomas Philip /Harvey/
@@ -369,6 +370,8 @@
 1 DEAT
 2 DATE 20 SEP 2022
 2 SOUR @S36@
+1 OCCU Data centre security
+2 NOTE As Mat told it, 10 Dec 2026, with a family photo of him.
 1 FAMS @F9@
 1 FAMC @F30@
 1 NOTE Confirmed by his obituary, which names his parents, his sister and the family he leaves.
@@ -2251,6 +2254,7 @@
 2 NOTE Presumed deceased (guess): no record found; father of a woman born in the 1940s.
 1 NOTE ROUND 19 (9 Dec 2026): published on the website at Mat's request. PRESUMED DECEASED (guess): no death record found, but he is the father of a woman born in the 1940s, so he would b
 2 CONC e about 100 or older; the death event below is a placeholder (Y, no date). Dates and places are unknown.
+1 NOTE A family photo (Mat, 10 Dec 2026) shows him as a young officer in army uniform and peaked cap, beside a remembrance poppy. Which army, and when, is not known.
 0 @F44@ FAM
 1 HUSB @I120@
 1 WIFE @I121@
@@ -2476,11 +2480,21 @@
 1 SEX F
 1 FAMC @F51@
 1 NOTE Living
+0 @I136@ INDI
+1 NAME Mike //
+2 GIVN Mike
+1 SEX M
+1 FAMS @F52@
+1 NOTE Living
 0 @F51@ FAM
 1 WIFE @I133@
 1 CHIL @I134@
 1 CHIL @I135@
 1 NOTE Daphne's son and daughter, named in her obituary (2023) and in Glenn Stevens's (2022).
+0 @F52@ FAM
+1 HUSB @I136@
+1 WIFE @I16@
+1 NOTE Rosemary's husband Mike, as Mat named him with a family photo (10 Dec 2026).
 0 @S2@ SOUR
 1 TITL The Press (Christchurch) death notice: REGAN, Mary, published 4 Nov 2026
 1 PUBL The Press, Christchurch, New Zealand, 4 November 2026

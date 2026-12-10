@@ -33,15 +33,20 @@ GEDCOM IDs refer to tree.ged.
 
 ## Mathew
 - Living (given name only; details withheld).
+- Works as a software engineer (Mat, 10 Dec 2026).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Emma
 - Living (given name only; details withheld).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## David
 - Living (given name only; details withheld).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Karen
 - Living (given name only; details withheld).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## @I5@ Brian (A / Anthony) Bishop (maternal grandfather)
 - Wife: Mary (later Regan); they divorced or separated, date unknown. [Mat, confirmed]
@@ -88,6 +93,7 @@ GEDCOM IDs refer to tree.ged.
 **Press death notice (August 2010):** not found. deaths.press.co.nz has no obituary page for "brian-bishop" (HTTP 410), the Legacy listing of Brian Bishop obituaries shows none from The Press in 2010, and web searches found nothing. The 2000–2007 Press death-notice index has no "Bishop, Brian".
 
 ## @I6@ Mary Regan (maternal grandmother)
+- Mother of Karen (Mat's mother). Clip on the site made from a family photo Mat shared (10 Dec 2026).
 - Birth: England. [Mat] probable. Year unknown. Maiden name: **Holmes**, probable, leaning confirmed (Mat thinks so: "yeah I think so", 9 Dec 2026).
 - Death: **31 October 2026** (a Saturday), Christchurch, New Zealand. [Press 2026] + [Mat, confirmed] **confirmed**.
 - Burial: private cremation, "in keeping with Mary's wishes". [Press 2026] confirmed.
@@ -116,9 +122,11 @@ GEDCOM IDs refer to tree.ged.
 
 ## Dot
 - Living (given name only; details withheld).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## @I10@ Joel (husband of Dot)
 - Deceased (date unknown). Surname unknown. [Mat] probable.
+- Clip on the site made from a family photo Mat shared (10 Dec 2026), from a group photo with Dot, Peigi, Emma, Rosemary, Mike and David.
 
 ## Liz
 - Living (given name only; details withheld).
@@ -128,6 +136,7 @@ GEDCOM IDs refer to tree.ged.
 
 ## Jenny
 - Living (given name only; details withheld).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## @I14@ Wallace Charles Harvey (paternal grandfather) - CONFIRMED
 - **Confirmed** as Mat's paternal grandfather (Mat 9 Dec 2026 + FreeBMD + KAS obituary). Replaces the earlier [Unknown] Harvey placeholder.
@@ -164,6 +173,8 @@ GEDCOM IDs refer to tree.ged.
 
 ## Rosemary
 - Living (given name only; details withheld).
+- Married to Mike (Mat, 10 Dec 2026; @I136@, living).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## @I17@ Thomas Philip Harvey (Wallace's father) - death confirmed, fatherhood probable
 - Birth: FreeBMD Jun quarter 1882, **Thomas Philip Harvey**, **Bridge** district (east of Canterbury), vol 2a page 789; the only Thomas Philip Harvey birth in the index 1880-1884. [FreeBMD] **probable**. (Find a Grave says 1883; age 42 at death in Feb 1925 gives Feb 1882 to Feb 1883, which fits the Jun 1882 registration.)
@@ -212,15 +223,20 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 
 ## Skye
 - Living (given name only; details withheld).
+- A museum curator (Mat, 10 Dec 2026).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Carol
 - Living (given name only; details withheld).
+- A retired aesthetician (Mat, 10 Dec 2026).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## @I21@ Glenn Robert Stevens (Skye's adoptive father)
 - **Deceased.** Born 7 July 1945, Windsor, Ontario, Canada; died 20 September 2022. **Confirmed**: obituary on Echovita (funeral arrangements by Carruthers & Davidson Funeral Home) https://www.echovita.com/ca/obituaries/on/stayner/glenn-stevens-15258352
 - The obituary names his parents George and Fern Stevens (both predeceased), his wife Carol, his child Skye, his sister Cheryl and his niece Whitney. This also confirms what Mat said: Carol and Glenn are Skye's parents (adoptive, per Mat).
 - His mother is Ferne Rita Stevens, nee Glenn (@I79@), a registered nurse, who died on 28 May 2005; his father is George Stevens (@I80@, probable). His sister is Cheryl (@I87@).
 - Place of death not stated. Sources: @S36@ (obituary, 2022) and @S37@ (his mother's obituary, 2005, which names him and his wife Carol).
+- Work: data centre security (Mat, 10 Dec 2026). Clip on the site made from a family photo Mat shared.
 
 ## @I133@ Daphne Jean Kingsbury (Carol's sister)
 - **Deceased.** Born 5 February 1939; died 11 January 2023, Kingston, Ontario, Canada. **Confirmed** by her obituary on Tribute Archive (https://www.tributearchive.com/obituaries/27082055/daphne-jean-kingsbury), which names her sister Carol Stevens, her niece Skye and her great-niece Elodie, and by Glenn Stevens's obituary (2022), which names his sister-in-law Daphne Kingsbury.
@@ -230,12 +246,16 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 
 ## Alison
 - Living (given name only; details withheld).
+- Skye's birth mother; a pole walking instructor (Mat, 10 Dec 2026).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Richard
 - Living (given name only; details withheld).
 
 ## Susan
 - Living (given name only; details withheld).
+- Skye's birth grandmother, Alison's mother (Mat, 10 Dec 2026).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Donald
 - Living (given name only; details withheld).
@@ -270,6 +290,7 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 - Searches 9 Dec 2026 found no obituary: Find a Grave (Evaline, Eveline, Evalyn Hodges: no Ontario match; no Hodges in Stayner Union or Red Bank cemeteries), Echovita, web search. Source: Mat, told 9 Dec 2026.
 
 ## Edward "Ed" Hodges (presumed deceased)
+- A family photo (Mat, 10 Dec 2026) shows him as a young officer in army uniform and peaked cap, beside a remembrance poppy; which army, and when, is not known. His clip on the site is made from it.
 - Carol's father. Known as Ed (Edward is a guess). Mat once wrote the surname as Hodgers, probably a typo; both spellings were searched. Dates and places unknown.
 - **Presumed deceased (guess):** no death record found, but he is the father of a woman born in the 1940s. Married Evaline (@F46@).
 - No obituary found in free sources (9 Dec 2026). Source: Mat, told 9 Dec 2026.
@@ -283,12 +304,16 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 
 ## Elodie
 - Living (given name only; details withheld).
+- Swims for Mandurah (Mat, 10 Dec 2026).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Peigi
 - Living (given name only; details withheld).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Zoe
 - Living (given name only; details withheld).
+- Clip on the site made from a family photo Mat shared (10 Dec 2026).
 
 ## Emma's family
 - Living (given name only; details withheld).
