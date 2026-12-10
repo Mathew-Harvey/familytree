@@ -9,6 +9,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages
@@ -48,6 +49,21 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+      # With Settings → Pages → Source on "Deploy from a branch", GitHub's own build also runs on
+      # each push and publishes the whole branch, family-photos/ included. Let it finish first,
+      # so this deploy, without that folder, is the one the site keeps. (With Source on GitHub
+      # Actions there is no such build, and this step ends at once.)
+      - name: Wait for GitHub's own branch build of this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            busy=$(gh api "repos/${{ github.repository }}/actions/runs?head_sha=${{ github.sha }}&per_page=20" \
+              --jq '[.workflow_runs[] | select(.name == "pages build and deployment" and .status != "completed")] | length')
+            [ "$busy" = 0 ] && break
+            sleep 10
+          done
 
       - name: Deploy to GitHub Pages
         id: deployment
