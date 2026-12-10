@@ -1,11 +1,6 @@
 {
   "about": "Clips: short videos made with an AI video tool, at most one per person, living or dead. kind \"imagined\" (the default): made from the prompts in docs/video-prompts.md, labelled on the site as imagined, AI, not a likeness. kind \"photo\": made from a family photo of the person, with words the family gave, labelled as from a family photo, AI. Each entry needs video (a file under assets/films/ or an https URL), note (what it is and how it was made) and credit (tool and date). Optional: kind, poster (an image shown before it plays). Family photos themselves stay out of the repository. See GROK.md.",
   "people": {
-    "I39": {
-      "video": "assets/films/I39.mp4",
-      "note": "Imagined with Google Flow from the prompt for Wallace Camburn: an ordinary Whitstable carpenter of about 1882, waving and saying his name, his trade and his town as the record gives them. An AI's invention, not a likeness of him.",
-      "credit": "Generated with Google Flow, December 2026."
-    },
     "I20": {
       "kind": "photo",
       "video": "assets/films/I20.mp4",
@@ -125,6 +120,31 @@
       "video": "assets/films/I9.mp4",
       "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
       "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own."
+    },
+    "I5": {
+      "video": "assets/films/I5.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
+    },
+    "I7": {
+      "video": "assets/films/I7.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
+    },
+    "I14": {
+      "video": "assets/films/I14.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
+    },
+    "I15": {
+      "video": "assets/films/I15.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary woman of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
+    },
+    "I17": {
+      "video": "assets/films/I17.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
     }
   }
 }
