@@ -12,6 +12,8 @@ How to use them:
 
 No clip is ever made for a living person. For someone within living memory, ask the family first.
 
+What each person says they did comes only from their own record (the `RECORD` table in `scripts/video-prompts.mjs`, which cites it). Where the record gives no work, they say instead what work was common in their place and time, from `data/common-work.json`, and that work is shown in the background, never on them. Run `node scripts/video-prompts.mjs --lines` to see every line with its source or basis; `docs/clip-review.md` is the review of December 2026.
+
 ## Brian Bishop (1936–2010)
 
 Great-grandfather of Elodie. Record id `@I5@`.
@@ -29,17 +31,17 @@ Start frame (optional, for image-to-video): `assets/images/christchurch-high-str
 
 **Prompt**
 
-> An ordinary man of the 1960s waves and introduces himself in Christchurch, in about 1966.
+> An ordinary man of the 1970s waves and introduces himself in Christchurch, in about 1975.
 >
-> Subject: an ordinary man, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 39 years old, in a chef's white jacket and checked trousers. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: a street in Christchurch, New Zealand, the Port Hills behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a New Zealand accent, he says: "Hello. I'm Brian Bishop, a chef and a lecturer, here in Christchurch." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a New Zealand accent, he says: "Hello. I'm Brian Bishop, a chef lecturer, here in Christchurch." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
-> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1960s.
+> Style: the look of a modern colour home video: natural light, steady camera. Clothes, buildings and objects true to the 1970s.
 >
 > Audio: his voice, the quiet sounds of a street of the time. No music.
 >
@@ -76,17 +78,17 @@ Start frame (optional, for image-to-video): `assets/images/totnes-ashburton-bran
 
 **Prompt**
 
-> An ordinary woman of the 1960s waves and introduces herself in Devon, in about 1967.
+> An ordinary woman of the 1950s waves and introduces herself in Devon, in about 1956.
 >
-> Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 19 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: Fore Street in Totnes, Devon, running down to the River Dart.
+> Setting: Fore Street in Totnes, Devon, running down to the River Dart. In the background, not with her: a busy shopping street.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Mary Regan, from Devon." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Mary Regan, from Devon, where girls left school at fifteen for shops, offices and the holiday hotels." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
-> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1960s.
+> Style: the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. Clothes, buildings and objects true to the 1950s.
 >
 > Audio: her voice, the quiet sounds of a street of the time. No music.
 >
@@ -110,6 +112,8 @@ Then add to `data/imagined.json` under `people`:
 
 Great-uncle of Elodie. Record id `@I7@`.
 
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
 What the site's film says, from the record:
 - Hello. I'm Phil Harvey.
 - The file keeps no dates for me. My father Wallace was born in Whitstable, Kent, in 1906.
@@ -121,17 +125,17 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 
 **Prompt**
 
-> An ordinary man of the 1900s waves and introduces himself, in about 1906.
+> An ordinary man of the 1960s waves and introduces himself in Whitstable, in about 1965.
 >
-> Subject: an ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 30 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: oyster boats laid up on the shingle and a building site on the edge of town.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Phil Harvey." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Phil Harvey, from Whitstable, where the oyster trade was fading and men turned to building." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
-> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1900s.
+> Style: the look of a modern colour home video: natural light, steady camera. Clothes, buildings and objects true to the 1960s.
 >
 > Audio: his voice, gulls and small waves. No music.
 >
@@ -168,17 +172,17 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 
 **Prompt**
 
-> An ordinary man of the 1930s waves and introduces himself in Whitstable, in about 1936.
+> An ordinary man of the 1950s waves and introduces himself in Whitstable, in about 1950.
 >
-> Subject: an ordinary man, about 35 years old, in a flat cap, jacket and waistcoat. He wears a carpenter's apron, sawdust on his sleeves. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 44 years old, in shirt sleeves, a waistcoat and a tie. He wears a carpenter's apron. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Wallace Harvey, a carpenter, then a builder and undertaker, here in Whitstable." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Wallace Harvey, a carpenter, builder and undertaker, and a local historian, here in Whitstable." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
-> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1930s.
+> Style: the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. Clothes, buildings and objects true to the 1950s.
 >
 > Audio: his voice, gulls and small waves. No music.
 >
@@ -215,19 +219,19 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> An ordinary woman of the 1940s waves and introduces herself in Kent, in about 1940.
+> An ordinary woman of the 1940s waves and introduces herself in Whitstable, in about 1940.
 >
 > Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: a row of small shops and women queueing with baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Florence Josephine Harvey, from Kent." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Florence Josephine Harvey, here in Whitstable, where women kept shop and house, and in wartime did men's work." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1940s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -260,19 +264,19 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> An ordinary man of the 1910s waves and introduces himself in east of Canterbury, in about 1912.
+> An ordinary man of the 1910s waves and introduces himself in Whitstable, in about 1912.
 >
 > Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: oyster yawls in the bay and boats on the slipway of a boatyard.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Thomas Philip Harvey, from east of Canterbury." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Thomas Philip Harvey, here in Whitstable, where men worked the oyster beds, the harbour and the boatyards." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -309,9 +313,9 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Julia Camburn, from Whitstable." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Julia Camburn, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -356,9 +360,9 @@ Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-s
 >
 > Subject: an ordinary man, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street in Windsor, Ontario.
+> Setting: a street in Windsor, Ontario. In the background, not with him: a car plant with workers changing shift.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, he says: "Hello. I'm Glenn Robert Stevens, from Windsor." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, he says: "Hello. I'm Glenn Robert Stevens, from Windsor, where most men worked in the car plants." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -401,9 +405,9 @@ Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1
 >
 > Subject: an ordinary man, an adult, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a market-town street in Newton Abbot, Devon.
+> Setting: a market-town street in Newton Abbot, Devon. In the background, not with him: a railway yard with a steam engine and the engine sheds.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Ernest Holmes, from Newton Abbot." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Ernest Holmes, here in Newton Abbot, where many men worked for the Great Western Railway." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -442,19 +446,19 @@ Start frame (optional, for image-to-video): `assets/images/newton-abbot-tower-c1
 
 **Prompt**
 
-> An ordinary woman of the 1920s waves and introduces herself in Newton Abbot, in about 1924.
+> An ordinary woman of the 1920s waves and introduces herself in Teignmouth, in about 1924.
 >
 > Subject: an ordinary woman, an adult, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a market-town street in Newton Abbot, Devon.
+> Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind. In the background, not with her: a seafront of hotels and boarding houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Charlotte Nathan, from Newton Abbot." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Charlotte Nathan, from Teignmouth, where girls went into service, the shops or the seaside hotels." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1920s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -626,9 +630,9 @@ Start frame (optional, for image-to-video): `assets/images/blean-church.jpg`: St
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Fanny Kemp, from Whitstable." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Fanny Kemp, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -716,9 +720,9 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 >
 > Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Elizabeth Carr, from Whitstable." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Elizabeth Carr, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -759,11 +763,11 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 
 > An ordinary man of the 1800s waves and introduces himself in Whitstable, in about 1808.
 >
-> Subject: an ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a round felt hat, a plain cutaway coat, waistcoat, breeches and stockings. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: small oyster boats dredging on the flats and a hoy under sail offshore.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm James Camburn, from Whitstable." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm James Camburn, from Whitstable, where men dredged oysters or sailed the hoys to London." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -806,9 +810,9 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 >
 > Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Elizabeth Kemp, from Whitstable." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Elizabeth Kemp, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -851,9 +855,9 @@ Start frame (optional, for image-to-video): `assets/images/blean-church.jpg`: St
 >
 > Subject: an ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a flint parish church in woodland and orchards at Blean, near Canterbury, Kent.
+> Setting: a flint parish church in woodland and orchards at Blean, near Canterbury, Kent. In the background, not with him: coppiced woodland and a cleared field.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm James Camburn, from Blean." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm James Camburn, from Blean, where folk worked the farms and the Blean woods above the sea." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -896,9 +900,9 @@ Start frame (optional, for image-to-video): `assets/images/smugglers.jpg`: A smu
 >
 > Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women and children stooping along the tideline, gathering stones into baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Elizabeth Kemp, from Whitstable." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Elizabeth Kemp, from Whitstable, where women and children gathered copperas stones on the beach." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -941,9 +945,9 @@ Start frame (optional, for image-to-video): `assets/images/rijks-william-iii-fis
 >
 > Subject: an ordinary man, about 35 years old, in a broad-brimmed felt hat, a long plain coat, breeches and stockings. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: small oyster boats dredging on the flats and a hoy under sail offshore.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Robert Camburn, from Whitstable." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Robert Camburn, from Whitstable, where men dredged oysters or sailed the hoys to London." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -986,9 +990,9 @@ Start frame (optional, for image-to-video): `assets/images/rijks-william-iii-fis
 >
 > Subject: an ordinary woman, about 35 years old, in a white linen cap, laced bodice, apron and long full skirt. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women and children stooping along the tideline, gathering stones into baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ann Baker, from Whitstable." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ann Baker, from Whitstable, where women and children gathered copperas stones on the beach." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1031,9 +1035,9 @@ Start frame (optional, for image-to-video): `assets/images/harbledown-church.jpg
 >
 > Subject: an ordinary man, about 35 years old, in a broad-brimmed felt hat, a long plain coat, breeches and stockings. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a hillside village church at Harbledown, above Canterbury, Kent.
+> Setting: a hillside village church at Harbledown, above Canterbury, Kent. In the background, not with him: orchards on the hillside and a farm cart on the London road.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Robert Camburn, from Harbledown." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Robert Camburn, from Harbledown, where most folk worked the farms and orchards above Canterbury." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1076,9 +1080,9 @@ Start frame (optional, for image-to-video): `assets/images/harbledown-church.jpg
 >
 > Subject: an ordinary woman, about 28 years old, in a white linen coif and a plain full-skirted gown. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a hillside village church at Harbledown, above Canterbury, Kent.
+> Setting: a hillside village church at Harbledown, above Canterbury, Kent. In the background, not with her: orchards on the hillside and a farm cart on the London road.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Mary Davy, from Harbledown." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Mary Davy, from Harbledown, where most folk worked the farms and orchards above Canterbury." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1119,7 +1123,7 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 
 > An ordinary man of the 1870s waves and introduces himself in Womenswold, in about 1873.
 >
-> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. A field and a hay-rick behind. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a smock frock over a waistcoat, cord trousers and a low felt hat. A cornfield and a hay-rick behind him. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
 >
@@ -1162,13 +1166,13 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 
 **Prompt**
 
-> An ordinary woman of the 1870s waves and introduces herself in Tunstall, in about 1876.
+> An ordinary woman of the 1870s waves and introduces herself in Barham, in about 1871.
 >
-> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 25 years old, in a plain print dress, a white apron and a white cap. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+> Setting: the village of Barham on the chalk downs of east Kent: flint cottages, cornfields and the downs behind.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Fanny Jenner, from Tunstall." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Fanny Jenner, a servant, from Tunstall, here in Barham." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1207,19 +1211,19 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> An ordinary man of the 1900s waves and introduces himself in Kent, in about 1908.
+> An ordinary man of the 1900s waves and introduces himself in Womenswold, in about 1908.
 >
 > Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Charles Albert Harvey, from Kent." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Charles Albert Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1900s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1252,19 +1256,19 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> An ordinary woman of the 1910s waves and introduces herself in Kent, in about 1910.
+> An ordinary woman of the 1910s waves and introduces herself in Womenswold, in about 1910.
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Grace Alice Harvey, from Kent." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Grace Alice Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1297,19 +1301,19 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> An ordinary man of the 1910s waves and introduces himself in Kent, in about 1911.
+> An ordinary man of the 1910s waves and introduces himself in Womenswold, in about 1911.
 >
 > Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Frank Richard Harvey, from Kent." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Frank Richard Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1342,19 +1346,19 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> An ordinary woman of the 1910s waves and introduces herself in Kent, in about 1911.
+> An ordinary woman of the 1910s waves and introduces herself in Womenswold, in about 1911.
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ruth Rebecca Harvey, from Kent." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ruth Rebecca Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1387,19 +1391,19 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> An ordinary man of the 1910s waves and introduces himself in Kent, in about 1913.
+> An ordinary man of the 1910s waves and introduces himself in Womenswold, in about 1913.
 >
 > Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Israel Harvey, from Kent." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Israel Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1434,11 +1438,11 @@ Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge
 
 > An ordinary man of the 1890s waves and introduces himself in Sidmouth, in about 1891.
 >
-> Subject: an ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. A half-built brick wall behind. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. A half-built brick wall behind him, a trowel in his other hand. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Henry Holmes, a bricklayer and house painter, here in Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Henry Holmes, a bricklayer, here in Sidmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1477,17 +1481,17 @@ Start frame (optional, for image-to-video): `assets/images/rijks-sidmouth-bridge
 
 **Prompt**
 
-> An ordinary woman of the 1860s waves and introduces herself in Sidmouth, in about 1868.
+> An ordinary woman of the 1890s waves and introduces herself in Sidmouth, in about 1891.
 >
-> Subject: an ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 22 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Eliza Radford, from Sidmouth." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Eliza Radford, from Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
-> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1890s.
 >
 > Audio: her voice, gulls and small waves. No music.
 >
@@ -1522,13 +1526,13 @@ Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-ligh
 
 **Prompt**
 
-> An ordinary man of the 1890s waves and introduces himself in East Teignmouth, in about 1895.
+> An ordinary man of the 1890s waves and introduces himself in Teignmouth, in about 1895.
 >
-> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. Nets and a small boat beside him. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a knitted guernsey, canvas trousers and a cloth cap. Nets and a small boat beside him. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Charles Nathan, a fisherman, here in East Teignmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Charles Nathan, a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1567,13 +1571,13 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 
 **Prompt**
 
-> An ordinary woman of the 1890s waves and introduces herself in Beaumaris, in about 1896.
+> An ordinary woman of the 1890s waves and introduces herself in Teignmouth, in about 1896.
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the seafront at Beaumaris, Anglesey.
+> Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind. In the background, not with her: women with baskets of fish on the beach beside drawn-up boats.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Hello. I'm Annie Hope, from Beaumaris." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Hello. I'm Annie Hope, from Beaumaris, here in Teignmouth, where fishermen's wives sold the catch and mended the nets." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1614,11 +1618,11 @@ Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-ro
 
 > An ordinary man of the 1860s waves and introduces himself in Teignmouth, in about 1862.
 >
-> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. Nets and a small boat beside him. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a knitted guernsey, canvas trousers and a cloth cap. Nets and a small boat beside him. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Philip Nathan, a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Philip Nathan, a hawker, then a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1657,17 +1661,17 @@ Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-ness
 
 **Prompt**
 
-> An ordinary woman of the 1860s waves and introduces herself in Swanage, in about 1864.
+> An ordinary woman of the 1870s waves and introduces herself in Teignmouth, in about 1871.
 >
-> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. A basket of fish beside her. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 36 years old, in a bonnet, a shawl and a long full-skirted dress. A basket of fish on her arm. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the bay at Swanage, Dorset.
+> Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Ellen Nathan, a fish dealer, here in Swanage." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Ellen Nathan, a dealer in fish, here in Teignmouth." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
-> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1860s.
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
 >
 > Audio: her voice, gulls and small waves. No music.
 >
@@ -1702,17 +1706,17 @@ Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-ro
 
 **Prompt**
 
-> An ordinary woman of the 1830s waves and introduces herself, in about 1836.
+> An ordinary woman of the 1840s waves and introduces herself in Teignmouth, in about 1841.
 >
-> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. A basket of fish beside her. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. She holds a needle and a half-sewn jacket. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Rebecca Nathan, a fish dealer." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Rebecca Nathan, a tailoress, here in Teignmouth." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
-> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1840s.
 >
 > Audio: her voice, gulls and small waves. No music.
 >
@@ -1749,11 +1753,11 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-amyatt-place
 
 > An ordinary man of the 1850s waves and introduces himself in Sidmouth, in about 1859.
 >
-> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. A half-built brick wall behind. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a dark jacket, waistcoat, a neckerchief and a low-crowned felt hat. He carries a paint pot and a brush, his apron spotted with paint. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Radford, a bricklayer and house painter, here in Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Radford, a painter, here in Sidmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1792,13 +1796,13 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-18
 
 **Prompt**
 
-> An ordinary woman of the 1850s waves and introduces herself in Salcombe Regis, in about 1859.
+> An ordinary woman of the 1850s waves and introduces herself in Sidmouth, in about 1859.
 >
 > Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Elizabeth Denner, from Salcombe Regis." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Elizabeth Denner, from Salcombe Regis, here in Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1837,13 +1841,13 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 
 **Prompt**
 
-> An ordinary man of the 1830s waves and introduces himself in Lyminge or Womenswold, in about 1837.
+> An ordinary man of the 1830s waves and introduces himself in Womenswold, in about 1837.
 >
-> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. A field and a hay-rick behind. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a smock frock over a waistcoat, cord trousers and a low felt hat. A cornfield and a hay-rick behind him. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Isaac Harvey, a farm labourer, here in Lyminge or Womenswold." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Isaac Harvey, a farm labourer, here in Womenswold." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1882,13 +1886,13 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 
 **Prompt**
 
-> An ordinary woman of the 1840s waves and introduces herself in Lyminge, in about 1843.
+> An ordinary woman of the 1840s waves and introduces herself in Womenswold, in about 1843.
 >
 > Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Rebecca Drayson, from Lyminge." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Rebecca Drayson, from Lyminge, here in Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1927,19 +1931,19 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> An ordinary woman of the 1860s waves and introduces herself in Womenswold and Barham area, in about 1867.
+> An ordinary woman of the 1860s waves and introduces herself in Womenswold, in about 1867.
 >
 > Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Eliza Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Eliza Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1972,19 +1976,19 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> An ordinary woman of the 1860s waves and introduces herself in Womenswold and Barham area, in about 1869.
+> An ordinary woman of the 1860s waves and introduces herself in Birchington, in about 1861.
 >
-> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 22 years old, in a print dress, a white apron and a white cap. She holds a pewter tankard. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the square at Birchington, near Margate, on the north Kent coast: flint cottages and a coaching inn.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Mercy Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Mercy Harvey, a barmaid at the Powell Arms, here in Birchington." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2017,19 +2021,19 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> An ordinary man of the 1870s waves and introduces himself in Womenswold and Barham area, in about 1870.
+> An ordinary man of the 1870s waves and introduces himself in Womenswold, in about 1870.
 >
-> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a dark jacket, waistcoat, a neckerchief and a low-crowned felt hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Thomas Harvey, from Womenswold and Barham area." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Thomas Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2062,19 +2066,19 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> An ordinary man of the 1870s waves and introduces himself in Womenswold and Barham area, in about 1872.
+> An ordinary man of the 1870s waves and introduces himself in Womenswold, in about 1872.
 >
-> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a dark jacket, waistcoat, a neckerchief and a low-crowned felt hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm John Harvey, from Womenswold and Barham area." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm John Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2107,19 +2111,19 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> An ordinary man of the 1870s waves and introduces himself in Womenswold and Barham area, in about 1875.
+> An ordinary man of the 1870s waves and introduces himself in Womenswold, in about 1875.
 >
 > Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm James Head Harvey, from Womenswold and Barham area." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm James Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2152,19 +2156,19 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> An ordinary woman of the 1870s waves and introduces herself in Womenswold and Barham area, in about 1876.
+> An ordinary girl of the 1860s waves and introduces herself in Birchington, in about 1861.
 >
-> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary girl, about 15 years old, in a plain print dress, a white apron and a white cap. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the square at Birchington, near Margate, on the north Kent coast: flint cottages and a coaching inn.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Sarah Ann Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Sarah Ann Harvey, a servant at the Powell Arms, here in Birchington." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
-> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2177,7 +2181,7 @@ ffmpeg -i I74.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24
 Then add to `data/imagined.json` under `people`:
 
 ```json
-"I74": { "video": "assets/films/I74.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
+"I74": { "video": "assets/films/I74.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary girl of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
 
 ---
@@ -2197,19 +2201,19 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> An ordinary woman of the 1870s waves and introduces herself in Womenswold and Barham area, in about 1879.
+> An ordinary woman of the 1870s waves and introduces herself in Womenswold, in about 1879.
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Rebecca Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Rebecca Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2242,19 +2246,19 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> An ordinary woman of the 1880s waves and introduces herself in Womenswold and Barham area, in about 1881.
+> An ordinary woman of the 1880s waves and introduces herself in Womenswold, in about 1881.
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ruth Harvey, from Womenswold and Barham area." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ruth Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2287,19 +2291,19 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 
 **Prompt**
 
-> An ordinary man of the 1880s waves and introduces himself in Womenswold and Barham area, in about 1885.
+> An ordinary man of the 1880s waves and introduces himself in Womenswold, in about 1885.
 >
 > Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Israel Harvey, from Womenswold and Barham area." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Israel Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2332,19 +2336,19 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 
 **Prompt**
 
-> An ordinary woman of the 1910s waves and introduces herself in Kent, in about 1918.
+> An ordinary woman of the 1910s waves and introduces herself in Whitstable, in about 1918.
 >
 > Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old timber-framed houses in Canterbury, Kent, the cathedral towers above the roofs.
+> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Olive Weston Harvey, from Kent." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Olive Weston Harvey, here in Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2379,19 +2383,19 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 
 **Prompt**
 
-> An ordinary woman of the 1950s waves and introduces herself in Chipman, in about 1950.
+> An ordinary woman of the 1960s waves and introduces herself in Fredericton, in about 1962.
 >
-> Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. She wears a nurse's uniform. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 42 years old, in a nurse's white uniform and cap. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+> Setting: a tree-lined street in Fredericton, New Brunswick, by the Saint John River.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Ferne Rita Glenn, a nurse, here in Chipman." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Ferne Rita Glenn, a nurse, here in Fredericton." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
-> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1950s.
+> Style: the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. Clothes, buildings and objects true to the 1960s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2424,17 +2428,17 @@ Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-s
 
 **Prompt**
 
-> An ordinary man of the 1950s waves and introduces himself, in about 1950.
+> An ordinary man of the 1940s waves and introduces himself in Windsor, in about 1945.
 >
-> Subject: an ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 25 years old, in a trilby hat and a plain suit of the 1950s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street in Windsor, Ontario.
+> Setting: a street in Windsor, Ontario. In the background, not with him: a car plant with workers changing shift.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, he says: "Hello. I'm George Colman Stevens." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, he says: "Hello. I'm George Colman Stevens, here in Windsor, where most men worked in the car plants." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
-> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1950s.
+> Style: the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. Clothes, buildings and objects true to the 1940s.
 >
 > Audio: his voice, the quiet sounds of a street of the time. No music.
 >
@@ -2473,9 +2477,9 @@ Start frame (optional, for image-to-video): `assets/images/letter-from-emigrants
 >
 > Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Leslie David Glenn, from Chipman." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Leslie David Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2514,19 +2518,19 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-struan.jpg`: 
 
 **Prompt**
 
-> An ordinary woman of the 1910s waves and introduces herself in Saint John, in about 1919.
+> An ordinary woman of the 1910s waves and introduces herself in Chipman, in about 1919.
 >
 > Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the harbour of Saint John, New Brunswick, wooden ships at the wharves.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Isobel Carlin, from Saint John." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Isobel Carlin, from Saint John, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2563,9 +2567,9 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 >
 > Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a cleared field, a log pile and spruce woods.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Joseph John Josiah Glenn, from Chipman." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Joseph John Josiah Glenn, from Chipman, where men farmed in summer and worked the woods in winter." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2604,19 +2608,19 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 
 **Prompt**
 
-> An ordinary woman of the 1880s waves and introduces herself in Canada, in about 1880.
+> An ordinary woman of the 1880s waves and introduces herself in Chipman, in about 1880.
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a small-town street in Ontario, Canada.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Jennie Fulton, from Canada." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Jennie Fulton, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2649,17 +2653,17 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 
 **Prompt**
 
-> An ordinary man of the 1840s waves and introduces himself in Ireland, in about 1846.
+> An ordinary man of the 1850s waves and introduces himself in Chipman, in about 1850.
 >
-> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 34 years old, in a dark jacket, waistcoat, a neckerchief and a low-crowned felt hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm by a river in New Brunswick, Canada, spruce woods behind.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a cleared field, a log pile and spruce woods.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an Irish accent, he says: "Hello. I'm Matthew Glenn, from Ireland." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an Irish accent, he says: "Hello. I'm Matthew Glenn, from Ireland, here in Chipman, where men farmed in summer and worked the woods in winter." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
-> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1840s.
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1850s.
 >
 > Audio: his voice, birdsong and a little wind. No music.
 >
@@ -2694,19 +2698,19 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 
 **Prompt**
 
-> An ordinary woman of the 1840s waves and introduces herself in Nova Scotia, in about 1846.
+> An ordinary woman of the 1850s waves and introduces herself in Chipman, in about 1850.
 >
-> Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 34 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a small-town street in Ontario, Canada.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Isabella Whitney, from Nova Scotia." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Isabella Whitney, from Nova Scotia, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
-> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1840s.
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1850s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2745,9 +2749,9 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 >
 > Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Bernice Rena Glenn, from Chipman." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Bernice Rena Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2788,13 +2792,13 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 
 **Prompt**
 
-> An ordinary man of the 1940s waves and introduces himself in New Brunswick, in about 1940.
+> An ordinary man of the 1940s waves and introduces himself in Chipman, in about 1940.
 >
 > Subject: an ordinary man, about 35 years old, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm by a river in New Brunswick, Canada, spruce woods behind.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Hollie Josiah Glenn, from New Brunswick." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Hollie Josiah Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2835,13 +2839,13 @@ Start frame (optional, for image-to-video): `assets/images/nb-jemseg-river-steam
 
 **Prompt**
 
-> An ordinary woman of the 1940s waves and introduces herself in New Brunswick, in about 1941.
+> An ordinary woman of the 1940s waves and introduces herself in Chipman, in about 1941.
 >
 > Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm by a river in New Brunswick, Canada, spruce woods behind.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Matilda Jane Glenn, from New Brunswick." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Matilda Jane Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2886,9 +2890,9 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 >
 > Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Muriel Annie Glenn, from Chipman." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Muriel Annie Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2931,9 +2935,9 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 >
 > Subject: an ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Everett Leslie Glenn, from Chipman." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Everett Leslie Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2978,9 +2982,9 @@ Start frame (optional, for image-to-video): `assets/images/nb-iron-bound-cove-19
 >
 > Subject: an ordinary man, about 35 years old, in a trilby hat and a plain suit of the 1950s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Otty Edwin Glenn, from Chipman." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Otty Edwin Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3021,13 +3025,13 @@ Start frame (optional, for image-to-video): `assets/images/nb-jemseg-river-steam
 
 **Prompt**
 
-> An ordinary woman of the 1950s waves and introduces herself in Queens County, in about 1959.
+> An ordinary woman of the 1950s waves and introduces herself in Chipman, in about 1959.
 >
 > Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm by a river in New Brunswick, Canada, spruce woods behind.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Juanita Constance Glenn, from Queens County." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Juanita Constance Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3055,6 +3059,8 @@ Then add to `data/imagined.json` under `people`:
 
 Great-great-aunt of Elodie. Record id `@I96@`.
 
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
 What the site's film says, from the record:
 - Hello. I'm Helen Glenn.
 - The file keeps no dates for me. My father Leslie David was born in Chipman, Queens County, on 25 February 1883.
@@ -3066,17 +3072,17 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 
 **Prompt**
 
-> An ordinary woman of the 1880s waves and introduces herself, in about 1883.
+> An ordinary woman of the 1950s waves and introduces herself in Chipman, in about 1950.
 >
-> Subject: an ordinary woman, an adult, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, an adult, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Helen Glenn." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Helen Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
-> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+> Style: the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. Clothes, buildings and objects true to the 1950s.
 >
 > Audio: her voice, birdsong and a little wind. No music.
 >
@@ -3100,6 +3106,8 @@ Then add to `data/imagined.json` under `people`:
 
 Great-great-uncle of Elodie. Record id `@I97@`.
 
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
+
 What the site's film says, from the record:
 - Hello. I'm Vernon Glenn.
 - The file keeps no dates for me. My father Leslie David was born in Chipman, Queens County, on 25 February 1883.
@@ -3111,17 +3119,17 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 
 **Prompt**
 
-> An ordinary man of the 1880s waves and introduces himself, in about 1883.
+> An ordinary man of the 1950s waves and introduces himself in Chipman, in about 1950.
 >
-> Subject: an ordinary man, an adult, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, an adult, in a trilby hat and a plain suit of the 1950s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods.
+> Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Vernon Glenn." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Vernon Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
-> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1880s.
+> Style: the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain. Clothes, buildings and objects true to the 1950s.
 >
 > Audio: his voice, birdsong and a little wind. No music.
 >
@@ -3158,11 +3166,11 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 
 > An ordinary man of the 1860s waves and introduces himself in Woodnesborough, in about 1862.
 >
-> Subject: an ordinary man, about 35 years old, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a dark jacket, waistcoat, a neckerchief and a low-crowned felt hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm William Quested Harvey, from Woodnesborough." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm William Quested Harvey, from Woodnesborough, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3201,19 +3209,19 @@ No credited picture of this place and time is in the archive yet: make the clip 
 
 **Prompt**
 
-> An ordinary woman of the 1860s waves and introduces herself in Kent, in about 1864.
+> An ordinary woman of the 1860s waves and introduces herself in Womenswold, in about 1864.
 >
 > Subject: an ordinary woman, about 35 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street or field of the time and region.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Mary Harvey, from Kent." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Mary Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3246,13 +3254,13 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 
 **Prompt**
 
-> An ordinary man of the 1800s waves and introduces himself, in about 1807.
+> An ordinary man of the 1800s waves and introduces himself in Womenswold, in about 1807.
 >
-> Subject: an ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, an adult, in a round felt hat, a plain cutaway coat, waistcoat, breeches and stockings. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm William Harvey." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm William Harvey, here in Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3291,19 +3299,19 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 
 **Prompt**
 
-> An ordinary woman of the 1800s waves and introduces herself, in about 1807.
+> An ordinary woman of the 1800s waves and introduces herself in Womenswold, in about 1807.
 >
 > Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street or field of the time and region.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent of the time, she says: "Hello. I'm Sarah Beer." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Sarah Beer, here in Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1800s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3336,17 +3344,17 @@ Start frame (optional, for image-to-video): `assets/images/womenswold-the-street
 
 **Prompt**
 
-> An ordinary man of the 1830s waves and introduces himself in Womenswold, in about 1833.
+> An ordinary man of the 1860s waves and introduces himself in Womenswold, in about 1863.
 >
-> Subject: an ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, an adult, in a dark jacket, waistcoat, a neckerchief and a low-crowned felt hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Isaac Harvey, from Womenswold." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Isaac Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
-> Style: the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1860s.
 >
 > Audio: his voice, birdsong and a little wind. No music.
 >
@@ -3387,9 +3395,9 @@ Start frame (optional, for image-to-video): `assets/images/stayner-ontario-2012.
 >
 > Subject: an ordinary man, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a village in the hills of mid Wales.
+> Setting: a village in the hills of mid Wales. In the background, not with him: green hills and a distant works chimney.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm Ernest Millington, from Wales." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm Ernest Millington, from Wales, where men worked the farms, the pits and the steelworks." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3443,19 +3451,19 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 
 **Prompt**
 
-> An ordinary man of the 1840s waves and introduces himself, in about 1846.
+> An ordinary man of the 1850s waves and introduces himself in Bekesbourne, in about 1850.
 >
-> Subject: an ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, an adult, in shirt sleeves, a waistcoat, cord trousers and a low felt hat. He holds a spade and wears a gardener's green baize apron. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the small border town of Hay, in the Welsh hills.
+> Setting: the walled kitchen garden of a country house at Bekesbourne, near Canterbury, Kent: fruit trees trained on old brick walls, rows of vegetables.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent of the time, he says: "Hello. I'm Samuel Jenner." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Samuel Jenner, a gardener at Howletts, here in Bekesbourne." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
-> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1840s.
+> Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1850s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3492,9 +3500,9 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 >
 > Subject: an ordinary woman, about 28 years old, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
+> Setting: a lane at Bekesbourne, near Canterbury, Kent: hop gardens, a flint church and the park of a country house. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Eliza Jenner, from Bekesbourne." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Eliza Jenner, here in Bekesbourne, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3535,11 +3543,11 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 
 > An ordinary man of the 1830s waves and introduces himself in Sidmouth, in about 1831.
 >
-> Subject: an ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a round felt hat, a plain cutaway coat, waistcoat, breeches and stockings. He carries a paint pot and a brush, his apron spotted with paint. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Radford, from Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Radford, a painter, here in Sidmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3578,13 +3586,13 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 
 **Prompt**
 
-> An ordinary woman of the 1820s waves and introduces herself, in about 1829.
+> An ordinary woman of the 1820s waves and introduces herself in Sidmouth, in about 1829.
 >
 > Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Harriet Radford." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Harriet Radford, here in Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3625,11 +3633,11 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 
 > An ordinary man of the 1820s waves and introduces himself in Salcombe Regis, in about 1825.
 >
-> Subject: an ordinary man, an adult, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, an adult, in a smock frock, breeches and a round felt hat. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Denner, from Salcombe Regis." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Denner, a labourer, here in Salcombe Regis." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3672,9 +3680,9 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-18
 >
 > Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Mary Denner, from Salcombe Regis." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Mary Denner, from Salcombe Regis, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3715,11 +3723,11 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 
 > An ordinary man of the 1800s waves and introduces himself in Sidmouth, in about 1802.
 >
-> Subject: an ordinary man, about 35 years old, in a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in a round felt hat, a plain cutaway coat, waistcoat, breeches and stockings. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with him: fishing boats on the beach and new villas going up on the hill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Radford, from Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm William Radford, from Sidmouth, where men fished, farmed, or built for the summer visitors." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3762,9 +3770,9 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 >
 > Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the seafront at Sidmouth, Devon, red cliffs behind.
+> Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Susan Webber, from Sidmouth." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Susan Webber, from Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3805,11 +3813,11 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 
 > An ordinary man of the 1860s waves and introduces himself in Beaumaris, in about 1864.
 >
-> Subject: an ordinary man, an adult, in a dark frock coat, waistcoat, high collar and a top hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, an adult, in shirt sleeves, a waistcoat and a cloth cap. He wears a leather apron and holds a half-made boot. An anonymous face of the time, not a likeness of any real person.
 >
 > Setting: the seafront at Beaumaris, Anglesey.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm Robert Hope, from Beaumaris." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm Robert Hope, a shoemaker, here in Beaumaris." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3852,9 +3860,9 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 >
 > Subject: an ordinary woman, an adult, in a bonnet, a shawl and a long full-skirted dress. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the seafront at Beaumaris, Anglesey.
+> Setting: the seafront at Beaumaris, Anglesey. In the background, not with her: a terrace of seafront houses with a 'rooms to let' card in a window.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Hello. I'm Elizabeth Davey, from Beaumaris." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Hello. I'm Elizabeth Davey, from Beaumaris, where women went into service or let rooms to summer visitors." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3897,9 +3905,9 @@ Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-ch
 >
 > Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the market place at Cirencester, Gloucestershire.
+> Setting: the market place at Cirencester, Gloucestershire. In the background, not with him: farm carts at the market place.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm Cyril Frederick Millington, from Cirencester." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm Cyril Frederick Millington, from Cirencester, where men worked on the farms and estates, or in the market-town trades." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3938,19 +3946,19 @@ Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-ch
 
 **Prompt**
 
-> An ordinary woman of the 1910s waves and introduces herself in Shrewsbury, in about 1919.
+> An ordinary woman of the 1910s waves and introduces herself in Forden, in about 1919.
 >
 > Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a street of old houses in Shrewsbury, Shropshire.
+> Setting: a village in the hills of mid Wales. In the background, not with her: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Shropshire accent, she says: "Hello. I'm Rhoda Winifred Owen, from Shrewsbury." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Shropshire accent, she says: "Hello. I'm Rhoda Winifred Owen, here in Forden, where most families lived by the hill farms." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3987,9 +3995,9 @@ Start frame (optional, for image-to-video): `assets/images/forden-st-michaels-ch
 >
 > Subject: an ordinary man, about 35 years old, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a village in the hills of mid Wales.
+> Setting: a village in the hills of mid Wales. In the background, not with him: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm John Millington, from Forden." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm John Millington, from Forden, where most families lived by the hill farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -4028,17 +4036,17 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 
 **Prompt**
 
-> An ordinary woman of the 1940s waves and introduces herself in Swindon, in about 1945.
+> An ordinary woman of the 1930s waves and introduces herself in Swindon, in about 1934.
 >
-> Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 19 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a terraced street in Swindon, Wiltshire, near the railway works.
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: a clothing factory with girls coming out at the end of the shift.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Marjorie Griffiths, from Swindon." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Marjorie Griffiths, from Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
-> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1940s.
+> Style: the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1930s.
 >
 > Audio: her voice, the quiet sounds of a street of the time. No music.
 >
@@ -4061,6 +4069,8 @@ Then add to `data/imagined.json` under `people`:
 ## Evaline Hodges (Deceased · date not recorded)
 
 Great-grandmother of Elodie. Record id `@I124@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
 
 What the site's film says, from the record:
 - Hello. I'm Evaline Hodges.
@@ -4106,6 +4116,8 @@ Then add to `data/imagined.json` under `people`:
 ## Edward Hodges (Deceased · date not recorded)
 
 Great-grandfather of Elodie. Record id `@I125@`.
+
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
 
 What the site's film says, from the record:
 - Hello. I'm Edward Hodges.
@@ -4163,13 +4175,13 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 
 **Prompt**
 
-> An ordinary man of the 1910s waves and introduces himself in Wincanton, in about 1916.
+> An ordinary man of the 1910s waves and introduces himself in Swindon, in about 1916.
 >
 > Subject: an ordinary man, about 35 years old, in a flat cap, jacket and waistcoat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a terraced street in Swindon, Wiltshire, near the railway works.
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with him: the long sheds of the railway works and a locomotive in steam.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm Albert William Griffiths, from Wincanton." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm Albert William Griffiths, from Wincanton, here in Swindon, where most men worked for the Great Western Railway." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -4208,13 +4220,13 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 
 **Prompt**
 
-> An ordinary woman of the 1910s waves and introduces herself in Waltham Cross, in about 1916.
+> An ordinary woman of the 1910s waves and introduces herself in Swindon, in about 1916.
 >
 > Subject: an ordinary woman, about 35 years old, in a cloche hat and a loose dress of the 1920s. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a terraced street in Swindon, Wiltshire, near the railway works.
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: a clothing factory with girls coming out at the end of the shift.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a London accent, she says: "Hello. I'm Ellen Selina Kemp, from Waltham Cross." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Ellen Selina Kemp, here in Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -4253,19 +4265,19 @@ Start frame (optional, for image-to-video): `assets/images/bristol-clifton-suspe
 
 **Prompt**
 
-> An ordinary man of the 1890s waves and introduces himself in Bristol, in about 1891.
+> An ordinary man of the 1890s waves and introduces himself in Swindon, in about 1891.
 >
-> Subject: an ordinary man, about 35 years old, in a tweed jacket, waistcoat, collar and tie, and a bowler hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary man, about 35 years old, in shirt sleeves, a waistcoat and a cloth cap. He wears a leather apron and holds a half-made boot. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the quays of Bristol harbour.
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm John Griffiths, from Bristol." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm John Griffiths, a shoemaker, from Bristol, here in Swindon." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1890s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4298,19 +4310,19 @@ Start frame (optional, for image-to-video): `assets/images/bristol-clifton-suspe
 
 **Prompt**
 
-> An ordinary woman of the 1890s waves and introduces herself in Bristol, in about 1890.
+> An ordinary woman of the 1890s waves and introduces herself in Swindon, in about 1891.
 >
-> Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
+> Subject: an ordinary woman, about 31 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: the quays of Bristol harbour.
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: a clothing factory with girls coming out at the end of the shift.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave, then lowers it and stands at ease. She does not speak.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Alice Griffiths, here in Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1890s.
 >
-> Audio: gulls and small waves. No music.
+> Audio: her voice, the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4347,15 +4359,15 @@ Start frame (optional, for image-to-video): `assets/images/swindon-new-swindon-i
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a terraced street in Swindon, Wiltshire, near the railway works.
+> Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: terraced cottages of the railway village.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave, then lowers it and stands at ease. She does not speak.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Tomozine Kemp, from Swindon, where wives kept house for the railwaymen, and girls went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: the quiet sounds of a street of the time. No music.
+> Audio: her voice, the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4392,9 +4404,9 @@ No credited picture of this place and time is in the archive yet: make the clip 
 >
 > Subject: an ordinary woman, about 35 years old, in a high-collared blouse, a long skirt and a wide-brimmed hat. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a village in the hills of mid Wales.
+> Setting: a village in the hills of mid Wales. In the background, not with her: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Hello. I'm Mary Owen, from Llandyssil." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Hello. I'm Mary Owen, from Llandyssil, where most families lived by the hill farms." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -4480,13 +4492,13 @@ Start frame (optional, for image-to-video): `assets/images/kingston-ontario-prin
 
 **Prompt**
 
-> An ordinary woman of the 1960s waves and introduces herself in Kingston, in about 1969.
+> An ordinary woman of the 1960s waves and introduces herself, in about 1969.
 >
 > Subject: an ordinary woman, about 35 years old, in everyday clothes of the time. An anonymous face of the time, not a likeness of any real person.
 >
-> Setting: a limestone street in Kingston, Ontario.
+> Setting: a quiet residential street in a Canadian town.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Daphne Jean Kingsbury, from Kingston." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Daphne Jean Kingsbury." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >

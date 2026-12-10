@@ -1,0 +1,315 @@
+{
+  "about": "The work that was common for a man or a woman in a place and a period. Used by scripts/video-prompts.mjs when the record gives a person no work of their own: the clip then says what was usual there and then, never that this person did it. 'place' is a case-insensitive pattern matched against the clip's place; 'sex' is M, F or empty for both; 'from' and 'to' are years, inclusive. 'say' follows 'where' in the spoken line ('Hello. I'm Ann Baker, from Whitstable, where ...'), so keep it short and general. 'background' goes into the setting, behind the person, never on them. 'basis' says where the claim comes from. The first entry that fits is used, so put narrow entries before broad ones. Recorded jobs are not kept here: they come from the GEDCOM (OCCU and notes) and data/trades.json.",
+  "entries": [
+    {
+      "id": "whitstable-women-copperas",
+      "place": "whitstable|seasalter|tankerton",
+      "sex": "F",
+      "from": 1600,
+      "to": 1799,
+      "say": "where women and children gathered copperas stones on the beach",
+      "background": "women and children stooping along the tideline, gathering stones into baskets",
+      "basis": "The Whitstable and Tankerton copperas works ran from about 1588 to about 1800-1830. The stones were gathered on the shore by 'pickers', the town's poor, women and children among them, paid by the bushel (Goodsall, 'The Whitstable Copperas Industry', Archaeologia Cantiana 70, 1956; Kent HER TR 16 NW 1002)."
+    },
+    {
+      "id": "whitstable-men-early",
+      "place": "whitstable|seasalter|tankerton",
+      "sex": "M",
+      "from": 1600,
+      "to": 1829,
+      "say": "where men dredged oysters or sailed the hoys to London",
+      "background": "small oyster boats dredging on the flats and a hoy under sail offshore",
+      "basis": "Hasted, History of Kent, 1790: the town lived by 'fishing and oyster dredging, the coal trade, the passage hoys to and from London'; over seventy oyster boats, six colliers and two hoys. In 1734 there were 22 boats in the fishery (data/eras.json, georgian and early-georgian)."
+    },
+    {
+      "id": "whitstable-men-victorian",
+      "place": "whitstable|seasalter|tankerton",
+      "sex": "M",
+      "from": 1830,
+      "to": 1899,
+      "say": "where most men dredged oysters or went to sea in the colliers",
+      "background": "oyster smacks working the flats and a collier at the harbour wall",
+      "basis": "Harbour opened 1832 for the colliers; Collard, The Oyster and Dredgers of Whitstable, 1902; the 1898 Medical Officer of Health's report: 300 dredgers and flatsmen worked 80 smacks (data/trades.json mariner; data/eras.json victorian and edwardian)."
+    },
+    {
+      "id": "whitstable-men-1900",
+      "place": "whitstable|seasalter|tankerton",
+      "sex": "M",
+      "from": 1900,
+      "to": 1949,
+      "say": "where men worked the oyster beds, the harbour and the boatyards",
+      "background": "oyster yawls in the bay and boats on the slipway of a boatyard",
+      "basis": "The oyster company still employed about 120 men, with 300 dredgers and flatsmen, around 1900 (data/eras.json edwardian); the harbour handled coal and timber; Whitstable boatyards built and repaired small ships into the 1960s."
+    },
+    {
+      "id": "whitstable-men-postwar",
+      "place": "whitstable|seasalter|tankerton",
+      "sex": "M",
+      "from": 1950,
+      "to": 1989,
+      "say": "where the oyster trade was fading and men turned to building",
+      "background": "oyster boats laid up on the shingle and a building site on the edge of town",
+      "basis": "The Whitstable oyster beds were ruined by the 1953 flood and the hard winter of 1962-63; the town grew as a commuter and holiday place (Whitstable Museum; Wikipedia 'Whitstable', Oysters)."
+    },
+    {
+      "id": "whitstable-women-1800",
+      "place": "whitstable|seasalter|tankerton",
+      "sex": "F",
+      "from": 1800,
+      "to": 1929,
+      "say": "where most women kept house for the dredgers, or went into service",
+      "background": "women at cottage doors and a line of washing between weatherboard houses",
+      "basis": "A town of mariners and dredgers away on the tide or the colliers for days at a time (data/trades.json mariner). Married women's paid work is seldom recorded in the censuses of the town; girls went into service in Whitstable, Canterbury and London."
+    },
+    {
+      "id": "whitstable-women-1930",
+      "place": "whitstable|seasalter|tankerton",
+      "sex": "F",
+      "from": 1930,
+      "to": 1969,
+      "say": "where women kept shop and house, and in wartime did men's work",
+      "background": "a row of small shops and women queueing with baskets",
+      "basis": "Whitstable was in the front line of the air war in 1940 (data/eras.json wars). Women ran the town's shops and took over men's work in wartime, as everywhere in Britain."
+    },
+    {
+      "id": "blean-woods",
+      "place": "\\bblean\\b",
+      "sex": "",
+      "from": 1600,
+      "to": 1849,
+      "say": "where folk worked the farms and the Blean woods above the sea",
+      "background": "coppiced woodland and a cleared field",
+      "basis": "The Forest of Blean, between Canterbury and Whitstable, was worked as coppice for charcoal, hop poles and fuel; the parish was farms and woods (data/lives/I45.json inferred)."
+    },
+    {
+      "id": "harbledown-farms",
+      "place": "harbledown",
+      "sex": "",
+      "from": 1600,
+      "to": 1849,
+      "say": "where most folk worked the farms and orchards above Canterbury",
+      "background": "orchards on the hillside and a farm cart on the London road",
+      "basis": "Harbledown was a village of farms and orchards on the London road above Canterbury (data/lives/I49.json; data/eras.json stuart)."
+    },
+    {
+      "id": "birchington-inns",
+      "place": "birchington",
+      "sex": "",
+      "from": 1800,
+      "to": 1899,
+      "say": "where village girls went into service at the inns and big houses",
+      "background": "a coaching inn on the village square",
+      "basis": "1861 census, Birchington: the Powell Arms kept servants from the downs villages (Mercy and Sarah Ann Harvey)."
+    },
+    {
+      "id": "kent-downs-men-1900",
+      "place": "womenswold|barham|lyminge|woodnesborough|bekesbourne|tunstall|ickham|bridge|\\bash\\b|eastry|wymynswold",
+      "sex": "M",
+      "from": 1900,
+      "to": 1929,
+      "say": "where most men still worked on the farms",
+      "background": "a team of horses ploughing on the chalk downs",
+      "basis": "East Kent between Canterbury and Dover stayed a farming country of wheat, barley, sheep and hops into the 1920s (data/trades.json farm-labourer and farmer). The new Kent coalfield (Snowdown, beside Womenswold, from about 1912) took some men later."
+    },
+    {
+      "id": "kent-downs-men",
+      "place": "womenswold|barham|lyminge|woodnesborough|bekesbourne|tunstall|ickham|bridge|\\bash\\b|eastry|wymynswold",
+      "sex": "M",
+      "from": 1700,
+      "to": 1899,
+      "say": "where most men laboured on the farms",
+      "background": "men at work in a cornfield on the chalk downs, a hay-rick and a flint barn",
+      "basis": "Womenswold and Barham sit on the chalk downs between Canterbury and Dover: sheep, barley, wheat, hops in the valleys, the big estates of Barham Court and Broome Park (data/trades.json farm-labourer). Most men in the 1841-1871 censuses of these parishes were agricultural labourers."
+    },
+    {
+      "id": "kent-downs-women",
+      "place": "womenswold|barham|lyminge|woodnesborough|bekesbourne|tunstall|ickham|bridge|\\bash\\b|eastry|wymynswold",
+      "sex": "F",
+      "from": 1700,
+      "to": 1929,
+      "say": "where women worked the harvest and picked hops",
+      "background": "women and children picking hops into a bin in a hop garden",
+      "basis": "Hop-picking in September and harvest work drew whole families in east Kent; girls of 12 to 15 went into farm or domestic service (data/trades.json farmer; 1861 census, Mercy and Sarah Ann Harvey as servants at Birchington; the candidate Fanny Jenner a servant at Barham in 1871)."
+    },
+    {
+      "id": "teignmouth-women-fish",
+      "place": "teignmouth",
+      "sex": "F",
+      "from": 1800,
+      "to": 1914,
+      "say": "where fishermen's wives sold the catch and mended the nets",
+      "background": "women with baskets of fish on the beach beside drawn-up boats",
+      "basis": "1871 census, East Teignmouth: Ellen Nathan, dealer in fish; 'the wife sold the fish' (data/trades.json fisherman and fish-dealer)."
+    },
+    {
+      "id": "teignmouth-women-1915",
+      "place": "teignmouth",
+      "sex": "F",
+      "from": 1915,
+      "to": 1959,
+      "say": "where girls went into service, the shops or the seaside hotels",
+      "background": "a seafront of hotels and boarding houses",
+      "basis": "Teignmouth was a seaside resort as well as a fishing and clay port; a fisherman's daughter's usual work after school was service or shop work (data/lives/I33.json inferred)."
+    },
+    {
+      "id": "teignmouth-men",
+      "place": "teignmouth",
+      "sex": "M",
+      "from": 1800,
+      "to": 1959,
+      "say": "where men fished the bay and the river, or worked the quay",
+      "background": "fishing boats drawn up on the beach and ships loading at the quay",
+      "basis": "Teignmouth's seine and drift fishery and the salmon nets of the Teign (data/trades.json fisherman); the quay shipped ball clay and granite."
+    },
+    {
+      "id": "newton-abbot-railway",
+      "place": "newton abbot",
+      "sex": "M",
+      "from": 1850,
+      "to": 1959,
+      "say": "where many men worked for the Great Western Railway",
+      "background": "a railway yard with a steam engine and the engine sheds",
+      "basis": "Newton Abbot was a railway town: the South Devon Railway's and then the Great Western's locomotive works and sheds were its largest employer (data/lives/I32.json inferred)."
+    },
+    {
+      "id": "sidmouth-women",
+      "place": "sidmouth|salcombe regis",
+      "sex": "F",
+      "from": 1750,
+      "to": 1914,
+      "say": "where many women made lace or went into service",
+      "background": "a woman at a cottage door working lace on a pillow",
+      "basis": "Honiton lace was made by women in the villages of east Devon, Sidmouth, Branscombe, Beer and Salcombe Regis among them; Sidmouth's lodging houses and villas needed servants (data/lives/I59.json inferred)."
+    },
+    {
+      "id": "sidmouth-men",
+      "place": "sidmouth|salcombe regis",
+      "sex": "M",
+      "from": 1750,
+      "to": 1914,
+      "say": "where men fished, farmed, or built for the summer visitors",
+      "background": "fishing boats on the beach and new villas going up on the hill",
+      "basis": "Sidmouth became a fashionable resort from the 1790s; its trades were fishing, farming and the building and painting of lodging houses and villas (data/trades.json bricklayer)."
+    },
+    {
+      "id": "devon-south-women-1950",
+      "place": "devon|totnes|torbay|torquay|paignton",
+      "sex": "F",
+      "from": 1945,
+      "to": 1979,
+      "say": "where girls left school at fifteen for shops, offices and the holiday hotels",
+      "background": "a busy shopping street",
+      "basis": "The school leaving age was 15 from 1947. South Devon's work for young women was shops, offices, the dairies and the hotels and guest houses of Torbay."
+    },
+    {
+      "id": "beaumaris-women",
+      "place": "beaumaris|anglesey",
+      "sex": "F",
+      "from": 1800,
+      "to": 1914,
+      "say": "where women went into service or let rooms to summer visitors",
+      "background": "a terrace of seafront houses with a 'rooms to let' card in a window",
+      "basis": "Beaumaris was the county town of Anglesey, a small port and a resort, with the Baron Hill estate above it; service and lodging-keeping were the usual paid work of women there."
+    },
+    {
+      "id": "mid-wales-farms",
+      "place": "llandyssil|forden|montgomery|welshpool",
+      "sex": "",
+      "from": 1800,
+      "to": 1959,
+      "say": "where most families lived by the hill farms",
+      "background": "sheep on the hill pastures and a small stone farmhouse",
+      "basis": "Montgomeryshire around Forden and Llandyssil was a county of small hill farms; most work was farming, farm service and the trades that served them."
+    },
+    {
+      "id": "wales-postwar",
+      "place": "wales",
+      "sex": "M",
+      "from": 1945,
+      "to": 1989,
+      "say": "where men worked the farms, the pits and the steelworks",
+      "background": "green hills and a distant works chimney",
+      "basis": "Farming, coal and steel were the great employers of post-war Wales. His own work is not in the record, nor where in Wales he lived."
+    },
+    {
+      "id": "cirencester-men",
+      "place": "cirencester",
+      "sex": "M",
+      "from": 1850,
+      "to": 1949,
+      "say": "where men worked on the farms and estates, or in the market-town trades",
+      "background": "farm carts at the market place",
+      "basis": "Cirencester was a Cotswold market town at the edge of the Bathurst estate, serving the farms around it."
+    },
+    {
+      "id": "swindon-men",
+      "place": "swindon",
+      "sex": "M",
+      "from": 1850,
+      "to": 1959,
+      "say": "where most men worked for the Great Western Railway",
+      "background": "the long sheds of the railway works and a locomotive in steam",
+      "basis": "The Great Western Railway works made Swindon: about 14,000 people worked there by 1914, most of the town's working men (Wikipedia 'History of Swindon'; Victoria County History, Wiltshire)."
+    },
+    {
+      "id": "swindon-women-1880",
+      "place": "swindon",
+      "sex": "F",
+      "from": 1880,
+      "to": 1959,
+      "say": "where few wives worked, but girls sewed in the clothing factories",
+      "background": "a clothing factory with girls coming out at the end of the shift",
+      "basis": "Few Swindon women had paid work; most who did worked for the clothing makers, J. Compton and Sons first, then the Cellular Clothing Company (from 1888) and others, each employing hundreds of girls by the 1930s (swindonweb; Historic England, Cellular Clothing Co, Morris Street)."
+    },
+    {
+      "id": "swindon-women-early",
+      "place": "swindon",
+      "sex": "F",
+      "from": 1800,
+      "to": 1879,
+      "say": "where wives kept house for the railwaymen, and girls went into service",
+      "background": "terraced cottages of the railway village",
+      "basis": "Swindon's new town was built for the GWR works from the 1840s; there was little paid work for women before the clothing factories."
+    },
+    {
+      "id": "windsor-ontario-men",
+      "place": "windsor,? ontario|windsor",
+      "sex": "M",
+      "from": 1920,
+      "to": 1989,
+      "say": "where most men worked in the car plants",
+      "background": "a car plant with workers changing shift",
+      "basis": "Windsor was Canada's motor city: Ford of Canada from 1904, then Chrysler and General Motors; in the Second World War the plants built military vehicles (data/lives/I80.json inferred)."
+    },
+    {
+      "id": "chipman-men-1900",
+      "place": "chipman|queens county|new brunswick",
+      "sex": "M",
+      "from": 1900,
+      "to": 1969,
+      "say": "where men farmed, worked in the woods and mills, or dug coal",
+      "background": "a log drive on the river and a sawmill",
+      "basis": "Chipman lived on farms, the winter lumber camps, the sawmills and, through most of the twentieth century, the Grand Lake coalfield (data/trades.json nb-settler; Wikipedia 'Chipman, New Brunswick')."
+    },
+    {
+      "id": "chipman-men",
+      "place": "chipman|queens county|new brunswick",
+      "sex": "M",
+      "from": 1800,
+      "to": 1899,
+      "say": "where men farmed in summer and worked the woods in winter",
+      "background": "a cleared field, a log pile and spruce woods",
+      "basis": "Chipman on the Salmon River: farms cleared from the forest, the winter lumber camps and the spring log drive (data/trades.json nb-settler)."
+    },
+    {
+      "id": "chipman-women",
+      "place": "chipman|queens county|new brunswick",
+      "sex": "F",
+      "from": 1800,
+      "to": 1969,
+      "say": "where women kept house, garden, hens and a cow",
+      "background": "a farmhouse with a vegetable garden, hens and a cow",
+      "basis": "The ordinary rural New Brunswick household of the period (data/lives/I86.json and I82.json inferred). Daughters also went away to teach or nurse, as Ferne Glenn did."
+    }
+  ]
+}
