@@ -69,8 +69,10 @@ export const spokenLine = (prompt) => /says: "([^"]+)"/.exec(prompt || "")?.[1] 
  */
 export async function watch(file, brief, { photo = null, model = "gemini-3.5-flash" } = {}) {
   const { readFileSync } = await import("node:fs");
-  const parts = [{ inline_data: { mime_type: "video/mp4", data: readFileSync(file).toString("base64") } }];
-  if (photo) parts.push({ inline_data: { mime_type: photo.mime, data: photo.data } });
+  // Each part is labelled: unlabelled, a photo sent after the video was taken for the video's
+  // last frame, and the clip was blamed for "cutting to a still photo" at its end.
+  const parts = [{ text: "The video:" }, { inline_data: { mime_type: "video/mp4", data: readFileSync(file).toString("base64") } }];
+  if (photo) parts.push({ text: "The family photo the video was made from. It is a separate still image, not part of the video:" }, { inline_data: { mime_type: photo.mime, data: photo.data } });
   parts.push({ text: `You are checking a short AI-generated video for a family-history website before it is published.\n\n${brief}\n\nList every real problem a careful viewer or historian would notice: anachronisms in clothes, hair, objects, buildings, vehicles or sounds for the year and place; invented or garbled writing anywhere; extra or missing people; a face or body that warps, melts or changes; hands with wrong fingers; the person not looking like the photo (if a photo is given); anything else wrong or embarrassing. Do not list matters of taste. Answer only JSON: {"ok": true|false, "problems": ["…"]}. ok is false only for problems worth making the clip again for.` });
   const answer = await call(`${API}/models/${model}:generateContent`, {
     method: "POST",

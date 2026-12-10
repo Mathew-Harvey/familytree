@@ -1,0 +1,1582 @@
+{
+  "made": "2026-12-10T14:35:05.703Z",
+  "rows": [
+    {
+      "id": "I1",
+      "name": "Mathew",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Mathew, a software engineer.",
+      "accentAsked": "an Australian accent",
+      "said": "Hello, I'm Matthew, a software engineer.",
+      "wordsOff": 0,
+      "accentHeard": "Australian",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "A geometric logo appeared on the front of the cap that was not present in the original photo.",
+        "The hand appearing to wave looks unnaturally generated and stiff."
+      ]
+    },
+    {
+      "id": "I2",
+      "name": "Emma",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Emma.",
+      "accentAsked": "an Australian accent",
+      "said": "Hello. I'm Emma.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": []
+    },
+    {
+      "id": "I3",
+      "name": "David",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm David.",
+      "accentAsked": "an English accent",
+      "said": "Hello. I'm David.",
+      "wordsOff": 0,
+      "accentHeard": "RP",
+      "accentFit": "fits",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "I4",
+      "name": "Karen",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Karen.",
+      "accentAsked": "a New Zealand accent",
+      "said": "Hello. I'm Karen.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": [
+        "Abrupt jump cut at the end of the video to a cropped frame with a white border artifact."
+      ]
+    },
+    {
+      "id": "I5",
+      "name": "Brian Bishop",
+      "years": "1936–2010",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Hello. I'm Brian Bishop, a chef. Mary and I came out to New Zealand in the sixties.",
+      "accentAsked": "a plain English accent from Kent in the south-east of England (he grew up in England and came to New Zealand as a grown man), not a New Zealand accent",
+      "said": "Hello, I'm Brian Bishop, a chef lecturer here in Christchurch.",
+      "wordsOff": 10,
+      "accentHeard": "New Zealand",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue does not match the prompt; he says 'a chef lecturer here in Christchurch' instead of 'a chef. Mary and I came out to New Zealand in the sixties.'"
+      ]
+    },
+    {
+      "id": "I6",
+      "name": "Mary Regan",
+      "years": "1937–2026",
+      "living": false,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Mary Regan, from Devon.",
+      "accentAsked": "an English West Country accent softened by many years in New Zealand",
+      "said": "Hello, I'm Mary Regan, I'm from Devon.",
+      "wordsOff": 1,
+      "accentHeard": "RP",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": []
+    },
+    {
+      "id": "I7",
+      "name": "Phil Harvey",
+      "years": "",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Hello. I'm Phil Harvey, Wallace's son. The big freeze of sixty-three ruined Whitstable's oyster beds.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Hello, I'm Phil Harvey from Whitstable where the oyster trade was fading, and men turned to building.",
+      "wordsOff": 12,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue does not match the specified script.",
+        "The voice lacks the requested broad Kentish accent."
+      ]
+    },
+    {
+      "id": "I8",
+      "name": "Jannet",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I9",
+      "name": "Dot",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Dot.",
+      "accentAsked": "an English accent",
+      "said": "Hello, I'm Dot.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": []
+    },
+    {
+      "id": "I10",
+      "name": "Joel",
+      "years": "",
+      "living": false,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Joel.",
+      "accentAsked": "an English accent",
+      "said": "Hello. I'm Joel.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": []
+    },
+    {
+      "id": "I11",
+      "name": "Liz",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I12",
+      "name": "Ted",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I13",
+      "name": "Jenny",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Jenny.",
+      "accentAsked": "a New Zealand accent",
+      "said": "Hello, I'm Jenny.",
+      "wordsOff": 0,
+      "accentHeard": "RP",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": []
+    },
+    {
+      "id": "I14",
+      "name": "Wallace Harvey",
+      "years": "1906–2000",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Hello. I'm Wallace Harvey, builder and undertaker, like my grandfather, and Steward of the Manor of Whitstable.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Hello, I'm Wallace Harvey, a carpenter, builder, and undertaker, and a local historian here in Whitstable.",
+      "wordsOff": 10,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue differs from the prompt, stating 'a carpenter, builder and undertaker, and a local historian here in Whitstable' instead of 'builder and undertaker, like my grandfather, and Steward of the Manor of Whitstable.'",
+        "The speaker uses a polished Received Pronunciation accent rather than the requested broad Kentish country accent."
+      ]
+    },
+    {
+      "id": "I15",
+      "name": "Florence Josephine Harvey",
+      "years": "1910–1993",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Hello. I'm Florence Josephine Harvey, Wallace's wife. Our Phil watches the planes fighting over Whitstable.",
+      "accentAsked": "a plain south-east English accent of Surrey and Kent, not a polished or RP voice",
+      "said": "Hello, I'm Florence Josephine Harvey, here in Whitstable, where women kept shop and house and in wartime did men's work.",
+      "wordsOff": 15,
+      "accentHeard": "RP",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue does not match the script specified in the prompt."
+      ]
+    },
+    {
+      "id": "I16",
+      "name": "Rosemary",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Rosemary.",
+      "accentAsked": "an English accent",
+      "said": "Hello, I'm Rosemary.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": [
+        "Severe resolution drop and visual glitch in the final frame.",
+        "The hand wave is awkwardly cropped and slightly distorted near the frame edge."
+      ]
+    },
+    {
+      "id": "I17",
+      "name": "Thomas Philip Harvey",
+      "years": "1882–1925",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Hello. I'm Thomas Philip Harvey, a farm labourer's son from the downs, married to a Whitstable builder's daughter.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Hello, I'm Thomas Philip Harvey, here in Whitstable, where men work the oyster beds, the harbor, and the boatyards.",
+      "wordsOff": 13,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue differs significantly from the specified script.",
+        "The waving hand shows subtle AI morphing artifacts."
+      ]
+    },
+    {
+      "id": "I18",
+      "name": "Julia Camburn",
+      "years": "1876–?",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Hello. I'm Julia Camburn, now Mrs Harvey. Our baby is Wallace, like my father, the builder.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Hello, I'm Julia Camborne from Whitstable where most women kept house for the dredgers or went into service.",
+      "wordsOff": 14,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue does not match the requested script in the prompt.",
+        "The voice uses a modern, standard accent rather than a broad Kentish country accent."
+      ]
+    },
+    {
+      "id": "I19",
+      "name": "Skye",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Skye, a museum curator.",
+      "accentAsked": "a Canadian accent",
+      "said": "Hello. I'm Skye, a museum curator.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "fits",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "I20",
+      "name": "Carol",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Carol, a retired aesthetician.",
+      "accentAsked": "a Canadian accent",
+      "said": "Hello, I'm Carol, a retired esthetician.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "fits",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "I21",
+      "name": "Glenn Robert Stevens",
+      "years": "1945–2022",
+      "living": false,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Glenn Stevens, from Windsor. I worked in data centre security.",
+      "accentAsked": "a Canadian accent",
+      "said": "Hello, I'm Glenn Stevens from Windsor. I worked in data center security.",
+      "wordsOff": 1,
+      "accentHeard": "Canadian",
+      "accentFit": "fits",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "I22",
+      "name": "Alison",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Alison, a pole walking instructor.",
+      "accentAsked": "a Canadian accent",
+      "said": "Hello, I'm Allison, a pole walking instructor.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "fits",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "I23",
+      "name": "Richard",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I24",
+      "name": "Susan",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Susan.",
+      "accentAsked": "a Canadian accent",
+      "said": "Hello, I'm Susan.",
+      "wordsOff": 0,
+      "accentHeard": "RP",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": []
+    },
+    {
+      "id": "I25",
+      "name": "Elodie",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Elodie, and I swim for Mandurah.",
+      "accentAsked": "an Australian accent",
+      "said": "Hello, I'm Elidie, and I swim for Manjira.",
+      "wordsOff": 1,
+      "accentHeard": "Australian",
+      "accentFit": "fits",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "I26",
+      "name": "Peigi",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Peigi.",
+      "accentAsked": "a Canadian accent",
+      "said": "Hello. I'm Peggy.",
+      "wordsOff": 1,
+      "accentHeard": "RP",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": [
+        "The video abruptly cuts to a cropped, low-resolution static photo at the end (around 00:08)."
+      ]
+    },
+    {
+      "id": "I27",
+      "name": "Zoe",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Zoe.",
+      "accentAsked": "a Canadian accent",
+      "said": "Hello, I'm Zoe.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "fits",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "id": "I28",
+      "name": "Matthew",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I29",
+      "name": "Henry",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I30",
+      "name": "Charlie",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I31",
+      "name": "Jemima",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I32",
+      "name": "Ernest C Holmes",
+      "years": "",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Hello. I'm Ernest Holmes, a bricklayer's son from Exeter, and I'm to marry Charlotte Nathan.",
+      "accentAsked": "a broad Devon accent, a rolling West Country burr",
+      "said": "Hello. I'm Ernest Holmes, here in Newton Abbot, where many men worked for the Great Western Railway.",
+      "wordsOff": 13,
+      "accentHeard": "RP",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue differs completely from the requested script.",
+        "The speaker's voice lacks the requested broad Devon accent."
+      ]
+    },
+    {
+      "id": "I33",
+      "name": "Charlotte L M Nathan",
+      "years": "",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Hello. I'm Charlotte Nathan, a Teignmouth fisherman's daughter. My mother came here from Wales.",
+      "accentAsked": "a broad Devon accent, a rolling West Country burr",
+      "said": "Hello, I'm Charlotte Nathan, from Tynemouth, where girls went into service, the shops, or the seaside hotels.",
+      "wordsOff": 13,
+      "accentHeard": "English northern",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue does not match the script provided in the prompt.",
+        "The voice lacks the requested broad Devon accent."
+      ]
+    },
+    {
+      "id": "I34",
+      "name": "Peter",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I35",
+      "name": "Jean",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I36",
+      "name": "Anthony",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I37",
+      "name": "[Unknown] Bishop",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I38",
+      "name": "[Unknown] Stevenson",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I39",
+      "name": "Wallace Camburn",
+      "years": "1852–1943",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Wallace Camburn. My father went to sea; I took up the saw and plane.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day. I'm Wallace Camburn, a carpenter, then a builder and undertaker here in Whitestable.",
+      "wordsOff": 11,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue does not match the script provided in the prompt (\"a carpenter, then a builder and undertaker here in Whitstable\" instead of \"My father went to sea; I took up the saw and plane.\")."
+      ]
+    },
+    {
+      "id": "I40",
+      "name": "Fanny Kemp",
+      "years": "1854–1930",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Fanny Kemp. I married Wallace Camburn, the carpenter, and we've a daughter, Julia.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day, I'm Fanny Kemp from Whitstable, where most women kept house for the dredgers, all went into service.",
+      "wordsOff": 14,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "Spoken dialogue differs significantly from the requested script in the prompt."
+      ]
+    },
+    {
+      "id": "I41",
+      "name": "William Camburn",
+      "years": "1807–1890",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm William Camburn, a mariner. The railway runs from our harbour up to Canterbury.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day. I'm William Cambon, a mariner here in Whitstable.",
+      "wordsOff": 10,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "Dialogue differs from prompt: the character omits the sentence about the Canterbury railway, saying 'here in Whitstable' instead."
+      ]
+    },
+    {
+      "id": "I42",
+      "name": "Elizabeth Carr",
+      "years": "1808–1886",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Elizabeth Carr, Whitstable born. This summer they crowned our young Queen Victoria.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day, I'm Elizabeth Carr, from Whitstable where most women kept house for the dredgers, or went into service.",
+      "wordsOff": 11,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "Spoken dialogue differs significantly from the requested script text.",
+        "Voice accent sounds refined rather than broad Kentish dialect."
+      ]
+    },
+    {
+      "id": "I43",
+      "name": "James Camburn",
+      "years": "1778–1844",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm James Camburn. The Whitstable dredgers have their own Company, made by Act of Parliament.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day, I'm James Camburn from Whitstable, where men dredged oysters or sailed the hoys to London.",
+      "wordsOff": 11,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": []
+    },
+    {
+      "id": "I44",
+      "name": "Elizabeth Kemp",
+      "years": "1781–1856",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Elizabeth Kemp, wife to James Camburn. With this long war, bread is dear.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day. I'm Elizabeth Kemp from Whitstable, where most women kept house for the dredgers, or went into service.",
+      "wordsOff": 14,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "Spoken dialogue does not match the prompt script.",
+        "Accent is modern standard British rather than a broad Kentish dialect."
+      ]
+    },
+    {
+      "id": "I45",
+      "name": "James Camburn",
+      "years": "1745–1797",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm James Camburn of Blean, and this is the year I marry Elizabeth Kemp.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day. I'm James Camburn, from Blean, where folk work the farms and the Blean Woods above the sea.",
+      "wordsOff": 12,
+      "accentHeard": "RP",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue differs completely from the requested script about marrying Elizabeth Kemp."
+      ]
+    },
+    {
+      "id": "I46",
+      "name": "Elizabeth Kemp",
+      "years": "1747–1816",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Elizabeth Kemp. On the beach here, poor folk gather copperas stones, paid by the bushel.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day, I'm Elizabeth Kemp from Whitstable, where women and children gathered copper stones on the beach.",
+      "wordsOff": 9,
+      "accentHeard": "RP",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "The spoken text does not match the prompt script.",
+        "The hand and fingers warp during the waving gesture.",
+        "The voice uses a modern standard RP accent rather than a broad Kentish country accent."
+      ]
+    },
+    {
+      "id": "I47",
+      "name": "Robert Camburn",
+      "years": "1692–1780",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Robert Camburn. Whitstable oysters go up the river to London by hoy.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day. I'm Robert Camburn, from Whitstable, where men dredged oysters, or sailed the hoys to London.",
+      "wordsOff": 9,
+      "accentHeard": "RP",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "Spoken dialogue differs slightly from the exact scripted prompt."
+      ]
+    },
+    {
+      "id": "I48",
+      "name": "Ann Baker",
+      "years": "1700–1750",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Ann Baker, wife to Robert Camburn. We were wed at Seasalter church.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day, I'm Anne Baker from Whitstable where women and children gathered copper stones on the beach.",
+      "wordsOff": 12,
+      "accentHeard": "RP",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue differs significantly from the prompt script."
+      ]
+    },
+    {
+      "id": "I49",
+      "name": "Robert Camburn",
+      "years": "1673–1734",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Robert Camburn. From the hill here you can see Canterbury's great cathedral.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day. I'm Robert Camburn from Harbledown where most folk work the farms and orchards above Canterbury.",
+      "wordsOff": 11,
+      "accentHeard": "RP",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue does not match the prompt script.",
+        "The accent is standard polished British rather than a broad Kentish country accent."
+      ]
+    },
+    {
+      "id": "I50",
+      "name": "Mary Davy",
+      "years": "1677–1707",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Mary Davy. Not long since, the great storm threw down thousands of trees in Kent.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day, I'm Mary Davey from Hobbledown, where most folk work the farms and orchards above Canterbury.",
+      "wordsOff": 13,
+      "accentHeard": "RP",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "The spoken audio does not match the prompt script, delivering a different dialogue line."
+      ]
+    },
+    {
+      "id": "I51",
+      "name": "Charles Harvey",
+      "years": "1843–1917",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Charles Harvey, a farm labourer. Mother, Ruth and I live at Telegraph Cottages.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day. I'm Charles Harvey, a farm laborer, here in Woman's Wold.",
+      "wordsOff": 7,
+      "accentHeard": "English south-east",
+      "accentFit": "fits",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue deviates from the prompt by omitting 'Mother, Ruth and I live at Telegraph Cottages' and adding 'here in Womenswold'."
+      ]
+    },
+    {
+      "id": "I52",
+      "name": "Fanny Jenner",
+      "years": "1846–?",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Good day. I'm Fanny Jenner, a gardener's daughter, in service here at Barham.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Good day, I'm Fanny Jenner, a servant from Tunstall here in Barum.",
+      "wordsOff": 6,
+      "accentHeard": "RP",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "Spoken dialogue deviates from the requested script."
+      ]
+    },
+    {
+      "id": "I53",
+      "name": "Charles Albert Harvey",
+      "years": "1878–?",
+      "living": false,
+      "kind": "imagined",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "meant": "Hello. I'm Charles Albert Harvey. They're sinking a coal pit at Snowdown, just across the fields.",
+      "accentAsked": "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice",
+      "said": "Hello, I'm Charles Albert Harvey, from Women's Wold, where most men still worked on the farms.",
+      "wordsOff": 10,
+      "accentHeard": "RP",
+      "accentFit": "close",
+      "ok": false,
+      "problems": [
+        "The spoken dialogue does not match the script in the prompt, stating 'from Womenswold, where most men still worked on the farms' instead of 'They're sinking a coal pit at Snowdown, just across the fields.'",
+        "The spoken line uses the past tense ('worked') which is anachronistic for a character speaking in 1908 about his present day."
+      ]
+    },
+    {
+      "id": "I54",
+      "name": "Grace Alice Harvey",
+      "years": "1880–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I55",
+      "name": "Frank Richard Harvey",
+      "years": "1881–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I56",
+      "name": "Ruth Rebecca Harvey",
+      "years": "1881–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I57",
+      "name": "Israel Harvey",
+      "years": "1883–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I58",
+      "name": "William Henry Holmes",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I59",
+      "name": "Eliza Radford",
+      "years": "?–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I60",
+      "name": "Charles Nathan",
+      "years": "1865–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I61",
+      "name": "Annie Hope",
+      "years": "1866–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I62",
+      "name": "Philip Nathan",
+      "years": "1832–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I63",
+      "name": "Ellen Nathan",
+      "years": "1834–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I64",
+      "name": "Rebecca Nathan",
+      "years": "1806–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I65",
+      "name": "William Radford",
+      "years": "1829–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I66",
+      "name": "Elizabeth Denner",
+      "years": "1829–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I67",
+      "name": "Isaac Harvey",
+      "years": "1807–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I68",
+      "name": "Rebecca Drayson",
+      "years": "1813–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I69",
+      "name": "Eliza Harvey",
+      "years": "1837–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I70",
+      "name": "Mercy Harvey",
+      "years": "1839–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I71",
+      "name": "Thomas Harvey",
+      "years": "1840–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I72",
+      "name": "John Harvey",
+      "years": "1842–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I73",
+      "name": "James Head Harvey",
+      "years": "1845–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I74",
+      "name": "Sarah Ann Harvey",
+      "years": "1846–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I75",
+      "name": "Rebecca Harvey",
+      "years": "1849–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I76",
+      "name": "Ruth Harvey",
+      "years": "1851–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I77",
+      "name": "Israel Harvey",
+      "years": "1855–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I78",
+      "name": "Olive Weston Harvey",
+      "years": "1888–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I79",
+      "name": "Ferne Rita Glenn",
+      "years": "1920–2005",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I80",
+      "name": "George Colman Stevens",
+      "years": "1920–1984",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I81",
+      "name": "Leslie David Glenn",
+      "years": "1883–1952",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I82",
+      "name": "Isobel Carlin",
+      "years": "1889–1960",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I83",
+      "name": "Joseph John Josiah Glenn",
+      "years": "1849–1929",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I84",
+      "name": "Jennie Fulton",
+      "years": "1850–1922",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I85",
+      "name": "Matthew Glenn",
+      "years": "1816–1911",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I86",
+      "name": "Isabella Whitney",
+      "years": "1816–1903",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I87",
+      "name": "Cheryl",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I88",
+      "name": "Whitney",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I89",
+      "name": "Bernice Rena Glenn",
+      "years": "1908–1995",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I90",
+      "name": "Hollie Josiah Glenn",
+      "years": "1910–1990",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I91",
+      "name": "Matilda Jane Glenn",
+      "years": "1911–2009",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I92",
+      "name": "Muriel Annie Glenn",
+      "years": "1913–2004",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I93",
+      "name": "Everett Leslie Glenn",
+      "years": "1916–1989",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I94",
+      "name": "Otty Edwin Glenn",
+      "years": "1923–2012",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I95",
+      "name": "Juanita Constance Glenn",
+      "years": "1929–2020",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I96",
+      "name": "Helen Glenn",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I97",
+      "name": "Vernon Glenn",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I98",
+      "name": "William Quested Harvey",
+      "years": "1832–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I99",
+      "name": "Mary Harvey",
+      "years": "1834–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I100",
+      "name": "William Harvey",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I101",
+      "name": "Sarah Beer",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I102",
+      "name": "Isaac Harvey",
+      "years": "?–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I103",
+      "name": "Ernest Millington",
+      "years": "1945–2018",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I104",
+      "name": "Teena Millington",
+      "years": "1972–1987",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I107",
+      "name": "Samuel Jenner",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I108",
+      "name": "Eliza Jenner",
+      "years": "1819–1854",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I109",
+      "name": "William Radford",
+      "years": "1801–1861",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I110",
+      "name": "Harriet Radford",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I111",
+      "name": "William Denner",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I112",
+      "name": "Mary Denner",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I113",
+      "name": "William Radford",
+      "years": "1772–1846",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I114",
+      "name": "Susan Webber",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I115",
+      "name": "Robert Hope",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I116",
+      "name": "Elizabeth Davey",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I117",
+      "name": "Trevor",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I118",
+      "name": "Charlotte",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Charlotte.",
+      "accentAsked": "a New Zealand accent",
+      "said": "Hello. I'm Charlotte.",
+      "wordsOff": 0,
+      "accentHeard": "RP",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": []
+    },
+    {
+      "id": "I119",
+      "name": "Tori",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I120",
+      "name": "Cyril Frederick Millington",
+      "years": "1879–1958",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I121",
+      "name": "Rhoda Winifred W Owen",
+      "years": "1889–1983",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I122",
+      "name": "John C D Millington",
+      "years": "1913–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I123",
+      "name": "Marjorie T V Griffiths",
+      "years": "1915–1964",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I124",
+      "name": "Evaline Hodges",
+      "years": "",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I125",
+      "name": "Edward Hodges",
+      "years": "",
+      "living": false,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Ed Hodges, Daphne's father. Here I am, a young army officer.",
+      "accentAsked": "a Canadian accent",
+      "said": "Hello, I'm Ed Hodges.",
+      "wordsOff": 9,
+      "accentHeard": "RP",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": [
+        "Audio cuts off prematurely, omitting the second half of the requested sentence."
+      ]
+    },
+    {
+      "id": "I126",
+      "name": "Albert William Griffiths",
+      "years": "1886–1948",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I127",
+      "name": "Ellen Selina Kemp",
+      "years": "1886–1975",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I128",
+      "name": "John Griffiths",
+      "years": "1861–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I129",
+      "name": "Alice Unknown",
+      "years": "1860–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I130",
+      "name": "Tomozine Unknown",
+      "years": "1847–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I131",
+      "name": "Mary M Owen",
+      "years": "1847–?",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I132",
+      "name": "Maurice Owen",
+      "years": "?–1891",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I133",
+      "name": "Daphne Jean Kingsbury",
+      "years": "1939–2023",
+      "living": false,
+      "kind": "none",
+      "credit": "",
+      "why": "No clip yet."
+    },
+    {
+      "id": "I134",
+      "name": "Roy",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I135",
+      "name": "Julie",
+      "years": "",
+      "living": true,
+      "kind": "none",
+      "credit": "",
+      "why": "Living: a clip is made only from a family photo, and none has been given."
+    },
+    {
+      "id": "I136",
+      "name": "Mike",
+      "years": "",
+      "living": true,
+      "kind": "photo",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "meant": "Hello. I'm Mike.",
+      "accentAsked": "an English accent",
+      "said": "Hello, I'm Mike.",
+      "wordsOff": 0,
+      "accentHeard": "General American",
+      "accentFit": "WRONG",
+      "ok": false,
+      "problems": [
+        "The person does not wave."
+      ]
+    }
+  ]
+}
