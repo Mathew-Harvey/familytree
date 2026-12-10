@@ -83,3 +83,50 @@ export async function watch(file, brief, { photo = null, model = "gemini-3.5-fla
     return { ok: false, problems: [`no answer: ${text.slice(0, 200)}`] };
   }
 }
+
+/**
+ * Which accent a clip's voice has, heard by a Gemini model: { accent, confidence }.
+ * Used to check that a clip speaks in the accent its prompt asked for.
+ */
+export async function accentOf(file, { model = "gemini-3.5-flash" } = {}) {
+  const audio = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-vn", "-ac", "1", "-b:a", "64k", "-f", "mp3", "pipe:1"], { maxBuffer: 1 << 26 });
+  const answer = await call(`${API}/models/${model}:generateContent`, {
+    method: "POST",
+    body: JSON.stringify({
+      contents: [{ parts: [{ inline_data: { mime_type: "audio/mp3", data: audio.toString("base64") } }, { text: "Listen to the speaker's accent only, not to what they say. Name the accent as precisely as you can hear it: the country, and the region if you can tell (for example General American, Canadian, New Zealand, Australian, English south-east or London, English West Country, English northern, Welsh, Scottish, Irish, RP). Answer only JSON: {\"accent\": \"…\", \"confidence\": \"low\"|\"medium\"|\"high\"}." }] }],
+      generationConfig: { responseMimeType: "application/json" },
+    }),
+  });
+  const text = (answer.candidates?.[0]?.content?.parts || []).map((part) => part.text || "").join("");
+  try { return JSON.parse(text); } catch { return { accent: text.trim(), confidence: "low" }; }
+}
+
+// Asked-for accent → what a listener may call it: [asked, fits, close].
+const ACCENT_FITS = [
+  [/welsh|wales/i, /welsh|wales/i, /english|west country|shropshire|midland/i],
+  [/devon|west country|burr/i, /west country|devon|somerset|cornish|cornwall|bristol|wiltshire|gloucester|dorset|south[- ]?west/i, /rural|country|english/i],
+  [/kent|south-east|south east/i, /south[- ]?east|kent|london|estuary|cockney|essex|home counties|sussex|surrey/i, /english|rp|received|british/i],
+  [/lancashire/i, /lancashire|northern|liverpool|scouse|manchester/i, /english|yorkshire/i],
+  [/shropshire/i, /shropshire|midland|welsh border|west country/i, /english|welsh/i],
+  [/irish/i, /irish/i, /scottish/i],
+  [/scottish/i, /scottish|scots/i, /irish|northern/i],
+  [/maritime|new brunswick/i, /canad|maritime|new brunswick|nova scotia|newfoundland|atlantic/i, /american|irish|scottish/i],
+  // A listener can hardly tell Ontario speech from General American in one short line.
+  [/canadian/i, /canad|general american/i, /american/i],
+  [/australian/i, /australian/i, /new zealand/i],
+  [/new zealand/i, /new zealand|kiwi/i, /australian/i],
+  [/english/i, /english|rp|received|british|london|kent|west country|south|north|midland|yorkshire|lancashire|devon/i, /australian|new zealand/i],
+];
+
+/** How well a heard accent fits the one asked for: 0 fits, 1 close, 3 wrong (0 when none was asked). */
+export function accentFits(asked, heard) {
+  // "(he grew up in England …)" and "not a New Zealand accent" say what it is not: leave them out.
+  const wanted = String(asked || "").replace(/\([^)]*\)/g, "").replace(/,?\s*not an? [^,]*/gi, "");
+  if (!wanted.trim()) return 0;
+  const rule = ACCENT_FITS.find(([test]) => test.test(wanted));
+  if (!rule || !heard) return 0;
+  return rule[1].test(heard) ? 0 : rule[2].test(heard) ? 1 : 3;
+}
+
+/** The accent a prompt asks for: the words between "In" and "he/she says:". */
+export const askedAccent = (prompt) => /\bIn (an? .+?), (?:he|she) says:/.exec(String(prompt || "").split("\n").find((row) => row.startsWith("Action:")) || "")?.[1] || "";

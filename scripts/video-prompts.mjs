@@ -207,7 +207,7 @@ const streetSounds = (year) => (year < 1905 ? "footsteps and a horse and cart in
 const RECORD = {
   "@I5@": {
     work: { say: "a chef lecturer", dress: "a chef's white jacket and checked trousers", source: "Christchurch City Council cemeteries database, interment 143387: occupation Chef Lecturer. The air-force cook is a family story, not a record.", confidence: "confirmed" },
-    place: "Christchurch, New Zealand", here: true, year: 1975, accent: "an English accent from the south-east of England",
+    place: "Christchurch, New Zealand", here: true, year: 1975, accent: "a plain English accent from Kent in the south-east of England (he grew up in England and came to New Zealand as a grown man), not a New Zealand accent",
     basis: "Cemetery record: 44 years in New Zealand at his death in 2010, so in New Zealand from about 1966. A chef lecturer in the 1970s and 1980s. Born in England (probably Blean, Kent, 1936), so after nine years in New Zealand he still speaks as an Englishman.",
   },
   "@I6@": { year: 1956, basis: "Married at Totnes in 1956, aged 18; born in the Totnes district in 1937. The clip is set before she left Devon." },
@@ -220,7 +220,7 @@ const RECORD = {
     year: 1950, setting: "a builder's yard in a back street of Whitstable, Kent: stacked timber, a workbench, weatherboard and brick houses behind",
     basis: "By 1950 he held the firm and had founded the Historical Society, so all four words are true at the clip's date.",
   },
-  "@I15@": { place: "Whitstable, Kent, England", here: true, basis: "Wife of Wallace Harvey of Whitstable from 1934 (FreeBMD, Blean). Her birth was at Epsom, Surrey (probable)." },
+  "@I15@": { place: "Whitstable, Kent, England", here: true, accent: "a plain south-east English accent of Surrey and Kent, not a polished or RP voice", basis: "Wife of Wallace Harvey of Whitstable from 1934 (FreeBMD, Blean). Her birth was at Epsom, Surrey (probable)." },
   "@I17@": { place: "Whitstable, Kent, England", here: true, basis: "1911 census, Whitstable (FamilySearch, S19). Born at Womenswold." },
   "@I21@": {
     work: { say: "in data centre security", source: "Mat, 10 Dec 2026 (people-public.md); GEDCOM OCCU 'Data centre security'.", confidence: "probable" },
@@ -385,15 +385,19 @@ for (const person of archive.people) {
 for (const id of Object.keys(RECORD)) if (!archive.byId.has(id)) checks.push(`${id}: in RECORD but not in the GEDCOM`);
 else if (archive.byId.get(id).living) checks.push(`${id}: in RECORD but living`);
 
+// Accents are by where a person grew up (their birthplace, or a record's "from"), not where
+// they died. Each is named plainly and broadly, as an ordinary person of the place spoke:
+// a video model asked only for "a Kentish accent" tended to give a polished, RP voice.
 const ACCENTS = [
   [/new zealand|christchurch|dunedin|lyttelton|auckland|taranaki/i, "a New Zealand accent"],
-  [/new brunswick|nova scotia|chipman|saint john|fredericton|quispamsis/i, "a Maritime Canadian accent"],
+  [/new brunswick|nova scotia|chipman|saint john|fredericton|quispamsis/i, "a Maritime Canadian accent, from New Brunswick"],
   [/ontario|canada|vancouver|british columbia/i, "a Canadian accent"],
-  [/wales|montgomery|brecknock|forden|llan|anglesey|beaumaris/i, "a Welsh accent"],
+  [/anglesey|beaumaris/i, "a North Wales accent, lilting and Welsh"],
+  [/wales|montgomery|brecknock|forden|llan/i, "a lilting Welsh accent"],
   [/shrewsbury|shropshire/i, "a Shropshire accent"],
-  [/devon|sidmouth|teignmouth|totnes|newton abbot|torquay|exeter|salcombe/i, "a soft Devon accent"],
-  [/kent|whitstable|canterbury|blean|seasalter|harbledown|dover|margate|faversham|womenswold|barham|sandwich/i, "a Kentish accent"],
-  [/swindon|wiltshire|bristol|gloucester|cirencester|somerset|dorset|swanage/i, "a West Country accent"],
+  [/devon|sidmouth|teignmouth|totnes|newton abbot|torquay|exeter|salcombe/i, "a broad Devon accent, a rolling West Country burr"],
+  [/kent|whitstable|canterbury|blean|seasalter|harbledown|dover|margate|faversham|womenswold|barham|sandwich|lyminge|tunstall|bekesbourne|woodnesborough|birchington/i, "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice"],
+  [/swindon|wiltshire|bristol|gloucester|cirencester|somerset|wincanton|dorset|swanage/i, "a broad West Country burr"],
   [/london|middlesex|surrey|hertford|greenwich|epsom/i, "a London accent"],
   [/singapore/i, "an English accent"],
   [/lancashire|seaforth|cheshire|liverpool/i, "a Lancashire accent"],
@@ -402,6 +406,10 @@ const ACCENTS = [
 ];
 const accentFor = (place) => ACCENTS.find(([test]) => test.test(place || ""))?.[1] || "";
 
+// Lines written from each person's record, to say something true and particular about them.
+const CLIP_LINES = (() => {
+  try { return JSON.parse(readFileSync(new URL("../data/clip-lines.json", import.meta.url), "utf8")).lines || {}; } catch { return {}; }
+})();
 const flow = [];
 const out = [];
 const lines = [];
@@ -466,6 +474,9 @@ for (const person of archive.people) {
     : work ? `${hello} I'm ${spokenName}, ${work.say}${town ? `, ${rec.from ? `from ${rec.from}, ` : ""}here in ${town}` : ""}.`
     : common ? `${hello} I'm ${spokenName}${where}, ${common.say}.`
     : `${hello} I'm ${spokenName}${where}.`;
+  // A line written for this person from their record (data/clip-lines.json) is said instead.
+  const told = CLIP_LINES[person.id.replace(/@/g, "")];
+  if (named && told?.line) line = told.line;
   // A two-word greeting that makes the line too long to say is left off.
   if (line && words(line) > 20 && line.startsWith(hello)) line = line.slice(hello.length).trim();
   if (line && words(line) > 20) checks.push(`${person.id} ${spokenName}: the line is ${words(line)} words, too long to say in six seconds`);
@@ -475,7 +486,7 @@ for (const person of archive.people) {
   // "The 1700s" could be read as the whole century: the first decade is named in full.
   const tens = Math.floor(year / 10) * 10;
   const decade = tens % 100 === 0 ? `decade ${tens}-${tens + 9}` : `${tens}s`;
-  lines.push({ id: person.id.replace(/@/g, ""), name: script.name, years: script.years, place: town, year, line, work: work ? { say: work.say, source: work.source, confidence: work.confidence } : null, common: common ? { id: common.id, say: common.say, basis: common.basis } : null, basis: rec.basis || "", young: Boolean(young), recent });
+  lines.push({ id: person.id.replace(/@/g, ""), name: script.name, years: script.years, place: town, year, line, work: work ? { say: work.say, source: work.source, confidence: work.confidence } : null, common: common ? { id: common.id, say: common.say, basis: common.basis } : null, basis: rec.basis || "", told: told ? { source: told.source || "", basis: told.basis || "" } : null, young: Boolean(young), recent });
   const prompt = [
     `An ordinary ${who} of the ${decade} waves and introduces ${sex === "F" ? "herself" : "himself"}${town ? ` in ${town}` : ""}, in about ${year}.`,
     "",
@@ -491,7 +502,7 @@ for (const person of archive.people) {
     "",
     `Style: ${look}. Clothes, buildings and objects true to the ${decade}.`,
     "",
-    `Audio: ${line ? `${his} voice, ` : ""}${sounds}. No music.`,
+    `Audio: ${line ? `${his} voice${accent ? `, with ${accent.split(",")[0]}` : ""}; ` : ""}${sounds}. No music.`,
     "",
     "No on-screen text, captions, subtitles or watermarks. Nothing modern.",
   ].join("\n").replace(/^Action: (\w)/m, (m, c) => `Action: ${c.toUpperCase()}`);

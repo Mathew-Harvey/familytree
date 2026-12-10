@@ -13,6 +13,7 @@
  *   node scripts/make-clips.mjs --list-models     which video models the key can use
  *   node scripts/make-clips.mjs --limit 5         the first five not yet made
  *   node scripts/make-clips.mjs --only I17,I18    just these
+ *   node scripts/make-clips.mjs --redo I5         make this one again, from scratch
  *   node scripts/make-clips.mjs                   every one not yet made
  *
  * Options: --model <name> (default gemini-omni-1.2-flash, the newest video model the key can use; a veo-… name uses Veo), --include-recent (also
@@ -23,9 +24,9 @@
  * in December 2026; Veo is billed per second. A clip already in
  * data/imagined.json, or already downloaded to .clips/, is never made again.
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
-import { hear, spokenLine, watch, wordsApart } from "./clip-check.mjs";
+import { accentFits, accentOf, askedAccent, hear, spokenLine, watch, wordsApart } from "./clip-check.mjs";
 
 // Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY is set when Node
 // starts. Behind a proxy that adds the key, a request that skips it reaches Google with
@@ -80,8 +81,10 @@ const imagined = JSON.parse(readFileSync(imaginedFile, "utf8"));
 const only = option("--only", "").split(",").map((id) => id.trim().replace(/@/g, "")).filter(Boolean);
 const limit = Number(option("--limit", "0")) || Infinity;
 
-let queue = prompts.filter((item) => !imagined.people[item.id]);
-if (only.length) queue = queue.filter((item) => only.includes(item.id));
+// --redo I5,I33: make these again from scratch (their takes are deleted first), even though they are on the site.
+const redo = option("--redo", "").split(",").map((id) => id.trim().replace(/@/g, "")).filter(Boolean);
+let queue = prompts.filter((item) => redo.includes(item.id) || !imagined.people[item.id]);
+if (only.length || redo.length) queue = queue.filter((item) => only.includes(item.id) || redo.includes(item.id));
 else if (!flag("--include-recent")) queue = queue.filter((item) => !item.recent);
 queue = queue.slice(0, limit);
 
@@ -95,7 +98,22 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Gemini Omni Flash, through the Interactions API: start it in the background, poll until
 // it is done, and take the video from the answer's model_output step (base64 mp4, with sound).
+// The video model answers RESOURCE_EXHAUSTED when too much video is asked for in a short
+// time (a rate limit: a cheap text call still works then). Wait and ask again, longer each time.
 async function omni(item, raw) {
+  const waits = [60, 120, 180, 240, 300, 300];
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await omniOnce(item, raw);
+    } catch (error) {
+      if (!/RESOURCE_EXHAUSTED|\b429\b/.test(error.message) || attempt >= waits.length) throw error;
+      process.stdout.write(`(rate limit: waiting ${waits[attempt]} s) … `);
+      await wait(waits[attempt] * 1000);
+    }
+  }
+}
+
+async function omniOnce(item, raw) {
   const started = await call(`${API}/interactions`, {
     method: "POST",
     body: JSON.stringify({
@@ -110,7 +128,7 @@ async function omni(item, raw) {
     await wait(10000);
     interaction = await call(`${API}/interactions/${started.id}`);
   }
-  if (interaction.status !== "completed") throw new Error(`Omni ended ${interaction.status}: ${JSON.stringify(interaction.error || interaction.status_details || "").slice(0, 300)}`);
+  if (interaction.status !== "completed") throw new Error(`Omni ended ${interaction.status}: ${JSON.stringify(interaction.errors || interaction.error || interaction.status_details || "").slice(0, 300)}`);
   const video = (interaction.steps || []).filter((step) => step.type === "model_output")
     .flatMap((step) => step.content || []).find((part) => part.type === "video" && part.data);
   if (!video) throw new Error("no video in the answer (a safety filter may have blocked it)");
@@ -119,21 +137,28 @@ async function omni(item, raw) {
 
 async function generate(item) {
   const raw = path(`.clips/${item.id}.mp4`);
+  if (redo.includes(item.id) && !flag("--keep-takes")) for (const old of [raw, ...[1, 2, 3].map((take) => path(`.clips/${item.id}-take${take}.mp4`))]) rmSync(old, { force: true });
   if (!existsSync(raw) && !isVeo) {
     // Up to three takes: keep the first whose words are within one of the line, or else the closest.
     const line = spokenLine(item.prompt);
     let best = null;
     for (let take = 1; take <= 3; take += 1) {
       const file = path(`.clips/${item.id}-take${take}.mp4`);
-      if (!existsSync(file)) await omni(item, file);
+      if (!existsSync(file)) {
+        try { await omni(item, file); } catch (error) { if (best) break; throw error; }
+      }
       const said = line ? await hear(file).catch(() => "") : "";
       const apart = !line ? 0 : said ? wordsApart(said, line) : 99;
       // A Gemini model also watches it, as a historian would, against the prompt's year and place.
       const review = await watch(file, `The clip was made from this prompt, for a person who really lived; it must be true to the year and place it names:\n\n${item.prompt}`).catch(() => ({ ok: true, problems: [] }));
-      const score = apart + (review.ok ? 0 : 2);
-      process.stdout.write(`take ${take}: "${said}" (${apart} off${review.ok ? "" : `; ${review.problems.join("; ")}`}) … `);
+      // And listens for the accent the prompt asks for (by where they grew up).
+      const asked = line ? askedAccent(item.prompt) : "";
+      const heard = asked ? (await accentOf(file).catch(() => null))?.accent || "" : "";
+      const fit = accentFits(asked, heard);
+      const score = apart + (review.ok ? 0 : 2) + fit;
+      process.stdout.write(`take ${take}: "${said}" (${apart} off${heard ? `; accent ${heard}${fit ? fit === 1 ? ", close" : ", WRONG" : ""}` : ""}${review.ok ? "" : `; ${review.problems.join("; ")}`}) … `);
       if (!best || score < best.score) best = { file, score };
-      if (apart <= 1 && review.ok) break;
+      if (apart <= 1 && review.ok && fit === 0) break;
     }
     writeFileSync(raw, readFileSync(best.file));
   }

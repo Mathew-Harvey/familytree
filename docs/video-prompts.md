@@ -37,13 +37,13 @@ Start frame (optional, for image-to-video): `assets/images/christchurch-high-str
 >
 > Setting: a street in Christchurch, New Zealand, the Port Hills behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent from the south-east of England, he says: "Hello. I'm Brian Bishop, a chef lecturer, here in Christchurch." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a plain English accent from Kent in the south-east of England (he grew up in England and came to New Zealand as a grown man), not a New Zealand accent, he says: "Hello. I'm Brian Bishop, a chef lecturer, here in Christchurch." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a 1960s or 1970s Super 8 colour home movie: warm, slightly faded colour, soft grain. Clothes, buildings and objects true to the 1970s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, with a plain English accent from Kent in the south-east of England (he grew up in England and came to New Zealand as a grown man); the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -101,13 +101,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: oyster boats laid up on the shingle and a building site on the edge of town.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Phil Harvey, from Whitstable, where the oyster trade was fading and men turned to building." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Phil Harvey, from Whitstable, where the oyster trade was fading and men turned to building." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a 1960s or 1970s Super 8 colour home movie: warm, slightly faded colour, soft grain. Clothes, buildings and objects true to the 1960s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -148,13 +148,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a builder's yard in a back street of Whitstable, Kent: stacked timber, a workbench, weatherboard and brick houses behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Wallace Harvey, a carpenter, builder and undertaker, and a local historian, here in Whitstable." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Wallace Harvey, a carpenter, builder and undertaker, and a local historian, here in Whitstable." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a 1950s or early 1960s colour home movie: warm, saturated Kodachrome colour, soft grain. Clothes, buildings and objects true to the 1950s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, with a broad Kentish country accent; the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -195,13 +195,13 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: a row of small shops and women queueing with baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Florence Josephine Harvey, here in Whitstable, where women kept shop and house, and in wartime did men's work." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a plain south-east English accent of Surrey and Kent, not a polished or RP voice, she says: "Hello. I'm Florence Josephine Harvey, here in Whitstable, where women kept shop and house, and in wartime did men's work." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1940s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a plain south-east English accent of Surrey and Kent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -240,13 +240,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: oyster yawls in the bay and boats on the slipway of a boatyard.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Thomas Philip Harvey, here in Whitstable, where men worked the oyster beds, the harbour and the boatyards." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Thomas Philip Harvey, here in Whitstable, where men worked the oyster beds, the harbour and the boatyards." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -285,13 +285,13 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Julia Camburn, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Julia Camburn, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the decade 1900-1909.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -347,13 +347,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a market-town street in Newton Abbot, Devon. In the background, not with him: a railway yard with a steam engine and the engine sheds.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Hello. I'm Ernest Holmes, here in Newton Abbot, where many men worked for the Great Western Railway." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Hello. I'm Ernest Holmes, here in Newton Abbot, where many men worked for the Great Western Railway." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of black-and-white silent film of the 1910s or 1920s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1920s.
 >
-> Audio: his voice, footsteps and the quiet sounds of a street of the time. No music.
+> Audio: his voice, with a broad Devon accent; footsteps and the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -392,13 +392,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind. In the background, not with her: a seafront of hotels and boarding houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Hello. I'm Charlotte Nathan, from Teignmouth, where girls went into service, the shops or the seaside hotels." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Hello. I'm Charlotte Nathan, from Teignmouth, where girls went into service, the shops or the seaside hotels." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of black-and-white silent film of the 1910s or 1920s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1920s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -467,13 +467,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a builder's yard in a back street of Whitstable, Kent: stacked timber, a sawpit and a workbench, weatherboard cottages behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm Wallace Camburn, a carpenter, then a builder and undertaker, here in Whitstable." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Wallace Camburn, a carpenter, then a builder and undertaker, here in Whitstable." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: his voice, footsteps and a horse and cart in the distance; no motor traffic. No music.
+> Audio: his voice, with a broad Kentish country accent; footsteps and a horse and cart in the distance; no motor traffic. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -512,13 +512,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Fanny Kemp, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Fanny Kemp, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -557,13 +557,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm William Camburn, a mariner, here in Whitstable." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Camburn, a mariner, here in Whitstable." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -602,13 +602,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Elizabeth Carr, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Carr, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -647,13 +647,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: small oyster boats dredging on the flats and a hoy under sail offshore.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm James Camburn, from Whitstable, where men dredged oysters or sailed the hoys to London." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm James Camburn, from Whitstable, where men dredged oysters or sailed the hoys to London." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the decade 1800-1809.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -692,13 +692,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Elizabeth Kemp, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Kemp, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the 1810s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -737,13 +737,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a flint parish church in woodland and orchards at Blean, near Canterbury, Kent. In the background, not with him: coppiced woodland and a cleared field.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm James Camburn, from Blean, where folk worked the farms and the Blean woods above the sea." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm James Camburn, from Blean, where folk worked the farms and the Blean woods above the sea." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an eighteenth-century engraving or painting gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1770s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -782,13 +782,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women and children stooping along the tideline, gathering stones into baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Elizabeth Kemp, from Whitstable, where women and children gathered copperas stones on the beach." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Kemp, from Whitstable, where women and children gathered copperas stones on the beach." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an eighteenth-century engraving or painting gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1770s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -827,13 +827,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: small oyster boats dredging on the flats and a hoy under sail offshore.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm Robert Camburn, from Whitstable, where men dredged oysters or sailed the hoys to London." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Robert Camburn, from Whitstable, where men dredged oysters or sailed the hoys to London." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an eighteenth-century engraving or painting gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1720s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -872,13 +872,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women and children stooping along the tideline, gathering stones into baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Ann Baker, from Whitstable, where women and children gathered copperas stones on the beach." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Ann Baker, from Whitstable, where women and children gathered copperas stones on the beach." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an eighteenth-century engraving or painting gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the 1730s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -917,13 +917,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a hillside village church at Harbledown, above Canterbury, Kent. In the background, not with him: orchards on the hillside and a farm cart on the London road.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm Robert Camburn, from Harbledown, where most folk worked the farms and orchards above Canterbury." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Robert Camburn, from Harbledown, where most folk worked the farms and orchards above Canterbury." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an eighteenth-century engraving or painting gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the decade 1700-1709.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -962,13 +962,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a hillside village church at Harbledown, above Canterbury, Kent. In the background, not with her: orchards on the hillside and a farm cart on the London road.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Mary Davy, from Harbledown, where most folk worked the farms and orchards above Canterbury." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Mary Davy, from Harbledown, where most folk worked the farms and orchards above Canterbury." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an eighteenth-century engraving or painting gently brought to life: muted earth colours, fine line texture, soft daylight. Clothes, buildings and objects true to the decade 1700-1709.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1007,13 +1007,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm Charles Harvey, a farm labourer, here in Womenswold." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Charles Harvey, a farm labourer, here in Womenswold." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1052,13 +1052,13 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 >
 > Setting: the village of Barham on the chalk downs of east Kent: flint cottages, cornfields and the downs behind.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Fanny Jenner, a servant, from Tunstall, here in Barham." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Fanny Jenner, a servant, from Tunstall, here in Barham." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1097,13 +1097,13 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Charles Albert Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Charles Albert Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the decade 1900-1909.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1142,13 +1142,13 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Grace Alice Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Grace Alice Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1187,13 +1187,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Frank Richard Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Frank Richard Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1232,13 +1232,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Ruth Rebecca Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Ruth Rebecca Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1277,13 +1277,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Hello. I'm Israel Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Israel Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1322,13 +1322,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a street of new brick villas going up in Sidmouth, Devon, the red cliffs beyond.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Good day. I'm William Henry Holmes, a bricklayer, here in Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Henry Holmes, a bricklayer, here in Sidmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1890s.
 >
-> Audio: his voice, footsteps and a horse and cart in the distance; no motor traffic. No music.
+> Audio: his voice, with a broad Devon accent; footsteps and a horse and cart in the distance; no motor traffic. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1367,13 +1367,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Good day. I'm Eliza Radford, from Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Eliza Radford, from Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1890s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1412,13 +1412,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Good day. I'm Charles Nathan, a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm Charles Nathan, a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1890s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1457,13 +1457,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind. In the background, not with her: women with baskets of fish on the beach beside drawn-up boats.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Good day. I'm Annie Hope, from Beaumaris, here in Teignmouth, where fishermen's wives sold the catch and mended the nets." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a North Wales accent, lilting and Welsh, she says: "Good day. I'm Annie Hope, from Beaumaris, here in Teignmouth, where fishermen's wives sold the catch and mended the nets." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1890s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a North Wales accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1502,13 +1502,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Good day. I'm Philip Nathan, a hawker, then a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm Philip Nathan, a hawker, then a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1547,13 +1547,13 @@ Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-ness
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Good day. I'm Ellen Nathan, a dealer in fish, here in Teignmouth." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Good day. I'm Ellen Nathan, a dealer in fish, here in Teignmouth." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad West Country burr; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1592,13 +1592,13 @@ Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-ro
 >
 > Setting: a cottage doorway in a narrow street of West Teignmouth, Devon, the river and boats beyond.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Good day. I'm Rebecca Nathan, a tailoress, here in Teignmouth." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Rebecca Nathan, a tailoress, here in Teignmouth." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight. Clothes, buildings and objects true to the 1840s.
 >
-> Audio: her voice, footsteps and a horse and cart in the distance; no motor traffic. No music.
+> Audio: her voice, with a broad Devon accent; footsteps and a horse and cart in the distance; no motor traffic. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1637,13 +1637,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Good day. I'm William Radford, a painter, here in Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Radford, a painter, here in Sidmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight. Clothes, buildings and objects true to the 1850s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1682,13 +1682,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Good day. I'm Elizabeth Denner, from Salcombe Regis, here in Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Elizabeth Denner, from Salcombe Regis, here in Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight. Clothes, buildings and objects true to the 1850s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1727,13 +1727,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm Isaac Harvey, a farm labourer, here in Womenswold." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Isaac Harvey, a farm labourer, here in Womenswold." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1772,13 +1772,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Rebecca Drayson, from Lyminge, here in Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Rebecca Drayson, from Lyminge, here in Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight. Clothes, buildings and objects true to the 1840s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1817,13 +1817,13 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Eliza Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Eliza Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1862,13 +1862,13 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 >
 > Setting: the square at Birchington, near Margate, on the north Kent coast: flint cottages and a coaching inn.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Mercy Harvey, a barmaid at the Powell Arms, here in Birchington." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Mercy Harvey, a barmaid at the Powell Arms, here in Birchington." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1907,13 +1907,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm Thomas Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Thomas Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1952,13 +1952,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm John Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm John Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -1997,13 +1997,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm James Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm James Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2042,13 +2042,13 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 >
 > Setting: the square at Birchington, near Margate, on the north Kent coast: flint cottages and a coaching inn.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Sarah Ann Harvey, a servant at the Powell Arms, here in Birchington." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Sarah Ann Harvey, a servant at the Powell Arms, here in Birchington." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2087,13 +2087,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Rebecca Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Rebecca Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2132,13 +2132,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Ruth Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Ruth Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2177,13 +2177,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm Israel Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Israel Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2222,13 +2222,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Hello. I'm Olive Weston Harvey, here in Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Olive Weston Harvey, here in Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of black-and-white silent film of the 1910s or 1920s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Kentish country accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2269,13 +2269,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a tree-lined street in Fredericton, New Brunswick, by the Saint John River.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Ferne Rita Glenn, a nurse, here in Fredericton." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Ferne Rita Glenn, a nurse, here in Fredericton." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a 1950s or early 1960s colour home movie: warm, saturated Kodachrome colour, soft grain. Clothes, buildings and objects true to the 1960s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, with a Maritime Canadian accent; the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2320,7 +2320,7 @@ Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-s
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1940s.
 >
-> Audio: his voice, footsteps and the quiet sounds of a street of the time. No music.
+> Audio: his voice, with a Canadian accent; footsteps and the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2359,13 +2359,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Leslie David Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Leslie David Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2404,13 +2404,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Isobel Carlin, from Saint John, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Isobel Carlin, from Saint John, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of black-and-white silent film of the 1910s or 1920s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2449,13 +2449,13 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a cleared field, a log pile and spruce woods.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Good day. I'm Joseph John Josiah Glenn, from Chipman, where men farmed in summer and worked the woods in winter." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Good day. I'm Joseph John Josiah Glenn, from Chipman, where men farmed in summer and worked the woods in winter." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2500,7 +2500,7 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2545,7 +2545,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 >
 > Style: the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight. Clothes, buildings and objects true to the 1850s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with an Irish accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2584,13 +2584,13 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Good day. I'm Isabella Whitney, from Nova Scotia, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Good day. I'm Isabella Whitney, from Nova Scotia, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight. Clothes, buildings and objects true to the 1850s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2631,13 +2631,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Bernice Rena Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Bernice Rena Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1930s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2678,13 +2678,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Hollie Josiah Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Hollie Josiah Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1940s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2725,13 +2725,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Matilda Jane Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Matilda Jane Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1940s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2772,13 +2772,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Muriel Annie Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Muriel Annie Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1940s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2817,13 +2817,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Everett Leslie Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Everett Leslie Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1940s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2864,13 +2864,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Otty Edwin Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Otty Edwin Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a 1950s or early 1960s colour home movie: warm, saturated Kodachrome colour, soft grain. Clothes, buildings and objects true to the 1950s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2911,13 +2911,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Juanita Constance Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Juanita Constance Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a 1950s or early 1960s colour home movie: warm, saturated Kodachrome colour, soft grain. Clothes, buildings and objects true to the 1950s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -2958,13 +2958,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Hello. I'm Helen Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Helen Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a 1950s or early 1960s colour home movie: warm, saturated Kodachrome colour, soft grain. Clothes, buildings and objects true to the 1950s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3005,13 +3005,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, he says: "Hello. I'm Vernon Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Vernon Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a 1950s or early 1960s colour home movie: warm, saturated Kodachrome colour, soft grain. Clothes, buildings and objects true to the 1950s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3050,13 +3050,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm William Quested Harvey, from Woodnesborough, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Quested Harvey, from Woodnesborough, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3095,13 +3095,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Mary Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Mary Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3140,13 +3140,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm William Harvey, here in Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Harvey, here in Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the decade 1800-1809.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3185,13 +3185,13 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Sarah Beer, here in Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Sarah Beer, here in Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the decade 1800-1809.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3247,13 +3247,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a street of a small Welsh town. In the background, not with him: green hills and a distant works chimney.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm Ernest Millington, from Wales, where men worked the farms, the pits and the steelworks." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Hello. I'm Ernest Millington, from Wales, where men worked the farms, the pits and the steelworks." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a 1960s or 1970s Super 8 colour home movie: warm, slightly faded colour, soft grain. Clothes, buildings and objects true to the 1960s.
 >
-> Audio: his voice, the quiet sounds of a street of the time. No music.
+> Audio: his voice, with a lilting Welsh accent; the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3307,13 +3307,13 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 >
 > Setting: the walled kitchen garden of a country house at Bekesbourne, near Canterbury, Kent: fruit trees trained on old brick walls, rows of vegetables.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, he says: "Good day. I'm Samuel Jenner, a gardener at Howletts, here in Bekesbourne." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Samuel Jenner, a gardener at Howletts, here in Bekesbourne." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight. Clothes, buildings and objects true to the 1850s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3352,13 +3352,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a lane at Bekesbourne, near Canterbury, Kent: hop gardens, a flint church and the park of a country house. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Kentish accent, she says: "Good day. I'm Eliza Jenner, here in Bekesbourne, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Eliza Jenner, here in Bekesbourne, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight. Clothes, buildings and objects true to the 1840s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a broad Kentish country accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3397,13 +3397,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Good day. I'm William Radford, a painter, here in Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Radford, a painter, here in Sidmouth." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the 1830s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3442,13 +3442,13 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Good day. I'm Harriet Radford, here in Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Harriet Radford, here in Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the 1820s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3487,13 +3487,13 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 >
 > Setting: the combe at Salcombe Regis, near Sidmouth, Devon: a small stone church, red-earth fields and green hills running down to the sea.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Good day. I'm William Denner, a labourer, here in Salcombe Regis." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Denner, a labourer, here in Salcombe Regis." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the 1820s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3532,13 +3532,13 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-18
 >
 > Setting: the combe at Salcombe Regis, near Sidmouth, Devon: a small stone church, red-earth fields and green hills running down to the sea. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Good day. I'm Mary Denner, from Salcombe Regis, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Mary Denner, from Salcombe Regis, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the 1820s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3577,13 +3577,13 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with him: fishing boats on the beach and new villas going up on the hill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, he says: "Good day. I'm William Radford, from Sidmouth, where men fished, farmed, or built for the summer visitors." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Radford, from Sidmouth, where men fished, farmed, or built for the summer visitors." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the decade 1800-1809.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3622,13 +3622,13 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, she says: "Good day. I'm Susan Webber, from Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Susan Webber, from Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight. Clothes, buildings and objects true to the 1790s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a broad Devon accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3667,13 +3667,13 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 >
 > Setting: the Green at Beaumaris, Anglesey: the castle walls on one side, the Menai Strait and the mountains of Snowdonia across the water.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Good day. I'm Robert Hope, a shoemaker, here in Beaumaris." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a North Wales accent, lilting and Welsh, he says: "Good day. I'm Robert Hope, a shoemaker, here in Beaumaris." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: his voice, gulls and small waves. No music.
+> Audio: his voice, with a North Wales accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3712,13 +3712,13 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 >
 > Setting: the seafront at Beaumaris, Anglesey. In the background, not with her: a terrace of seafront houses with a 'rooms to let' card in a window.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Good day. I'm Elizabeth Davey, from Beaumaris, where women went into service or let rooms to summer visitors." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a North Wales accent, lilting and Welsh, she says: "Good day. I'm Elizabeth Davey, from Beaumaris, where women went into service or let rooms to summer visitors." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1860s.
 >
-> Audio: her voice, gulls and small waves. No music.
+> Audio: her voice, with a North Wales accent; gulls and small waves. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3757,13 +3757,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the market place at Cirencester, Gloucestershire. In the background, not with him: farm carts at the market place.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm Cyril Frederick Millington, from Cirencester, where men worked on the farms and estates, or in the market-town trades." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, he says: "Hello. I'm Cyril Frederick Millington, from Cirencester, where men worked on the farms and estates, or in the market-town trades." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the decade 1900-1909.
 >
-> Audio: his voice, footsteps and the quiet sounds of a street of the time. No music.
+> Audio: his voice, with a broad West Country burr; footsteps and the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3808,7 +3808,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Style: the look of black-and-white silent film of the 1910s or 1920s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a Welsh border accent of Montgomeryshire; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3847,13 +3847,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a village in the hills of mid Wales. In the background, not with him: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Hello. I'm John Millington, from Forden, where most families lived by the hill farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Hello. I'm John Millington, from Forden, where most families lived by the hill farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1930s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a lilting Welsh accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3892,13 +3892,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: a clothing factory with girls coming out at the end of the shift.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Marjorie Griffiths, from Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Hello. I'm Marjorie Griffiths, from Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1930s.
 >
-> Audio: her voice, footsteps and the quiet sounds of a street of the time. No music.
+> Audio: her voice, with a broad West Country burr; footsteps and the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3971,13 +3971,13 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with him: the long sheds of the railway works and a locomotive in steam.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Hello. I'm Albert William Griffiths, from Wincanton, here in Swindon, where most men worked for the Great Western Railway." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, he says: "Hello. I'm Albert William Griffiths, from Wincanton, here in Swindon, where most men worked for the Great Western Railway." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of black-and-white silent film of the 1910s or 1920s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: his voice, footsteps and the quiet sounds of a street of the time. No music.
+> Audio: his voice, with a broad West Country burr; footsteps and the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4022,7 +4022,7 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 >
 > Style: the look of black-and-white silent film of the 1910s or 1920s: silver grain, gentle flicker, slightly fast movement. Clothes, buildings and objects true to the 1910s.
 >
-> Audio: her voice, footsteps and the quiet sounds of a street of the time. No music.
+> Audio: her voice, with a West Country accent; footsteps and the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4061,13 +4061,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, he says: "Good day. I'm John Griffiths, a shoemaker, from Bristol, here in Swindon." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, he says: "Good day. I'm John Griffiths, a shoemaker, from Bristol, here in Swindon." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1890s.
 >
-> Audio: his voice, footsteps and a horse and cart in the distance; no motor traffic. No music.
+> Audio: his voice, with a broad West Country burr; footsteps and a horse and cart in the distance; no motor traffic. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4106,13 +4106,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: a clothing factory with girls coming out at the end of the shift.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Good day. I'm Alice Griffiths, here in Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Good day. I'm Alice Griffiths, here in Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1890s.
 >
-> Audio: her voice, footsteps and a horse and cart in the distance; no motor traffic. No music.
+> Audio: her voice, with a broad West Country burr; footsteps and a horse and cart in the distance; no motor traffic. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4151,13 +4151,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: terraced cottages of the railway village.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Good day. I'm Tomozine Kemp, from Swindon, where wives kept house for the railwaymen, and girls went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Good day. I'm Tomozine Kemp, from Swindon, where wives kept house for the railwaymen, and girls went into service." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: her voice, footsteps and a horse and cart in the distance; no motor traffic. No music.
+> Audio: her voice, with a broad West Country burr; footsteps and a horse and cart in the distance; no motor traffic. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4196,13 +4196,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the parish of Llandyssil, near Montgomery, in the Welsh border hills: small hill farms, hedged fields and a stone church. In the background, not with her: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, she says: "Good day. I'm Mary Owen, from Llandyssil, where most families lived by the hill farms." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, she says: "Good day. I'm Mary Owen, from Llandyssil, where most families lived by the hill farms." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: her voice, birdsong and a little wind. No music.
+> Audio: her voice, with a lilting Welsh accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4241,13 +4241,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the parish of Llandyssil, near Montgomery, in the Welsh border hills: small hill farms, hedged fields and a stone church. In the background, not with him: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh accent, he says: "Good day. I'm Maurice Owen, here in Llandyssil, where most families lived by the hill farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Good day. I'm Maurice Owen, here in Llandyssil, where most families lived by the hill farms." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: his voice, birdsong and a little wind. No music.
+> Audio: his voice, with a lilting Welsh accent; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4294,7 +4294,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Style: the look of a 1960s or 1970s Super 8 colour home movie: warm, slightly faded colour, soft grain. Clothes, buildings and objects true to the 1960s.
 >
-> Audio: her voice, the quiet sounds of a street of the time. No music.
+> Audio: her voice, with a Canadian accent; the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 

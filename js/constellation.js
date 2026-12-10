@@ -261,6 +261,32 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   let film = null;
   let filmId = "";
   let screenTimer = 0;
+  let idleTimer = 0;
+  const wake = () => {
+    if (!film) return;
+    film.el.classList.add("is-awake");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => film?.el.classList.remove("is-awake"), 1800);
+  };
+  app.addEventListener("pointermove", wake, { passive: true });
+  // Where the pointer is over the sky: the wheel zooms towards it, and a film opens for the light there.
+  let pointer = null;
+  app.addEventListener("pointermove", (event) => {
+    const box = stage.getBoundingClientRect();
+    pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+  }, { passive: true });
+  app.addEventListener("pointerleave", () => { pointer = null; });
+  app.addEventListener("pointerdown", wake, { passive: true });
+  app.addEventListener("keydown", wake);
+  // Scrolling over a film or a light's window still flies through the years, as it does
+  // over the open sky: the wheel is passed on to the sky, at the same point.
+  const passWheel = (event) => {
+    const canvas = graph?.renderer?.().domElement;
+    if (!canvas) return;
+    event.preventDefault();
+    canvas.dispatchEvent(new WheelEvent("wheel", event));
+  };
+  screen.addEventListener("wheel", passWheel, { passive: false });
   const freeArea = () => {
     const box = app.getBoundingClientRect();
     const top = (app.querySelector(".tree-hud-top")?.getBoundingClientRect().bottom ?? box.top) - box.top + 10;
@@ -277,7 +303,8 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   const placeScreen = () => {
     if (!film) return null;
     const area = freeArea();
-    const tools = screen.querySelector(".film-bar")?.offsetHeight || 52;
+    // The controls sit on the film itself, so the circle has the whole space.
+    const tools = 0;
     const d = Math.max(150, Math.floor(Math.min(area.right - area.left - 8, area.bottom - area.top - tools - 12, 600)));
     screen.style.setProperty("--film-d", `${d}px`);
     const x = area.left + (area.right - area.left - d) / 2;
@@ -323,7 +350,14 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     if (film) closeScreen({ animate: false });
     screen.hidden = false;
     filmId = id;
-    film = mountFilm(screen, script, { esc, compact: true, onClose: () => { stopWalk(); closeScreen(); } });
+    film = mountFilm(screen, script, { esc, compact: true, onClose: () => {
+      if (zoomId === id) zoomShut = id;
+      stopWalk();
+      closeScreen();
+    } });
+    // Its controls sit on the film and fade away while the pointer is still.
+    film.el.classList.add("is-overlay");
+    wake();
     app.dataset.screen = "open";
     const placed = placeScreen();
     const disc = film.el.querySelector(".film-disc");
@@ -393,6 +427,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     walking = 0;
     clearInterval(cardReel);
     clearTimeout(screenTimer);
+    clearTimeout(idleTimer);
     if (film) film.destroy();
     film = null;
     document.removeEventListener("keydown", onKey);
@@ -451,6 +486,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   };
   // Windows: the nearer a person, the wider their light opens, to a point.
   const ports = document.querySelector("#sky-ports");
+  ports.addEventListener("wheel", passWheel, { passive: false });
   const portEls = new Map();
   const PORT_R = 9;
   const makePort = (node) => {
@@ -488,13 +524,14 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       const depth = (x - camera.position.x) * dir.x + (y - camera.position.y) * dir.y + (z - camera.position.z) * dir.z;
       if (depth < 6) continue;
       const chosen = node.id === current;
-      let r = (PORT_R * focal) / depth;
+      const raw = (PORT_R * focal) / depth;
+      let r = raw;
       if (chosen) r = Math.max(r * 1.2, 44);
       if (r < 12) continue;
       r = Math.min(r, chosen ? 104 : 58) * (phone ? 0.72 : 1);
       const point = graph.graph2ScreenCoords(x, y, z);
       if (!Number.isFinite(point.x) || point.x < -r || point.y < -r || point.x > w + r || point.y > h + r) continue;
-      found.push({ node, r, x: point.x, y: point.y, depth, chosen });
+      found.push({ node, r, raw, x: point.x, y: point.y, depth, chosen });
     }
     // The chosen person first, then their line to Elodie, then the nearest.
     const rank = (item) => (item.chosen ? 2 : litNodes.has(item.node.id) ? 1 : 0);
@@ -549,6 +586,51 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       el.classList.toggle("is-current", item.chosen);
       el.classList.toggle("is-left", item.left);
     }
+    zoomFilm(found, w, h);
+  };
+
+  // Fly close to someone who has a film and it opens and plays; fly away and it closes.
+  // Only a film opened this way closes by itself: one chosen by a click stays open.
+  const ZOOM_OPEN = 64;
+  const ZOOM_CLOSE = 36;
+  let zoomId = "";
+  let zoomShut = "";
+  let zoomWant = "";
+  let zoomSince = 0;
+  const zoomFilm = (found, w, h) => {
+    if (walking || !alive) return;
+    const reach = Math.min(w, h) * 0.3;
+    const at = pointer && pointer.x >= 0 && pointer.y >= 0 && pointer.x <= w && pointer.y <= h ? pointer : { x: w / 2, y: h / 2 };
+    const near = (item) => item.raw >= ZOOM_CLOSE;
+    if (zoomShut && !found.some((item) => item.node.id === zoomShut && near(item))) zoomShut = "";
+    if (zoomId && filmId !== zoomId) zoomId = "";
+    if (zoomId && !found.some((item) => item.node.id === zoomId && near(item))) {
+      zoomId = "";
+      closeScreen();
+      return;
+    }
+    const best = found
+      .filter((item) => item.raw >= ZOOM_OPEN && Math.hypot(item.x - at.x, item.y - at.y) < reach && item.node.id !== zoomShut)
+      .sort((a, b) => Math.hypot(a.x - at.x, a.y - at.y) - Math.hypot(b.x - at.x, b.y - at.y))[0];
+    const id = best?.node.id || "";
+    // Not over a film someone chose; and only once the light has held the centre a moment.
+    // A film chosen from its card keeps the screen while its light is still close by.
+    const holding = filmId && filmId !== zoomId && found.some((item) => item.node.id === filmId && near(item));
+    if (!id || id === filmId || holding || !filmFor(id)) {
+      zoomWant = "";
+      return;
+    }
+    const now = performance.now();
+    if (zoomWant !== id) {
+      zoomWant = id;
+      zoomSince = now;
+      return;
+    }
+    if (now - zoomSince < 350) return;
+    zoomWant = "";
+    // Just the film, not the card: the card would sit under the pointer and catch the wheel.
+    zoomId = id;
+    openScreen(id);
   };
 
   let lastEra = "";
@@ -641,6 +723,9 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
         focus("", { fly: false });
       });
     graph.d3Force("charge").strength(-36);
+    // The wheel flies towards the pointer, so you can fly into the light you are looking at.
+    const controls = graph.controls?.();
+    if (controls && "zoomToCursor" in controls) controls.zoomToCursor = true;
     graph.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     graph.cameraPosition(...nowView(), 0);
     status.hidden = true;

@@ -445,53 +445,34 @@ function filmFor(person) {
   return filmCache.get(person.id);
 }
 
-// The home page's "Meet them": Elodie's direct line, one ancestor an era, best-pictured first.
+// The home page's "Meet them": Elodie's parents and grandparents, in clips made from family photos.
+const MEET = ["@I19@", "@I1@", "@I20@", "@I4@", "@I3@"];
 function meetPicks() {
-  const depth = new Map([[archive.rootId, 0]]);
-  const queue = [archive.rootId];
-  while (queue.length) {
-    const id = queue.shift();
-    for (const parent of p(id)?.parents || []) {
-      if (depth.has(parent.id)) continue;
-      depth.set(parent.id, depth.get(id) + 1);
-      queue.push(parent.id);
-    }
-  }
-  const picks = [];
-  for (const era of content.eras) {
-    let best = null;
-    for (const [id, level] of depth) {
-      const person = p(id);
-      const span = person && !person.living ? lifespan(person) : null;
-      if (!span || span.start < era.from || span.start > era.to) continue;
-      const script = filmFor(person);
-      if (!script || script.young) continue;
-      const painted = script.shots.filter((shot) => shot.painted).length;
-      const score = painted * 10 + level - (script.shots.some((shot) => shot.kind === "work") ? 2 : 0);
-      if (!best || score < best.score) best = { person, script, score, level };
-    }
-    if (best) picks.push(best);
-  }
-  return picks;
+  return MEET.map((id) => ({ person: p(id), script: filmFor(p(id)) })).filter(({ person, script }) => person && script);
 }
 
 function meetHtml() {
   const picks = meetPicks();
   if (!picks.length) return "";
-  const thumb = (script) => script.shots.find((shot) => !shot.painted)?.file;
+  const face = (person, script) => {
+    const clip = script.imagined?.video;
+    if (clip) return `<video src="${esc(clip)}#t=3" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>`;
+    const file = script.shots.find((shot) => !shot.painted)?.file;
+    return file ? `<img ${thumbSrc(file)} alt="" loading="lazy" decoding="async">` : "";
+  };
   const buttons = picks.map(({ person, script }, i) => {
-    const file = thumb(script);
+    const kin = kinship.get(person.id);
     return `<li><button type="button" class="meet-pick" data-meet="${esc(person.id)}" aria-pressed="false" style="--i:${i}">
-      <span class="meet-face" data-palette="${esc(script.shots[0].palette)}">${file ? `<img ${thumbSrc(file)} alt="" loading="lazy" decoding="async">` : ""}</span>
-      <span class="meet-who"><strong>${esc(person.givn || person.displayName)}</strong><span>${esc(script.title.year)} · ${esc(String(script.kin).replace(/ of Elodie$/, ""))}</span></span>
+      <span class="meet-face" data-palette="${esc(script.shots[0]?.palette || script.palette || "")}">${face(person, script)}</span>
+      <span class="meet-who"><strong>${esc(person.givn || person.displayName)}</strong><span>${esc(kin ? `${kin}${kinship.relativeToRoot?.has(person.id) ? " of Elodie" : ""}` : "")}</span></span>
     </button></li>`;
   }).join("");
   return `<section class="meet" aria-labelledby="meet-title">
     <div class="meet-copy">
       <p class="kicker">Ten seconds each</p>
       <h2 id="meet-title">Meet them</h2>
-      <p>Everyone in the file who has died has a short film made from their record: where they began, what they did, how it ended, and who they are to Elodie. A silhouette in the clothes of the time stands in for them. Choose one from Elodie's line, an era at a time.</p>
-      <ol class="meet-picks" aria-label="Elodie's line, newest first">${buttons}</ol>
+      <p>Elodie's mum and dad and three of her grandparents, each brought to life from a family photo by an AI video tool. The words are the ones the family gave; the voices are the AI's. Everyone else in the file has a clip or a short film on their own page.</p>
+      <ol class="meet-picks" aria-label="Elodie's parents and grandparents">${buttons}</ol>
       <p class="meet-more"><a href="#/constellation">See everyone in deep time <span class="card-arrow" aria-hidden="true">→</span></a></p>
     </div>
     <div class="meet-film" id="meet-film" aria-live="off"></div>
@@ -514,7 +495,7 @@ function wireMeet() {
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.meet === id)));
     if (play && !reduce) film.ready.then(() => film?.play());
   };
-  // A different ancestor each day, so the page changes as it is revisited.
+  // A different one each day, so the page changes as it is revisited.
   const day = Math.floor(Date.now() / 86400000);
   show(buttons[day % buttons.length].dataset.meet);
   for (const button of buttons) button.addEventListener("click", () => show(button.dataset.meet, { play: true }));

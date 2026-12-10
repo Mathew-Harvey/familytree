@@ -3821,6 +3821,23 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .sky-screen .film-screen { --film-d: inherit; }
 .sky-screen .film-bar { background: rgba(14, 10, 6, 0.55); padding: 0.4rem 0.6rem 0.5rem; border-radius: 1.2rem; backdrop-filter: blur(6px); }
 .sky-screen .film-honest { display: none; }
+/* Its controls sit on the film, low in the circle, and fade while the pointer is still. */
+.sky-screen .film-screen.is-overlay { position: relative; }
+.sky-screen .is-overlay .film-bar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--film-d) * 0.09);
+  z-index: 3;
+  max-width: calc(var(--film-d) * 0.84);
+  transform: translateX(-50%);
+  transition: opacity 0.5s ease;
+}
+.sky-screen .is-overlay .film-tools { flex-wrap: wrap; }
+.sky-screen .is-overlay [data-act="save"] { display: none; }
+.sky-screen .is-overlay[data-state="playing"]:not(.is-awake):not(:focus-within) .film-bar { opacity: 0; pointer-events: none; }
+.sky-screen .is-overlay[data-state="playing"]:not(.is-awake) .film-disc { cursor: none; }
+.sky-screen .is-overlay .film-tool { color: #fff6e6; border-color: rgba(255, 246, 230, 0.35); }
+.sky-screen .is-overlay .film-tool:hover { background: rgba(255, 246, 230, 0.12); }
 .sky-app[data-screen="open"] .sky-port.is-current { opacity: 0 !important; }
 .sky-app[data-screen="open"] .sky-name.is-current { display: none; }
 .sky-app[data-screen="open"] .sky-person .sky-scene { display: none; }
@@ -3899,7 +3916,8 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   background: #3a2a1c;
   box-shadow: 0 0 0 1.5px rgb(255 240 220 / 0.25);
 }
-.meet-face img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.5) contrast(1.05); }
+.meet-face img, .meet-face video { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.5) contrast(1.05); }
+.meet-face video { filter: none; pointer-events: none; }
 .meet-face[data-palette="silver"] img { filter: grayscale(1) contrast(1.1); }
 .meet-face[data-palette="colour"] img, .meet-face[data-palette="kodachrome"] img { filter: saturate(0.9); }
 .meet-who { display: grid; gap: 1px; min-width: 0; }

@@ -14,13 +14,14 @@
  *   node scripts/make-photo-clips.mjs --dry-run       what would be made
  *   node scripts/make-photo-clips.mjs --only I20,I21  just these
  *   node scripts/make-photo-clips.mjs --redo I20      make this one again
+ *   (add --keep-takes to keep takes already made, and only make the ones missing)
  *   node scripts/make-photo-clips.mjs                 every one not yet made
  *
  * Needs the Gemini API key (as for scripts/make-clips.mjs) and ffmpeg. Every clip costs money.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync, rmSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
-import { hear, watch, wordsApart } from "./clip-check.mjs";
+import { accentFits, accentOf, hear, watch, wordsApart } from "./clip-check.mjs";
 
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
   const again = spawnSync(process.execPath, ["--no-warnings", ...process.execArgv, ...process.argv.slice(1)], {
@@ -72,7 +73,22 @@ export function photoPrompt(item) {
   ].join("\n");
 }
 
+// The video model answers RESOURCE_EXHAUSTED when too much video is asked for in a short
+// time (a rate limit: a cheap text call still works then). Wait and ask again, longer each time.
 async function omni(item, raw) {
+  const waits = [60, 120, 180, 240, 300, 300];
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await omniOnce(item, raw);
+    } catch (error) {
+      if (!/RESOURCE_EXHAUSTED|\b429\b/.test(error.message) || attempt >= waits.length) throw error;
+      process.stdout.write(`(rate limit: waiting ${waits[attempt]} s) … `);
+      await wait(waits[attempt] * 1000);
+    }
+  }
+}
+
+async function omniOnce(item, raw) {
   const photo = readFileSync(path(item.photo));
   const mime = /\.png$/i.test(item.photo) ? "image/png" : /\.webp$/i.test(item.photo) ? "image/webp" : "image/jpeg";
   const started = await call(`${API}/interactions`, {
@@ -128,21 +144,26 @@ for (const item of queue) {
   process.stdout.write(`${item.id} … `);
   try {
     const raw = path(`.clips/${item.id}-photo.mp4`);
-    if (redo.includes(item.id)) for (const old of [raw, path(`.clips/${item.id}-photo-2.mp4`), path(`.clips/${item.id}-photo-3.mp4`)]) rmSync(old, { force: true });
+    if (redo.includes(item.id) && !flag("--keep-takes")) for (const old of [raw, path(`.clips/${item.id}-photo-2.mp4`), path(`.clips/${item.id}-photo-3.mp4`)]) rmSync(old, { force: true });
     // Up to three takes: keep the first whose words are within one of the line, or else the closest.
     let best = null;
     for (let take = 1; take <= 3; take += 1) {
       const file = take === 1 ? raw : path(`.clips/${item.id}-photo-${take}.mp4`);
-      if (!existsSync(file)) await omni(item, file);
+      if (!existsSync(file)) {
+        try { await omni(item, file); } catch (error) { if (best) break; throw error; }
+      }
       const said = await hear(file).catch(() => "");
       const apart = said ? wordsApart(said, item.line) : 99;
       // A Gemini model also watches it beside the photo, for a changed face, glitches or cuts.
       const photo = { data: readFileSync(path(item.photo)).toString("base64"), mime: /\.png$/i.test(item.photo) ? "image/png" : "image/jpeg" };
       const review = await watch(file, `This clip brings the attached family photo to life: the person should look like the photo, wave, and say "${item.line}".`, { photo }).catch(() => ({ ok: true, problems: [] }));
-      const score = apart + (review.ok ? 0 : 2);
-      process.stdout.write(`take ${take}: "${said}" (${apart} off${review.ok ? "" : `; ${review.problems.join("; ")}`}) … `);
+      // And listens for the accent the family gave (where the person grew up).
+      const heard = item.accent ? (await accentOf(file).catch(() => null))?.accent || "" : "";
+      const fit = accentFits(item.accent, heard);
+      const score = apart + (review.ok ? 0 : 2) + fit;
+      process.stdout.write(`take ${take}: "${said}" (${apart} off${heard ? `; accent ${heard}${fit ? fit === 1 ? ", close" : ", WRONG" : ""}` : ""}${review.ok ? "" : `; ${review.problems.join("; ")}`}) … `);
       if (!best || score < best.score) best = { file, score, said };
-      if (apart <= 1 && review.ok) break;
+      if (apart <= 1 && review.ok && fit === 0) break;
     }
     if (best.file !== raw) writeFileSync(raw, readFileSync(best.file));
     const film = `assets/films/${item.id}.mp4`;
