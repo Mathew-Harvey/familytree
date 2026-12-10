@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Makes the imagined clips with Google's Veo video model through the Gemini API, from
+ * Makes the imagined clips with Google's Gemini Omni Flash video model (or Veo, with
+ * --model veo-…) through the Gemini API, from
  * the prompts in docs/flow-prompts.json (made by scripts/video-prompts.mjs), and puts
  * each one on its person's page: cropped square, compressed with its sound, and
  * entered in data/imagined.json, where the site labels it "Imagined · AI · not a likeness".
@@ -9,16 +10,17 @@
  * network secret for generativelanguage.googleapis.com (header x-goog-api-key), which
  * the session's proxy adds to each request. Needs ffmpeg.
  *
- *   node scripts/make-clips.mjs --list-models     which Veo models the key can use
+ *   node scripts/make-clips.mjs --list-models     which video models the key can use
  *   node scripts/make-clips.mjs --limit 5         the first five not yet made
  *   node scripts/make-clips.mjs --only I17,I18    just these
  *   node scripts/make-clips.mjs                   every one not yet made
  *
- * Options: --model <name> (default veo-3.1-generate-preview), --include-recent (also
+ * Options: --model <name> (default gemini-omni-1.1-flash; a veo-… name uses Veo), --include-recent (also
  * those within living memory, which are left out unless the family has agreed),
  * --dry-run (say what would be made, spend nothing).
  *
- * Every clip costs money: Veo is billed per second of video. A clip already in
+ * Every clip costs money: a 10-second Omni clip at 720p used about 58,000 output tokens
+ * in December 2026; Veo is billed per second. A clip already in
  * data/imagined.json, or already downloaded to .clips/, is never made again.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
@@ -47,7 +49,8 @@ const API = "https://generativelanguage.googleapis.com/v1beta";
 // With a network secret the proxy puts in the real key; this stands in for it.
 const KEY = process.env.GEMINI_API_KEY || "set-by-proxy";
 const headers = { "x-goog-api-key": KEY, "content-type": "application/json" };
-const model = option("--model", "veo-3.1-generate-preview");
+const model = option("--model", "gemini-omni-1.1-flash");
+const isVeo = /^veo/i.test(model);
 
 async function call(url, init = {}) {
   const response = await fetch(url, { ...init, headers: { ...headers, ...(init.headers || {}) } });
@@ -89,8 +92,33 @@ mkdirSync(path("assets/films/"), { recursive: true });
 const month = new Date().toLocaleString("en-GB", { month: "long", year: "numeric" });
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Gemini Omni Flash, through the Interactions API: start it in the background, poll until
+// it is done, and take the video from the answer's model_output step (base64 mp4, with sound).
+async function omni(item, raw) {
+  const started = await call(`${API}/interactions`, {
+    method: "POST",
+    body: JSON.stringify({
+      model, input: item.prompt, background: true, store: true,
+      response_format: { type: "video", aspect_ratio: "16:9", resolution: "720p", duration: "10s" },
+    }),
+  });
+  if (!started.id) throw new Error(`no interaction returned: ${JSON.stringify(started).slice(0, 300)}`);
+  let interaction = started;
+  for (let tries = 0; interaction.status === "in_progress" || interaction.status === "queued"; tries += 1) {
+    if (tries > 90) throw new Error("still not done after 15 minutes");
+    await wait(10000);
+    interaction = await call(`${API}/interactions/${started.id}`);
+  }
+  if (interaction.status !== "completed") throw new Error(`Omni ended ${interaction.status}: ${JSON.stringify(interaction.error || interaction.status_details || "").slice(0, 300)}`);
+  const video = (interaction.steps || []).filter((step) => step.type === "model_output")
+    .flatMap((step) => step.content || []).find((part) => part.type === "video" && part.data);
+  if (!video) throw new Error("no video in the answer (a safety filter may have blocked it)");
+  writeFileSync(raw, Buffer.from(video.data, "base64"));
+}
+
 async function generate(item) {
   const raw = path(`.clips/${item.id}.mp4`);
+  if (!existsSync(raw) && !isVeo) await omni(item, raw);
   if (!existsSync(raw)) {
     const started = await call(`${API}/models/${model}:predictLongRunning`, {
       method: "POST",
@@ -120,8 +148,8 @@ async function generate(item) {
   const who = /\bshe\b/i.test(item.prompt.split("\n").find((row) => row.startsWith("Action:")) || "") ? "woman" : "man";
   imagined.people[item.id] = {
     video: film,
-    note: `Imagined with Google's Veo video model from the prompt in docs/flow-prompts.txt: an ordinary ${who} of the time and place, not a likeness.`,
-    credit: `Generated with Google Veo (${model}) through the Gemini API, ${month}.`,
+    note: `Imagined with Google's ${isVeo ? "Veo" : "Gemini Omni Flash"} video model from the prompt in docs/flow-prompts.txt: an ordinary ${who} of the time and place, not a likeness.`,
+    credit: `Generated with Google ${isVeo ? "Veo" : "Gemini Omni Flash"} (${model}) through the Gemini API, ${month}.`,
   };
   writeFileSync(imaginedFile, `${JSON.stringify(imagined, null, 2)}\n`);
   return size;
