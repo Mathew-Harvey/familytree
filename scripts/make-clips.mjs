@@ -22,7 +22,13 @@
  * data/imagined.json, or already downloaded to .clips/, is never made again.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+
+// Behind an HTTPS proxy (as in a cloud session, which adds the key), Node's fetch must be told to use it.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const again = spawnSync(process.execPath, ["--no-warnings", ...process.argv.slice(1)], { stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" } });
+  process.exit(again.status ?? 1);
+}
 
 const root = new URL("../", import.meta.url);
 const path = (rel) => new URL(rel, root).pathname;
@@ -34,9 +40,10 @@ const option = (name, fallback) => {
 };
 
 const API = "https://generativelanguage.googleapis.com/v1beta";
-// With a network secret the proxy puts in the real key; this stands in for it.
-const KEY = process.env.GEMINI_API_KEY || "set-by-proxy";
-const headers = { "x-goog-api-key": KEY, "content-type": "application/json" };
+// With a network secret the proxy adds the key itself, and only to a request that carries none.
+const KEY = process.env.GEMINI_API_KEY || "";
+const keyHeader = KEY ? { "x-goog-api-key": KEY } : {};
+const headers = { ...keyHeader, "content-type": "application/json" };
 const model = option("--model", "veo-3.1-generate-preview");
 
 async function call(url, init = {}) {
@@ -54,7 +61,9 @@ if (flag("--list-models")) {
     models.push(...(page.models || []));
     pageToken = page.nextPageToken || "";
   } while (pageToken);
-  for (const item of models.filter((entry) => /veo/i.test(entry.name))) console.log(item.name.replace(/^models\//, ""), "·", (item.supportedGenerationMethods || []).join(", "));
+  const veo = models.filter((entry) => /veo/i.test(entry.name));
+  for (const item of veo) console.log(item.name.replace(/^models\//, ""), "·", (item.supportedGenerationMethods || []).join(", "));
+  if (!veo.length) console.log(`No Veo model for this key (${models.length} other models). Veo needs a project with billing turned on.`);
   process.exit(0);
 }
 
@@ -96,7 +105,7 @@ async function generate(item) {
       || operation.response?.generatedVideos?.[0];
     const uri = sample?.video?.uri;
     if (!uri) throw new Error(`no video in the answer (a safety filter may have blocked it): ${JSON.stringify(operation.response || {}).slice(0, 300)}`);
-    const download = await fetch(uri, { headers: { "x-goog-api-key": KEY }, redirect: "follow" });
+    const download = await fetch(uri, { headers: keyHeader, redirect: "follow" });
     if (!download.ok) throw new Error(`download failed: ${download.status}`);
     writeFileSync(raw, Buffer.from(await download.arrayBuffer()));
   }
