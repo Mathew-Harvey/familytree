@@ -22,7 +22,17 @@
  * data/imagined.json, or already downloaded to .clips/, is never made again.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
+
+// Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY is set when Node
+// starts. Behind a proxy that adds the key, a request that skips it reaches Google with
+// the stand-in key and comes back "API key not valid", so start again with it set.
+if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
+  const again = spawnSync(process.execPath, ["--no-warnings", ...process.execArgv, ...process.argv.slice(1)], {
+    stdio: "inherit", env: { ...process.env, NODE_USE_ENV_PROXY: "1" },
+  });
+  process.exit(again.status ?? 1);
+}
 
 const root = new URL("../", import.meta.url);
 const path = (rel) => new URL(rel, root).pathname;
@@ -54,7 +64,9 @@ if (flag("--list-models")) {
     models.push(...(page.models || []));
     pageToken = page.nextPageToken || "";
   } while (pageToken);
-  for (const item of models.filter((entry) => /veo/i.test(entry.name))) console.log(item.name.replace(/^models\//, ""), "·", (item.supportedGenerationMethods || []).join(", "));
+  const video = models.filter((entry) => /veo|omni/i.test(entry.name));
+  for (const item of video) console.log(item.name.replace(/^models\//, ""), "·", (item.supportedGenerationMethods || []).join(", "));
+  if (!video.some((entry) => /veo/i.test(entry.name))) console.log(`No Veo model is open to this key (it sees ${models.length} models). Veo needs a project with billing and Veo access in Google AI Studio.`);
   process.exit(0);
 }
 
