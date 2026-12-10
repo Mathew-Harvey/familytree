@@ -1,11 +1,11 @@
 {
   "id": "@I6@",
   "name": "Mary Regan",
-  "headline": "Born in England, died in Christchurch in 2026",
+  "headline": "Born in Devon in 1937, died in Christchurch in 2026",
   "eras": ["postwar", "late-century", "now"],
   "trades": [],
   "known": [
-    { "text": "Born in England; no town or date in the public file.", "source": "GEDCOM", "confidence": "probable" },
+    { "text": "Born Mary Holmes in the Totnes registration district, Devon, late in 1937 (the October to December quarter); her mother was a Nathan.", "source": "FreeBMD birth index, Dec quarter 1937, Totnes; confirmed by family", "confidence": "confirmed" },
     { "text": "Married Brian Bishop; later married Ted.", "source": "GEDCOM", "confidence": "confirmed" },
     { "text": "Died 31 October 2026, Christchurch, New Zealand. Private cremation.", "source": "The Press death notice, 4 November 2026; confirmed by family", "confidence": "confirmed" }
   ],

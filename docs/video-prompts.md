@@ -37,7 +37,7 @@ Start frame (optional, for image-to-video): `assets/images/christchurch-high-str
 >
 > Setting: a street in Christchurch, New Zealand, the Port Hills behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a plain English accent from Kent in the south-east of England (he grew up in England and came to New Zealand as a grown man), not a New Zealand accent, he says: "Hello. I'm Brian Bishop, a chef lecturer, here in Christchurch." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a plain English accent from Kent in the south-east of England (he grew up in England and came to New Zealand as a grown man), not a New Zealand accent, he says: "Hello. I'm Brian Bishop, a chef. Mary and I came out to New Zealand in the sixties." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -101,7 +101,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: oyster boats laid up on the shingle and a building site on the edge of town.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Phil Harvey, from Whitstable, where the oyster trade was fading and men turned to building." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Phil Harvey, Wallace's son. The big freeze of sixty-three ruined Whitstable's oyster beds." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -148,7 +148,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a builder's yard in a back street of Whitstable, Kent: stacked timber, a workbench, weatherboard and brick houses behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Wallace Harvey, a carpenter, builder and undertaker, and a local historian, here in Whitstable." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Wallace Harvey, builder and undertaker, like my grandfather, and Steward of the Manor of Whitstable." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -195,7 +195,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: a row of small shops and women queueing with baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a plain south-east English accent of Surrey and Kent, not a polished or RP voice, she says: "Hello. I'm Florence Josephine Harvey, here in Whitstable, where women kept shop and house, and in wartime did men's work." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a plain south-east English accent of Surrey and Kent, not a polished or RP voice, she says: "Hello. I'm Florence Josephine Harvey, Wallace's wife. Our Phil watches the planes fighting over Whitstable." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -240,7 +240,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: oyster yawls in the bay and boats on the slipway of a boatyard.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Thomas Philip Harvey, here in Whitstable, where men worked the oyster beds, the harbour and the boatyards." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Thomas Philip Harvey, a farm labourer's son from the downs, married to a Whitstable builder's daughter." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -285,7 +285,7 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Julia Camburn, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Julia Camburn, now Mrs Harvey. Our baby is Wallace, like my father, the builder." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -347,7 +347,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a market-town street in Newton Abbot, Devon. In the background, not with him: a railway yard with a steam engine and the engine sheds.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Hello. I'm Ernest Holmes, here in Newton Abbot, where many men worked for the Great Western Railway." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Hello. I'm Ernest Holmes, a bricklayer's son from Exeter, and I'm to marry Charlotte Nathan." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -392,7 +392,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind. In the background, not with her: a seafront of hotels and boarding houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Hello. I'm Charlotte Nathan, from Teignmouth, where girls went into service, the shops or the seaside hotels." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Hello. I'm Charlotte Nathan, a Teignmouth fisherman's daughter. My mother came here from Wales." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -439,7 +439,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a street of brick terraced houses in a small town in north Kent, in winter.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Brian Bishop's father, here in Kent." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Brian Bishop's father. Our boy Brian was born this February, here in Kent." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -486,7 +486,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a street of brick terraced houses in a small town in north Kent, in winter.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Brian Bishop's mother, here in Kent." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Brian Bishop's mother. I was a Stevenson before I married, and Brian's our new baby." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -531,7 +531,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a builder's yard in a back street of Whitstable, Kent: stacked timber, a sawpit and a workbench, weatherboard cottages behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Wallace Camburn, a carpenter, then a builder and undertaker, here in Whitstable." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Wallace Camburn. My father went to sea; I took up the saw and plane." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -576,7 +576,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Fanny Kemp, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Fanny Kemp. I married Wallace Camburn, the carpenter, and we've a daughter, Julia." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -621,7 +621,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Camburn, a mariner, here in Whitstable." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Camburn, a mariner. The railway runs from our harbour up to Canterbury." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -666,7 +666,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Carr, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Carr, Whitstable born. This summer they crowned our young Queen Victoria." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -711,7 +711,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: small oyster boats dredging on the flats and a hoy under sail offshore.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm James Camburn, from Whitstable, where men dredged oysters or sailed the hoys to London." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm James Camburn. The Whitstable dredgers have their own Company, made by Act of Parliament." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -756,7 +756,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Kemp, from Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Kemp, wife to James Camburn. With this long war, bread is dear." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -801,7 +801,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a flint parish church in woodland and orchards at Blean, near Canterbury, Kent. In the background, not with him: coppiced woodland and a cleared field.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm James Camburn, from Blean, where folk worked the farms and the Blean woods above the sea." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm James Camburn of Blean, and this is the year I marry Elizabeth Kemp." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -846,7 +846,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women and children stooping along the tideline, gathering stones into baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Kemp, from Whitstable, where women and children gathered copperas stones on the beach." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Kemp. On the beach here, poor folk gather copperas stones, paid by the bushel." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -891,7 +891,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: small oyster boats dredging on the flats and a hoy under sail offshore.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Robert Camburn, from Whitstable, where men dredged oysters or sailed the hoys to London." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Robert Camburn. Whitstable oysters go up the river to London by hoy." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -936,7 +936,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women and children stooping along the tideline, gathering stones into baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Ann Baker, from Whitstable, where women and children gathered copperas stones on the beach." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Ann Baker, wife to Robert Camburn. We were wed at Seasalter church." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -981,7 +981,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a hillside village church at Harbledown, above Canterbury, Kent. In the background, not with him: orchards on the hillside and a farm cart on the London road.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Robert Camburn, from Harbledown, where most folk worked the farms and orchards above Canterbury." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Robert Camburn. From the hill here you can see Canterbury's great cathedral." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1026,7 +1026,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a hillside village church at Harbledown, above Canterbury, Kent. In the background, not with her: orchards on the hillside and a farm cart on the London road.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Mary Davy, from Harbledown, where most folk worked the farms and orchards above Canterbury." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Mary Davy. Not long since, the great storm threw down thousands of trees in Kent." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1071,7 +1071,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Charles Harvey, a farm labourer, here in Womenswold." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Charles Harvey, a farm labourer. Mother, Ruth and I live at Telegraph Cottages." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1116,7 +1116,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 >
 > Setting: the village of Barham on the chalk downs of east Kent: flint cottages, cornfields and the downs behind.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Fanny Jenner, a servant, from Tunstall, here in Barham." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Fanny Jenner, a gardener's daughter, in service here at Barham." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1161,7 +1161,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Charles Albert Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Charles Albert Harvey. They're sinking a coal pit at Snowdown, just across the fields." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1206,7 +1206,7 @@ Start frame (optional, for image-to-video): `assets/images/canterbury-cathedral-
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Grace Alice Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Grace Alice Harvey. Old folk here get the new pension now, five shillings a week." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1251,7 +1251,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Frank Richard Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Frank Richard Harvey. Lord Kitchener himself has bought Broome Park, just over the downs." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1296,7 +1296,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Ruth Rebecca Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Ruth Rebecca Harvey. It's coronation summer, for King George and Queen Mary." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1341,7 +1341,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Israel Harvey, from Womenswold, where most men still worked on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Israel Harvey. I've the same name as my uncle, Father's youngest brother." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1386,7 +1386,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a street of new brick villas going up in Sidmouth, Devon, the red cliffs beyond.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Henry Holmes, a bricklayer, here in Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Henry Holmes, a bricklayer and a bricklayer's son, just wed to Eliza Radford." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1431,7 +1431,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Eliza Radford, from Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Eliza Radford. I married William Holmes this winter; my sister Emily signed as witness." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1476,7 +1476,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm Charles Nathan, a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm Charles Nathan, a fisherman like my father. Our girls are Emily and Ada." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1521,7 +1521,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind. In the background, not with her: women with baskets of fish on the beach beside drawn-up boats.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a North Wales accent, lilting and Welsh, she says: "Good day. I'm Annie Hope, from Beaumaris, here in Teignmouth, where fishermen's wives sold the catch and mended the nets." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a North Wales accent, lilting and Welsh, she says: "Good day. I'm Annie Hope, a shoemaker's daughter from Beaumaris, now a fisherman's wife." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1566,7 +1566,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm Philip Nathan, a hawker, then a fisherman, here in Teignmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm Philip Nathan, a fisherman. Ellen and I have our boys, William and Samuel." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1611,7 +1611,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-teignmouth-ness
 >
 > Setting: the beach at Teignmouth, Devon, with fishing boats on the sand and the red sandstone Ness behind.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Good day. I'm Ellen Nathan, a dealer in fish, here in Teignmouth." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Good day. I'm Ellen Nathan, Dorset born, a dealer in fish, and mother of five." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1656,7 +1656,7 @@ Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-ro
 >
 > Setting: a cottage doorway in a narrow street of West Teignmouth, Devon, the river and boats beyond.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Rebecca Nathan, a tailoress, here in Teignmouth." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Rebecca Nathan, a tailoress. I've four children at home, from Samuel down to William." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1701,7 +1701,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Radford, a painter, here in Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Radford, a painter like my father, married to a Salcombe Regis girl." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1746,7 +1746,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Elizabeth Denner, from Salcombe Regis, here in Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Elizabeth Denner, a labourer's daughter, ten years wed to William Radford." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1791,7 +1791,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Isaac Harvey, a farm labourer, here in Womenswold." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Isaac Harvey, a labourer. They've built a new union workhouse down at Bridge." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -1836,7 +1836,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Rebecca Drayson, from Lyminge, here in Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Rebecca Drayson, wife to Isaac Harvey, and our new baby is Charles." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1881,7 +1881,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Eliza Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Eliza Harvey. Come September, whole families here go hop-picking, babies and all." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1926,7 +1926,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 >
 > Setting: the square at Birchington, near Margate, on the north Kent coast: flint cottages and a coaching inn.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Mercy Harvey, a barmaid at the Powell Arms, here in Birchington." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Mercy Harvey, Barham born, and barmaid here at the Powell Arms." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1971,7 +1971,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Thomas Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Thomas Harvey. Parliament's passed a law to put a school within reach of every child." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2016,7 +2016,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm John Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm John Harvey. This year Kent's farm labourers have formed a union." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2061,7 +2061,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm James Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm James Harvey. Kent grows more hops than all the rest of England together." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2106,7 +2106,7 @@ Start frame (optional, for image-to-video): `assets/images/rijks-canterbury-stre
 >
 > Setting: the square at Birchington, near Margate, on the north Kent coast: flint cottages and a coaching inn.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Sarah Ann Harvey, a servant at the Powell Arms, here in Birchington." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Sarah Ann Harvey. I'm fifteen, and in service at the inn with my sister Mercy." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2151,7 +2151,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Rebecca Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Rebecca Harvey. It's rained all summer, and the corn still isn't in." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2196,7 +2196,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Ruth Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Ruth Harvey. My brother Charles has a new baby girl called Ruth, like me." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2241,7 +2241,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Israel Harvey, from Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Israel Harvey. This year, many farm labourers vote for the first time." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2286,7 +2286,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Olive Weston Harvey, here in Whitstable, where most women kept house for the dredgers, or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Olive Weston Harvey. With the war on, we've ration cards for sugar and meat." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2333,7 +2333,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a tree-lined street in Fredericton, New Brunswick, by the Saint John River.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Ferne Rita Glenn, a nurse, here in Fredericton." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Ferne Rita Glenn. After years in Windsor, I'm nursing at the Victoria Public Hospital." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2378,7 +2378,7 @@ Start frame (optional, for image-to-video): `assets/images/windsor-ontario-uaw-s
 >
 > Setting: a street in Windsor, Ontario. In the background, not with him: a car plant with workers changing shift.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, he says: "Hello. I'm George Colman Stevens, here in Windsor, where most men worked in the car plants." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, he says: "Hello. I'm George Colman Stevens. Ferne and I have a new baby boy, Glenn." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2423,7 +2423,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Leslie David Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Leslie David Glenn, Chipman born. The railway here carries coal from the Minto mines." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2468,7 +2468,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Isobel Carlin, from Saint John, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Isobel Carlin, a Saint John girl. I married Leslie Glenn at seventeen." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2513,7 +2513,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a cleared field, a log pile and spruce woods.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Good day. I'm Joseph John Josiah Glenn, from Chipman, where men farmed in summer and worked the woods in winter." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Good day. I'm Joseph John Josiah Glenn. Chipman has its own sawmill these days." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2558,7 +2558,7 @@ Start frame (optional, for image-to-video): `assets/images/canada-railway-snow-1
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Good day. I'm Jennie Fulton, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, she says: "Good day. I'm Jennie Fulton, wife to Joseph Glenn, keeping house on the Salmon River." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2603,7 +2603,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a cleared field, a log pile and spruce woods.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an Irish accent, he says: "I'm Matthew Glenn, from Ireland, here in Chipman, where men farmed in summer and worked the woods in winter." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an Irish accent, he says: "Good day. I'm Matthew Glenn, out from Ireland. Come spring, the men drive logs down the Salmon River." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2648,7 +2648,7 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Good day. I'm Isabella Whitney, from Nova Scotia, here in Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Good day. I'm Isabella Whitney, from Nova Scotia. Our baby Joseph was born here last fall." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2695,7 +2695,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Bernice Rena Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Bernice Rena Glenn, the eldest of Leslie and Bella Glenn's ten children." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2742,7 +2742,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Hollie Josiah Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Hollie Josiah Glenn. I share the name Josiah with my grandfather, Joseph John Josiah." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2789,7 +2789,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Matilda Jane Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Matilda Jane Glenn, but everybody calls me Tillie, here in Chipman." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2836,7 +2836,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Muriel Annie Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Muriel Annie Glenn. There's rationing on, and now even meat needs coupons." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2881,7 +2881,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Everett Leslie Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Everett Leslie Glenn. Mothers here get the new baby bonus now." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2928,7 +2928,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Otty Edwin Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Otty Edwin Glenn. This summer the whole country heard the young Queen crowned." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -2975,7 +2975,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Juanita Constance Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Juanita Constance Glenn. My sister Ferne is a nurse, away in Windsor, Ontario." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3022,7 +3022,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with her: a farmhouse with a vegetable garden, hens and a cow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Helen Glenn, from Chipman, where women kept house, garden, hens and a cow." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, she says: "Hello. I'm Helen Glenn. Since last year, Newfoundland has been part of Canada too." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3069,7 +3069,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a log drive on the river and a sawmill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Vernon Glenn, from Chipman, where men farmed, worked in the woods and mills, or dug coal." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Maritime Canadian accent, from New Brunswick, he says: "Hello. I'm Vernon Glenn, one of four brothers: Hollie, Everett, Otty and me." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3114,7 +3114,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Quested Harvey, from Woodnesborough, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Quested Harvey, christened in this parish, the eldest of Isaac Harvey's sons." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3159,7 +3159,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Mary Harvey, from Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Mary Harvey. The new railway from Canterbury to Dover runs close by now." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3204,7 +3204,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: men at work in a cornfield on the chalk downs, a hay-rick and a flint barn.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Harvey, here in Womenswold, where most men laboured on the farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Harvey. Up on Barham Downs, the Admiralty telegraph signals to London." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3249,7 +3249,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-1.jpg`: C
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Sarah Beer, here in Womenswold, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Sarah Beer, William Harvey's wife. Our boy Isaac was christened here last year." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3341,7 +3341,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a street of a small Welsh town. In the background, not with him: green hills and a distant works chimney.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Hello. I'm Ernest Millington, from Wales, where men worked the farms, the pits and the steelworks." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Hello. I'm Ernest Millington. My father was born at Forden, and my mother came from Swindon." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3401,7 +3401,7 @@ Start frame (optional, for image-to-video): `assets/images/hop-picking-2.jpg`: H
 >
 > Setting: the walled kitchen garden of a country house at Bekesbourne, near Canterbury, Kent: fruit trees trained on old brick walls, rows of vegetables.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Samuel Jenner, a gardener at Howletts, here in Bekesbourne." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm Samuel Jenner, gardener at Howletts. Eliza and I have Fanny, Thomas, and now baby James." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3446,7 +3446,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a lane at Bekesbourne, near Canterbury, Kent: hop gardens, a flint church and the park of a country house. In the background, not with her: women and children picking hops into a bin in a hop garden.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Eliza Jenner, here in Bekesbourne, where women worked the harvest and picked hops." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Eliza Jenner. My husband Samuel keeps the gardens at Howletts, the great house." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3491,7 +3491,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Radford, a painter, here in Sidmouth." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Radford, painter. Princess Victoria spent a winter here as a baby." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3536,7 +3536,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Harriet Radford, here in Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Harriet Radford, a painter's wife, with a baby boy, William." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3581,7 +3581,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-york-hotel-l
 >
 > Setting: the combe at Salcombe Regis, near Sidmouth, Devon: a small stone church, red-earth fields and green hills running down to the sea.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Denner, a labourer, here in Salcombe Regis." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Denner, a labourer, and this summer I marry Mary Farrant." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3626,7 +3626,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-high-peak-18
 >
 > Setting: the combe at Salcombe Regis, near Sidmouth, Devon: a small stone church, red-earth fields and green hills running down to the sea. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Mary Denner, from Salcombe Regis, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Mary Denner, Farrant that was. The women here make Honiton lace for the dealers." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3671,7 +3671,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with him: fishing boats on the beach and new villas going up on the hill.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Radford, from Sidmouth, where men fished, farmed, or built for the summer visitors." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, he says: "Good day. I'm William Radford. We've a baby boy, William, and there's peace with France at last." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3716,7 +3716,7 @@ Start frame (optional, for image-to-video): `assets/images/sidmouth-1796.jpg`: S
 >
 > Setting: the seafront at Sidmouth, Devon, red cliffs behind. In the background, not with her: a woman at a cottage door working lace on a pillow.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Susan Webber, from Sidmouth, where many women made lace or went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Susan Webber. William Radford and I were married this January, in Sidmouth church." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3761,7 +3761,7 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 >
 > Setting: the Green at Beaumaris, Anglesey: the castle walls on one side, the Menai Strait and the mountains of Snowdonia across the water.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a North Wales accent, lilting and Welsh, he says: "Good day. I'm Robert Hope, a shoemaker, here in Beaumaris." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a North Wales accent, lilting and Welsh, he says: "Good day. I'm Robert Hope, a shoemaker, and this December I'm to marry Elizabeth Davey." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3806,7 +3806,7 @@ Start frame (optional, for image-to-video): `assets/images/beaumaris-from-bulkel
 >
 > Setting: the seafront at Beaumaris, Anglesey. In the background, not with her: a terrace of seafront houses with a 'rooms to let' card in a window.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a North Wales accent, lilting and Welsh, she says: "Good day. I'm Elizabeth Davey, from Beaumaris, where women went into service or let rooms to summer visitors." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a North Wales accent, lilting and Welsh, she says: "Good day. I'm Elizabeth Davey. Every summer the Liverpool steamers bring visitors to our pier." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3851,7 +3851,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the market place at Cirencester, Gloucestershire. In the background, not with him: farm carts at the market place.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, he says: "Hello. I'm Cyril Frederick Millington, from Cirencester, where men worked on the farms and estates, or in the market-town trades." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, he says: "Hello. I'm Cyril Frederick Millington, Cirencester born. Young gentlemen come here to learn farming at the College." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3896,7 +3896,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a village in the hills of mid Wales. In the background, not with her: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, she says: "Hello. I'm Rhoda Winifred Owen, here in Forden, where most families lived by the hill farms." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, she says: "Hello. I'm Rhoda Winifred Owen. A widow, Mary Owen, brought me up, and I married Cyril Millington." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3941,7 +3941,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a village in the hills of mid Wales. In the background, not with him: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Hello. I'm John Millington, from Forden, where most families lived by the hill farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Hello. I'm John Millington. Offa's Dyke, the old border bank, runs right through our parish." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -3986,7 +3986,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: a clothing factory with girls coming out at the end of the shift.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Hello. I'm Marjorie Griffiths, from Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Hello. I'm Marjorie Griffiths. Come July, half the town goes off on Trip, the railway works holiday." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -4033,7 +4033,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a quiet residential street in a small Ontario town, clapboard houses and maple trees.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Evaline Hodges, here in Ontario." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Evaline Hodges, Ed's wife. We've two girls, and we live here in Ontario." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -4095,7 +4095,7 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with him: the long sheds of the railway works and a locomotive in steam.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, he says: "Hello. I'm Albert William Griffiths, from Wincanton, here in Swindon, where most men worked for the Great Western Railway." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, he says: "Hello. I'm Albert William Griffiths, Wincanton born. The railway works here are on war work now." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -4140,7 +4140,7 @@ Start frame (optional, for image-to-video): `assets/images/swindon-town-station-
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: a clothing factory with girls coming out at the end of the shift.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Ellen Selina Kemp, here in Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a West Country accent, she says: "Hello. I'm Ellen Selina Kemp, born in Hertfordshire. Albert and I have a baby girl, Marjorie." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -4185,7 +4185,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, he says: "Good day. I'm John Griffiths, a shoemaker, from Bristol, here in Swindon." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, he says: "Good day. I'm John Griffiths, a shoemaker from Bristol. Alice and I have Fred, Alice, Albert and Stanley." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -4230,7 +4230,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: a clothing factory with girls coming out at the end of the shift.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Good day. I'm Alice Griffiths, here in Swindon, where few wives worked, but girls sewed in the clothing factories." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Good day. I'm Alice Griffiths, Bristol born. Our Albert was born at Wincanton, before we came here." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -4275,7 +4275,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a terraced street in Swindon, Wiltshire, near the railway works. In the background, not with her: terraced cottages of the railway village.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Good day. I'm Tomozine Kemp, from Swindon, where wives kept house for the railwaymen, and girls went into service." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad West Country burr, she says: "Good day. I'm Tomozine Kemp. Our little George was born last year, out at Highworth." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -4320,7 +4320,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the parish of Llandyssil, near Montgomery, in the Welsh border hills: small hill farms, hedged fields and a stone church. In the background, not with her: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, she says: "Good day. I'm Mary Owen, from Llandyssil, where most families lived by the hill farms." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, she says: "Good day. I'm Mary Owen, born and bred in this parish, with a little girl, Ellen." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -4365,7 +4365,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the parish of Llandyssil, near Montgomery, in the Welsh border hills: small hill farms, hedged fields and a stone church. In the background, not with him: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Good day. I'm Maurice Owen, here in Llandyssil, where most families lived by the hill farms." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Good day. I'm Maurice Owen. Our Ellen will start school soon; it's the law now." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -4412,7 +4412,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a quiet residential street in a Canadian town.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Daphne Jean Kingsbury." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Daphne Jean Kingsbury. I was born Daphne Hodges, in February of thirty-nine." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >

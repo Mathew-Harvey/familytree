@@ -1,0 +1,698 @@
+{
+  "about": "Lines spoken in the clips, written from each person's record (December 2026). scripts/video-prompts.mjs uses a line here in place of the generated one. Each gives its source.",
+  "lines": {
+    "I5": {
+      "line": "Hello. I'm Brian Bishop, a chef. Mary and I came out to New Zealand in the sixties.",
+      "source": "data/tree-public.ged:40 (I5): OCCU 'Cook/chef in the air force; later chef lecturer'; married Mary Holmes, Totnes, Jun quarter 1956 (data/tree-public.ged:81 (I6)); Mary went to Christchurch about 1966 (told by the family, Dec 2026).",
+      "basis": "",
+      "words": 17,
+      "suggest": "Chef lecturer is his recorded later work, but the only dated record of it is the NZ Gazette, Otago Polytechnic (Dunedin) 1981-86. If the family know when he taught, a clip in that year could let him say 'I teach young chefs'. The family story of Singapore 'roughly 1958-1970' sits awkwardly with arriving in NZ about 1966."
+    },
+    "I6": {
+      "line": "Hello. I'm Mary Regan. I was born Mary Holmes in Devon, and made my home in Christchurch.",
+      "source": "data/tree-public.ged:81 (I6): born Mary Holmes, Totnes district, Dec quarter 1937 (confirmed); married Brian Bishop at Totnes 1956; died Christchurch 31 Oct 2026. Move to Christchurch about 1966 told by the family. Photo clip: no year applies; claims kept timeless.",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I7": {
+      "line": "Hello. I'm Phil Harvey, Wallace's son. The big freeze of sixty-three ruined Whitstable's oyster beds.",
+      "source": "data/tree-public.ged:117 (I7) (deceased per family); son of Wallace and Florence (Philip E Harvey, Blean, Dec quarter 1935, mother's maiden name Child, FreeBMD; see people-public.md).",
+      "basis": "data/common-work.json 'whitstable-men-postwar': beds ruined by the 1953 flood and the hard winter of 1962-63. Winter of 1962-63: the sea froze a mile out at Herne Bay in January 1963; Hansard 25 April 1963 (Oyster Industry) says the Whitstable oyster was 'in the same plight' as Colchester's, whose beds lost 60-90 per cent.",
+      "words": 15,
+      "suggest": "Nothing is recorded of his work or later life; a trade from the family would allow a line about himself rather than the town."
+    },
+    "I10": {
+      "line": "Hello. I'm Joel. Wallace and Florence Harvey of Whitstable were my in-laws.",
+      "source": "data/tree-public.ged:138 (I10): Joel, deceased per family; husband in family F6, whose wife is a child of family F4 (Wallace and Florence Harvey). His wife is living and is not named or described. Nothing else is recorded of him.",
+      "basis": "",
+      "words": 12,
+      "suggest": "Nothing about Joel himself is recorded. Where he came from or what he did, from the family, would make a better line."
+    },
+    "I14": {
+      "line": "Hello. I'm Wallace Harvey, builder and undertaker, like my grandfather, and Steward of the Manor of Whitstable.",
+      "source": "data/tree-public.ged:163 (I14): OCCU carpenter, builder and undertaker; joined his grandfather Wallace Camburn's firm (builder and undertaker), bought the undertaking business from his uncles 1945; Steward of the Manor of Whitstable from 1948 (CCA-U467 administrative history; KAS obituary).",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I15": {
+      "line": "Hello. I'm Florence Josephine Harvey, Wallace's wife. Our Phil watches the planes fighting over Whitstable.",
+      "source": "data/tree-public.ged:205 (I15): married Wallace C Harvey, Blean, Dec quarter 1934 (confirmed); son Phil born Dec quarter 1935 (data/tree-public.ged:117 (I7), deceased).",
+      "basis": "data/eras.json (wars): Whitstable was in the front line of the air war in 1940; data/tree-public.ged:163 (I14): in WWII Wallace prepared German airmen shot down in the Battle of Britain for burial.",
+      "words": 15,
+      "suggest": ""
+    },
+    "I17": {
+      "line": "Hello. I'm Thomas Philip Harvey, a farm labourer's son from the downs, married to a Whitstable builder's daughter.",
+      "source": "data/tree-public.ged:240 (I17): born Womenswold, son of Charles Harvey, agricultural labourer (data/tree-public.ged:884 (I51)); married Julia Camburn, Blean, Sep quarter 1905; 1911 census at Whitstable with Julia. Julia's father Wallace Camburn, builder and undertaker (data/tree-public.ged:593 (I39); CCA-U467).",
+      "basis": "",
+      "words": 18,
+      "suggest": "The family moved to a farm at Paramour Street, Ash, in 1917 (CCA-U467). A clip at Ash about 1918 could show him farming, which is more his own story than the Whitstable shore."
+    },
+    "I18": {
+      "line": "Hello. I'm Julia Camburn, now Mrs Harvey. Our baby is Wallace, like my father, the builder.",
+      "source": "data/tree-public.ged:289 (I18): married Thomas Philip Harvey, Blean, Sep quarter 1905; son Wallace born 8 Argyle Road, Whitstable, Jun quarter 1906 (data/tree-public.ged:163 (I14)); her father Wallace Camburn, builder and undertaker (data/tree-public.ged:593 (I39)). The line states the shared name only, not why he was so named.",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I21": {
+      "line": "Hello. I'm Glenn Stevens, Windsor born. I kept data centres secure, and made my home at Stayner.",
+      "source": "data/tree-public.ged:361 (I21): born Windsor, Ontario, 7 Jul 1945; OCCU data centre security (told by Mat, 10 Dec 2026); lived at Stayner, Ontario (obituary). Photo clip: no year applies; claims kept timeless; his wife and child are living and not mentioned.",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I32": {
+      "line": "Hello. I'm Ernest Holmes, a bricklayer's son from Exeter, and I'm to marry Charlotte Nathan.",
+      "source": "data/tree-public.ged:482 (I32): Ernest Charles Holmes, born 4 Mar 1900, St Thomas (Exeter); 1911 census St Thomas, son of William and Eliza; father a bricklayer (data/tree-public.ged:1039 (I58), 1891 marriage); married Charlotte L M Nathan, Newton Abbot, Dec quarter 1924.",
+      "basis": "",
+      "words": 15,
+      "suggest": ""
+    },
+    "I33": {
+      "line": "Hello. I'm Charlotte Nathan, a Teignmouth fisherman's daughter. My mother came here from Wales.",
+      "source": "data/tree-public.ged:511 (I33): born 1901, mother's maiden name Hope; 1911 census Teignmouth, parents Charles and Annie. Charles a fisherman (1891 census, data/tree-public.ged:1076 (I60)); Annie born Beaumaris, North Wales (data/tree-public.ged:1094 (I61)).",
+      "basis": "",
+      "words": 14,
+      "suggest": ""
+    },
+    "I39": {
+      "line": "Good day. I'm Wallace Camburn. My father went to sea; I took up the saw and plane.",
+      "source": "data/tree-public.ged:593 (I39): 1871 census, carpenter, 18, son of William Camburn, mariner, 12 Sydenham Street, Whitstable; later builder and undertaker (CCA-U467).",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I40": {
+      "line": "Good day. I'm Fanny Kemp. I married Wallace Camburn, the carpenter, and we've a daughter, Julia.",
+      "source": "data/tree-public.ged:622 (I40): married Wallace Camburn, Blean, Jun quarter 1875 (probable); daughter Julia born Mar quarter 1876 (data/tree-public.ged:289 (I18)); Wallace a carpenter (1871 census, data/tree-public.ged:593 (I39)).",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I41": {
+      "line": "Good day. I'm William Camburn, a mariner. The railway runs from our harbour up to Canterbury.",
+      "source": "data/tree-public.ged:650 (I41): OCCU mariner (1871 census, aged 63, Whitstable).",
+      "basis": "The Canterbury and Whitstable Railway opened in 1830 and reached the new harbour when it opened in 1832 (data/eras.json; data/common-work.json 'whitstable-men-victorian').",
+      "words": 16,
+      "suggest": ""
+    },
+    "I42": {
+      "line": "Good day. I'm Elizabeth Carr, Whitstable born. This summer they crowned our young Queen Victoria.",
+      "source": "data/tree-public.ged:679 (I42): born Whitstable about 1808 (1871 census, confirmed); wife of William Camburn. Maiden name Carr from WikiTree only (guess); the prompt uses it.",
+      "basis": "Queen Victoria was crowned at Westminster Abbey on 28 June 1838, with celebrations in towns across the country.",
+      "words": 15,
+      "suggest": ""
+    },
+    "I43": {
+      "line": "Good day. I'm James Camburn. The Whitstable dredgers have their own Company, made by Act of Parliament.",
+      "source": "data/tree-public.ged:700 (I43); data/lives/I43.json: born Whitstable 1778 (WikiTree, guess). Nothing of his work is recorded, so the line speaks of the town.",
+      "basis": "In 1793 the dredgers were incorporated by Act of Parliament as the Company of Free Fishers and Dredgers of Whitstable (data/eras.json, Georgian; Oyster Company Act 1793).",
+      "words": 17,
+      "suggest": ""
+    },
+    "I44": {
+      "line": "Good day. I'm Elizabeth Kemp, wife to James Camburn. With this long war, bread is dear.",
+      "source": "data/tree-public.ged:717 (I44); data/lives/I44.json: married James Camburn 1801 (WikiTree, guess).",
+      "basis": "War with France almost without a break from 1793 (data/eras.json). Napoleon's Continental Blockade drove English wheat, and so the assize price of bread, to its wartime highs in 1810-1812: in 1812 about 50 per cent above average and twice the level of a decade before (University of Cambridge research news, 'Unlocking the agricultural economics of the 19th century').",
+      "words": 16,
+      "suggest": ""
+    },
+    "I45": {
+      "line": "Good day. I'm James Camburn of Blean, and this is the year I marry Elizabeth Kemp.",
+      "source": "data/tree-public.ged:733 (I45); data/lives/I45.json: born Blean 30 June 1745; married Elizabeth Kemp 27 April 1775, Whitstable (WikiTree, guess). The clip year is the marriage year.",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I46": {
+      "line": "Good day. I'm Elizabeth Kemp. On the beach here, poor folk gather copperas stones, paid by the bushel.",
+      "source": "data/tree-public.ged:749 (I46); data/lives/I46.json: born Whitstable 1747, married James Camburn 1775 (WikiTree, guess). Her own work is not recorded, so the line speaks of the town.",
+      "basis": "data/common-work.json 'whitstable-women-copperas': the Whitstable and Tankerton copperas works ran from about 1588 to 1800-1830; the stones were gathered on the shore by the town's poor, paid by the bushel (Goodsall, Archaeologia Cantiana 70, 1956).",
+      "words": 18,
+      "suggest": ""
+    },
+    "I47": {
+      "line": "Good day. I'm Robert Camburn. Whitstable oysters go up the river to London by hoy.",
+      "source": "data/tree-public.ged:764 (I47); data/lives/I47.json: born Whitstable 13 July 1692 (WikiTree, guess). His work is not recorded, so the line speaks of the town.",
+      "basis": "data/eras.json (early Georgian): 'In 1734 there were twenty-two boats in the Whitstable fishery. Oysters went up to Billingsgate by hoy.'",
+      "words": 15,
+      "suggest": ""
+    },
+    "I48": {
+      "line": "Good day. I'm Ann Baker, wife to Robert Camburn. We were wed at Seasalter church.",
+      "source": "data/tree-public.ged:788 (I48); data/lives/I48.json: married Robert Camburn, 29 November 1727, at Seasalter (WikiTree, guess).",
+      "basis": "",
+      "words": 15,
+      "suggest": ""
+    },
+    "I49": {
+      "line": "Good day. I'm Robert Camburn. From the hill here you can see Canterbury's great cathedral.",
+      "source": "data/tree-public.ged:803 (I49); data/lives/I49.json: born and died at Harbledown (WikiTree, guess; the archive doubts the link). Nothing of his life is recorded, so the line speaks of the place.",
+      "basis": "Harbledown stands on the hill on the London road just west of Canterbury, from which travellers and pilgrims got their first view of the cathedral; Chaucer's 'Bobbe-up-and-doun' (Manciple's Prologue) is taken to be Harbledown (Danks, 'Canterbury', Project Gutenberg 35276; Wikipedia 'Harbledown').",
+      "words": 15,
+      "suggest": ""
+    },
+    "I50": {
+      "line": "Good day. I'm Mary Davy. Not long since, the great storm threw down thousands of trees in Kent.",
+      "source": "data/tree-public.ged:819 (I50); data/lives/I50.json: born 1677 Harbledown, wife of Robert Camburn (WikiTree, guess). Nothing of her life is recorded, so the line speaks of the place.",
+      "basis": "The Great Storm of 26-27 November 1703: Defoe toured Kent afterwards and stopped counting fallen trees at 17,000, and reckoned 1,107 houses and barns blown down in the county (Defoe, 'The Storm', 1704; History Today, 'The Great Storm').",
+      "words": 18,
+      "suggest": ""
+    },
+    "I51": {
+      "line": "Good day. I'm Charles Harvey, a farm labourer. Mother, Ruth and I live at Telegraph Cottages.",
+      "source": "data/tree-public.ged:884 (I51): 1871 census (FreeCEN), Barham/Womenswold, Telegraph Cottages: Rebecca Harvey, widow, 58; Charles, son, 27, agricultural labourer; Ruth, daughter, 20.",
+      "basis": "",
+      "words": 16,
+      "suggest": "He married Fanny Jenner at Womenswold on 26 November 1876 (confirmed). A clip at about 1876 could let him speak of his wedding."
+    },
+    "I52": {
+      "line": "Good day. I'm Fanny Jenner, a gardener's daughter, in service here at Barham.",
+      "source": "data/tree-public.ged:922 (I52); data/lives/I52.json: best candidate a Fanny Jenner christened at Tunstall 1846, daughter of Samuel and Eliza, a servant at Barham in 1871 (probable); Samuel Jenner, gardener of Howletts (data/tree-public.ged:1952 (I107)).",
+      "basis": "",
+      "words": 13,
+      "suggest": ""
+    },
+    "I53": {
+      "line": "Hello. I'm Charles Albert Harvey. They're sinking a coal pit at Snowdown, just across the fields.",
+      "source": "data/tree-public.ged:963 (I53): born Bridge district 1878; 'Charles A' in the 1891 Womenswold household of Charles and Fanny Harvey (probable). His work is not recorded, so the line speaks of the place.",
+      "basis": "Sinking at Snowdown colliery began in 1907 (Dover Museum; NMRS gives 1908); it lies by the Dover-Canterbury line near Ackholt, between Womenswold and Nonington. First coal came up on 19 November 1912.",
+      "words": 16,
+      "suggest": ""
+    },
+    "I54": {
+      "line": "Hello. I'm Grace Alice Harvey. Old folk here get the new pension now, five shillings a week.",
+      "source": "data/tree-public.ged:978 (I54): born Bridge district 1880; 'Grace A' in the 1891 Womenswold household (probable). Her own work is not recorded, so the line speaks of the time.",
+      "basis": "The Old Age Pensions Act 1908: from 1 January 1909, five shillings a week at seventy, paid at the post office.",
+      "words": 17,
+      "suggest": ""
+    },
+    "I55": {
+      "line": "Hello. I'm Frank Richard Harvey. Lord Kitchener himself has bought Broome Park, just over the downs.",
+      "source": "data/tree-public.ged:993 (I55): born Bridge district 1881; 'Frank' in the 1891 Womenswold household (probable). His work is not recorded, so the line speaks of the place.",
+      "basis": "Field Marshal Lord Kitchener bought Broome Park, Barham (next to Womenswold), from the Oxenden family in 1911 for about £14,000 (Historic England list entry 1001457; Kent HER; Broome Park history leaflet).",
+      "words": 16,
+      "suggest": ""
+    },
+    "I56": {
+      "line": "Hello. I'm Ruth Rebecca Harvey. It's coronation summer, for King George and Queen Mary.",
+      "source": "data/tree-public.ged:1008 (I56): born Bridge district, Jun quarter 1881; 'Ruth R' in the 1891 Womenswold household (probable). Her own work is not recorded. The line is true wherever she lived in 1911.",
+      "basis": "George V and Queen Mary were crowned on 22 June 1911, with celebrations in towns and villages across the country.",
+      "words": 14,
+      "suggest": "The 1911 census puts her father Charles at Whitstable with Israel and a Ruth (probably this Ruth Rebecca), not at Womenswold (see the I51 GEDCOM note). Whitstable may be the truer place for a 1911 clip."
+    },
+    "I57": {
+      "line": "Hello. I'm Israel Harvey. I've the same name as my uncle, Father's youngest brother.",
+      "source": "data/tree-public.ged:1023 (I57): born Bridge district 1883; 'Israel' in the 1891 Womenswold household of Charles and Fanny (probable). Uncle Israel Harvey, born 1855, in Isaac and Rebecca's household 1861 (data/tree-public.ged:1420 (I77)), the youngest child recorded. The line states the shared name only.",
+      "basis": "",
+      "words": 14,
+      "suggest": "The 1911 census shows Israel in his father's household at Whitstable (see the I51 GEDCOM note), so a 1913 clip at Womenswold may be the wrong place; the line avoids saying where he lives."
+    },
+    "I58": {
+      "line": "Good day. I'm William Henry Holmes, a bricklayer and a bricklayer's son, just wed to Eliza Radford.",
+      "source": "data/tree-public.ged:1039 (I58); data/lives/I58.json: married Eliza Radford, Sidmouth, 26 Jan 1891: aged 24, brick layer; father William Holmes, brick layer (FreeREG).",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I59": {
+      "line": "Good day. I'm Eliza Radford. I married William Holmes this winter; my sister Emily signed as witness.",
+      "source": "data/tree-public.ged:1057 (I59); data/lives/I59.json: married William Henry Holmes, Sidmouth, 26 Jan 1891, aged 22; witnesses William Denner and Emily Radford (FreeREG). Her sister Emily was baptised at Sidmouth in 1869 (data/lives/I65.json), so the witness is very probably her sister.",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I60": {
+      "line": "Good day. I'm Charles Nathan, a fisherman like my father. Our girls are Emily and Ada.",
+      "source": "data/tree-public.ged:1076 (I60); data/lives/I60.json: son of Philip Nathan, fisherman (1871); 1891 census, Park Street, West Teignmouth: fisherman, 26, with Annie and daughters Emily 4 and Ada E 3.",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I61": {
+      "line": "Good day. I'm Annie Hope, a shoemaker's daughter from Beaumaris, now a fisherman's wife.",
+      "source": "data/tree-public.ged:1094 (I61): born Beaumaris (1891 census); married Charles Nathan, fisherman, Newton Abbot, Mar quarter 1886; probably Ann Jane Hope, baptised Beaumaris 1865, daughter of Robert Hope, shoemaker (data/tree-public.ged:2077 (I115), probable).",
+      "basis": "",
+      "words": 14,
+      "suggest": ""
+    },
+    "I62": {
+      "line": "Good day. I'm Philip Nathan, a fisherman. Ellen and I have our boys, William and Samuel.",
+      "source": "data/tree-public.ged:1120 (I62); data/lives/I62.json: 1861 census: fisherman, 27, with wife Ellen and sons William 3 and Samuel 1.",
+      "basis": "",
+      "words": 16,
+      "suggest": "The 1861 and 1871 censuses call him blind. The prompt shows him with nets; the line does not say he goes to sea."
+    },
+    "I63": {
+      "line": "Good day. I'm Ellen Nathan, Dorset born, a dealer in fish, and mother of five.",
+      "source": "data/tree-public.ged:1134 (I63): 1871 census, Teign Villa, Ivy Lane, East Teignmouth: dealer in fish, 36, born Swanage, Dorset; five children, William D 14 to Emily 2 months (data/lives/I62.json).",
+      "basis": "",
+      "words": 15,
+      "suggest": ""
+    },
+    "I64": {
+      "line": "Good day. I'm Rebecca Nathan, a tailoress. I've four children at home, from Samuel down to William.",
+      "source": "data/tree-public.ged:1147 (I64); data/lives/I64.json: 1841 census, East Hayes, West Teignmouth: tailoress, 35, with Samuel 12, Philip 9, Sarah Ann 5 and William Henry 2.",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I65": {
+      "line": "Good day. I'm William Radford, a painter like my father, married to a Salcombe Regis girl.",
+      "source": "data/tree-public.ged:1163 (I65); data/lives/I65.json: baptised Sidmouth 24 Nov 1828, son of William Radford, painter; himself a painter (1868-1891); married Elizabeth Denner of Salcombe Regis, 25 Oct 1849.",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I66": {
+      "line": "Good day. I'm Elizabeth Denner, a labourer's daughter, ten years wed to William Radford.",
+      "source": "data/tree-public.ged:1184 (I66): baptised Salcombe Regis 12 Oct 1828, daughter of William Denner, labourer; married William Radford, painter, 25 Oct 1849.",
+      "basis": "",
+      "words": 14,
+      "suggest": ""
+    },
+    "I67": {
+      "line": "Good day. I'm Isaac Harvey, a labourer. They've built a new union workhouse down at Bridge.",
+      "source": "data/tree-public.ged:1252 (I67): labourer at his son William Quested's baptism, Woodnesborough, 16 Jan 1832; at Womenswold 1841-1861 (censuses).",
+      "basis": "Womenswold was in the Bridge Poor Law Union (formed 20 April 1835); its workhouse at Bridge was built 1835-36 and opened in February 1836 (workhouses.org.uk 'Bridge'; Kent HER TR 15 SE 298).",
+      "words": 16,
+      "suggest": ""
+    },
+    "I68": {
+      "line": "Good day. I'm Rebecca Drayson, wife to Isaac Harvey, and our new baby is Charles.",
+      "source": "data/tree-public.ged:1289 (I68): wife of Isaac Harvey (married as Rebecca Drayson, Woodnesborough, 1831: probable); son Charles born about 1843 at Womenswold (data/tree-public.ged:884 (I51); FreeBMD Jun quarter 1843, Bridge).",
+      "basis": "",
+      "words": 15,
+      "suggest": ""
+    },
+    "I69": {
+      "line": "Good day. I'm Eliza Harvey. Come September, whole families here go hop-picking, babies and all.",
+      "source": "data/tree-public.ged:1314 (I69): in Isaac and Rebecca Harvey's household, Womenswold, 1851 census (probable). Her own work is not recorded, so the line speaks of the place.",
+      "basis": "data/common-work.json 'kent-downs-women': hop-picking in September and harvest work drew whole families in east Kent.",
+      "words": 15,
+      "suggest": ""
+    },
+    "I70": {
+      "line": "Good day. I'm Mercy Harvey, Barham born, and barmaid here at the Powell Arms.",
+      "source": "data/tree-public.ged:1327 (I70): 1861 census, Birchington, Powell Arms: Mercy Harvey, barmaid, 22, born Barham (probable).",
+      "basis": "",
+      "words": 14,
+      "suggest": ""
+    },
+    "I71": {
+      "line": "Good day. I'm Thomas Harvey. Parliament's passed a law to put a school within reach of every child.",
+      "source": "data/tree-public.ged:1342 (I71): in Isaac and Rebecca's household, Womenswold, 1851 census (probable). His work is not recorded, so the line speaks of the time.",
+      "basis": "The Elementary Education Act 1870 (Forster's Act), passed August 1870, set up school boards to provide elementary school places wherever the church schools left gaps.",
+      "words": 18,
+      "suggest": ""
+    },
+    "I72": {
+      "line": "Good day. I'm John Harvey. This year Kent's farm labourers have formed a union.",
+      "source": "data/tree-public.ged:1355 (I72): in Isaac and Rebecca's household, Womenswold, 1851 and 1861 censuses (probable). His work is not recorded; the line does not say he joined.",
+      "basis": "The Kent Agricultural Labourers' Union was founded at Maidstone in April 1872, led by Alfred Simmons of the Kent Messenger; it became the Kent and Sussex Agricultural Labourers' Union (Wikipedia 'Kent and Sussex Agricultural Labourers' Union').",
+      "words": 14,
+      "suggest": ""
+    },
+    "I73": {
+      "line": "Good day. I'm James Harvey. Kent grows more hops than all the rest of England together.",
+      "source": "data/tree-public.ged:1368 (I73): in Isaac and Rebecca's household, Womenswold, 1851 census (probable). His work is not recorded, so the line speaks of the place. The prompt's spoken name 'James Harvey' is kept (Head or Mead uncertain).",
+      "basis": "Kent held over half the hop acreage of England and Wales (24,888 of 48,058 acres in 1845) and over 60 per cent by 1911 (Encyclopaedia Britannica 1911, 'Hop'); English acreage peaked at 71,789 acres in 1878 (Brewery History Society journal).",
+      "words": 16,
+      "suggest": ""
+    },
+    "I74": {
+      "line": "Good day. I'm Sarah Ann Harvey. I'm fifteen, and in service at the inn with my sister Mercy.",
+      "source": "data/tree-public.ged:1381 (I74): 1861 census, Birchington, Powell Arms: Sarah A Harvey, servant, 15, born Womenswold, with Mercy Harvey (probable same sisters, data/tree-public.ged:1327 (I70)).",
+      "basis": "",
+      "words": 18,
+      "suggest": ""
+    },
+    "I75": {
+      "line": "Good day. I'm Rebecca Harvey. It's rained all summer, and the corn still isn't in.",
+      "source": "data/tree-public.ged:1394 (I75): in Isaac and Rebecca's household, Womenswold, 1851 census (probable). Her own work is not recorded, so the line speaks of the year.",
+      "basis": "1879 was the coolest and wettest year in the English record; the harvest was delayed into November and largely failed, the start of the great agricultural depression (Spectator, 3 January 1880 and 9 August 1879; Wikipedia 'Great Depression of British Agriculture').",
+      "words": 15,
+      "suggest": ""
+    },
+    "I76": {
+      "line": "Good day. I'm Ruth Harvey. My brother Charles has a new baby girl called Ruth, like me.",
+      "source": "data/tree-public.ged:1407 (I76): sister of Charles Harvey (1871 census, Telegraph Cottages). Charles's daughter Ruth Rebecca Harvey born Jun quarter 1881, Bridge (data/tree-public.ged:1008 (I56)). The line states the shared name only.",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I77": {
+      "line": "Good day. I'm Israel Harvey. This year, many farm labourers vote for the first time.",
+      "source": "data/tree-public.ged:1420 (I77): in Isaac and Rebecca's household, Womenswold, 1861 census (probable). His work is not recorded; the line speaks of the year.",
+      "basis": "The Representation of the People Act 1884 gave the vote to householders in the counties, taking in many farm labourers; the first general election under it was held in November-December 1885.",
+      "words": 15,
+      "suggest": ""
+    },
+    "I78": {
+      "line": "Hello. I'm Olive Weston Harvey. With the war on, we've ration cards for sugar and meat.",
+      "source": "data/tree-public.ged:1433 (I78): born 1888; 1911 census at Whitstable as Olive Warner in her father's household. Her own work is not recorded.",
+      "basis": "UK food rationing, 1918: sugar cards nationally from 1 January 1918; meat (and butter) rationed in London and the Home Counties from February 1918 and nationally from April; ration books from July 1918 (Ministry of Food).",
+      "words": 16,
+      "suggest": ""
+    },
+    "I79": {
+      "line": "Hello. I'm Ferne Rita Glenn. After years in Windsor, I'm nursing at the Victoria Public Hospital.",
+      "source": "data/tree-public.ged:1491 (I79): RN; began in Woodstock NB, then several years in Windsor, Ontario; returned to the Victoria Public Hospital, Fredericton, in 1960 (obituary 2005, confirmed).",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I80": {
+      "line": "Hello. I'm George Colman Stevens. Ferne and I have a new baby boy, Glenn.",
+      "source": "data/tree-public.ged:1515 (I80): husband of Ferne Rita Glenn, father of Glenn Stevens (obituaries 2005, 2022); Glenn born Windsor, Ontario, 7 July 1945 (data/tree-public.ged:361 (I21)). Glenn is deceased (2022).",
+      "basis": "",
+      "words": 14,
+      "suggest": ""
+    },
+    "I81": {
+      "line": "Hello. I'm Leslie David Glenn, Chipman born. The railway here carries coal from the Minto mines.",
+      "source": "data/tree-public.ged:1531 (I81); data/lives/I81.json: born Chipman 25 Feb 1883 (Find a Grave, probable). His work is not recorded, so the line speaks of the place.",
+      "basis": "The New Brunswick Coal and Railway Company, chartered 1901, built its line from Chipman to the Minto coalfield by 1903-04 (traingeek.ca, 'New Brunswick Coal and Railway Company'; Wikipedia 'Grand Lake, New Brunswick').",
+      "words": 16,
+      "suggest": ""
+    },
+    "I82": {
+      "line": "Hello. I'm Isobel Carlin, a Saint John girl. I married Leslie Glenn at seventeen.",
+      "source": "data/tree-public.ged:1549 (I82); data/lives/I82.json: born Saint John 13 Sep 1889; married Leslie David Glenn at Saint John in 1907, aged 17 (Find a Grave, probable).",
+      "basis": "",
+      "words": 14,
+      "suggest": ""
+    },
+    "I83": {
+      "line": "Good day. I'm Joseph John Josiah Glenn. Chipman has its own sawmill these days.",
+      "source": "data/tree-public.ged:1573 (I83); data/lives/I83.json: born Chipman, November 1849 (Find a Grave, probable). His work is not recorded, so the line speaks of the place.",
+      "basis": "The first sawmill in Chipman proper was established in 1871, the year of the census (Wikipedia 'Chipman, New Brunswick'); the village grew around lumber mills in the late 19th century (UNB, NB Military Heritage Project, Queens County).",
+      "words": 14,
+      "suggest": ""
+    },
+    "I84": {
+      "line": "Good day. I'm Jennie Fulton, wife to Joseph Glenn, keeping house on the Salmon River.",
+      "source": "data/tree-public.ged:1589 (I84); data/lives/I84.json: wife of Joseph John Josiah Glenn, of Chipman (Find a Grave family links, probable).",
+      "basis": "data/common-work.json 'chipman-women'; Chipman stands on the Salmon River at the head of Grand Lake.",
+      "words": 15,
+      "suggest": ""
+    },
+    "I85": {
+      "line": "Good day. I'm Matthew Glenn, out from Ireland. Come spring, the men drive logs down the Salmon River.",
+      "source": "data/tree-public.ged:1609 (I85); data/lives/I85.json: born Ireland 1816 (Find a Grave, guess); father of Joseph, born Chipman 1849. His work is not recorded, so the log drive is said of the place.",
+      "basis": "data/common-work.json 'chipman-men': Chipman on the Salmon River, the winter lumber camps and the spring log drive; a 19th-century notice for a boom at Briggs' Corner, Salmon River, Queens County, 'to collect floating logs for lumbermen' (UNB newspapers).",
+      "words": 18,
+      "suggest": ""
+    },
+    "I86": {
+      "line": "Good day. I'm Isabella Whitney, from Nova Scotia. Our baby Joseph was born here last fall.",
+      "source": "data/tree-public.ged:1623 (I86); data/lives/I86.json: born Nova Scotia 1816; mother of Joseph John Josiah Glenn, born Chipman, November 1849 (data/tree-public.ged:1573 (I83)) (Find a Grave, guess-to-probable).",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I89": {
+      "line": "Hello. I'm Bernice Rena Glenn, the eldest of Leslie and Bella Glenn's ten children.",
+      "source": "data/tree-public.ged:1655 (I89): born Chipman 16 May 1908; the obituaries of Ferne, Tillie and Otty name ten children of Leslie and Bella, born 1908-1929 (data/lives/I81.json: 'Bernice born, the first of ten').",
+      "basis": "",
+      "words": 14,
+      "suggest": ""
+    },
+    "I90": {
+      "line": "Hello. I'm Hollie Josiah Glenn. I share the name Josiah with my grandfather, Joseph John Josiah.",
+      "source": "data/tree-public.ged:1675 (I90): Hollie Josiah Glenn, born 7 Mar 1910; grandfather Joseph John Josiah Glenn (data/tree-public.ged:1573 (I83), probable). The line states the shared name only.",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I91": {
+      "line": "Hello. I'm Matilda Jane Glenn, but everybody calls me Tillie, here in Chipman.",
+      "source": "data/tree-public.ged:1691 (I91): 'Called Tillie' (obituary 2009, confirmed); born 11 Aug 1911.",
+      "basis": "",
+      "words": 13,
+      "suggest": ""
+    },
+    "I92": {
+      "line": "Hello. I'm Muriel Annie Glenn. There's rationing on, and now even meat needs coupons.",
+      "source": "data/tree-public.ged:1711 (I92): born Chipman 19 Aug 1913 (Find a Grave, probable). Nothing of her own life in 1943 is recorded, so the line speaks of the time.",
+      "basis": "Canada's wartime rationing: sugar, tea and coffee from 1942, butter from December 1942, and coupon rationing for meat from spring 1943 (Canadian War Museum, 'War and Daily Life' timeline).",
+      "words": 14,
+      "suggest": ""
+    },
+    "I93": {
+      "line": "Hello. I'm Everett Leslie Glenn. Mothers here get the new baby bonus now.",
+      "source": "data/tree-public.ged:1731 (I93): born Chipman 4 Mar 1916. Nothing of his own life in 1946 is recorded, so the line speaks of the time.",
+      "basis": "Canada's family allowance, nicknamed the 'baby bonus', was paid to mothers from July 1945 (Canadian War Museum, 'Democracy at War' newspaper exhibit, Family Allowance).",
+      "words": 13,
+      "suggest": ""
+    },
+    "I94": {
+      "line": "Hello. I'm Otty Edwin Glenn. This summer the whole country heard the young Queen crowned.",
+      "source": "data/tree-public.ged:1747 (I94): born Chipman 7 Sep 1923 (obituary 2012). Nothing of his own life in 1953 is recorded, so the line speaks of the time.",
+      "basis": "Elizabeth II was crowned on 2 June 1953; the CBC carried the service live on radio, and films were flown across the Atlantic for television the same day.",
+      "words": 15,
+      "suggest": ""
+    },
+    "I95": {
+      "line": "Hello. I'm Juanita Constance Glenn. My sister Ferne is a nurse, away in Windsor, Ontario.",
+      "source": "data/tree-public.ged:1763 (I95): youngest of Leslie and Bella's ten; sister of Ferne. data/tree-public.ged:1491 (I79): Ferne nursed several years in Windsor, Ontario, before returning to Fredericton in 1960 (obituary 2005).",
+      "basis": "",
+      "words": 15,
+      "suggest": ""
+    },
+    "I96": {
+      "line": "Hello. I'm Helen Glenn. Since last year, Newfoundland has been part of Canada too.",
+      "source": "data/tree-public.ged:1784 (I96): daughter of Leslie and Bella Glenn (obituary 2005), later Mrs Carpenter of Hampton NB. No dates are recorded, so the line speaks of the time.",
+      "basis": "Newfoundland joined Canada as its tenth province on 31 March 1949.",
+      "words": 14,
+      "suggest": "Her birth year is not recorded, so the 1950 clip year and her age are placeholders. A year from the family or an obituary would allow something of her own."
+    },
+    "I97": {
+      "line": "Hello. I'm Vernon Glenn, one of four brothers: Hollie, Everett, Otty and me.",
+      "source": "data/tree-public.ged:1799 (I97): son of Leslie and Bella Glenn, named as a deceased brother in Ferne's 2005 obituary; the brothers named are Hollie, Everett, Otty and Vernon (data/tree-public.ged:1675 (I90), data/tree-public.ged:1731 (I93), data/tree-public.ged:1747 (I94)).",
+      "basis": "",
+      "words": 13,
+      "suggest": "His birth year is not recorded, so the 1950 clip year and his age are placeholders."
+    },
+    "I98": {
+      "line": "Good day. I'm William Quested Harvey, christened in this parish, the eldest of Isaac Harvey's sons.",
+      "source": "data/tree-public.ged:1848 (I98); data/lives/I98.json: baptised Woodnesborough 16 Jan 1832, son of Isaac John, labourer, and Rebecca; 'eldest known son' (probable).",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I99": {
+      "line": "Good day. I'm Mary Harvey. The new railway from Canterbury to Dover runs close by now.",
+      "source": "data/tree-public.ged:1862 (I99): listed in Isaac Harvey's household, Womenswold, 1841 census (relationship a guess). Nothing else recorded, so the line speaks of the place.",
+      "basis": "The London, Chatham and Dover Railway opened from Canterbury to Dover on 22 July 1861, with stations at Bekesbourne, Adisham and Shepherdswell; the line passes just west of Womenswold (Wikipedia 'Adisham railway station'; Sussex Rail Enthusiasts).",
+      "words": 16,
+      "suggest": ""
+    },
+    "I100": {
+      "line": "Good day. I'm William Harvey. Up on Barham Downs, the Admiralty telegraph signals to London.",
+      "source": "data/tree-public.ged:1874 (I100): father of Isaac Harvey, baptised Womenswold 14 Sep 1806. His work is not recorded, so the line speaks of the place.",
+      "basis": "The Admiralty shutter telegraph from London to Deal (1796 to the end of the French wars) had a station on Barham Downs, between Shottenden Hill and Betteshanger (Hardy, 'The Old Telegraph from London to the Coast of Kent', Archaeologia Cantiana 44; Kent HER TR 35 SE 96).",
+      "words": 15,
+      "suggest": ""
+    },
+    "I101": {
+      "line": "Good day. I'm Sarah Beer, William Harvey's wife. Our boy Isaac was christened here last year.",
+      "source": "data/tree-public.ged:1886 (I101): mother Sarah at the baptism of Isaac Harvey, Womenswold, 14 Sep 1806 (FamilySearch ark QGNJ-PRSV). Maiden name Beer is a guess; the prompt uses it.",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I103": {
+      "line": "Hello. I'm Ernest Millington. My father was born at Forden, and my mother came from Swindon.",
+      "source": "data/tree-public.ged:1920 (I103): born Wales 1945; child of family F45, John C D Millington (born Forden 1913, data/tree-public.ged:2199 (I122)) and Marjorie T V Griffiths (born Swindon 1915, data/tree-public.ged:2211 (I123)) (probable). His wife and children are living and are not mentioned.",
+      "basis": "",
+      "words": 16,
+      "suggest": "Where in Wales he grew up is not recorded. His parents married at Hay in 1935 and his mother died there in 1964; if the family know the town was Hay-on-Wye, the clip could be set there."
+    },
+    "I107": {
+      "line": "Good day. I'm Samuel Jenner, gardener at Howletts. Eliza and I have Fanny, Thomas, and now baby James.",
+      "source": "data/tree-public.ged:1952 (I107): gardener, of Howletts, Bekesbourne, named as father at the baptisms of Thomas (1847) and James (1850); Fanny christened at Tunstall 1846; wife Eliza (data/tree-public.ged:1980 (I108)).",
+      "basis": "",
+      "words": 18,
+      "suggest": ""
+    },
+    "I108": {
+      "line": "Good day. I'm Eliza Jenner. My husband Samuel keeps the gardens at Howletts, the great house.",
+      "source": "data/tree-public.ged:1980 (I108): wife of Samuel Jenner, gardener, of Howletts, Bekesbourne (Bekesbourne baptisms 1847-1854; burial 'Eliza Jenner of Howletts', 1854).",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I109": {
+      "line": "Good day. I'm William Radford, painter. Princess Victoria spent a winter here as a baby.",
+      "source": "data/tree-public.ged:2005 (I109): OCCU painter (1828 baptism of his son; 1849 marriage of his son).",
+      "basis": "The Duke and Duchess of Kent and the infant Princess Victoria stayed at Woolbrook Cottage (now the Royal Glen Hotel), Sidmouth, in the winter of 1819-20; the Duke died there on 23 January 1820 (Historic England list entry 1097909; Britannica 'Sidmouth').",
+      "words": 15,
+      "suggest": ""
+    },
+    "I110": {
+      "line": "Good day. I'm Harriet Radford, a painter's wife, with a baby boy, William.",
+      "source": "data/tree-public.ged:2023 (I110): mother at the baptism of William Radford, Sidmouth, 24 Nov 1828; father William, painter.",
+      "basis": "",
+      "words": 13,
+      "suggest": ""
+    },
+    "I111": {
+      "line": "Good day. I'm William Denner, a labourer, and this summer I marry Mary Farrant.",
+      "source": "data/tree-public.ged:2032 (I111): OCCU labourer; married Mary Farrant, Salcombe Regis, 23 Aug 1825 (FreeREG; data/tree-public.ged:2041 (I112)). The clip year is the marriage year.",
+      "basis": "",
+      "words": 14,
+      "suggest": ""
+    },
+    "I112": {
+      "line": "Good day. I'm Mary Denner, Farrant that was. The women here make Honiton lace for the dealers.",
+      "source": "data/tree-public.ged:2041 (I112): maiden name probably Farrant (marriage to William Denner, Salcombe Regis, 23 Aug 1825). Her own work is not recorded; the lace is said of the place.",
+      "basis": "data/common-work.json 'sidmouth-women': Honiton lace was made by women in the villages of east Devon, Salcombe Regis among them, and sold through lace dealers.",
+      "words": 17,
+      "suggest": ""
+    },
+    "I113": {
+      "line": "Good day. I'm William Radford. We've a baby boy, William, and there's peace with France at last.",
+      "source": "data/tree-public.ged:2055 (I113): father of William Radford baptised Sidmouth 10 Aug 1801 (parents William and Susanna).",
+      "basis": "The Peace of Amiens, signed 25 March 1802, ended the war with France until May 1803.",
+      "words": 17,
+      "suggest": ""
+    },
+    "I114": {
+      "line": "Good day. I'm Susan Webber. William Radford and I were married this January, in Sidmouth church.",
+      "source": "data/tree-public.ged:2068 (I114): married William Radford, Sidmouth, 26 Jan 1797 (FreeREG). The clip year is the marriage year.",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I115": {
+      "line": "Good day. I'm Robert Hope, a shoemaker, and this December I'm to marry Elizabeth Davey.",
+      "source": "data/tree-public.ged:2077 (I115): OCCU shoemaker; married Elizabeth Davey, Beaumaris, 22 Dec 1864 (FreeREG; data/tree-public.ged:2087 (I116)). The clip year is the marriage year.",
+      "basis": "",
+      "words": 15,
+      "suggest": ""
+    },
+    "I116": {
+      "line": "Good day. I'm Elizabeth Davey. Every summer the Liverpool steamers bring visitors to our pier.",
+      "source": "data/tree-public.ged:2087 (I116): married Robert Hope, Beaumaris, 22 Dec 1864. Nothing else recorded, so the line speaks of the town.",
+      "basis": "Beaumaris pier opened in 1846 as a landing stage for the passenger steamers between Liverpool, the Menai Strait and Llandudno; summer was the busy season (Wikipedia 'Beaumaris Pier'; University of Liverpool, 'Early North Wales Steam Vessels').",
+      "words": 15,
+      "suggest": ""
+    },
+    "I120": {
+      "line": "Hello. I'm Cyril Frederick Millington, Cirencester born. Young gentlemen come here to learn farming at the College.",
+      "source": "data/tree-public.ged:2163 (I120): born Cirencester 1879 (FreeBMD, probable). His own work is not recorded, so the line speaks of the town.",
+      "basis": "The Royal Agricultural College at Cirencester, founded 1845, trained landowners' and farmers' sons in agriculture.",
+      "words": 17,
+      "suggest": ""
+    },
+    "I121": {
+      "line": "Hello. I'm Rhoda Winifred Owen. A widow, Mary Owen, brought me up, and I married Cyril Millington.",
+      "source": "data/tree-public.ged:2178 (I121): 1891 census, Llandyssil: adopted daughter of the widow Mary M Owen (probable); married Cyril F Millington, Forden district, 1912 (FreeBMD).",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I122": {
+      "line": "Hello. I'm John Millington. Offa's Dyke, the old border bank, runs right through our parish.",
+      "source": "data/tree-public.ged:2199 (I122): born Forden 1913 (probable). His own work is not recorded, so the line speaks of the place.",
+      "basis": "The parish of Forden sits astride Offa's Dyke (Clwyd-Powys Archaeological Trust, historic landscape of Montgomery; Cadw scheduled sections in Forden with Leighton and Trelystan).",
+      "words": 15,
+      "suggest": ""
+    },
+    "I123": {
+      "line": "Hello. I'm Marjorie Griffiths. Come July, half the town goes off on Trip, the railway works holiday.",
+      "source": "data/tree-public.ged:2211 (I123): born Swindon 1915. Her own work is not recorded, so the line speaks of the town.",
+      "basis": "The GWR works 'Trip': the works shut for the first week or so of July and special trains took Swindon families to the seaside; in 1920 over 24,000 people, nearly half the town, left on the Trip trains (STEAM Museum picture library; Railway Magazine; Matheson, 'The Swindon Trip').",
+      "words": 17,
+      "suggest": "She married John Millington at Hay in 1935; a clip at Hay in 1935 would let her speak of her wedding."
+    },
+    "I125": {
+      "line": "Hello. I'm Ed Hodges, Daphne's father. Here I am, a young army officer.",
+      "source": "data/tree-public.ged:2243 (I125): 'Ed' Hodges, father of Daphne (data/tree-public.ged:2453 (I133), deceased 2023); the family photo shows him as a young officer in army uniform and peaked cap (Mat, 10 Dec 2026). Which army and when is not known, so neither is said. Photo clip: timeless.",
+      "basis": "",
+      "words": 13,
+      "suggest": "If the family know which army he served in, the line could name it."
+    },
+    "I126": {
+      "line": "Hello. I'm Albert William Griffiths, Wincanton born. The railway works here are on war work now.",
+      "source": "data/tree-public.ged:2280 (I126): born Wincanton about 1886; in Swindon from 1891 (census). His own work is not recorded, so the works are said of the town.",
+      "basis": "data/common-work.json 'swindon-men'; in the First World War the GWR works at Swindon turned to munitions and other war work (Imperial War Museum, 'A Railway at War').",
+      "words": 16,
+      "suggest": ""
+    },
+    "I127": {
+      "line": "Hello. I'm Ellen Selina Kemp, born in Hertfordshire. Albert and I have a baby girl, Marjorie.",
+      "source": "data/tree-public.ged:2302 (I127): born Waltham Cross, Hertfordshire, 15 Oct 1886; married Albert W Griffiths, Swindon, Dec quarter 1912; daughter Marjorie T born Swindon 1915 (data/tree-public.ged:2211 (I123)).",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I128": {
+      "line": "Good day. I'm John Griffiths, a shoemaker from Bristol. Alice and I have Fred, Alice, Albert and Stanley.",
+      "source": "data/tree-public.ged:2328 (I128): 1891 census, 21 Rushy Platt, Swindon: shoemaker, 30, born Bristol; wife Alice; children Fred 8, Alice 6, Albert 4, 'Standley' 1.",
+      "basis": "",
+      "words": 18,
+      "suggest": ""
+    },
+    "I129": {
+      "line": "Good day. I'm Alice Griffiths, Bristol born. Our Albert was born at Wincanton, before we came here.",
+      "source": "data/tree-public.ged:2346 (I129): 1891 census, Swindon: wife of John Griffiths, 31, born Bristol; son Albert, 4, born Wincanton (data/tree-public.ged:2280 (I126)).",
+      "basis": "",
+      "words": 17,
+      "suggest": ""
+    },
+    "I130": {
+      "line": "Good day. I'm Tomozine Kemp. Our little George was born last year, out at Highworth.",
+      "source": "data/tree-public.ged:2363 (I130): mother of George C Kemp, born Highworth 1876 (1891 census, Swindon, stepson of Charles White; probable).",
+      "basis": "",
+      "words": 15,
+      "suggest": ""
+    },
+    "I131": {
+      "line": "Good day. I'm Mary Owen, born and bred in this parish, with a little girl, Ellen.",
+      "source": "data/tree-public.ged:2385 (I131): 1891 census, Llandyssil: Mary M Owen, 44, born Llandyssil, with daughter Ellen, 15 (so born about 1876).",
+      "basis": "",
+      "words": 16,
+      "suggest": ""
+    },
+    "I132": {
+      "line": "Good day. I'm Maurice Owen. Our Ellen will start school soon; it's the law now.",
+      "source": "data/tree-public.ged:2441 (I132): husband of Mary Matilda Owen (1901 census index); daughter Ellen born about 1876 (data/tree-public.ged:2385 (I131)).",
+      "basis": "The Elementary Education Act 1880 (Mundella's Act) made school attendance compulsory from five to ten.",
+      "words": 15,
+      "suggest": ""
+    },
+    "I133": {
+      "line": "Hello. I'm Daphne Jean Kingsbury. I was born Daphne Hodges, in February of thirty-nine.",
+      "source": "data/tree-public.ged:2453 (I133): born 5 Feb 1939; daughter of Ed and Evaline Hodges (obituaries of Glenn Stevens 2022 and Daphne 2023); Kingsbury her married name.",
+      "basis": "",
+      "words": 14,
+      "suggest": "The clip has no town. Where she lived in 1969 is not recorded; a town from the family would let her say more."
+    },
+    "I37": {
+      "line": "Hello. I'm Brian Bishop's father. Our boy Brian was born this February, here in Kent.",
+      "source": "data/tree-public.ged (I37): Brian's father, first name unknown; Brian born 24 February 1936 (Find a Grave), registered Blean district, Kent, 1936 Q2.",
+      "basis": "",
+      "suggest": "His first name, from the family, would let him say it.",
+      "words": 15
+    },
+    "I38": {
+      "line": "Hello. I'm Brian Bishop's mother. I was a Stevenson before I married, and Brian's our new baby.",
+      "source": "data/tree-public.ged (I38): Brian's mother, first name unknown; Stevenson from the FreeBMD birth index (Blean, 1936 Q2: probable, leaning confirmed).",
+      "basis": "",
+      "suggest": "Her first name, from the family, would let her say it.",
+      "words": 17
+    },
+    "I124": {
+      "line": "Hello. I'm Evaline Hodges, Ed's wife. We've two girls, and we live here in Ontario.",
+      "source": "data/tree-public.ged (I124): Carol's mother, named by Mat; her daughters Daphne (born 1939) and Carol (born in the 1940s) are Canadian; Carol lived at Stayner, Ontario. The daughters are not named, as Carol is living.",
+      "basis": "",
+      "suggest": "Her town and maiden name, from the family, would make a better line.",
+      "words": 15
+    }
+  }
+}
