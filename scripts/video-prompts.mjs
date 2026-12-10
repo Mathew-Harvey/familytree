@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { attachNarratives, buildArchive } from "../js/gedcom.js";
 import { buildKinship } from "../js/kinship.js";
 import { lifespan, tradesFor } from "../js/content.js";
-import { cleanPlace, filmScript, placeKeys } from "../js/lifefilm.js";
+import { cleanPlace, filmScript, pictureYear, placeKeys } from "../js/lifefilm.js";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -28,14 +28,26 @@ const ids = json("data/lives/index.json").ids;
 const lives = new Map(ids.map((id) => [`@${id}@`, json(`data/lives/${id}.json`)]));
 const content = { eras, trades, lives, erasById: new Map(eras.map((era) => [era.id, era])) };
 const pictures = json("assets/credits.json").images;
+// People who already have a clip made from a family photo need no imagined one.
+const photoClips = new Set(Object.entries(json("data/imagined.json").people || {}).filter(([, entry]) => entry.kind === "photo").map(([id]) => `@${id}@`));
 
-const LOOK = {
-  engraving: "the look of an eighteenth-century engraving gently brought to life: muted earth colours, fine line texture, soft daylight",
-  sepia: "the look of a Victorian or Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain and flicker",
-  silver: "the look of black-and-white film of the 1910s to 1940s: silver grain, gentle flicker, slightly fast movement",
-  kodachrome: "the look of a 1950s or 1960s colour home movie: warm, saturated colour, soft grain",
-  colour: "the look of a modern colour home video: natural light, steady camera",
-};
+// The look of the clip, by the year it is set in: no photograph before photography (a painting
+// or engraving to 1839), the early photograph to the 1850s, silent film only 1914-1929, colour
+// home movies only from the 1950s, video from the 1980s.
+const LOOKS = [
+  [1789, "the look of an eighteenth-century engraving or painting gently brought to life: muted earth colours, fine line texture, soft daylight"],
+  [1839, "the look of an early nineteenth-century watercolour or engraving gently brought to life: soft washes of colour, fine line texture, soft daylight"],
+  [1859, "the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight"],
+  [1899, "the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain"],
+  [1913, "the look of an Edwardian photograph brought to life: warm sepia tone, soft edges, faint grain"],
+  [1929, "the look of black-and-white silent film of the 1910s or 1920s: silver grain, gentle flicker, slightly fast movement"],
+  [1949, "the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement"],
+  [1964, "the look of a 1950s or early 1960s colour home movie: warm, saturated Kodachrome colour, soft grain"],
+  [1979, "the look of a 1960s or 1970s Super 8 colour home movie: warm, slightly faded colour, soft grain"],
+  [1999, "the look of a home video camcorder of the 1980s or 1990s: soft video colour"],
+  [9999, "the look of a modern colour home video: natural light, steady camera"],
+];
+const lookFor = (year) => LOOKS.find(([to]) => year <= to)[1];
 
 // Settings by place, as the record names them. General on purpose.
 const SETTING = [
@@ -83,26 +95,95 @@ const settingFor = (place) => {
   return "";
 };
 
+// Everyday clothes of ordinary working people, by year, sex and region. Most of this family
+// were labourers, fishermen, servants and tradesmen: not the fashionable, and not in their best.
+// Recorded work has its own working clothes (RECORD work.dress), which come first.
 const DRESS = {
-  M: {
-    top: "a dark jacket, waistcoat, a neckerchief and a low-crowned felt hat",
-    bowler: "a tweed jacket, waistcoat, collar and tie, and a bowler hat",
-    cap: "a flat cap, jacket and waistcoat",
-    seacap: "a seaman's cap, thick jersey and heavy jacket",
-    tricorn: "a tricorn hat, a long-skirted coat, breeches, stockings and buckled shoes",
-    brim: "a broad-brimmed felt hat, a long plain coat, breeches and stockings",
-    trilby: "a trilby hat and a plain suit of the 1950s",
-    "": "everyday clothes of the time",
+  england: {
+    M: [
+      [1689, "a broad-brimmed felt hat, a long plain coat over a waistcoat, a linen shirt, breeches, stockings and buckled shoes"],
+      [1789, "a plain three-cornered felt hat, a long-skirted coat, waistcoat, linen shirt and neckcloth, breeches, stockings and buckled shoes"],
+      [1819, "a round felt hat, a plain short coat, waistcoat, neckcloth, breeches, stockings and buckled shoes"],
+      [1844, "a round low-crowned felt hat, a short jacket, waistcoat, a neckerchief and trousers"],
+      [1869, "a low-crowned felt hat, a short jacket, waistcoat, a collarless shirt with a neckerchief, and trousers"],
+      [1889, "a hard felt billycock (bowler) hat, a short jacket, waistcoat, a collarless shirt with a neckerchief, and trousers"],
+      [1913, "a cloth cap, a jacket, waistcoat, a collarless shirt with a neckerchief, and trousers"],
+      [1929, "a flat cap, a jacket and waistcoat, a shirt with collar and tie, and trousers"],
+      [1944, "a flat cap, a well-worn jacket, a pullover, a shirt and tie, and trousers"],
+      [1959, "a trilby hat, a loose-cut suit, a shirt and tie"],
+      [1969, "a sports jacket, a pullover, an open-necked shirt and grey trousers, his hair short"],
+      [1979, "a wide-collared shirt, a knitted pullover and flared trousers, his hair longer, with sideburns"],
+      [9999, "everyday casual clothes of the time"],
+    ],
+    F: [
+      [1729, "a white linen coif, a kerchief over the shoulders, a laced bodice, an apron and a long full skirt"],
+      [1789, "a white linen cap, a kerchief crossed over the shoulders, a laced bodice, an apron and a long full skirt"],
+      [1819, "a high-waisted gown of printed cotton, a white cap, a shawl over the shoulders and an apron"],
+      [1839, "a cotton gown with full sleeves, a white cap under a plain bonnet, a shawl and an apron"],
+      [1869, "a long plain dress with a fitted bodice and a full skirt (no hoops), a shawl, an apron and a close bonnet over a white cap"],
+      [1876, "a dark fitted bodice buttoned to the neck, a long skirt drawn back over a small bustle, an apron, and a small hat over pinned-up hair"],
+      [1882, "a dark close-fitting bodice buttoned to the neck, a long narrow skirt, an apron, and a small hat over pinned-up hair"],
+      [1889, "a dark fitted bodice buttoned to the neck, a long skirt drawn back over a small bustle, an apron, and a small hat over pinned-up hair"],
+      [1899, "a blouse with full sleeves at the shoulder and a high collar, a long plain skirt, an apron, and hair pinned up under a small straw hat"],
+      [1913, "a high-collared blouse, a long dark skirt, an apron, and a wide-brimmed straw hat over pinned-up hair"],
+      [1919, "a blouse and long jacket, a mid-calf skirt, laced boots, and a brimmed hat over pinned-up hair"],
+      [1929, "a cloche hat and a loose, low-waisted dress below the knee"],
+      [1938, "a calf-length dress with a fitted waist, a cardigan, and a small hat tipped over waved hair"],
+      [1945, "a plain knee-length dress, a cardigan, and a headscarf over rolled hair"],
+      [1959, "a 1950s cotton dress with a fitted waist and a full skirt, a cardigan, and set hair"],
+      [1969, "a simple 1960s knee-length dress and a cardigan, her hair set"],
+      [1979, "a 1970s blouse with a wide collar and a midi skirt or flared trousers"],
+      [9999, "everyday casual clothes of the time"],
+    ],
   },
-  F: {
-    bonnet: "a bonnet, a shawl and a long full-skirted dress",
-    mob: "a white linen cap, laced bodice, apron and long full skirt",
-    coif: "a white linen coif and a plain full-skirted gown",
-    wide: "a high-collared blouse, a long skirt and a wide-brimmed hat",
-    cloche: "a cloche hat and a loose dress of the 1920s",
-    "": "everyday clothes of the time",
+  // Farm and woods families of the Saint John and Salmon River country, New Brunswick.
+  nb: {
+    M: [
+      [1879, "a wide-brimmed felt hat, a homespun wool shirt, braces, wool trousers and heavy boots"],
+      [1919, "a soft felt hat, a wool work shirt, a waistcoat, braces, wool trousers and heavy boots"],
+      [1949, "a peaked cap, a plaid wool work shirt, braces, work trousers and boots"],
+      [9999, "a peaked cap, a plaid flannel shirt, work trousers and boots"],
+    ],
+    F: [
+      [1879, "a plain long dress of homespun, a full apron, a shawl, and a white cap over pinned-up hair"],
+      [1913, "a long plain cotton dress with a high neck, a full apron, and hair pinned up"],
+      [1929, "a cotton house dress to the mid-calf, an apron, and hair pinned up"],
+      [1949, "a cotton print house dress, a cardigan and an apron, her hair waved"],
+      [9999, "a 1950s cotton shirtwaist dress and a cardigan, her hair set"],
+    ],
+  },
+  // Town people of Ontario and New Zealand in the twentieth century.
+  town: {
+    M: [
+      [1949, "a fedora hat, a broad-shouldered 1940s suit, a shirt and tie"],
+      [1959, "a fedora hat, a 1950s suit, a shirt and tie"],
+      [1969, "a narrow-lapelled jacket, a white shirt and a thin tie, his hair short"],
+      [1979, "a wide-collared shirt and a 1970s casual jacket, his hair longer, with sideburns"],
+      [9999, "everyday casual clothes of the time"],
+    ],
+    F: [
+      [1949, "a 1940s dress with padded shoulders and a knee-length skirt, her hair rolled"],
+      [1959, "a 1950s dress with a fitted waist and a full skirt, her hair set"],
+      [1969, "a short A-line 1960s dress, her hair back-combed"],
+      [1979, "a 1970s blouse with a wide collar and flared trousers"],
+      [9999, "everyday casual clothes of the time"],
+    ],
   },
 };
+// Country women did not wear the bustle at work: a plain bodice and skirt, apron and shawl.
+const RURAL = /womenswold|wymynswold|barham|bekesbourne|lyminge|woodnesborough|blean|harbledown|salcombe regis|llandyssil|forden|wales/i;
+const dressFor = (year, sex, place) => {
+  if (sex === "F" && year >= 1870 && year <= 1889 && RURAL.test(place || "")) return "a dark bodice buttoned to the neck, a long plain skirt, a full apron, a shawl, and a white cap or sunbonnet over pinned-up hair";
+  const region = /new brunswick|chipman|queens county|nova scotia|fredericton|saint john/i.test(place || "") ? "nb"
+    : year >= 1940 && /ontario|windsor|kingston|canad|new zealand|christchurch|dunedin/i.test(place || "") ? "town" : "england";
+  return DRESS[region][sex === "F" ? "F" : "M"].find(([to]) => year <= to)[1];
+};
+
+// A greeting of the time: "hello" as an everyday greeting is a habit of the telephone age
+// (from the 1880s, and common face to face only in the twentieth century).
+const greetingFor = (year) => (year < 1900 ? "Good day." : "Hello.");
+// What is heard in a street of the time: no motor traffic before about 1905.
+const streetSounds = (year) => (year < 1905 ? "footsteps and a horse and cart in the distance; no motor traffic" : year < 1950 ? "footsteps and the quiet sounds of a street of the time" : "the quiet sounds of a street of the time");
 
 // What each person did, as the record gives it, and where and when the clip is best set.
 // The spoken job comes only from here. Each `work` entry rests on the person's own record
@@ -126,8 +207,8 @@ const DRESS = {
 const RECORD = {
   "@I5@": {
     work: { say: "a chef lecturer", dress: "a chef's white jacket and checked trousers", source: "Christchurch City Council cemeteries database, interment 143387: occupation Chef Lecturer. The air-force cook is a family story, not a record.", confidence: "confirmed" },
-    place: "Christchurch, New Zealand", here: true, year: 1975,
-    basis: "Cemetery record: 44 years in New Zealand at his death in 2010, so in New Zealand from about 1966. A chef lecturer in the 1970s and 1980s.",
+    place: "Christchurch, New Zealand", here: true, year: 1975, accent: "an English accent from the south-east of England",
+    basis: "Cemetery record: 44 years in New Zealand at his death in 2010, so in New Zealand from about 1966. A chef lecturer in the 1970s and 1980s. Born in England (probably Blean, Kent, 1936), so after nine years in New Zealand he still speaks as an Englishman.",
   },
   "@I6@": { year: 1956, basis: "Married at Totnes in 1956, aged 18; born in the Totnes district in 1937. The clip is set before she left Devon." },
   "@I7@": {
@@ -136,18 +217,28 @@ const RECORD = {
   },
   "@I14@": {
     work: { say: "a carpenter, builder and undertaker, and a local historian", dress: "shirt sleeves, a waistcoat and a tie", detail: "He wears a carpenter's apron.", source: "GEDCOM OCCU; Archaeologia Cantiana 122 obituary (apprenticed carpenter); CCA-U467 (joined his grandfather's building and undertaking firm, bought the undertaking business 1945); KAS obituary (Whitstable Historical Society 1947, books 1971-1993).", confidence: "confirmed" },
-    year: 1950, basis: "By 1950 he held the firm and had founded the Historical Society, so all four words are true at the clip's date.",
+    year: 1950, setting: "a builder's yard in a back street of Whitstable, Kent: stacked timber, a workbench, weatherboard and brick houses behind",
+    basis: "By 1950 he held the firm and had founded the Historical Society, so all four words are true at the clip's date.",
   },
   "@I15@": { place: "Whitstable, Kent, England", here: true, basis: "Wife of Wallace Harvey of Whitstable from 1934 (FreeBMD, Blean). Her birth was at Epsom, Surrey (probable)." },
   "@I17@": { place: "Whitstable, Kent, England", here: true, basis: "1911 census, Whitstable (FamilySearch, S19). Born at Womenswold." },
-  "@I32@": { place: "Newton Abbot, Devon, England", here: true, basis: "Married in the Newton Abbot district in 1924. Born at St Thomas, Exeter, in 1900." },
-  "@I33@": { place: "Teignmouth, Devon, England", basis: "Born Teignmouth (1911 census, S27); 'Newton Abbot' is only the registration district." },
+  "@I21@": {
+    work: { say: "in data centre security", source: "Mat, 10 Dec 2026 (people-public.md); GEDCOM OCCU 'Data centre security'.", confidence: "probable" },
+    place: "", year: 2000, age: 55, accent: "a Canadian accent", setting: "a quiet street in an Ontario town",
+    basis: "A clip made from a family photo is on the site. Data centre security is work of his later years, so the clip would be set about 2000, not 1975; where he lived then is not in the file (his funeral was at Stayner, Ontario).",
+  },
+  "@I32@": { place: "Newton Abbot, Devon, England", here: true, age: 24, basis: "Married in the Newton Abbot district in 1924. Born at St Thomas, Exeter, in 1900 (probable)." },
+  "@I33@": { place: "Teignmouth, Devon, England", age: 23, basis: "Born Teignmouth in 1901 (1911 census, S27); 'Newton Abbot' is only the registration district." },
+  "@I37@": { hold: "A placeholder with no first name, place or date: there is nothing true to show. (data/people-public.md still lists Brian's parents as living; the GEDCOM presumes them dead by age.)" },
+  "@I38@": { hold: "A placeholder with no first name, place or date: there is nothing true to show. (data/people-public.md still lists Brian's parents as living; the GEDCOM presumes them dead by age.)" },
   "@I39@": {
-    work: { say: "a carpenter, then a builder and undertaker", detail: "He wears a carpenter's apron, sawdust on his sleeves.", source: "1871 census (FreeCEN): carpenter, 18. CCA-U467: builder and undertaker.", confidence: "confirmed" },
+    work: { say: "a carpenter, then a builder and undertaker", dress: "shirt sleeves rolled up, a waistcoat, a collarless shirt, cord trousers and a low felt hat", detail: "He wears a carpenter's apron, sawdust on his sleeves.", source: "1871 census (FreeCEN): carpenter, 18. CCA-U467: builder and undertaker.", confidence: "confirmed" },
+    setting: "a builder's yard in a back street of Whitstable, Kent: stacked timber, a sawpit and a workbench, weatherboard cottages behind",
   },
   "@I41@": {
-    work: { say: "a mariner", detail: "He has the weathered look of a working sailor.", dress: "a seaman's cap, thick jersey and heavy jacket", source: "1871 census (FreeCEN): mariner, 63.", confidence: "confirmed" },
+    work: { say: "a mariner", detail: "He has the weathered look of a working sailor.", dress: "a knitted cap, a thick knitted jersey, a short blue jacket and wide canvas trousers", source: "1871 census (FreeCEN): mariner, 63.", confidence: "confirmed" },
   },
+  "@I50@": { year: 1705, basis: "She died in 1707: the clip is set two years before, at 28." },
   "@I51@": {
     work: { say: "a farm labourer", detail: "A cornfield and a hay-rick behind him.", dress: "a smock frock over a waistcoat, cord trousers and a low felt hat", source: "1871 census, Telegraph Cottages, Barham and Womenswold (FreeCEN): agricultural labourer, 27, with his widowed mother Rebecca.", confidence: "probable" },
     place: "Womenswold, Kent, England",
@@ -163,7 +254,9 @@ const RECORD = {
   "@I56@": { place: "Womenswold, Kent, England", basis: "In the household at Wymynswold in 1891. The Ruth with Charles at Whitstable in 1911 may be his sister Ruth (born 1851) instead, so Whitstable is not used." },
   "@I57@": { place: "Womenswold, Kent, England", basis: "In the household at Wymynswold in 1891. The Israel with Charles at Whitstable in 1911 may be his uncle Israel (born 1855) instead, so Whitstable is not used." },
   "@I58@": {
-    work: { say: "a bricklayer", detail: "A half-built brick wall behind him, a trowel in his other hand.", source: "Marriage, Sidmouth, 26 January 1891 (FreeREG): brick layer, 24; his father William Holmes, brick layer.", confidence: "confirmed" },
+    work: { say: "a bricklayer", dress: "shirt sleeves, a waistcoat, cord trousers and a cloth cap", detail: "A half-built brick wall behind him, a trowel in his other hand.", source: "Marriage, Sidmouth, 26 January 1891 (FreeREG): brick layer, 24; his father William Holmes, brick layer.", confidence: "confirmed" },
+    year: 1891, age: 24, setting: "a street of new brick villas going up in Sidmouth, Devon, the red cliffs beyond",
+    basis: "Aged 24 at his marriage at Sidmouth in January 1891.",
   },
   "@I59@": { year: 1891, age: 22, basis: "Only her baptism (1868) is dated, so the default set the clip in the year she was a baby. Set at her marriage at Sidmouth in 1891." },
   "@I60@": {
@@ -172,16 +265,18 @@ const RECORD = {
   },
   "@I61@": { place: "Teignmouth, Devon, England", from: "Beaumaris", here: true, basis: "1891 census, West Teignmouth: wife of Charles, born Beaumaris. Married at Newton Abbot district in 1886." },
   "@I62@": {
-    work: { say: "a hawker, then a fisherman", detail: "Nets and a small boat beside him.", dress: "a knitted guernsey, canvas trousers and a cloth cap", source: "Censuses (FreeCEN): hawker, 19, in 1851; fisherman, blind, in 1861 and 1871, East Teignmouth.", confidence: "confirmed" },
+    work: { say: "a hawker, then a fisherman", detail: "Nets and a small boat beside him.", dress: "a knitted guernsey, canvas trousers, sea boots and a knitted cap", source: "Censuses (FreeCEN): hawker, 19, in 1851; fisherman, blind, in 1861 and 1871, East Teignmouth.", confidence: "confirmed" },
   },
   "@I63@": {
-    work: { say: "a dealer in fish", detail: "A basket of fish on her arm.", source: "1871 census, Ivy Lane, East Teignmouth (FreeCEN): dealer in fish, 36, born Swanage, Dorset.", confidence: "confirmed" },
+    work: { say: "a dealer in fish", dress: "a print dress with a full apron, a shawl crossed over the chest, and a white cap", detail: "A basket of fish on her arm.", source: "1871 census, Ivy Lane, East Teignmouth (FreeCEN): dealer in fish, 36, born Swanage, Dorset.", confidence: "confirmed" },
     place: "Teignmouth, Devon, England", here: true, year: 1871, age: 36,
     basis: "Swanage is only her birthplace; the record finds her dealing in fish at Teignmouth.",
   },
   "@I64@": {
     work: { say: "a tailoress", detail: "She holds a needle and a half-sewn jacket.", source: "1841 census, East Hayes, West Teignmouth (FreeCEN): tailoress, 35. In 1851 she is a 'hawker's wife', which is her husband's trade, not hers. The fish dealer in data/trades.json is her daughter-in-law Ellen.", confidence: "confirmed" },
     place: "Teignmouth, Devon, England", here: true, year: 1841, age: 35,
+    setting: "a cottage doorway in a narrow street of West Teignmouth, Devon, the river and boats beyond",
+    dress: "a plain cotton dress with a fitted bodice, a white cap, a small shawl pinned across the chest and an apron",
   },
   "@I65@": {
     work: { say: "a painter", detail: "He carries a paint pot and a brush, his apron spotted with paint.", source: "FreeREG: painter at his marriage (1849) and his daughters' baptisms (1868, 1869); 1881 census, Mill Street, Sidmouth: painter, 52. Not a bricklayer: that was his son-in-law William Henry Holmes.", confidence: "probable" },
@@ -215,7 +310,7 @@ const RECORD = {
   },
   "@I80@": { place: "Windsor, Ontario, Canada", here: true, year: 1945, basis: "His son Glenn was born at Windsor in July 1945 (obituary). His own birthplace is not known." },
   "@I82@": { place: "Chipman, New Brunswick, Canada", from: "Saint John", here: true, basis: "Born and died at Saint John; married in 1907 and raised ten children at Chipman, 1908-1929." },
-  "@I84@": { place: "Chipman, New Brunswick, Canada", here: true, basis: "Mother of Leslie Glenn, born Chipman 1883; the file gives her birthplace only as 'Canada', so the default setting was a street in Ontario." },
+  "@I84@": { place: "Chipman, New Brunswick, Canada", here: true, accent: "a Maritime Canadian accent", basis: "Mother of Leslie Glenn, born Chipman 1883; the file gives her birthplace only as 'Canada', so the default setting was a street in Ontario." },
   "@I85@": { place: "Chipman, New Brunswick, Canada", from: "Ireland", here: true, year: 1850, basis: "His son Joseph was born at Chipman in November 1849; he is buried there." },
   "@I86@": { place: "Chipman, New Brunswick, Canada", from: "Nova Scotia", here: true, year: 1850, basis: "Her son Joseph was born at Chipman in 1849; she died there in 1903." },
   "@I90@": { place: "Chipman, New Brunswick, Canada", basis: "Born 'New Brunswick'; one of Leslie and Bella's ten children of Chipman; died at Chipman." },
@@ -226,16 +321,17 @@ const RECORD = {
   "@I99@": { place: "Womenswold, Kent, England", basis: "In Isaac's household at Womenswold, 1841 census." },
   "@I100@": { place: "Womenswold, Kent, England", here: true, basis: "Father of Isaac, baptised at Womenswold in 1806." },
   "@I101@": { place: "Womenswold, Kent, England", here: true, basis: "Mother of Isaac, baptised at Womenswold in 1806; 'Sarah Beer of Womenswold' in the 1802 banns (guess)." },
-  "@I102@": { place: "Womenswold, Kent, England", year: 1863, basis: "Only his baptism (1833) is dated, so the default set the clip in the year he was a baby. He may have died young (not in the 1841 list)." },
+  "@I102@": { place: "Womenswold, Kent, England", year: 1863, hold: "Only his baptism (1833) is known, and he is not in his parents' household in 1841: he probably died as a child. A grown man in 1863 would be a guess shown as fact.", basis: "Only his baptism (1833) is dated. He may have died young (not in the 1841 list)." },
+  "@I103@": { year: 1965, age: 20, setting: "a street of a small Welsh town", basis: "Born in Wales in 1945; buried at Stayner, Ontario. When he left Wales is not known, so the clip is set at 20, in Wales. His parents married at Hay in 1935 and his mother died there in 1964 (FreeBMD, probable)." },
   "@I107@": {
     work: { say: "a gardener at Howletts", detail: "He holds a spade and wears a gardener's green baize apron.", dress: "shirt sleeves, a waistcoat, cord trousers and a low felt hat", source: "FreeREG, Bekesbourne baptisms 1847-1859: Samuel Jenner, gardener, of Howletts.", confidence: "probable" },
-    place: "Bekesbourne, Kent, England", here: true, year: 1850,
+    place: "Bekesbourne, Kent, England", here: true, year: 1850, age: 27,
     setting: "the walled kitchen garden of a country house at Bekesbourne, near Canterbury, Kent: fruit trees trained on old brick walls, rows of vegetables",
-    basis: "The default setting (Hay, in Wales) and a Welsh accent came from an unrelated picture caption.",
+    basis: "Born about 1823 (Round 17, probable). The default setting (Hay, in Wales) and a Welsh accent came from an unrelated picture caption.",
   },
   "@I108@": { place: "Bekesbourne, Kent, England", here: true, basis: "Wife of Samuel Jenner of Howletts; buried at Bekesbourne 1854. Her birthplace is not known." },
   "@I109@": {
-    work: { say: "a painter", detail: "He carries a paint pot and a brush, his apron spotted with paint.", source: "FreeREG: 'William Radford, painter' at his son's baptism (1828) and his son's marriage (1849).", confidence: "confirmed" },
+    work: { say: "a painter", dress: "a round felt hat, a short jacket, waistcoat, a neckerchief and trousers", detail: "He carries a paint pot and a brush, his apron spotted with paint.", source: "FreeREG: 'William Radford, painter' at his son's baptism (1828) and his son's marriage (1849).", confidence: "confirmed" },
   },
   "@I110@": { place: "Sidmouth, Devon, England", here: true, basis: "Mother at her son's baptism at Sidmouth, 1828; witness at his marriage, 1849." },
   "@I111@": {
@@ -244,10 +340,12 @@ const RECORD = {
   },
   "@I115@": {
     work: { say: "a shoemaker", detail: "He wears a leather apron and holds a half-made boot.", dress: "shirt sleeves, a waistcoat and a cloth cap", source: "FreeREG, Beaumaris, baptism of Ann Jane Hope, 12 October 1865: father Robert Hope, shoemaker, of the Green.", confidence: "probable" },
+    setting: "the Green at Beaumaris, Anglesey: the castle walls on one side, the Menai Strait and the mountains of Snowdonia across the water",
   },
-  "@I121@": { place: "Forden, Montgomeryshire, Wales", here: true, basis: "Raised at Llandyssil (Forden district); married there 1912; son John born Forden 1913. Shrewsbury is only where she died, in 1983." },
+  "@I121@": { place: "Forden, Montgomeryshire, Wales", here: true, accent: "a Welsh border accent of Montgomeryshire", basis: "Born at Seaforth, Lancashire (1891 census), but raised from a baby at Llandyssil (Forden district); married there 1912; son John born Forden 1913. Shrewsbury is only where she died, in 1983." },
+  "@I122@": { year: 1933, age: 20, basis: "Born Forden 1913; married at Hay in 1935, where he then lived. The clip is set at Forden before he married." },
   "@I123@": { year: 1934, age: 19, basis: "Born Swindon 1915; married at Hay in 1935. The clip is set at Swindon before she married." },
-  "@I124@": { recent: true, basis: "Presumed deceased (guess): mother of a woman born in the 1940s, so probably died within living memory. Place unknown." },
+  "@I124@": { recent: true, hold: "No place or date is in the record, so the clip could show only a guess. Ask the family for a photograph: they gave one of her husband.", basis: "Presumed deceased (guess): mother of a woman born in the 1940s, so probably died within living memory. Place unknown." },
   "@I125@": { recent: true, basis: "Presumed deceased (guess): father of a woman born in the 1940s, so probably died within living memory. Place unknown." },
   "@I126@": { place: "Swindon, Wiltshire, England", from: "Wincanton", here: true, basis: "At Swindon in 1891 and 1901; married and died there." },
   "@I127@": { place: "Swindon, Wiltshire, England", here: true, accent: "a West Country accent", basis: "Born Waltham Cross 1886; at Swindon from 1891 (aged 4); married and died there." },
@@ -257,6 +355,7 @@ const RECORD = {
   },
   "@I129@": { name: "Alice Griffiths", place: "Swindon, Wiltshire, England", here: true, year: 1891, basis: "Wife of John Griffiths at Swindon in 1891 and 1901; her maiden name is unknown, so she speaks her married name." },
   "@I130@": { name: "Tomozine Kemp", place: "Swindon, Wiltshire, England", basis: "Born Swindon; Mrs Kemp until she married Charles White in 1889; maiden name unknown." },
+  "@I132@": { place: "Llandyssil, Montgomeryshire, Wales", here: true, year: 1880, basis: "Husband of Mary Matilda Owen of Llandyssil; their daughter Ellen was born about 1876 (1891 census). He died before 1891, when Mary was a widow. His birthplace and age are not known." },
   "@I133@": { place: "", setting: "a quiet residential street in a Canadian town", basis: "Her birthplace is not in the file. She moved to Kingston only at 82, so 'from Kingston' was wrong." },
 };
 
@@ -268,15 +367,10 @@ const LOCAL_SETTING = [
   [/birchington/i, "the square at Birchington, near Margate, on the north Kent coast: flint cottages and a coaching inn"],
   [/bekesbourne/i, "a lane at Bekesbourne, near Canterbury, Kent: hop gardens, a flint church and the park of a country house"],
   [/barham/i, "the village of Barham on the chalk downs of east Kent: flint cottages, cornfields and the downs behind"],
+  [/salcombe regis/i, "the combe at Salcombe Regis, near Sidmouth, Devon: a small stone church, red-earth fields and green hills running down to the sea"],
+  [/llandyssil/i, "the parish of Llandyssil, near Montgomery, in the Welsh border hills: small hill farms, hedged fields and a stone church"],
 ];
 
-// The era's everyday clothes, for a clip whose year is moved off the film's own.
-const ERA_HAT = {
-  stuart: { M: "brim", F: "coif" }, "early-georgian": { M: "tricorn", F: "mob" }, georgian: { M: "tricorn", F: "bonnet" },
-  victorian: { M: "top", F: "bonnet" }, edwardian: { M: "bowler", F: "wide" }, wars: { M: "cap", F: "cloche" },
-  postwar: { M: "trilby", F: "" }, "late-century": { M: "", F: "" }, now: { M: "", F: "" },
-};
-const eraOf = (year) => eras.find((era) => year >= era.from && year <= era.to) || null;
 const words = (text) => text.split(/\s+/).filter(Boolean).length;
 
 // Every recorded trade or OCCU line must have a spoken form above, and nothing else may.
@@ -302,6 +396,7 @@ const ACCENTS = [
   [/swindon|wiltshire|bristol|gloucester|cirencester|somerset|dorset|swanage/i, "a West Country accent"],
   [/london|middlesex|surrey|hertford|greenwich|epsom/i, "a London accent"],
   [/singapore/i, "an English accent"],
+  [/lancashire|seaforth|cheshire|liverpool/i, "a Lancashire accent"],
   [/edinburgh|scotland/i, "a Scottish accent"],
   [/ireland|cork|dublin/i, "an Irish accent"],
 ];
@@ -312,6 +407,7 @@ const out = [];
 const lines = [];
 let count = 0;
 let living = 0;
+let held = 0;
 for (const person of archive.people) {
   if (person.living) {
     living += 1;
@@ -324,26 +420,31 @@ for (const person of archive.people) {
   const span = lifespan(person);
   const first = script.shots[0];
   // A painted stand-in is never a start frame: only a real, credited picture is.
+  // It must also show about the clip's own time: a photograph of 1900 is no start for a clip of 1722.
   const startFrame = script.shots.find((shot) => !shot.painted) || null;
   const birthPlace = (person.publicFacts.find((fact) => fact.tag === "BIRT" && fact.place) || person.publicFacts.find((fact) => fact.place))?.place || "";
   const place = rec.place ?? birthPlace;
   const sex = script.sex;
-  const defaultYear = span?.from ? Math.min(span.from + 30, span.to ?? 2026) : first.year;
+  // Grown, about thirty, and never in or after the year they died.
+  const defaultYear = span?.from ? Math.min(span.from + 30, (span.to ?? 2026) - 2) : first.year;
   const year = rec.year || defaultYear;
-  const era = rec.year ? eraOf(year) : null;
-  const hat = era ? ERA_HAT[era.id]?.[sex === "F" ? "F" : "M"] ?? "" : script.costume.hat;
-  let dress = (DRESS[sex] || DRESS.M)[hat] || (DRESS[sex] || DRESS.M)[""];
-  // A tricorn is out of date after the 1790s: give the round hat of the time instead.
-  if (hat === "tricorn" && year >= 1795) dress = "a round felt hat, a plain cutaway coat, waistcoat, breeches and stockings";
-  dress = work?.dress || rec.dress || dress;
+  const frameYear = startFrame ? pictureYear(pictures.find((meta) => meta.file === startFrame.file) || {}) : null;
+  const frame = startFrame && frameYear && Math.abs(frameYear - year) <= 20 ? startFrame : null;
+  const grown = !(span?.from && span?.to && span.to - span.from < 18);
+  if (grown && span?.to && year > span.to) checks.push(`${person.id} ${script.name}: the clip year ${year} is after their death (${span.to})`);
+  if (grown && span?.from && year < span.from + 15) checks.push(`${person.id} ${script.name}: the clip year ${year} is before they were grown`);
+  const dress = work?.dress || rec.dress || dressFor(year, sex, `${place} ${rec.setting || ""}`);
   const detail = work?.detail || "";
-  const age = rec.age ?? (rec.year && span?.from ? year - span.from : null);
-  const adult = age !== null ? `about ${age} years old` : span?.from ? `about ${Math.min(45, Math.max(25, (span.to ?? span.from + 60) - span.from > 40 ? 35 : 28))} years old` : "an adult";
+  // The age in the clip is the age in its year, wherever the record gives a birth year.
+  const age = rec.age ?? (span?.from ? year - span.from : null);
+  const adult = age !== null ? `about ${age} years old` : "an adult";
   const who = sex === "F" ? (age !== null && age < 18 ? "girl" : "woman") : (age !== null && age < 18 ? "boy" : "man");
   const recent = rec.recent || Boolean(span?.to && span.to >= 1990);
   const young = span?.from && span?.to && span.to - span.from < 18;
+  // A clip that should not be made: a family photo clip exists, or the record cannot carry one.
+  const hold = photoClips.has(person.id) ? "A clip made from a family photo is already on the site (data/imagined.json), so no imagined clip is needed." : rec.hold || "";
   count += 1;
-  const look = LOOK[era?.palette || first.palette] || LOOK.sepia;
+  const look = lookFor(year);
   const he = sex === "F" ? "she" : "he";
   const his = sex === "F" ? "her" : "his";
   const him = sex === "F" ? "her" : "him";
@@ -360,14 +461,20 @@ for (const person of archive.people) {
   const where = !town ? "" : rec.from ? `, from ${rec.from}, here in ${town}` : rec.here ? `, here in ${town}` : `, from ${town}`;
   // What they say: their name, their work where the record gives it, and their town;
   // or, with no work in the record, what work was usual there and then.
-  const line = !named ? ""
-    : work ? `Hello. I'm ${spokenName}, ${work.say}${town ? `, ${rec.from ? `from ${rec.from}, ` : ""}here in ${town}` : ""}.`
-    : common ? `Hello. I'm ${spokenName}${where}, ${common.say}.`
-    : `Hello. I'm ${spokenName}${where}.`;
+  const hello = greetingFor(year);
+  let line = !named ? ""
+    : work ? `${hello} I'm ${spokenName}, ${work.say}${town ? `, ${rec.from ? `from ${rec.from}, ` : ""}here in ${town}` : ""}.`
+    : common ? `${hello} I'm ${spokenName}${where}, ${common.say}.`
+    : `${hello} I'm ${spokenName}${where}.`;
+  // A two-word greeting that makes the line too long to say is left off.
+  if (line && words(line) > 20 && line.startsWith(hello)) line = line.slice(hello.length).trim();
   if (line && words(line) > 20) checks.push(`${person.id} ${spokenName}: the line is ${words(line)} words, too long to say in six seconds`);
-  const accent = rec.accent || accentFor(rec.from || "") || accentFor(birthPlace) || accentFor(place) || accentFor(settingBase) || "an English accent of the time";
-  const sounds = /shore|beach|harbour|sea\b|coast|bay|quays|seafront|mudflats/i.test(settingBase) ? "gulls and small waves" : /street|market|town|square/i.test(settingBase) ? "the quiet sounds of a street of the time" : "birdsong and a little wind";
-  const decade = `${Math.floor(year / 10) * 10}s`;
+  // Where the record names no place, no accent is guessed.
+  const accent = rec.accent || accentFor(rec.from || "") || accentFor(birthPlace) || accentFor(place) || accentFor(settingBase) || "";
+  const sounds = /shore|beach|harbour|sea\b|coast|bay|quays|seafront|mudflats|strait/i.test(settingBase) ? "gulls and small waves" : /street|market|town|square/i.test(settingBase) ? streetSounds(year) : "birdsong and a little wind";
+  // "The 1700s" could be read as the whole century: the first decade is named in full.
+  const tens = Math.floor(year / 10) * 10;
+  const decade = tens % 100 === 0 ? `decade ${tens}-${tens + 9}` : `${tens}s`;
   lines.push({ id: person.id.replace(/@/g, ""), name: script.name, years: script.years, place: town, year, line, work: work ? { say: work.say, source: work.source, confidence: work.confidence } : null, common: common ? { id: common.id, say: common.say, basis: common.basis } : null, basis: rec.basis || "", young: Boolean(young), recent });
   const prompt = [
     `An ordinary ${who} of the ${decade} waves and introduces ${sex === "F" ? "herself" : "himself"}${town ? ` in ${town}` : ""}, in about ${year}.`,
@@ -377,7 +484,7 @@ for (const person of archive.people) {
     `Setting: ${setting}.`,
     "",
     line
-      ? `Action: ${he} turns to the camera, smiles a little and raises one hand in a friendly wave. In ${accent}, ${he} says: "${line}" ${He} lowers ${his} hand and stands at ease.`
+      ? `Action: ${he} turns to the camera, smiles a little and raises one hand in a friendly wave. ${accent ? `In ${accent}, ${he}` : He} says: "${line}" ${He} lowers ${his} hand and stands at ease.`
       : `Action: ${he} turns to the camera, smiles a little and raises one hand in a friendly wave, then lowers it and stands at ease. ${He} does not speak.`,
     "",
     `Camera: medium-wide shot at eye level, a slow steady push-in, with ${him} kept in the centre of the frame.`,
@@ -388,15 +495,16 @@ for (const person of archive.people) {
     "",
     "No on-screen text, captions, subtitles or watermarks. Nothing modern.",
   ].join("\n").replace(/^Action: (\w)/m, (m, c) => `Action: ${c.toUpperCase()}`);
-  if (!young) flow.push({ id: person.id.replace(/@/g, ""), title: `${script.name} (${script.years})`, recent, prompt });
+  if (!young && hold) held += 1;
+  if (!young && !hold) flow.push({ id: person.id.replace(/@/g, ""), title: `${script.name} (${script.years})`, recent, prompt });
   out.push(`## ${script.name} (${script.years})
 
-${script.kin ? `${script.kin}. ` : ""}Record id \`${person.id}\`.${young ? "\n\n**No prompt: died young. Left to the family.**" : ""}${recent ? "\n\n> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share." : ""}
+${script.kin ? `${script.kin}. ` : ""}Record id \`${person.id}\`.${young ? "\n\n**No prompt: died young. Left to the family.**" : ""}${!young && hold ? `\n\n**Not in the list to make: ${hold}**` : ""}${recent ? "\n\n> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share." : ""}
 
 What the site's film says, from the record:
 ${[script.intro, ...script.shots.map((shot) => shot.line + (shot.note ? ` _(${shot.note.toLowerCase()})_` : "")).filter(Boolean), script.kinLine].filter(Boolean).map((line) => `- ${line}`).join("\n")}
-${young ? "" : `
-${startFrame ? `Start frame (optional, for image-to-video): \`assets/images/${startFrame.file}\`: ${startFrame.caption}. ${startFrame.credit}${/BY-SA/i.test(startFrame.license) ? " Share-alike: a video made from it must carry the same licence and credit." : ""}` : "No credited picture of this place and time is in the archive yet: make the clip from the prompt alone."}
+${young || hold ? "" : `
+${frame ? `Start frame (optional, for image-to-video): \`assets/images/${frame.file}\`: ${frame.caption}. ${frame.credit}${/BY-SA/i.test(frame.license) ? " Share-alike: a video made from it must carry the same licence and credit." : ""}` : "No credited picture of this place within twenty years of the clip's year is in the archive yet: make the clip from the prompt alone."}
 
 **Prompt**
 
@@ -418,7 +526,7 @@ Then add to \`data/imagined.json\` under \`people\`:
 
 const head = `# Ten-second video prompts
 
-One prompt for each of the ${count} people in the file who have died and whom the record can date. Made by \`node scripts/video-prompts.mjs\` from the same facts as the site's own films; run it again after the GEDCOM changes. There are no prompts for the ${living} living people.
+One prompt for each of the ${count} people in the file who have died and whom the record can date. Made by \`node scripts/video-prompts.mjs\` from the same facts as the site's own films; run it again after the GEDCOM changes. There are no prompts for the ${living} living people. ${held} more are held back and left out of the list to make, each with its reason: a clip from a family photo already exists, or the record cannot carry a clip.
 
 How to use them:
 
@@ -430,7 +538,7 @@ How to use them:
 
 No clip is ever made for a living person. For someone within living memory, ask the family first.
 
-What each person says they did comes only from their own record (the \`RECORD\` table in \`scripts/video-prompts.mjs\`, which cites it). Where the record gives no work, they say instead what work was common in their place and time, from \`data/common-work.json\`, and that work is shown in the background, never on them. Run \`node scripts/video-prompts.mjs --lines\` to see every line with its source or basis; \`docs/clip-review.md\` is the review of December 2026.
+What each person says they did comes only from their own record (the \`RECORD\` table in \`scripts/video-prompts.mjs\`, which cites it). Where the record gives no work, they say instead what work was common in their place and time, from \`data/common-work.json\`, and that work is shown in the background, never on them. Run \`node scripts/video-prompts.mjs --lines\` to see every line with its source or basis; \`docs/clip-review.md\` is the review of the spoken jobs, and \`docs/history-review.md\` the review of dress, setting, look, sound and accent by date (December 2026).
 
 `;
 mkdirSync(new URL("docs/", root), { recursive: true });

@@ -116,7 +116,31 @@ const COSTUME = {
   "late-century": { M: { hat: "", coat: "jacket", legs: "trousers" }, F: { hat: "", skirt: "", waist: 0.54, hair: "bob" } },
   now: { M: { hat: "", coat: "jacket", legs: "trousers" }, F: { hat: "", skirt: "", waist: 0.54, hair: "bob" } },
 };
-const TRADE_HAT = { mariner: "seacap", nurse: "nursecap" };
+// Within an era, dress changed: these refine the era's figure by the year it is dressed for.
+// Ordinary working people, not the fashionable: the tricorn went out of everyday wear in the
+// 1790s; a working man wore a low felt hat (not a top hat) from the 1830s, a bowler or
+// billycock from the 1870s and a cloth cap from the 1890s; women wore the bustle in the
+// 1870s and 1880s, full sleeves in the 1890s, mid-calf skirts from 1915 and the cloche
+// only in the 1920s. The basis of each is in docs/history-review.md.
+const COSTUME_BY_YEAR = [
+  { from: 1690, to: 1726, M: { hat: "tricorn" } },
+  { from: 1790, to: 1819, M: { hat: "round" } },
+  { from: 1820, to: 1836, M: { hat: "round", coat: "jacket", legs: "trousers" } },
+  { from: 1775, to: 1794, F: { hat: "mob", skirt: "full", waist: 0.56 } },
+  { from: 1825, to: 1836, F: { skirt: "full", waist: 0.58 } },
+  { from: 1837, to: 1874, M: { hat: "felt", coat: "jacket" }, F: { skirt: "full" } },
+  { from: 1875, to: 1889, F: { hat: "bonnet", skirt: "bustle", waist: 0.56, bun: true } },
+  { from: 1877, to: 1882, F: { skirt: "column", waist: 0.56 } },
+  { from: 1890, to: 1913, M: { hat: "cap" } },
+  { from: 1890, to: 1899, F: { hat: "boater" } },
+  { from: 1914, to: 1919, F: { hat: "wide", skirt: "calf", waist: 0.56, bun: true } },
+  { from: 1920, to: 1924, F: { skirt: "calf" } },
+  { from: 1930, to: 1938, F: { hat: "tilt", skirt: "calf", waist: 0.56 } },
+  { from: 1939, to: 1944, F: { hat: "tilt", skirt: "knee", waist: 0.56 } },
+  { from: 1960, to: 1964, M: { hat: "" } },
+  { from: 1965, to: 1969, F: { skirt: "knee", hair: "set" } },
+];
+const TRADE_HAT = { mariner: "seacap", fisherman: "seacap", nurse: "nursecap" };
 
 const NUMBER_WORDS = ["", "", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 
@@ -1197,7 +1221,7 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
       era: startEra && eraFits(startEra, beats.map((beat) => beat.place || "").join(" | ")) ? startEra.title : "",
       place: cleanPlace(beats[0].place || "").replace(/^the /, ""),
     },
-    costume: costumeFor((eraForYear(content, adultYear) || startEra || shots[0].era)?.id, person.sex, trade),
+    costume: costumeFor((eraForYear(content, adultYear) || startEra || shots[0].era)?.id, person.sex, trade, adultYear),
     endsInDeath: Boolean(end),
     deathEra: deathEra?.id || "",
     region: placeKeys(anyPlace).region[0] || placeKeys(anyPlace).exact[0] || "",
@@ -1212,10 +1236,17 @@ export function filmScript(person, { archive, content, kinship, pictures = [] })
   };
 }
 
-function costumeFor(eraId, sex, trade) {
+export function costumeFor(eraId, sex, trade, year) {
   const set = COSTUME[eraId] || COSTUME.victorian;
-  const base = { ...(sex === "F" ? set.F : set.M), sex: sex === "F" ? "F" : "M" };
-  if (TRADE_HAT[trade] && base.sex === "M" && trade === "mariner") base.hat = TRADE_HAT[trade];
+  const key = sex === "F" ? "F" : "M";
+  const base = { ...set[key], sex: key };
+  if (Number.isFinite(year)) {
+    for (const rule of COSTUME_BY_YEAR) if (rule[key] && year >= rule.from && year <= rule.to) Object.assign(base, rule[key]);
+  }
+  // A seaman's cap for the men of the sea, a nurse's cap for the nurse.
+  if (TRADE_HAT[trade] && (key === "M") === (trade !== "nurse")) base.hat = TRADE_HAT[trade];
+  // A farm labourer's smock frock reaches the knee, like a long coat.
+  if (trade === "farm-labourer" && key === "M" && (!Number.isFinite(year) || year < 1890)) Object.assign(base, { coat: "long", hat: "felt" });
   if (trade === "carpenter" || trade === "builder-undertaker") base.apron = true;
   return base;
 }
@@ -1465,11 +1496,11 @@ function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, 
   const sh = female ? 0.098 : 0.118;
   const waist = female ? costume.waist || 0.56 : 0.52;
   const skirt = female ? costume.skirt : "";
-  const longSkirt = female && ["bell", "full", "column", "aline"].includes(skirt);
+  const longSkirt = female && ["bell", "full", "column", "aline", "bustle"].includes(skirt);
 
   // Legs and shoes, unless a long skirt hides them.
   if (!longSkirt) {
-    const top = female ? (skirt === "knee" ? 0.33 : skirt === "swing" ? 0.26 : 0.46) : 0.48;
+    const top = female ? (skirt === "knee" ? 0.33 : skirt === "swing" ? 0.26 : skirt === "calf" ? 0.2 : 0.46) : 0.48;
     const breeches = costume.legs === "breeches";
     for (const side of [-1, 1]) {
       const hx = side * 0.042;
@@ -1543,6 +1574,17 @@ function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, 
         f.quadraticCurveTo(-0.12, 0.25, -0.15, 0.005);
         hemWave(-0.15, 0.2, 0.0);
         f.quadraticCurveTo(0.14, 0.25, 0.066, waist + 0.005);
+      } else if (skirt === "bustle") {
+        // The 1870s and 1880s: flat in front, drawn back and held out behind (the figure faces right).
+        f.bezierCurveTo(-0.17, waist + 0.03, -0.24, waist - 0.04, -0.2, waist - 0.16);
+        f.quadraticCurveTo(-0.15, 0.2, -0.17, 0.005);
+        hemWave(-0.17, 0.12, 0.005);
+        f.quadraticCurveTo(0.1, 0.28, 0.066, waist + 0.005);
+      } else if (skirt === "calf") {
+        // 1915 to the early 1920s, and the 1930s: to the middle of the calf.
+        f.quadraticCurveTo(-0.11, 0.35, -0.125, 0.17);
+        hemWave(-0.125, 0.125, 0.17);
+        f.quadraticCurveTo(0.11, 0.35, 0.066, waist + 0.005);
       } else if (skirt === "knee") {
         f.quadraticCurveTo(-0.1, 0.42, -0.115, 0.3);
         hemWave(-0.115, 0.115, 0.3);
@@ -1603,7 +1645,7 @@ function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, 
     f.lineTo(0.024, 0.82);
   });
   // Hair.
-  if (female && (costume.bun || costume.hat === "bonnet" || costume.hat === "wide" || costume.hat === "mob")) {
+  if (female && (costume.bun || ["bonnet", "wide", "mob", "boater", "tilt"].includes(costume.hat))) {
     shape(() => f.ellipse(-0.055, 0.93, 0.03, 0.028, 0, 0, Math.PI * 2));
   }
   if (female && costume.hair === "bob") {
@@ -1631,6 +1673,24 @@ function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, 
       f.quadraticCurveTo(-0.052, 1.04, -0.05, 1.105);
       f.quadraticCurveTo(0.005, 1.112, 0.058, 1.105);
       f.quadraticCurveTo(0.06, 1.04, 0.054, 0.968);
+    });
+  } else if (hat === "round") {
+    // The round hat of 1790-1836: a tall crown a little wider at the top, a narrow brim.
+    brim(0.074, 0.968, 0.011, -0.03);
+    shape(() => {
+      f.moveTo(-0.044, 0.968);
+      f.lineTo(-0.05, 1.05);
+      f.quadraticCurveTo(0.005, 1.058, 0.06, 1.05);
+      f.lineTo(0.052, 0.968);
+    });
+  } else if (hat === "felt") {
+    // A working man's low-crowned felt hat (wideawake or billycock), 1830s-1880s.
+    brim(0.092, 0.966, 0.012, -0.05);
+    shape(() => {
+      f.moveTo(-0.046, 0.966);
+      f.quadraticCurveTo(-0.05, 1.02, -0.03, 1.03);
+      f.quadraticCurveTo(0.005, 1.036, 0.04, 1.03);
+      f.quadraticCurveTo(0.056, 1.02, 0.052, 0.966);
     });
   } else if (hat === "bowler") {
     brim(0.075, 0.966, 0.011, -0.04);
@@ -1676,6 +1736,19 @@ function drawFigure(ctx, costume, x, feet, h, { wave = 0, swing = 0, alpha = 1, 
   } else if (hat === "wide") {
     brim(0.16, 0.972, 0.02, -0.1);
     shape(() => f.ellipse(-0.005, 0.985, 0.06, 0.045, -0.1, 0, Math.PI));
+  } else if (hat === "boater") {
+    // The 1890s straw boater: a flat brim and a low flat crown, worn on pinned-up hair.
+    brim(0.1, 0.982, 0.01, -0.06);
+    shape(() => {
+      f.moveTo(-0.05, 0.982);
+      f.lineTo(-0.048, 1.022);
+      f.lineTo(0.056, 1.016);
+      f.lineTo(0.054, 0.978);
+    });
+  } else if (hat === "tilt") {
+    // A small hat tipped over one eye, the 1930s and 1940s.
+    shape(() => f.ellipse(0.01, 0.99, 0.07, 0.014, -0.22, 0, Math.PI * 2));
+    shape(() => f.ellipse(0.0, 0.998, 0.04, 0.028, -0.22, 0, Math.PI));
   } else if (hat === "cloche") {
     shape(() => {
       f.moveTo(-0.07, 0.9);
