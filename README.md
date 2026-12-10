@@ -86,7 +86,7 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 | `scripts/validate.mjs` | Checks eras, trades, lives and credits against the GEDCOM and the images folder. |
 | `GROK.md` | The contract for research contributions: files, rules, branches. |
 | `assets/images/` | Photographs stored with the site. |
-| `family-photos/` | The family's own photos, from which the photo clips are made, named by record id. In the repository by the family's leave, but not copied to the website. |
+| `family-photos/` | The family's own photos, from which the photo clips are made, named by record id. In the repository by the family's leave; the Pages workflow leaves the folder out of the website (with **Source** set to **GitHub Actions**, below). |
 | `assets/brand/` | The app icons and the picture shown when a link is shared (`og:image` in `index.html`, which needs the site's full address: change it there if the site moves). |
 | `assets/thumbs/` | 640-pixel copies of the same photographs, for the tiles, faces and lights that show them small. Made by `python3 scripts/thumbs.py`; a missing one falls back to the full picture. |
 | `assets/audio/shore.mp3` | Optional shore sound. Off until someone turns it on. |
@@ -150,6 +150,8 @@ The workflow publishes on every push to `main`.
 1. Open the repository on GitHub.
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+
+If Source is left on **Deploy from a branch**, GitHub's own "pages build and deployment" also runs on every push and publishes the whole branch, unchecked and with `family-photos/` in it; whichever of the two finishes last is what the site shows.
 
 The workflow also calls `actions/configure-pages` with `enablement: true`, which usually creates the Pages site by itself; if the deploy step still fails with “Ensure GitHub Pages has been enabled”, do the step above once. The first run appears under **Actions** as “Deploy GitHub Pages”. The site URL is on that run, and under Settings → Pages. No Jekyll build is used (`.nojekyll` is in the repo). Paths are relative, so the site works at a project URL such as `https://<user>.github.io/familytree/`.
 
