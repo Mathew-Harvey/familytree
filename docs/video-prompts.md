@@ -3341,13 +3341,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a street of a small Welsh town. In the background, not with him: green hills and a distant works chimney.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Hello. I'm Ernest Millington. My father was born at Forden, and my mother came from Swindon." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Welsh border accent of the Wye valley, gently lilting, he says: "Hello. I'm Ernest Millington. My father was born at Forden, and my mother came from Swindon." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a 1960s or 1970s Super 8 colour home movie: warm, slightly faded colour, soft grain. Clothes, buildings and objects true to the 1960s.
 >
-> Audio: his voice, with a lilting Welsh accent; the quiet sounds of a street of the time. No music.
+> Audio: his voice, with a soft Welsh border accent of the Wye valley; the quiet sounds of a street of the time. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3896,7 +3896,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a village in the hills of mid Wales. In the background, not with her: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, she says: "Hello. I'm Rhoda Winifred Owen. A widow, Mary Owen, brought me up, and I married Cyril Millington." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech, she says: "Hello. I'm Rhoda Winifred Owen. A widow, Mary Owen, brought me up, and I married Cyril Millington." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -3941,13 +3941,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a village in the hills of mid Wales. In the background, not with him: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Hello. I'm John Millington. Offa's Dyke, the old border bank, runs right through our parish." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech, he says: "Hello. I'm John Millington. Offa's Dyke, the old border bank, runs right through our parish." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1930s.
 >
-> Audio: his voice, with a lilting Welsh accent; birdsong and a little wind. No music.
+> Audio: his voice, with a Welsh border accent of Montgomeryshire; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4320,13 +4320,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the parish of Llandyssil, near Montgomery, in the Welsh border hills: small hill farms, hedged fields and a stone church. In the background, not with her: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, she says: "Good day. I'm Mary Owen, born and bred in this parish, with a little girl, Ellen." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech, she says: "Good day. I'm Mary Owen, born and bred in this parish, with a little girl, Ellen." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1870s.
 >
-> Audio: her voice, with a lilting Welsh accent; birdsong and a little wind. No music.
+> Audio: her voice, with a Welsh border accent of Montgomeryshire; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -4365,13 +4365,13 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the parish of Llandyssil, near Montgomery, in the Welsh border hills: small hill farms, hedged fields and a stone church. In the background, not with him: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a lilting Welsh accent, he says: "Good day. I'm Maurice Owen. Our Ellen will start school soon; it's the law now." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech, he says: "Good day. I'm Maurice Owen. Our Ellen will start school soon; it's the law now." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of a Victorian photograph brought to life: warm sepia tone, soft edges, faint grain. Clothes, buildings and objects true to the 1880s.
 >
-> Audio: his voice, with a lilting Welsh accent; birdsong and a little wind. No music.
+> Audio: his voice, with a Welsh border accent of Montgomeryshire; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 

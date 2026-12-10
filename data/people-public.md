@@ -286,7 +286,7 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 
 ## Evaline Hodges (presumed deceased)
 - Carol's mother (Carol is Skye's adoptive mother, living, given name only). Name as given by Mat (told 9 Dec 2026), spelling not checked against any record. CONFIRMED only as named by Mat; dates and places unknown.
-- **Presumed deceased (guess):** no death record found, but she is the mother of a woman born in the 1940s. Married Ed Hodges (@F46@); children Carol and Daphne (both living, given names only).
+- **Presumed deceased (guess):** no death record found, but she is the mother of a woman born in the 1940s. Married Ed Hodges (@F46@); children Carol (living, given name only) and Daphne Jean Kingsbury (@I133@, 1939–2023).
 - Searches 9 Dec 2026 found no obituary: Find a Grave (Evaline, Eveline, Evalyn Hodges: no Ontario match; no Hodges in Stayner Union or Red Bank cemeteries), Echovita, web search. Source: Mat, told 9 Dec 2026.
 
 ## Edward "Ed" Hodges (presumed deceased)

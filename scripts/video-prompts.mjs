@@ -342,7 +342,7 @@ const RECORD = {
       "No on-screen text, captions, subtitles or watermarks. Nothing modern.",
     ].join("\n"),
   },
-  "@I103@": { year: 1965, age: 20, setting: "a street of a small Welsh town", basis: "Born in Wales in 1945; buried at Stayner, Ontario. When he left Wales is not known, so the clip is set at 20, in Wales. His parents married at Hay in 1935 and his mother died there in 1964 (FreeBMD, probable)." },
+  "@I103@": { year: 1965, age: 20, accent: "a soft Welsh border accent of the Wye valley, gently lilting", setting: "a street of a small Welsh town", basis: "Born in Wales in 1945, probably in the Hay district, where his parents had married in 1935 and lived (so his accent is that of the Welsh border there); buried at Stayner, Ontario. When he left Wales is not known, so the clip is set at 20, in Wales. His parents married at Hay in 1935 and his mother died there in 1964 (FreeBMD, probable)." },
   "@I107@": {
     work: { say: "a gardener at Howletts", detail: "He holds a spade and wears a gardener's green baize apron.", dress: "shirt sleeves, a waistcoat, cord trousers and a low felt hat", source: "FreeREG, Bekesbourne baptisms 1847-1859: Samuel Jenner, gardener, of Howletts.", confidence: "probable" },
     place: "Bekesbourne, Kent, England", here: true, year: 1850, age: 27,
@@ -362,7 +362,7 @@ const RECORD = {
     work: { say: "a shoemaker", detail: "He wears a leather apron and holds a half-made boot.", dress: "shirt sleeves, a waistcoat and a cloth cap", source: "FreeREG, Beaumaris, baptism of Ann Jane Hope, 12 October 1865: father Robert Hope, shoemaker, of the Green.", confidence: "probable" },
     setting: "the Green at Beaumaris, Anglesey: the castle walls on one side, the Menai Strait and the mountains of Snowdonia across the water",
   },
-  "@I121@": { place: "Forden, Montgomeryshire, Wales", here: true, accent: "a Welsh border accent of Montgomeryshire", basis: "Born at Seaforth, Lancashire (1891 census), but raised from a baby at Llandyssil (Forden district); married there 1912; son John born Forden 1913. Shrewsbury is only where she died, in 1983." },
+  "@I121@": { place: "Forden, Montgomeryshire, Wales", here: true, accent: "a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech", basis: "Born at Seaforth, Lancashire (1891 census), but raised from a baby at Llandyssil (Forden district); married there 1912; son John born Forden 1913. Shrewsbury is only where she died, in 1983." },
   "@I122@": { year: 1933, age: 20, basis: "Born Forden 1913; married at Hay in 1935, where he then lived. The clip is set at Forden before he married." },
   "@I123@": { year: 1934, age: 19, basis: "Born Swindon 1915; married at Hay in 1935. The clip is set at Swindon before she married." },
   "@I124@": { place: "Ontario, Canada", here: true, year: 1950, age: 35, recent: true, accent: "a Canadian accent", setting: "a quiet residential street in a small Ontario town, clapboard houses and maple trees", basis: "Carol's mother, named by Mat (9 Dec 2026). No place or date is in the record: Carol and her sister Daphne (born 1939, died at Kingston, Ontario) are Canadian, and Carol lived at Stayner, Ontario, so the clip is set in an Ontario town in 1950, when both her daughters were born; her age is a guess. A photo clip would be better if the family has one: they gave one of her husband." },
@@ -413,7 +413,11 @@ const ACCENTS = [
   [/new brunswick|nova scotia|chipman|saint john|fredericton|quispamsis/i, "a Maritime Canadian accent, from New Brunswick"],
   [/ontario|canada|vancouver|british columbia/i, "a Canadian accent"],
   [/anglesey|beaumaris/i, "a North Wales accent, lilting and Welsh"],
-  [/wales|montgomery|brecknock|forden|llan/i, "a lilting Welsh accent"],
+  // Eastern Montgomeryshire and the Wye valley round Hay were English-speaking border country
+  // by the 1800s: their speech is soft and close to Shropshire and Herefordshire, not a strong lilt.
+  [/forden|llandyssil|montgomery|welshpool/i, "a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech"],
+  [/\bhay\b|brecknock|radnor/i, "a soft Welsh border accent of the Wye valley, gently lilting"],
+  [/wales|\bllan/i, "a lilting Welsh accent"],
   [/shrewsbury|shropshire/i, "a Shropshire accent"],
   [/devon|sidmouth|teignmouth|totnes|newton abbot|torquay|exeter|salcombe/i, "a broad Devon accent, a rolling West Country burr"],
   [/kent|whitstable|canterbury|blean|seasalter|harbledown|dover|margate|faversham|womenswold|barham|sandwich|lyminge|tunstall|bekesbourne|woodnesborough|birchington/i, "a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice"],
