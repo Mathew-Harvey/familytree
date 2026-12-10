@@ -20,6 +20,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync, rmSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
+import { hear, watch, wordsApart } from "./clip-check.mjs";
 
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
   const again = spawnSync(process.execPath, ["--no-warnings", ...process.execArgv, ...process.argv.slice(1)], {
@@ -40,7 +41,7 @@ const ids = (name) => option(name, "").split(",").map((id) => id.trim().replace(
 
 const API = "https://generativelanguage.googleapis.com/v1beta";
 const KEY = process.env.GEMINI_API_KEY || "set-by-proxy";
-const model = option("--model", "gemini-omni-1.1-flash");
+const model = option("--model", "gemini-omni-1.2-flash");
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function call(url, init = {}) {
@@ -61,7 +62,7 @@ export function photoPrompt(item) {
     "",
     `Action: ${He} looks into the camera, smiles and gives a small, friendly wave. In ${his} own natural voice${item.accent ? `, with ${item.accent}` : ""}, ${he} says: "${item.line}" Then ${he} lowers ${his} hand and smiles.`,
     "",
-    `Camera: steady, with a slow, gentle push-in, ${his} head and shoulders kept in the centre of the frame.`,
+    `Camera: one continuous shot from start to end, steady, with a slow, gentle push-in, ${his} head and shoulders kept in the centre of the frame. No cuts, and it never returns to the still photo.`,
     "",
     `Style: ${item.look || "true to the photo's own colour, light and grain"}.`,
     "",
@@ -89,7 +90,10 @@ async function omni(item, raw) {
     await wait(10000);
     interaction = await call(`${API}/interactions/${started.id}`);
   }
-  if (interaction.status !== "completed") throw new Error(`Omni ended ${interaction.status}: ${JSON.stringify(interaction.error || interaction.status_details || "").slice(0, 300)}`);
+  if (interaction.status !== "completed") {
+    const { steps, ...rest } = interaction;
+    throw new Error(`Omni ended ${interaction.status}: ${JSON.stringify(rest).slice(0, 600)}`);
+  }
   const video = (interaction.steps || []).filter((step) => step.type === "model_output")
     .flatMap((step) => step.content || []).find((part) => part.type === "video" && part.data);
   if (!video) {
@@ -97,48 +101,6 @@ async function omni(item, raw) {
     throw new Error(`no video in the answer (a safety filter may have blocked it)${said ? `: ${said.slice(0, 300)}` : ""}`);
   }
   writeFileSync(raw, Buffer.from(video.data, "base64"));
-}
-
-// What the clip says, written down by a Gemini model, to check the words came out right.
-export async function hear(file) {
-  const audio = execFileSync("ffmpeg", ["-v", "error", "-i", file, "-vn", "-ac", "1", "-b:a", "48k", "-f", "mp3", "pipe:1"], { maxBuffer: 1 << 26 });
-  const answer = await call(`${API}/models/gemini-3.5-flash-lite:generateContent`, {
-    method: "POST",
-    body: JSON.stringify({ contents: [{ parts: [{ inline_data: { mime_type: "audio/mp3", data: audio.toString("base64") } }, { text: "Transcribe exactly what is spoken, word for word, on one line. Nothing else." }] }] }),
-  });
-  return (answer.candidates?.[0]?.content?.parts || []).map((part) => part.text || "").join(" ").trim();
-}
-
-// Words apart, counting near-spellings ("esthetician", "aesthetician") as the same word.
-export function wordsApart(said, meant) {
-  const words = (text) => text.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
-  const chars = (a, b) => {
-    const row = Array.from({ length: b.length + 1 }, (_, j) => j);
-    for (let i = 1; i <= a.length; i += 1) {
-      let prev = row[0];
-      row[0] = i;
-      for (let j = 1; j <= b.length; j += 1) {
-        const keep = row[j];
-        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
-        prev = keep;
-      }
-    }
-    return row[b.length];
-  };
-  const same = (a, b) => chars(a, b) <= Math.max(1, Math.floor(Math.max(a.length, b.length) / 4));
-  const a = words(said);
-  const b = words(meant);
-  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i += 1) {
-    let prev = row[0];
-    row[0] = i;
-    for (let j = 1; j <= b.length; j += 1) {
-      const keep = row[j];
-      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (same(a[i - 1], b[j - 1]) ? 0 : 1));
-      prev = keep;
-    }
-  }
-  return row[b.length];
 }
 
 if (!existsSync(path("private/photo-clips.json"))) {
@@ -166,7 +128,7 @@ for (const item of queue) {
   process.stdout.write(`${item.id} … `);
   try {
     const raw = path(`.clips/${item.id}-photo.mp4`);
-    if (redo.includes(item.id)) rmSync(raw, { force: true });
+    if (redo.includes(item.id)) for (const old of [raw, path(`.clips/${item.id}-photo-2.mp4`), path(`.clips/${item.id}-photo-3.mp4`)]) rmSync(old, { force: true });
     // Up to three takes: keep the first whose words are within one of the line, or else the closest.
     let best = null;
     for (let take = 1; take <= 3; take += 1) {
@@ -174,9 +136,13 @@ for (const item of queue) {
       if (!existsSync(file)) await omni(item, file);
       const said = await hear(file).catch(() => "");
       const apart = said ? wordsApart(said, item.line) : 99;
-      process.stdout.write(`take ${take}: "${said}" (${apart} off) … `);
-      if (!best || apart < best.apart) best = { file, apart, said };
-      if (apart <= 1) break;
+      // A Gemini model also watches it beside the photo, for a changed face, glitches or cuts.
+      const photo = { data: readFileSync(path(item.photo)).toString("base64"), mime: /\.png$/i.test(item.photo) ? "image/png" : "image/jpeg" };
+      const review = await watch(file, `This clip brings the attached family photo to life: the person should look like the photo, wave, and say "${item.line}".`, { photo }).catch(() => ({ ok: true, problems: [] }));
+      const score = apart + (review.ok ? 0 : 2);
+      process.stdout.write(`take ${take}: "${said}" (${apart} off${review.ok ? "" : `; ${review.problems.join("; ")}`}) … `);
+      if (!best || score < best.score) best = { file, score, said };
+      if (apart <= 1 && review.ok) break;
     }
     if (best.file !== raw) writeFileSync(raw, readFileSync(best.file));
     const film = `assets/films/${item.id}.mp4`;

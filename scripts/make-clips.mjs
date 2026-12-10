@@ -15,7 +15,7 @@
  *   node scripts/make-clips.mjs --only I17,I18    just these
  *   node scripts/make-clips.mjs                   every one not yet made
  *
- * Options: --model <name> (default gemini-omni-1.1-flash; a veo-… name uses Veo), --include-recent (also
+ * Options: --model <name> (default gemini-omni-1.2-flash, the newest video model the key can use; a veo-… name uses Veo), --include-recent (also
  * those within living memory, which are left out unless the family has agreed),
  * --dry-run (say what would be made, spend nothing).
  *
@@ -25,7 +25,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
-import { hear, spokenLine, wordsApart } from "./clip-check.mjs";
+import { hear, spokenLine, watch, wordsApart } from "./clip-check.mjs";
 
 // Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY is set when Node
 // starts. Behind a proxy that adds the key, a request that skips it reaches Google with
@@ -50,7 +50,7 @@ const API = "https://generativelanguage.googleapis.com/v1beta";
 // With a network secret the proxy puts in the real key; this stands in for it.
 const KEY = process.env.GEMINI_API_KEY || "set-by-proxy";
 const headers = { "x-goog-api-key": KEY, "content-type": "application/json" };
-const model = option("--model", "gemini-omni-1.1-flash");
+const model = option("--model", "gemini-omni-1.2-flash");
 const isVeo = /^veo/i.test(model);
 
 async function call(url, init = {}) {
@@ -126,15 +126,14 @@ async function generate(item) {
     for (let take = 1; take <= 3; take += 1) {
       const file = path(`.clips/${item.id}-take${take}.mp4`);
       if (!existsSync(file)) await omni(item, file);
-      if (!line) {
-        best = { file, apart: 0 };
-        break;
-      }
-      const said = await hear(file).catch(() => "");
-      const apart = said ? wordsApart(said, line) : 99;
-      process.stdout.write(`take ${take}: "${said}" (${apart} off) … `);
-      if (!best || apart < best.apart) best = { file, apart };
-      if (apart <= 1) break;
+      const said = line ? await hear(file).catch(() => "") : "";
+      const apart = !line ? 0 : said ? wordsApart(said, line) : 99;
+      // A Gemini model also watches it, as a historian would, against the prompt's year and place.
+      const review = await watch(file, `The clip was made from this prompt, for a person who really lived; it must be true to the year and place it names:\n\n${item.prompt}`).catch(() => ({ ok: true, problems: [] }));
+      const score = apart + (review.ok ? 0 : 2);
+      process.stdout.write(`take ${take}: "${said}" (${apart} off${review.ok ? "" : `; ${review.problems.join("; ")}`}) … `);
+      if (!best || score < best.score) best = { file, score };
+      if (apart <= 1 && review.ok) break;
     }
     writeFileSync(raw, readFileSync(best.file));
   }
