@@ -1,0 +1,133 @@
+#!/usr/bin/env node
+/**
+ * Makes the imagined clips with Google's Veo video model through the Gemini API, from
+ * the prompts in docs/flow-prompts.json (made by scripts/video-prompts.mjs), and puts
+ * each one on its person's page: cropped square, compressed with its sound, and
+ * entered in data/imagined.json, where the site labels it "Imagined · AI · not a likeness".
+ *
+ * Needs a Gemini API key: in the environment variable GEMINI_API_KEY, or saved as a
+ * network secret for generativelanguage.googleapis.com (header x-goog-api-key), which
+ * the session's proxy adds to each request. Needs ffmpeg.
+ *
+ *   node scripts/make-clips.mjs --list-models     which Veo models the key can use
+ *   node scripts/make-clips.mjs --limit 5         the first five not yet made
+ *   node scripts/make-clips.mjs --only I17,I18    just these
+ *   node scripts/make-clips.mjs                   every one not yet made
+ *
+ * Options: --model <name> (default veo-3.1-generate-preview), --include-recent (also
+ * those within living memory, which are left out unless the family has agreed),
+ * --dry-run (say what would be made, spend nothing).
+ *
+ * Every clip costs money: Veo is billed per second of video. A clip already in
+ * data/imagined.json, or already downloaded to .clips/, is never made again.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+
+const root = new URL("../", import.meta.url);
+const path = (rel) => new URL(rel, root).pathname;
+const args = process.argv.slice(2);
+const flag = (name) => args.includes(name);
+const option = (name, fallback) => {
+  const i = args.indexOf(name);
+  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
+};
+
+const API = "https://generativelanguage.googleapis.com/v1beta";
+// With a network secret the proxy puts in the real key; this stands in for it.
+const KEY = process.env.GEMINI_API_KEY || "set-by-proxy";
+const headers = { "x-goog-api-key": KEY, "content-type": "application/json" };
+const model = option("--model", "veo-3.1-generate-preview");
+
+async function call(url, init = {}) {
+  const response = await fetch(url, { ...init, headers: { ...headers, ...(init.headers || {}) } });
+  const text = await response.text();
+  if (!response.ok) throw new Error(`${response.status} ${response.statusText} from ${url.replace(/key=[^&]+/, "key=…")}: ${text.slice(0, 400)}`);
+  return text ? JSON.parse(text) : {};
+}
+
+if (flag("--list-models")) {
+  const models = [];
+  let pageToken = "";
+  do {
+    const page = await call(`${API}/models?pageSize=100${pageToken ? `&pageToken=${pageToken}` : ""}`);
+    models.push(...(page.models || []));
+    pageToken = page.nextPageToken || "";
+  } while (pageToken);
+  for (const item of models.filter((entry) => /veo/i.test(entry.name))) console.log(item.name.replace(/^models\//, ""), "·", (item.supportedGenerationMethods || []).join(", "));
+  process.exit(0);
+}
+
+const { prompts } = JSON.parse(readFileSync(path("docs/flow-prompts.json"), "utf8"));
+const imaginedFile = path("data/imagined.json");
+const imagined = JSON.parse(readFileSync(imaginedFile, "utf8"));
+const only = option("--only", "").split(",").map((id) => id.trim().replace(/@/g, "")).filter(Boolean);
+const limit = Number(option("--limit", "0")) || Infinity;
+
+let queue = prompts.filter((item) => !imagined.people[item.id]);
+if (only.length) queue = queue.filter((item) => only.includes(item.id));
+else if (!flag("--include-recent")) queue = queue.filter((item) => !item.recent);
+queue = queue.slice(0, limit);
+
+console.log(`${queue.length} clip${queue.length === 1 ? "" : "s"} to make with ${model}: ${queue.map((item) => item.id).join(", ") || "none"}`);
+if (flag("--dry-run") || !queue.length) process.exit(0);
+
+mkdirSync(path(".clips/"), { recursive: true });
+mkdirSync(path("assets/films/"), { recursive: true });
+const month = new Date().toLocaleString("en-GB", { month: "long", year: "numeric" });
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function generate(item) {
+  const raw = path(`.clips/${item.id}.mp4`);
+  if (!existsSync(raw)) {
+    const started = await call(`${API}/models/${model}:predictLongRunning`, {
+      method: "POST",
+      body: JSON.stringify({ instances: [{ prompt: item.prompt }], parameters: { aspectRatio: "16:9" } }),
+    });
+    if (!started.name) throw new Error(`no operation returned: ${JSON.stringify(started).slice(0, 300)}`);
+    let operation = started;
+    for (let tries = 0; !operation.done; tries += 1) {
+      if (tries > 90) throw new Error("still not done after 15 minutes");
+      await wait(10000);
+      operation = await call(`${API}/${started.name}`);
+    }
+    if (operation.error) throw new Error(`Veo refused: ${JSON.stringify(operation.error).slice(0, 300)}`);
+    const sample = operation.response?.generateVideoResponse?.generatedSamples?.[0]
+      || operation.response?.generatedVideos?.[0];
+    const uri = sample?.video?.uri;
+    if (!uri) throw new Error(`no video in the answer (a safety filter may have blocked it): ${JSON.stringify(operation.response || {}).slice(0, 300)}`);
+    const download = await fetch(uri, { headers: { "x-goog-api-key": KEY }, redirect: "follow" });
+    if (!download.ok) throw new Error(`download failed: ${download.status}`);
+    writeFileSync(raw, Buffer.from(await download.arrayBuffer()));
+  }
+  // The same crop and compression as docs/video-prompts.md: square, under 1.5 MB, with its sound.
+  const film = `assets/films/${item.id}.mp4`;
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-t", "10", "-vf", "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24",
+    "-c:v", "libx264", "-crf", "26", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", path(film)]);
+  const size = statSync(path(film)).size;
+  const who = /\bshe\b/i.test(item.prompt.split("\n").find((row) => row.startsWith("Action:")) || "") ? "woman" : "man";
+  imagined.people[item.id] = {
+    video: film,
+    note: `Imagined with Google's Veo video model from the prompt in docs/flow-prompts.txt: an ordinary ${who} of the time and place, not a likeness.`,
+    credit: `Generated with Google Veo (${model}) through the Gemini API, ${month}.`,
+  };
+  writeFileSync(imaginedFile, `${JSON.stringify(imagined, null, 2)}\n`);
+  return size;
+}
+
+let made = 0;
+const failed = [];
+for (const item of queue) {
+  process.stdout.write(`${item.id} ${item.title} … `);
+  try {
+    const size = await generate(item);
+    made += 1;
+    console.log(`done, ${(size / 1048576).toFixed(1)} MB`);
+  } catch (error) {
+    failed.push(item.id);
+    console.log(`failed: ${error.message}`);
+    if (/\b(401|403)\b/.test(error.message)) break;
+    if (/\b429\b/.test(error.message)) await wait(60000);
+  }
+}
+console.log(`${made} made${failed.length ? `; failed: ${failed.join(", ")}` : ""}. Watch each one before publishing, then run node scripts/validate.mjs.`);

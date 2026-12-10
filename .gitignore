@@ -1,2 +1,5 @@
 # Temporary checkouts made by background coding agents
 .claude/worktrees/
+
+# Raw clips downloaded by scripts/make-clips.mjs, before compression
+.clips/

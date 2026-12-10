@@ -282,4 +282,5 @@ The last ${later.length} people died within living memory: the family will have 
 `;
 writeFileSync(new URL("docs/flow-prompts.txt", root), `${flowHead}${now.map(block).join("\n")}\n==== WITHIN LIVING MEMORY: ASK THE FAMILY FIRST ====\n\n${later.map((item, i) => block(item, now.length + i)).join("\n")}`);
 console.log(`Wrote docs/video-prompts.md: ${count} prompts; ${living} living people left out.`);
+writeFileSync(new URL("docs/flow-prompts.json", root), `${JSON.stringify({ about: "The prompts of docs/flow-prompts.txt, for scripts/make-clips.mjs. Made by node scripts/video-prompts.mjs.", prompts: flow }, null, 2)}\n`);
 console.log(`Wrote docs/flow-prompts.txt: ${now.length} prompts, then ${later.length} within living memory.`);
