@@ -11,9 +11,10 @@ This file is the contract between the research side (Grok, pushing findings on f
 | `data/open-questions-public.md` | What is not settled. | Research. |
 | `data/eras.json` | The nine stops of the walk back through time. | Either side. |
 | `data/trades.json` | The occupations: a working day, pay, risks, who held them. | Either side. |
+| `data/common-work.json` | The work common for a man or a woman in a place and period, with a basis. The AI clip prompts use it when the record gives a person no work of their own. | Either side. |
 | `data/lives/<id>.json` | Per-person "Life and times": known facts, labelled inferences, an imagined scene, dated world events, quotes, pictures, films. | Either side. |
 | `data/lives/index.json` | The list of life files. Add the id when you add a file. | Whoever adds a life. |
-| `data/imagined.json` | Optional AI-generated clips that replace a drawn life film, keyed by id without `@`. | Whoever makes a clip. |
+| `data/imagined.json` | Optional AI-generated clips, keyed by id without `@`: imagined from the record, or made from a family photo (`kind: "photo"`, for the living too). | Whoever makes a clip. |
 | `js/worlds.js` | Place chapters (Whitstable, Canterbury, Christchurch, Singapore and the rest). | Site. Propose text changes in a PR; the structure is code. |
 | `assets/images/` + `assets/credits.json` + `assets/CREDITS.md` | Every picture and its licence. | Whoever adds a picture. |
 
@@ -56,7 +57,9 @@ Run `node scripts/video-prompts.mjs` and use the prompt in `docs/video-prompts.m
 "I39": { "video": "assets/films/I39.mp4", "note": "Imagined by an AI video model from the record and a period picture. Not a likeness.", "credit": "Made with <tool>, <month year>. Start frame: <picture title>, <licence>." }
 ```
 
-The note must say the clip is imagined. No clip for a living person, and none for a person who died as a child. The validator checks all of this.
+The note must say the clip is imagined. None for a person who died as a child.
+
+A clip made from a family photo of the person (living or dead) carries `"kind": "photo"`, and its note says it was made from a family photo; the site labels it "From a family photo · AI". The family's words, not the record's, are spoken in it, and its job is one the family gave. The photos themselves never go in the repository. A living person's clip plays in the same film screen as everyone else's: it is their whole film. The validator checks all of this.
 
 ### A new place chapter
 Add a chapter object in `js/worlds.js` and, if a GEDCOM place string should attach to it, add a gazetteer entry in `js/gedcom.js`. This is code, so open a pull request rather than pushing to `main`.

@@ -6,8 +6,10 @@
 // marriage, death, and who they are to Elodie, with "probably" and "the file guesses"
 // where the record is not sure. The silhouette is imagined and is labelled as such.
 // The pictures are of the time and place, never of the person. Nothing is drawn for
-// the living. An "imagined" clip made elsewhere (see data/imagined.json) can play in
-// the same screen, labelled as AI.
+// the living. A clip made elsewhere with an AI video tool (see data/imagined.json) can
+// play in the same screen, labelled as AI: "imagined" from the record (not a likeness),
+// or "photo", made from a family photo of them. Anyone with a clip, living or not, gets
+// the same screen; for the living the clip is the whole film (clipScript, mountClip).
 //
 // filmScript() is pure and runs in Node too (scripts/video-prompts.mjs uses it).
 import { eraForYear, lifespan, tradesFor } from "./content.js";
@@ -2065,7 +2067,7 @@ const reduceMotion = () => typeof matchMedia === "function" && matchMedia("(pref
 function transcriptHtml(script, esc) {
   const items = script.shots.map((shot, i) => `<li>${i === 0 ? `<q>${esc(script.intro)}</q> ` : ""}${shot.line ? `<q>${esc(shot.line)}</q>` : ""}${shot.note ? ` <span class="badge">${esc(shot.note)}</span>` : ""}
     <span class="fine">Picture: ${shot.commons ? `<a href="${esc(shot.commons)}" rel="noopener noreferrer">${esc(shot.caption)}</a>` : esc(shot.caption)}. ${esc(shot.credit)}</span></li>`).join("");
-  const clip = script.imagined?.video ? `<p class="fine"><strong>Imagined clip · AI · not a likeness.</strong> ${esc(script.imagined.note)} ${esc(script.imagined.credit)}</p>` : "";
+  const clip = script.imagined?.video ? `<p class="fine"><strong>${esc(clipLabels(script.imagined, script.sex).fine)}</strong> ${esc(script.imagined.note)} ${esc(script.imagined.credit)}</p>` : "";
   return `<ol>${items}${script.kinLine ? `<li><q>${esc(script.kinLine)}</q></li>` : ""}</ol>${clip}`;
 }
 
@@ -2074,7 +2076,46 @@ function transcriptHtml(script, esc) {
  * { el, play(), pause(), restart(), destroy(), ended (Promise per play), isPlaying }.
  * opts: { esc, autoplay, compact, onClose, onEnd, label }
  */
+/** What a clip is called on the site: made from a family photo, or imagined from the record. */
+export function clipLabels(entry, sex) {
+  const her = sex === "F" ? "her" : "his";
+  if (entry?.kind === "photo") {
+    return {
+      badge: "From a family photo · AI",
+      button: "Photo clip",
+      fine: "Clip from a family photo · AI.",
+      honest: `An AI video tool brought a family photo of ${sex === "F" ? "her" : "him"} to life. The words are the ones the family gave, not a recording of ${her} voice.`,
+    };
+  }
+  return {
+    badge: "Imagined · AI · not a likeness",
+    button: "Imagined clip",
+    fine: "Imagined clip · AI · not a likeness.",
+    honest: `An AI video tool imagined this ${sex === "F" ? "woman" : "man"} of ${her} time and place from the record's facts: not a likeness, and nothing in it is evidence.`,
+  };
+}
+
+/**
+ * A film that is only a clip: for someone the file draws no film for (the living), who has
+ * a clip in data/imagined.json. mountFilm plays it in the same screen as every other film.
+ */
+export function clipScript(person, entry) {
+  if (!person || !entry?.video || !entry.note || !entry.credit) return null;
+  return {
+    id: person.id,
+    name: person.displayName,
+    sex: person.sex === "F" ? "F" : "M",
+    clipOnly: true,
+    palette: "colour",
+    shots: [],
+    honesty: clipLabels(entry, person.sex).honest,
+    anchor: "",
+    imagined: entry,
+  };
+}
+
 export function mountFilm(host, script, { esc, autoplay = false, compact = false, onClose = null, onEnd = null } = {}) {
+  if (script?.clipOnly) return mountClip(host, script, { esc, autoplay, compact, onClose, onEnd });
   const reduce = reduceMotion();
   const el = document.createElement("figure");
   el.className = `film-screen${compact ? " is-compact" : ""}`;
@@ -2084,7 +2125,7 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
   const imagined = script.imagined;
   el.innerHTML = `<div class="film-disc">
       <canvas class="film-canvas" role="img" aria-label="${esc(label)}"></canvas>
-      ${imagined?.video ? `<video class="film-video" hidden muted playsinline preload="none"${imagined.poster ? ` poster="${esc(imagined.poster)}"` : ""}></video><span class="film-badge" hidden>Imagined · AI · not a likeness</span>` : ""}
+      ${imagined?.video ? `<video class="film-video" hidden muted playsinline preload="none"${imagined.poster ? ` poster="${esc(imagined.poster)}"` : ""}></video><span class="film-badge" hidden>${esc(clipLabels(imagined, script.sex).badge)}</span>` : ""}
       <svg class="film-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5" class="film-ring-track"/><circle cx="50" cy="50" r="48.5" class="film-ring-bar" pathLength="100"/></svg>
       <button type="button" class="film-big" data-act="toggle" aria-label="Play the film"><span aria-hidden="true"></span></button>
     </div>
@@ -2093,7 +2134,7 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
         <button type="button" class="film-tool" data-act="toggle">Play</button>
         <button type="button" class="film-tool" data-act="restart">Replay</button>
         <button type="button" class="film-tool" data-act="voice" aria-pressed="false">Voice</button>
-        ${imagined?.video ? `<button type="button" class="film-tool" data-act="mode" aria-pressed="false">Imagined clip</button>` : ""}
+        ${imagined?.video ? `<button type="button" class="film-tool" data-act="mode" aria-pressed="false">${esc(clipLabels(imagined, script.sex).button)}</button>` : ""}
         <button type="button" class="film-tool" data-act="save">Save video</button>
         ${onClose ? `<button type="button" class="film-tool film-close" data-act="close" aria-label="Close the film">Close</button>` : ""}
       </span>
@@ -2251,7 +2292,7 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
   // The line under the film says what is showing: the silhouette, or the imagined clip.
   const honest = el.querySelector(".film-honest");
   const honestFilm = honest?.textContent || "";
-  const honestClip = `An AI video tool imagined this ${script.sex === "F" ? "woman" : "man"} of ${script.sex === "F" ? "her" : "his"} time and place from the record's facts: not a likeness, and nothing in it is evidence.`;
+  const honestClip = clipLabels(script.imagined, script.sex).honest;
   const playVideo = () => {
     canvas.hidden = true;
     video.hidden = false;
@@ -2430,4 +2471,121 @@ export function withImagined(script, imaginedMap) {
   const entry = imaginedMap?.get?.(script.id);
   if (!entry?.video || !entry.note || !entry.credit) return script;
   return { ...script, imagined: entry };
+}
+
+/**
+ * The same screen as mountFilm, for a film that is only a clip (see clipScript): the
+ * clip plays in the disc with its badge, and Voice turns its sound on and off.
+ */
+function mountClip(host, script, { esc, autoplay = false, compact = false, onClose = null, onEnd = null } = {}) {
+  const labels = clipLabels(script.imagined, script.sex);
+  const el = document.createElement("figure");
+  el.className = `film-screen is-clip${compact ? " is-compact" : ""}`;
+  el.dataset.state = "ready";
+  el.dataset.palette = script.palette;
+  el.innerHTML = `<div class="film-disc">
+      <video class="film-video" muted playsinline preload="metadata" aria-label="${esc(`A ten-second clip of ${script.name}`)}"${script.imagined.poster ? ` poster="${esc(script.imagined.poster)}"` : ""}></video>
+      <span class="film-badge">${esc(labels.badge)}</span>
+      <svg class="film-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5" class="film-ring-track"/><circle cx="50" cy="50" r="48.5" class="film-ring-bar" pathLength="100"/></svg>
+      <button type="button" class="film-big" data-act="toggle" aria-label="Play the film"><span aria-hidden="true"></span></button>
+    </div>
+    <figcaption class="film-bar">
+      <span class="film-tools">
+        <button type="button" class="film-tool" data-act="toggle">Play</button>
+        <button type="button" class="film-tool" data-act="restart">Replay</button>
+        <button type="button" class="film-tool" data-act="voice" aria-pressed="false">Voice</button>
+        ${onClose ? `<button type="button" class="film-tool film-close" data-act="close" aria-label="Close the film">Close</button>` : ""}
+      </span>
+      <span class="film-honest">${esc(labels.honest)}</span>
+      ${compact ? "" : `<details class="film-transcript"><summary>About this clip</summary><p class="fine"><strong>${esc(labels.fine)}</strong> ${esc(script.imagined.note)} ${esc(script.imagined.credit)}</p></details>`}
+    </figcaption>`;
+  host.append(el);
+  const video = el.querySelector(".film-video");
+  const bar = el.querySelector(".film-ring-bar");
+  const voiceOn = () => localStorage.getItem(SOUND_KEY) === "on";
+  let alive = true;
+  let playing = false;
+  let endResolve = null;
+  let ended = new Promise((resolve) => { endResolve = resolve; });
+  video.src = script.imagined.video;
+  bar.style.strokeDashoffset = "100";
+  const setState = (state) => {
+    el.dataset.state = state;
+    el.querySelectorAll('[data-act="toggle"]').forEach((button) => {
+      if (button.classList.contains("film-big")) button.setAttribute("aria-label", state === "playing" ? "Pause the film" : "Play the film");
+      else button.textContent = state === "playing" ? "Pause" : "Play";
+    });
+  };
+  video.ontimeupdate = () => {
+    bar.style.strokeDashoffset = String(100 - (video.currentTime / (video.duration || FILM_SECONDS)) * 100);
+  };
+  video.onended = () => {
+    playing = false;
+    setState("ended");
+    endResolve?.();
+    onEnd?.();
+  };
+  const play = () => {
+    if (!alive) return Promise.resolve();
+    if (video.ended) ended = new Promise((resolve) => { endResolve = resolve; });
+    video.muted = !voiceOn();
+    playing = true;
+    setState("playing");
+    // A browser may refuse sound before a tap: then it plays silent, and Voice turns the sound on.
+    return video.play().catch(() => {
+      if (video.muted) {
+        playing = false;
+        return setState("paused");
+      }
+      video.muted = true;
+      return video.play().catch(() => { playing = false; setState("paused"); });
+    });
+  };
+  const pause = () => {
+    playing = false;
+    video.pause();
+    setState("paused");
+  };
+  const restart = () => {
+    video.currentTime = 0;
+    ended = new Promise((resolve) => { endResolve = resolve; });
+    return play();
+  };
+  el.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-act]");
+    if (!button || !el.contains(button)) return;
+    const act = button.dataset.act;
+    if (act === "toggle") (playing ? pause() : play());
+    if (act === "restart") restart();
+    if (act === "voice") {
+      const on = !voiceOn();
+      localStorage.setItem(SOUND_KEY, on ? "on" : "off");
+      el.querySelector('[data-act="voice"]').setAttribute("aria-pressed", String(on));
+      video.muted = !on;
+      if (on && !playing) restart();
+    }
+    if (act === "close") onClose?.();
+  });
+  el.querySelector('[data-act="voice"]').setAttribute("aria-pressed", String(voiceOn()));
+  const ready = Promise.resolve();
+  if (autoplay && !reduceMotion()) play();
+  const control = {
+    el,
+    ready,
+    play,
+    pause,
+    restart,
+    get ended() { return ended; },
+    get isPlaying() { return playing; },
+    seek(time) { video.currentTime = Math.max(0, time); },
+    destroy() {
+      alive = false;
+      playing = false;
+      video.pause();
+      video.removeAttribute("src");
+      el.remove();
+    },
+  };
+  el.filmControl = control;
+  return control;
 }

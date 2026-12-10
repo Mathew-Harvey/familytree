@@ -109,6 +109,22 @@ for (const trade of trades || []) {
   }
 }
 
+// Common work by place and period (used by scripts/video-prompts.mjs when the record gives no work)
+if (existsSync(new URL("data/common-work.json", root))) {
+  const seen = new Set();
+  for (const entry of json("data/common-work.json").entries || []) {
+    const where = `common-work.${entry.id}`;
+    if (!entry.id || seen.has(entry.id)) fail(`${where}: duplicate or missing id`);
+    seen.add(entry.id);
+    for (const key of ["place", "say", "background", "basis"]) if (!entry[key]) fail(`${where}: missing ${key}`);
+    try { new RegExp(entry.place, "i"); } catch { fail(`${where}: place is not a valid pattern`); }
+    if (!["M", "F", ""].includes(entry.sex ?? "")) fail(`${where}: sex must be M, F or empty`);
+    if (!(Number.isInteger(entry.from) && Number.isInteger(entry.to) && entry.from <= entry.to)) fail(`${where}: from/to must be integers with from <= to`);
+    if (entry.say && !/^where /.test(entry.say)) fail(`${where}: say must start with 'where', to follow the town in the spoken line`);
+    if (entry.say && entry.say.split(/\s+/).length > 13) warn(`${where}: say is long for a ten-second clip`);
+  }
+}
+
 // Lives
 const index = json("data/lives/index.json");
 const liveFiles = readdirSync(new URL("data/lives/", root)).filter((file) => /^I\d+\.json$/.test(file)).map((file) => file.replace(/\.json$/, ""));
@@ -157,7 +173,8 @@ for (const person of archive.people.filter((p) => p.living)) {
   if (oldMarriage) warn(`${person.id} ${person.displayName} is marked living but is a child of a marriage in ${oldMarriage.marriage.date.year} (${oldMarriage.id})`);
 }
 
-// Imagined clips: AI video, labelled on the site as imagined. Never for the living.
+// Clips: AI video, for the living and the dead alike, labelled on the site by kind:
+// "imagined" (the default) from the record, not a likeness; "photo", from a family photo.
 if (existsSync(new URL("data/imagined.json", root))) {
   let imagined = null;
   try {
@@ -175,9 +192,11 @@ if (existsSync(new URL("data/imagined.json", root))) {
       fail(`${where}: no one in the GEDCOM has the id ${id}`);
       continue;
     }
-    if (person.living) fail(`${where}: ${person.displayName} is living. No imagined clip is ever made for a living person.`);
     for (const field of ["video", "note", "credit"]) if (!entry?.[field] || typeof entry[field] !== "string") fail(`${where}: needs ${field}`);
-    if (entry?.note && !/imagin|ai|not a likeness/i.test(entry.note)) warn(`${where}: the note should say the clip is imagined and not a likeness`);
+    const kind = entry?.kind ?? "imagined";
+    if (!["imagined", "photo"].includes(kind)) fail(`${where}: kind must be "imagined" or "photo", not ${JSON.stringify(kind)}`);
+    else if (kind === "photo" && entry?.note && !/photo/i.test(entry.note)) warn(`${where}: the note should say the clip was made from a family photo`);
+    else if (kind === "imagined" && entry?.note && !/imagin|ai|not a likeness/i.test(entry.note)) warn(`${where}: the note should say the clip is imagined and not a likeness`);
     for (const field of ["video", "poster"]) {
       const value = entry?.[field];
       if (!value || /^https:\/\//.test(value)) continue;

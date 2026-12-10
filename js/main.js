@@ -5,7 +5,7 @@ import { buildKinship } from "./kinship.js";
 import { DEPTH_LABELS, REGIONS, ancestorDepth, birthFact, birthPlaceOf, depthOf, fanHasAdoption, mountFan, regionOf, sectorPath } from "./fan.js";
 import { mapAreas, mountMap, peopleAt, unmountMap } from "./map.js";
 import { eraForYear, fetchEarly, loadContent, lifespan, tradesFor } from "./content.js";
-import { filmScript, mountFilm, withImagined } from "./lifefilm.js";
+import { clipScript, filmScript, mountFilm, withImagined } from "./lifefilm.js";
 import { creditList, esc, figure, filmBlock, reel, setCredits, setSwitch, switchButton, thumbSrc, trackHeaderHeight, wireFilmPlayer, wireReels } from "./media.js";
 import { renderJourney, unwireJourney, wireJourney } from "./journey.js";
 import { renderTrade, renderTrades } from "./trades.js";
@@ -431,12 +431,16 @@ function researchNotesHtml(person) {
   </section>`;
 }
 
-/** The person's ten-second film, or null for the living and for anyone the file cannot date. */
+/**
+ * The person's ten-second film: drawn from the record, with their clip where data/imagined.json
+ * has one. The living, and anyone the file cannot date, get their clip alone, or nothing.
+ */
 const filmCache = new Map();
 function filmFor(person) {
-  if (!person || person.living) return null;
+  if (!person) return null;
   if (!filmCache.has(person.id)) {
-    filmCache.set(person.id, withImagined(filmScript(person, { archive, content, kinship, pictures: creditList() }), content.imagined));
+    const drawn = person.living ? null : filmScript(person, { archive, content, kinship, pictures: creditList() });
+    filmCache.set(person.id, drawn ? withImagined(drawn, content.imagined) : clipScript(person, content.imagined.get(person.id)));
   }
   return filmCache.get(person.id);
 }
@@ -505,7 +509,7 @@ function wireMeet() {
     const script = filmFor(p(id));
     if (!script) return;
     film?.destroy();
-    host.dataset.palette = script.shots[0].palette;
+    host.dataset.palette = script.shots[0]?.palette || script.palette || "";
     film = mountFilm(host, script, { esc });
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.meet === id)));
     if (play && !reduce) film.ready.then(() => film?.play());
@@ -580,7 +584,7 @@ function openFilmDialog(id) {
   document.querySelectorAll(".film-screen").forEach((screen) => { if (screen.filmControl?.isPlaying) screen.filmControl.pause(); });
   const kin = kinship.get(person.id);
   const kinText = person.id === archive.rootId ? "" : kin ? `${kin}${kinship.relativeToRoot?.has(person.id) ? " of Elodie" : ""}` : "";
-  filmDialog.dataset.palette = script.shots[0]?.palette || "";
+  filmDialog.dataset.palette = script.shots[0]?.palette || script.palette || "";
   filmDialog.innerHTML = `<div class="film-dialog-body">
     <button type="button" class="film-dialog-x" aria-label="Close the film"><span aria-hidden="true"></span></button>
     <div class="film-dialog-card">
@@ -673,7 +677,7 @@ function personArticle(person, { compact = false } = {}) {
   const film = compact ? null : filmFor(person);
   return `<article class="person"${era ? ` data-palette="${esc(era.palette)}"` : ""}>
     <header class="person-hero${film ? " has-film" : ""}">
-      ${film ? `<div class="person-film" id="person-film" data-palette="${esc(film.shots[0].palette)}"></div>` : ""}
+      ${film ? `<div class="person-film" id="person-film" data-palette="${esc(film.shots[0]?.palette || film.palette || "")}"></div>` : ""}
       <p class="kicker">${esc(kicker)}</p>
       <h1>${esc(person.displayName)}</h1>
       ${kinLine(person, "kin-line")}

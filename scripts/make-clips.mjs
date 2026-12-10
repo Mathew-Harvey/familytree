@@ -25,6 +25,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
+import { hear, spokenLine, wordsApart } from "./clip-check.mjs";
 
 // Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY is set when Node
 // starts. Behind a proxy that adds the key, a request that skips it reaches Google with
@@ -118,7 +119,25 @@ async function omni(item, raw) {
 
 async function generate(item) {
   const raw = path(`.clips/${item.id}.mp4`);
-  if (!existsSync(raw) && !isVeo) await omni(item, raw);
+  if (!existsSync(raw) && !isVeo) {
+    // Up to three takes: keep the first whose words are within one of the line, or else the closest.
+    const line = spokenLine(item.prompt);
+    let best = null;
+    for (let take = 1; take <= 3; take += 1) {
+      const file = path(`.clips/${item.id}-take${take}.mp4`);
+      if (!existsSync(file)) await omni(item, file);
+      if (!line) {
+        best = { file, apart: 0 };
+        break;
+      }
+      const said = await hear(file).catch(() => "");
+      const apart = said ? wordsApart(said, line) : 99;
+      process.stdout.write(`take ${take}: "${said}" (${apart} off) … `);
+      if (!best || apart < best.apart) best = { file, apart };
+      if (apart <= 1) break;
+    }
+    writeFileSync(raw, readFileSync(best.file));
+  }
   if (!existsSync(raw)) {
     const started = await call(`${API}/models/${model}:predictLongRunning`, {
       method: "POST",
