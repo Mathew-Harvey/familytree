@@ -106,20 +106,26 @@ const fallback = option("--fallback", model === "gemini-omni-1.2-flash" ? "gemin
 const modelOf = (file) => (existsSync(`${file}.model`) ? readFileSync(`${file}.model`, "utf8").trim() : model);
 async function omni(item, raw) {
   const waits = [60, 120, 180, 240, 300, 300];
+  let flakes = 0;
   for (let attempt = 0; ; attempt += 1) {
     let limited = null;
+    let flaky = null;
     for (const use of [model, fallback].filter(Boolean)) {
       try {
         await omniOnce(item, raw, use);
         writeFileSync(`${raw}.model`, use);
         return use;
       } catch (error) {
-        if (!/RESOURCE_EXHAUSTED|\b429\b/.test(error.message)) throw error;
-        limited = error;
+        // "There was a problem processing your request" (INVALID_ARGUMENT) comes and goes for
+        // the same photo and prompt: try the other model, then once more after a wait.
+        if (/There was a problem processing|INTERNAL|UNAVAILABLE|\b50[03]\b/.test(error.message)) flaky = error;
+        else if (/RESOURCE_EXHAUSTED|\b429\b/.test(error.message)) limited = error;
+        else throw error;
       }
     }
-    if (attempt >= waits.length) throw limited;
-    process.stdout.write(`(rate limit: waiting ${waits[attempt]} s) … `);
+    if (!limited && (flakes += 1) > 2) throw flaky;
+    if (attempt >= waits.length) throw limited || flaky;
+    process.stdout.write(`(${limited ? "rate limit" : "the model failed"}: waiting ${waits[attempt]} s) … `);
     await wait(waits[attempt] * 1000);
   }
 }
