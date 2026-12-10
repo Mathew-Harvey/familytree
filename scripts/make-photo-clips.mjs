@@ -73,28 +73,39 @@ export function photoPrompt(item) {
   ].join("\n");
 }
 
-// The video model answers RESOURCE_EXHAUSTED when too much video is asked for in a short
-// time (a rate limit: a cheap text call still works then). Wait and ask again, longer each time.
+// The video model answers RESOURCE_EXHAUSTED when its quota is used up: a per-minute limit,
+// or for the day (a cheap text call still works then). Try the older model, which has its
+// own quota, then wait and ask again, longer each time. Each take's model is written beside
+// it (<take>.model), so the clip is credited to the model that made it.
+const fallback = option("--fallback", model === "gemini-omni-1.2-flash" ? "gemini-omni-1.1-flash" : "");
+const modelOf = (file) => (existsSync(`${file}.model`) ? readFileSync(`${file}.model`, "utf8").trim() : model);
 async function omni(item, raw) {
   const waits = [60, 120, 180, 240, 300, 300];
   for (let attempt = 0; ; attempt += 1) {
-    try {
-      return await omniOnce(item, raw);
-    } catch (error) {
-      if (!/RESOURCE_EXHAUSTED|\b429\b/.test(error.message) || attempt >= waits.length) throw error;
-      process.stdout.write(`(rate limit: waiting ${waits[attempt]} s) … `);
-      await wait(waits[attempt] * 1000);
+    let limited = null;
+    for (const use of [model, fallback].filter(Boolean)) {
+      try {
+        await omniOnce(item, raw, use);
+        writeFileSync(`${raw}.model`, use);
+        return use;
+      } catch (error) {
+        if (!/RESOURCE_EXHAUSTED|\b429\b/.test(error.message)) throw error;
+        limited = error;
+      }
     }
+    if (attempt >= waits.length) throw limited;
+    process.stdout.write(`(rate limit: waiting ${waits[attempt]} s) … `);
+    await wait(waits[attempt] * 1000);
   }
 }
 
-async function omniOnce(item, raw) {
+async function omniOnce(item, raw, use = model) {
   const photo = readFileSync(path(item.photo));
   const mime = /\.png$/i.test(item.photo) ? "image/png" : /\.webp$/i.test(item.photo) ? "image/webp" : "image/jpeg";
   const started = await call(`${API}/interactions`, {
     method: "POST",
     body: JSON.stringify({
-      model, background: true, store: true,
+      model: use, background: true, store: true,
       input: [{ type: "image", mime_type: mime, data: photo.toString("base64") }, { type: "text", text: photoPrompt(item) }],
       response_format: { type: "video", aspect_ratio: "16:9", resolution: "720p", duration: "10s" },
     }),
@@ -144,7 +155,7 @@ for (const item of queue) {
   process.stdout.write(`${item.id} … `);
   try {
     const raw = path(`.clips/${item.id}-photo.mp4`);
-    if (redo.includes(item.id) && !flag("--keep-takes")) for (const old of [raw, path(`.clips/${item.id}-photo-2.mp4`), path(`.clips/${item.id}-photo-3.mp4`)]) rmSync(old, { force: true });
+    if (redo.includes(item.id) && !flag("--keep-takes")) for (const old of [raw, path(`.clips/${item.id}-photo-2.mp4`), path(`.clips/${item.id}-photo-3.mp4`)]) for (const file of [old, `${old}.model`]) rmSync(file, { force: true });
     // Up to three takes: keep the first whose words are within one of the line, or else the closest.
     let best = null;
     for (let take = 1; take <= 3; take += 1) {
@@ -165,7 +176,10 @@ for (const item of queue) {
       if (!best || score < best.score) best = { file, score, said };
       if (apart <= 1 && review.ok && fit === 0) break;
     }
-    if (best.file !== raw) writeFileSync(raw, readFileSync(best.file));
+    if (best.file !== raw) {
+      writeFileSync(raw, readFileSync(best.file));
+      writeFileSync(`${raw}.model`, modelOf(best.file));
+    }
     const film = `assets/films/${item.id}.mp4`;
     execFileSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-t", "10", "-vf", "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24",
       "-c:v", "libx264", "-crf", "26", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", path(film)]);
@@ -173,7 +187,7 @@ for (const item of queue) {
       kind: "photo",
       video: film,
       note: `Made from a family photo of ${item.sex === "F" ? "her" : "him"}, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.`,
-      credit: `Generated with Google Gemini Omni Flash (${model}) through the Gemini API, ${month}. Photo: the family's own.`,
+      credit: `Generated with Google Gemini Omni Flash (${modelOf(raw)}) through the Gemini API, ${month}. Photo: the family's own.`,
     };
     writeFileSync(imaginedFile, `${JSON.stringify(imagined, null, 2)}\n`);
     made += 1;

@@ -1,4 +1,4 @@
-GOOGLE FLOW PROMPTS: one clip per person in the family file who has died (92).
+GOOGLE FLOW PROMPTS: one clip per person in the family file who has died (96).
 Made by node scripts/video-prompts.mjs from the same facts as the site's films. None for the living.
 
 Flow makes one clip per prompt; it cannot batch them or zip them. For each block below:
@@ -12,7 +12,7 @@ To send them back in zips of 30 MB or less (macOS or Linux), in the folder of re
 
 Each clip from Flow is about 6 MB, so each zip holds four or five.
 
-The last 15 people died within living memory: the family will have real photographs. Ask them first.
+The last 18 people died within living memory: the family will have real photographs. Ask them first.
 
 ==== 001 · I17 · Thomas Philip Harvey (1882–1925) · save as I17.mp4
 
@@ -1022,7 +1022,25 @@ Audio: her voice, with a broad Kentish country accent; birdsong and a little win
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 057 · I107 · Samuel Jenner (No dates in the file) · save as I107.mp4
+==== 057 · I102 · Isaac Harvey (baptised 20 January 1833) · save as I102.mp4
+
+A young mother of the 1830s holds up her baby son at the door of a small flint village church in Womenswold, Kent, on a winter's day in January 1833.
+
+Subject: an ordinary young countrywoman of about twenty, in a plain dark wool gown, a shawl crossed over her shoulders and a close white cap under a plain straw bonnet, holding a baby in a long white christening gown and a knitted shawl. An anonymous face of the time, not a likeness of any real person.
+
+Setting: the porch of a small flint village church, in a churchyard on the chalk downs of east Kent; bare trees and a grey winter sky. In the background, not with her: a farm cart in the lane and a flint barn.
+
+Action: She looks down at the baby, then turns to the camera with a shy smile. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "This is our Isaac. He was christened today, here at Womenswold." She rocks the baby gently.
+
+Camera: medium shot at eye level, a slow steady push-in, with her and the baby kept in the centre of the frame.
+
+Style: the look of a hand-coloured early photograph come to life: soft, muted, slightly faded colour, gentle grain. Clothes, buildings and objects true to the 1830s.
+
+Audio: her voice, with a broad Kentish country accent; a little wind and rooks in the trees. No music.
+
+No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+==== 058 · I107 · Samuel Jenner (No dates in the file) · save as I107.mp4
 
 An ordinary man of the 1850s waves and introduces himself in Bekesbourne, in about 1850.
 
@@ -1040,7 +1058,7 @@ Audio: his voice, with a broad Kentish country accent; birdsong and a little win
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 058 · I108 · Eliza Jenner (about 1819–1854) · save as I108.mp4
+==== 059 · I108 · Eliza Jenner (about 1819–1854) · save as I108.mp4
 
 An ordinary woman of the 1840s waves and introduces herself in Bekesbourne, in about 1849.
 
@@ -1058,7 +1076,7 @@ Audio: her voice, with a broad Kentish country accent; birdsong and a little win
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 059 · I109 · William Radford (about 1801–1861) · save as I109.mp4
+==== 060 · I109 · William Radford (about 1801–1861) · save as I109.mp4
 
 An ordinary man of the 1830s waves and introduces himself in Sidmouth, in about 1831.
 
@@ -1076,7 +1094,7 @@ Audio: his voice, with a broad Devon accent; gulls and small waves. No music.
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 060 · I110 · Harriet Radford (No dates in the file) · save as I110.mp4
+==== 061 · I110 · Harriet Radford (No dates in the file) · save as I110.mp4
 
 An ordinary woman of the 1820s waves and introduces herself in Sidmouth, in about 1829.
 
@@ -1094,7 +1112,7 @@ Audio: her voice, with a broad Devon accent; gulls and small waves. No music.
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 061 · I111 · William Denner (No dates in the file) · save as I111.mp4
+==== 062 · I111 · William Denner (No dates in the file) · save as I111.mp4
 
 An ordinary man of the 1820s waves and introduces himself in Salcombe Regis, in about 1825.
 
@@ -1112,7 +1130,7 @@ Audio: his voice, with a broad Devon accent; gulls and small waves. No music.
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 062 · I112 · Mary Denner (No dates in the file) · save as I112.mp4
+==== 063 · I112 · Mary Denner (No dates in the file) · save as I112.mp4
 
 An ordinary woman of the 1820s waves and introduces herself in Salcombe Regis, in about 1825.
 
@@ -1130,7 +1148,7 @@ Audio: her voice, with a broad Devon accent; gulls and small waves. No music.
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 063 · I113 · William Radford (about 1772–1846) · save as I113.mp4
+==== 064 · I113 · William Radford (about 1772–1846) · save as I113.mp4
 
 An ordinary man of the decade 1800-1809 waves and introduces himself in Sidmouth, in about 1802.
 
@@ -1148,7 +1166,7 @@ Audio: his voice, with a broad Devon accent; gulls and small waves. No music.
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 064 · I114 · Susan Webber (No dates in the file) · save as I114.mp4
+==== 065 · I114 · Susan Webber (No dates in the file) · save as I114.mp4
 
 An ordinary woman of the 1790s waves and introduces herself in Sidmouth, in about 1797.
 
@@ -1166,7 +1184,7 @@ Audio: her voice, with a broad Devon accent; gulls and small waves. No music.
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 065 · I115 · Robert Hope (No dates in the file) · save as I115.mp4
+==== 066 · I115 · Robert Hope (No dates in the file) · save as I115.mp4
 
 An ordinary man of the 1860s waves and introduces himself in Beaumaris, in about 1864.
 
@@ -1184,7 +1202,7 @@ Audio: his voice, with a North Wales accent; gulls and small waves. No music.
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 066 · I116 · Elizabeth Davey (No dates in the file) · save as I116.mp4
+==== 067 · I116 · Elizabeth Davey (No dates in the file) · save as I116.mp4
 
 An ordinary woman of the 1860s waves and introduces herself in Beaumaris, in about 1864.
 
@@ -1202,7 +1220,7 @@ Audio: her voice, with a North Wales accent; gulls and small waves. No music.
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 067 · I120 · Cyril Frederick Millington (1879–1958) · save as I120.mp4
+==== 068 · I120 · Cyril Frederick Millington (1879–1958) · save as I120.mp4
 
 An ordinary man of the decade 1900-1909 waves and introduces himself in Cirencester, in about 1909.
 
@@ -1220,7 +1238,7 @@ Audio: his voice, with a broad West Country burr; footsteps and the quiet sounds
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 068 · I121 · Rhoda Winifred W Owen (1889–1983) · save as I121.mp4
+==== 069 · I121 · Rhoda Winifred W Owen (1889–1983) · save as I121.mp4
 
 An ordinary woman of the 1910s waves and introduces herself in Forden, in about 1919.
 
@@ -1238,7 +1256,7 @@ Audio: her voice, with a Welsh border accent of Montgomeryshire; birdsong and a 
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 069 · I122 · John C D Millington (born 1913) · save as I122.mp4
+==== 070 · I122 · John C D Millington (born 1913) · save as I122.mp4
 
 An ordinary man of the 1930s waves and introduces himself in Forden, in about 1933.
 
@@ -1256,7 +1274,7 @@ Audio: his voice, with a lilting Welsh accent; birdsong and a little wind. No mu
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 070 · I123 · Marjorie T V Griffiths (1915–1964) · save as I123.mp4
+==== 071 · I123 · Marjorie T V Griffiths (1915–1964) · save as I123.mp4
 
 An ordinary woman of the 1930s waves and introduces herself in Swindon, in about 1934.
 
@@ -1274,7 +1292,7 @@ Audio: her voice, with a broad West Country burr; footsteps and the quiet sounds
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 071 · I126 · Albert William Griffiths (about 1886–1948) · save as I126.mp4
+==== 072 · I126 · Albert William Griffiths (about 1886–1948) · save as I126.mp4
 
 An ordinary man of the 1910s waves and introduces himself in Swindon, in about 1916.
 
@@ -1292,7 +1310,7 @@ Audio: his voice, with a broad West Country burr; footsteps and the quiet sounds
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 072 · I127 · Ellen Selina Kemp (1886–1975) · save as I127.mp4
+==== 073 · I127 · Ellen Selina Kemp (1886–1975) · save as I127.mp4
 
 An ordinary woman of the 1910s waves and introduces herself in Swindon, in about 1916.
 
@@ -1310,7 +1328,7 @@ Audio: her voice, with a West Country accent; footsteps and the quiet sounds of 
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 073 · I128 · John Griffiths (born about 1861) · save as I128.mp4
+==== 074 · I128 · John Griffiths (born about 1861) · save as I128.mp4
 
 An ordinary man of the 1890s waves and introduces himself in Swindon, in about 1891.
 
@@ -1328,7 +1346,7 @@ Audio: his voice, with a broad West Country burr; footsteps and a horse and cart
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 074 · I129 · Alice Unknown (born about 1860) · save as I129.mp4
+==== 075 · I129 · Alice Unknown (born about 1860) · save as I129.mp4
 
 An ordinary woman of the 1890s waves and introduces herself in Swindon, in about 1891.
 
@@ -1346,7 +1364,7 @@ Audio: her voice, with a broad West Country burr; footsteps and a horse and cart
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 075 · I130 · Tomozine Unknown (born about 1847) · save as I130.mp4
+==== 076 · I130 · Tomozine Unknown (born about 1847) · save as I130.mp4
 
 An ordinary woman of the 1870s waves and introduces herself in Swindon, in about 1877.
 
@@ -1364,7 +1382,7 @@ Audio: her voice, with a broad West Country burr; footsteps and a horse and cart
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 076 · I131 · Mary M Owen (born about 1847) · save as I131.mp4
+==== 077 · I131 · Mary M Owen (born about 1847) · save as I131.mp4
 
 An ordinary woman of the 1870s waves and introduces herself in Llandyssil, in about 1877.
 
@@ -1382,7 +1400,7 @@ Audio: her voice, with a lilting Welsh accent; birdsong and a little wind. No mu
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 077 · I132 · Maurice Owen (died before 1891) · save as I132.mp4
+==== 078 · I132 · Maurice Owen (died before 1891) · save as I132.mp4
 
 An ordinary man of the 1880s waves and introduces himself in Llandyssil, in about 1880.
 
@@ -1402,7 +1420,7 @@ No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
 ==== WITHIN LIVING MEMORY: ASK THE FAMILY FIRST ====
 
-==== 078 · I5 · Brian Bishop (1936–2010) · save as I5.mp4
+==== 079 · I5 · Brian Bishop (1936–2010) · save as I5.mp4
 
 An ordinary man of the 1970s waves and introduces himself in Christchurch, in about 1975.
 
@@ -1420,7 +1438,7 @@ Audio: his voice, with a plain English accent from Kent in the south-east of Eng
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 079 · I7 · Phil Harvey (Deceased · date not recorded) · save as I7.mp4
+==== 080 · I7 · Phil Harvey (Deceased · date not recorded) · save as I7.mp4
 
 An ordinary man of the 1960s waves and introduces himself in Whitstable, in about 1965.
 
@@ -1438,7 +1456,7 @@ Audio: his voice, with a broad Kentish country accent; gulls and small waves. No
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 080 · I14 · Wallace Harvey (1906–2000) · save as I14.mp4
+==== 081 · I14 · Wallace Harvey (1906–2000) · save as I14.mp4
 
 An ordinary man of the 1950s waves and introduces himself in Whitstable, in about 1950.
 
@@ -1456,7 +1474,7 @@ Audio: his voice, with a broad Kentish country accent; the quiet sounds of a str
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 081 · I15 · Florence Josephine Harvey (1910–1993) · save as I15.mp4
+==== 082 · I15 · Florence Josephine Harvey (1910–1993) · save as I15.mp4
 
 An ordinary woman of the 1940s waves and introduces herself in Whitstable, in about 1940.
 
@@ -1474,7 +1492,43 @@ Audio: her voice, with a plain south-east English accent of Surrey and Kent; gul
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 082 · I79 · Ferne Rita Glenn (1920–2005) · save as I79.mp4
+==== 083 · I37 · [Unknown] Bishop (Deceased · date not recorded) · save as I37.mp4
+
+An ordinary man of the 1930s waves and introduces himself in Kent, in about 1936.
+
+Subject: an ordinary man, about 30 years old, in a flat cap, a well-worn jacket, a pullover, a shirt and tie, and trousers. An anonymous face of the time, not a likeness of any real person.
+
+Setting: a street of brick terraced houses in a small town in north Kent, in winter.
+
+Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Brian Bishop's father, here in Kent." He lowers his hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+
+Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1930s.
+
+Audio: his voice, with a broad Kentish country accent; footsteps and the quiet sounds of a street of the time. No music.
+
+No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+==== 084 · I38 · [Unknown] Stevenson (Deceased · date not recorded) · save as I38.mp4
+
+An ordinary woman of the 1930s waves and introduces herself in Kent, in about 1936.
+
+Subject: an ordinary woman, about 28 years old, in a calf-length dress with a fitted waist, a cardigan, and a small hat tipped over waved hair. An anonymous face of the time, not a likeness of any real person.
+
+Setting: a street of brick terraced houses in a small town in north Kent, in winter.
+
+Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Brian Bishop's mother, here in Kent." She lowers her hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+
+Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1930s.
+
+Audio: her voice, with a broad Kentish country accent; footsteps and the quiet sounds of a street of the time. No music.
+
+No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+==== 085 · I79 · Ferne Rita Glenn (1920–2005) · save as I79.mp4
 
 An ordinary woman of the 1960s waves and introduces herself in Fredericton, in about 1962.
 
@@ -1492,7 +1546,7 @@ Audio: her voice, with a Maritime Canadian accent; the quiet sounds of a street 
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 083 · I89 · Bernice Rena Glenn (1908–1995) · save as I89.mp4
+==== 086 · I89 · Bernice Rena Glenn (1908–1995) · save as I89.mp4
 
 An ordinary woman of the 1930s waves and introduces herself in Chipman, in about 1938.
 
@@ -1510,7 +1564,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 084 · I90 · Hollie Josiah Glenn (1910–1990) · save as I90.mp4
+==== 087 · I90 · Hollie Josiah Glenn (1910–1990) · save as I90.mp4
 
 An ordinary man of the 1940s waves and introduces himself in Chipman, in about 1940.
 
@@ -1528,7 +1582,7 @@ Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 085 · I91 · Matilda Jane Glenn (1911–2009) · save as I91.mp4
+==== 088 · I91 · Matilda Jane Glenn (1911–2009) · save as I91.mp4
 
 An ordinary woman of the 1940s waves and introduces herself in Chipman, in about 1941.
 
@@ -1546,7 +1600,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 086 · I92 · Muriel Annie Glenn (1913–2004) · save as I92.mp4
+==== 089 · I92 · Muriel Annie Glenn (1913–2004) · save as I92.mp4
 
 An ordinary woman of the 1940s waves and introduces herself in Chipman, in about 1943.
 
@@ -1564,7 +1618,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 087 · I94 · Otty Edwin Glenn (1923–2012) · save as I94.mp4
+==== 090 · I94 · Otty Edwin Glenn (1923–2012) · save as I94.mp4
 
 An ordinary man of the 1950s waves and introduces himself in Chipman, in about 1953.
 
@@ -1582,7 +1636,7 @@ Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 088 · I95 · Juanita Constance Glenn (1929–2020) · save as I95.mp4
+==== 091 · I95 · Juanita Constance Glenn (1929–2020) · save as I95.mp4
 
 An ordinary woman of the 1950s waves and introduces herself in Chipman, in about 1959.
 
@@ -1600,7 +1654,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 089 · I96 · Helen Glenn (Deceased · date not recorded) · save as I96.mp4
+==== 092 · I96 · Helen Glenn (Deceased · date not recorded) · save as I96.mp4
 
 An ordinary woman of the 1950s waves and introduces herself in Chipman, in about 1950.
 
@@ -1618,7 +1672,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 090 · I97 · Vernon Glenn (Deceased · date not recorded) · save as I97.mp4
+==== 093 · I97 · Vernon Glenn (Deceased · date not recorded) · save as I97.mp4
 
 An ordinary man of the 1950s waves and introduces himself in Chipman, in about 1950.
 
@@ -1636,7 +1690,7 @@ Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 091 · I103 · Ernest Millington (1945–2018) · save as I103.mp4
+==== 094 · I103 · Ernest Millington (1945–2018) · save as I103.mp4
 
 An ordinary man of the 1960s waves and introduces himself in Wales, in about 1965.
 
@@ -1654,7 +1708,25 @@ Audio: his voice, with a lilting Welsh accent; the quiet sounds of a street of t
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 092 · I133 · Daphne Jean Kingsbury (1939–2023) · save as I133.mp4
+==== 095 · I124 · Evaline Hodges (Deceased · date not recorded) · save as I124.mp4
+
+An ordinary woman of the 1950s waves and introduces herself in Ontario, in about 1950.
+
+Subject: an ordinary woman, about 35 years old, in a 1950s dress with a fitted waist and a full skirt, her hair set. An anonymous face of the time, not a likeness of any real person.
+
+Setting: a quiet residential street in a small Ontario town, clapboard houses and maple trees.
+
+Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Evaline Hodges, here in Ontario." She lowers her hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+
+Style: the look of a 1950s or early 1960s colour home movie: warm, saturated Kodachrome colour, soft grain. Clothes, buildings and objects true to the 1950s.
+
+Audio: her voice, with a Canadian accent; the quiet sounds of a street of the time. No music.
+
+No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+==== 096 · I133 · Daphne Jean Kingsbury (1939–2023) · save as I133.mp4
 
 An ordinary woman of the 1960s waves and introduces herself, in about 1969.
 

@@ -229,8 +229,8 @@ const RECORD = {
   },
   "@I32@": { place: "Newton Abbot, Devon, England", here: true, age: 24, basis: "Married in the Newton Abbot district in 1924. Born at St Thomas, Exeter, in 1900 (probable)." },
   "@I33@": { place: "Teignmouth, Devon, England", age: 23, basis: "Born Teignmouth in 1901 (1911 census, S27); 'Newton Abbot' is only the registration district." },
-  "@I37@": { hold: "A placeholder with no first name, place or date: there is nothing true to show. (data/people-public.md still lists Brian's parents as living; the GEDCOM presumes them dead by age.)" },
-  "@I38@": { hold: "A placeholder with no first name, place or date: there is nothing true to show. (data/people-public.md still lists Brian's parents as living; the GEDCOM presumes them dead by age.)" },
+  "@I37@": { name: "Brian Bishop's father", place: "Kent, England", here: true, year: 1936, age: 30, recent: true, setting: "a street of brick terraced houses in a small town in north Kent, in winter", basis: "Brian's father; his first name is not known. Brian was born on 24 February 1936 (Find a Grave; the CCC cemetery record agrees on his age), probably in the Blean district, which takes in Whitstable (FreeBMD 1936 Q2, mother's maiden name Stevenson: probable). The clip is set in Kent in 1936, the year of Brian's birth; his age is a guess. data/people-public.md still lists Brian's parents as living; the GEDCOM presumes them dead by age (they would be over 110)." },
+  "@I38@": { name: "Brian Bishop's mother", place: "Kent, England", here: true, year: 1936, age: 28, recent: true, setting: "a street of brick terraced houses in a small town in north Kent, in winter", basis: "Brian's mother; her first name is not known, and Stevenson is her maiden name from the FreeBMD birth index (Blean, 1936 Q2: probable, leaning confirmed). The clip is set in Kent in 1936, the year of Brian's birth; her age is a guess." },
   "@I39@": {
     work: { say: "a carpenter, then a builder and undertaker", dress: "shirt sleeves rolled up, a waistcoat, a collarless shirt, cord trousers and a low felt hat", detail: "He wears a carpenter's apron, sawdust on his sleeves.", source: "1871 census (FreeCEN): carpenter, 18. CCA-U467: builder and undertaker.", confidence: "confirmed" },
     setting: "a builder's yard in a back street of Whitstable, Kent: stacked timber, a sawpit and a workbench, weatherboard cottages behind",
@@ -321,7 +321,27 @@ const RECORD = {
   "@I99@": { place: "Womenswold, Kent, England", basis: "In Isaac's household at Womenswold, 1841 census." },
   "@I100@": { place: "Womenswold, Kent, England", here: true, basis: "Father of Isaac, baptised at Womenswold in 1806." },
   "@I101@": { place: "Womenswold, Kent, England", here: true, basis: "Mother of Isaac, baptised at Womenswold in 1806; 'Sarah Beer of Womenswold' in the 1802 banns (guess)." },
-  "@I102@": { place: "Womenswold, Kent, England", year: 1863, hold: "Only his baptism (1833) is known, and he is not in his parents' household in 1841: he probably died as a child. A grown man in 1863 would be a guess shown as fact.", basis: "Only his baptism (1833) is dated. He may have died young (not in the 1841 list)." },
+  "@I102@": {
+    place: "Womenswold, Kent, England", year: 1833, here: true,
+    basis: "Only his baptism is known: Womenswold, 20 January 1833, son of Isaac and Rebecca (FreeREG, S45). He is not in his parents' household in 1841, so he probably died as a child. So his clip is his christening: his mother holds him and says the one thing the record gives. A grown man in 1863 would be a guess shown as fact.",
+    prompt: [
+      "A young mother of the 1830s holds up her baby son at the door of a small flint village church in Womenswold, Kent, on a winter's day in January 1833.",
+      "",
+      "Subject: an ordinary young countrywoman of about twenty, in a plain dark wool gown, a shawl crossed over her shoulders and a close white cap under a plain straw bonnet, holding a baby in a long white christening gown and a knitted shawl. An anonymous face of the time, not a likeness of any real person.",
+      "",
+      "Setting: the porch of a small flint village church, in a churchyard on the chalk downs of east Kent; bare trees and a grey winter sky. In the background, not with her: a farm cart in the lane and a flint barn.",
+      "",
+      "Action: She looks down at the baby, then turns to the camera with a shy smile. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: \"This is our Isaac. He was christened today, here at Womenswold.\" She rocks the baby gently.",
+      "",
+      "Camera: medium shot at eye level, a slow steady push-in, with her and the baby kept in the centre of the frame.",
+      "",
+      "Style: the look of a hand-coloured early photograph come to life: soft, muted, slightly faded colour, gentle grain. Clothes, buildings and objects true to the 1830s.",
+      "",
+      "Audio: her voice, with a broad Kentish country accent; a little wind and rooks in the trees. No music.",
+      "",
+      "No on-screen text, captions, subtitles or watermarks. Nothing modern.",
+    ].join("\n"),
+  },
   "@I103@": { year: 1965, age: 20, setting: "a street of a small Welsh town", basis: "Born in Wales in 1945; buried at Stayner, Ontario. When he left Wales is not known, so the clip is set at 20, in Wales. His parents married at Hay in 1935 and his mother died there in 1964 (FreeBMD, probable)." },
   "@I107@": {
     work: { say: "a gardener at Howletts", detail: "He holds a spade and wears a gardener's green baize apron.", dress: "shirt sleeves, a waistcoat, cord trousers and a low felt hat", source: "FreeREG, Bekesbourne baptisms 1847-1859: Samuel Jenner, gardener, of Howletts.", confidence: "probable" },
@@ -345,7 +365,7 @@ const RECORD = {
   "@I121@": { place: "Forden, Montgomeryshire, Wales", here: true, accent: "a Welsh border accent of Montgomeryshire", basis: "Born at Seaforth, Lancashire (1891 census), but raised from a baby at Llandyssil (Forden district); married there 1912; son John born Forden 1913. Shrewsbury is only where she died, in 1983." },
   "@I122@": { year: 1933, age: 20, basis: "Born Forden 1913; married at Hay in 1935, where he then lived. The clip is set at Forden before he married." },
   "@I123@": { year: 1934, age: 19, basis: "Born Swindon 1915; married at Hay in 1935. The clip is set at Swindon before she married." },
-  "@I124@": { recent: true, hold: "No place or date is in the record, so the clip could show only a guess. Ask the family for a photograph: they gave one of her husband.", basis: "Presumed deceased (guess): mother of a woman born in the 1940s, so probably died within living memory. Place unknown." },
+  "@I124@": { place: "Ontario, Canada", here: true, year: 1950, age: 35, recent: true, accent: "a Canadian accent", setting: "a quiet residential street in a small Ontario town, clapboard houses and maple trees", basis: "Carol's mother, named by Mat (9 Dec 2026). No place or date is in the record: Carol and her sister Daphne (born 1939, died at Kingston, Ontario) are Canadian, and Carol lived at Stayner, Ontario, so the clip is set in an Ontario town in 1950, when both her daughters were born; her age is a guess. A photo clip would be better if the family has one: they gave one of her husband." },
   "@I125@": { recent: true, basis: "Presumed deceased (guess): father of a woman born in the 1940s, so probably died within living memory. Place unknown." },
   "@I126@": { place: "Swindon, Wiltshire, England", from: "Wincanton", here: true, basis: "At Swindon in 1891 and 1901; married and died there." },
   "@I127@": { place: "Swindon, Wiltshire, England", here: true, accent: "a West Country accent", basis: "Born Waltham Cross 1886; at Swindon from 1891 (aged 4); married and died there." },
@@ -487,7 +507,7 @@ for (const person of archive.people) {
   const tens = Math.floor(year / 10) * 10;
   const decade = tens % 100 === 0 ? `decade ${tens}-${tens + 9}` : `${tens}s`;
   lines.push({ id: person.id.replace(/@/g, ""), name: script.name, years: script.years, place: town, year, line, work: work ? { say: work.say, source: work.source, confidence: work.confidence } : null, common: common ? { id: common.id, say: common.say, basis: common.basis } : null, basis: rec.basis || "", told: told ? { source: told.source || "", basis: told.basis || "" } : null, young: Boolean(young), recent });
-  const prompt = [
+  const prompt = rec.prompt || [
     `An ordinary ${who} of the ${decade} waves and introduces ${sex === "F" ? "herself" : "himself"}${town ? ` in ${town}` : ""}, in about ${year}.`,
     "",
     `Subject: an ordinary ${who}, ${adult}, in ${dress}. ${detail} An anonymous face of the time, not a likeness of any real person.`.replace(/\s+/g, " "),

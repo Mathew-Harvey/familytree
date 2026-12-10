@@ -61,6 +61,10 @@ The note must say the clip is imagined. None for a person who died as a child.
 
 A clip made from a family photo of the person (living or dead) carries `"kind": "photo"`, and its note says it was made from a family photo; the site labels it "From a family photo · AI". The family's words, not the record's, are spoken in it, and its job is one the family gave. The photos themselves never go in the repository. A living person's clip plays in the same film screen as everyone else's: it is their whole film. The validator checks all of this.
 
+What an imagined clip's person says can be written for them in `data/clip-lines.json` (a line, its source and basis): `video-prompts.mjs` uses it in place of the line it would make. Keep it true to the record, at most 18 words, and spoken at the clip's year. The accent is by where they grew up, not where they died; for the living, ask the family. A video model asked for no accent picks one from the face, often American.
+
+`scripts/make-clips.mjs` and `scripts/make-photo-clips.mjs` make up to three takes of each clip, keeping the first whose words, accent and look all pass (`scripts/clip-check.mjs`), and `--redo <ids>` makes a clip again from scratch. Afterwards run `node scripts/clip-audit.mjs`: it lists who has no clip and why, and transcribes, hears and watches every clip into `docs/clip-audit.md`.
+
 ### A new place chapter
 Add a chapter object in `js/worlds.js` and, if a GEDCOM place string should attach to it, add a gazetteer entry in `js/gedcom.js`. This is code, so open a pull request rather than pushing to `main`.
 

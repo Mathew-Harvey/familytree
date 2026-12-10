@@ -1,6 +1,6 @@
 # Ten-second video prompts
 
-One prompt for each of the 100 people in the file who have died and whom the record can date. Made by `node scripts/video-prompts.mjs` from the same facts as the site's own films; run it again after the GEDCOM changes. There are no prompts for the 33 living people. 7 more are held back and left out of the list to make, each with its reason: a clip from a family photo already exists, or the record cannot carry a clip.
+One prompt for each of the 100 people in the file who have died and whom the record can date. Made by `node scripts/video-prompts.mjs` from the same facts as the site's own films; run it again after the GEDCOM changes. There are no prompts for the 33 living people. 3 more are held back and left out of the list to make, each with its reason: a clip from a family photo already exists, or the record cannot carry a clip.
 
 How to use them:
 
@@ -420,7 +420,7 @@ Then add to `data/imagined.json` under `people`:
 
 Great-great-grandfather of Elodie. Record id `@I37@`.
 
-**Not in the list to make: A placeholder with no first name, place or date: there is nothing true to show. (data/people-public.md still lists Brian's parents as living; the GEDCOM presumes them dead by age.)**
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
 
 What the site's film says, from the record:
 - Hello. The file keeps my surname, Bishop, and not my first name.
@@ -429,13 +429,45 @@ What the site's film says, from the record:
 - My world: the Salk polio vaccine, 1955.
 - I'm Elodie's great-great-grandfather.
 
+No credited picture of this place within twenty years of the clip's year is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> An ordinary man of the 1930s waves and introduces himself in Kent, in about 1936.
+>
+> Subject: an ordinary man, about 30 years old, in a flat cap, a well-worn jacket, a pullover, a shirt and tie, and trousers. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of brick terraced houses in a small town in north Kent, in winter.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Brian Bishop's father, here in Kent." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1930s.
+>
+> Audio: his voice, with a broad Kentish country accent; footsteps and the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+Save as `assets/films/I37.mp4` (cropped square, under 1.5 MB, with its sound):
+
+```bash
+ffmpeg -i I37.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I37.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I37": { "video": "assets/films/I37.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
+```
+
 ---
 
 ## [Unknown] Stevenson (Deceased · date not recorded)
 
 Great-great-grandmother of Elodie. Record id `@I38@`.
 
-**Not in the list to make: A placeholder with no first name, place or date: there is nothing true to show. (data/people-public.md still lists Brian's parents as living; the GEDCOM presumes them dead by age.)**
+> Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
 
 What the site's film says, from the record:
 - Hello. The file keeps my surname, Stevenson, and not my first name.
@@ -443,6 +475,38 @@ What the site's film says, from the record:
 - My world: the Second World War, 1939–45.
 - My world: the Salk polio vaccine, 1955.
 - I'm Elodie's great-great-grandmother.
+
+No credited picture of this place within twenty years of the clip's year is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> An ordinary woman of the 1930s waves and introduces herself in Kent, in about 1936.
+>
+> Subject: an ordinary woman, about 28 years old, in a calf-length dress with a fitted waist, a cardigan, and a small hat tipped over waved hair. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a street of brick terraced houses in a small town in north Kent, in winter.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Brian Bishop's mother, here in Kent." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of black-and-white film of the 1930s or 1940s: silver grain, natural movement. Clothes, buildings and objects true to the 1930s.
+>
+> Audio: her voice, with a broad Kentish country accent; footsteps and the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+Save as `assets/films/I38.mp4` (cropped square, under 1.5 MB, with its sound):
+
+```bash
+ffmpeg -i I38.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I38.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I38": { "video": "assets/films/I38.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
+```
 
 ---
 
@@ -3213,14 +3277,44 @@ Then add to `data/imagined.json` under `people`:
 
 4× great-uncle of Elodie. Record id `@I102@`.
 
-**Not in the list to make: Only his baptism (1833) is known, and he is not in his parents' household in 1841: he probably died as a child. A grown man in 1863 would be a guess shown as fact.**
-
 What the site's film says, from the record:
 - Hello. I'm Isaac Harvey.
 - I was baptised in Womenswold, Kent, on 20 January 1833.
 - My world: the Great Exhibition, 1851.
 - My world: Whitstable sends up to 80 million oysters a year to Billingsgate, 1850s.
 - I'm Elodie's 4× great-uncle.
+
+No credited picture of this place within twenty years of the clip's year is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> A young mother of the 1830s holds up her baby son at the door of a small flint village church in Womenswold, Kent, on a winter's day in January 1833.
+>
+> Subject: an ordinary young countrywoman of about twenty, in a plain dark wool gown, a shawl crossed over her shoulders and a close white cap under a plain straw bonnet, holding a baby in a long white christening gown and a knitted shawl. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: the porch of a small flint village church, in a churchyard on the chalk downs of east Kent; bare trees and a grey winter sky. In the background, not with her: a farm cart in the lane and a flint barn.
+>
+> Action: She looks down at the baby, then turns to the camera with a shy smile. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "This is our Isaac. He was christened today, here at Womenswold." She rocks the baby gently.
+>
+> Camera: medium shot at eye level, a slow steady push-in, with her and the baby kept in the centre of the frame.
+>
+> Style: the look of a hand-coloured early photograph come to life: soft, muted, slightly faded colour, gentle grain. Clothes, buildings and objects true to the 1830s.
+>
+> Audio: her voice, with a broad Kentish country accent; a little wind and rooks in the trees. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+Save as `assets/films/I102.mp4` (cropped square, under 1.5 MB, with its sound):
+
+```bash
+ffmpeg -i I102.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I102.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I102": { "video": "assets/films/I102.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
+```
 
 ---
 
@@ -3920,8 +4014,6 @@ Then add to `data/imagined.json` under `people`:
 
 Great-grandmother of Elodie. Record id `@I124@`.
 
-**Not in the list to make: No place or date is in the record, so the clip could show only a guess. Ask the family for a photograph: they gave one of her husband.**
-
 > Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
 
 What the site's film says, from the record:
@@ -3930,6 +4022,38 @@ What the site's film says, from the record:
 - My world: the Salk polio vaccine, 1955.
 - My world: the Moon landing, 1969.
 - I'm Elodie's great-grandmother.
+
+No credited picture of this place within twenty years of the clip's year is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> An ordinary woman of the 1950s waves and introduces herself in Ontario, in about 1950.
+>
+> Subject: an ordinary woman, about 35 years old, in a 1950s dress with a fitted waist and a full skirt, her hair set. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a quiet residential street in a small Ontario town, clapboard houses and maple trees.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Evaline Hodges, here in Ontario." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a 1950s or early 1960s colour home movie: warm, saturated Kodachrome colour, soft grain. Clothes, buildings and objects true to the 1950s.
+>
+> Audio: her voice, with a Canadian accent; the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+Save as `assets/films/I124.mp4` (cropped square, under 1.5 MB, with its sound):
+
+```bash
+ffmpeg -i I124.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I124.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I124": { "video": "assets/films/I124.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
+```
 
 ---
 

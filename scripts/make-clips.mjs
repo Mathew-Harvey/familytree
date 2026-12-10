@@ -98,26 +98,37 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // Gemini Omni Flash, through the Interactions API: start it in the background, poll until
 // it is done, and take the video from the answer's model_output step (base64 mp4, with sound).
-// The video model answers RESOURCE_EXHAUSTED when too much video is asked for in a short
-// time (a rate limit: a cheap text call still works then). Wait and ask again, longer each time.
+// The video model answers RESOURCE_EXHAUSTED when its quota is used up: a per-minute limit,
+// or for the day (a cheap text call still works then). Try the older model, which has its
+// own quota, then wait and ask again, longer each time. Each take's model is written beside
+// it (<take>.model), so the clip is credited to the model that made it.
+const fallback = option("--fallback", model === "gemini-omni-1.2-flash" ? "gemini-omni-1.1-flash" : "");
+const modelOf = (file) => (existsSync(`${file}.model`) ? readFileSync(`${file}.model`, "utf8").trim() : model);
 async function omni(item, raw) {
   const waits = [60, 120, 180, 240, 300, 300];
   for (let attempt = 0; ; attempt += 1) {
-    try {
-      return await omniOnce(item, raw);
-    } catch (error) {
-      if (!/RESOURCE_EXHAUSTED|\b429\b/.test(error.message) || attempt >= waits.length) throw error;
-      process.stdout.write(`(rate limit: waiting ${waits[attempt]} s) … `);
-      await wait(waits[attempt] * 1000);
+    let limited = null;
+    for (const use of [model, fallback].filter(Boolean)) {
+      try {
+        await omniOnce(item, raw, use);
+        writeFileSync(`${raw}.model`, use);
+        return use;
+      } catch (error) {
+        if (!/RESOURCE_EXHAUSTED|\b429\b/.test(error.message)) throw error;
+        limited = error;
+      }
     }
+    if (attempt >= waits.length) throw limited;
+    process.stdout.write(`(rate limit: waiting ${waits[attempt]} s) … `);
+    await wait(waits[attempt] * 1000);
   }
 }
 
-async function omniOnce(item, raw) {
+async function omniOnce(item, raw, use = model) {
   const started = await call(`${API}/interactions`, {
     method: "POST",
     body: JSON.stringify({
-      model, input: item.prompt, background: true, store: true,
+      model: use, input: item.prompt, background: true, store: true,
       response_format: { type: "video", aspect_ratio: "16:9", resolution: "720p", duration: "10s" },
     }),
   });
@@ -137,7 +148,7 @@ async function omniOnce(item, raw) {
 
 async function generate(item) {
   const raw = path(`.clips/${item.id}.mp4`);
-  if (redo.includes(item.id) && !flag("--keep-takes")) for (const old of [raw, ...[1, 2, 3].map((take) => path(`.clips/${item.id}-take${take}.mp4`))]) rmSync(old, { force: true });
+  if (redo.includes(item.id) && !flag("--keep-takes")) for (const old of [raw, ...[1, 2, 3].map((take) => path(`.clips/${item.id}-take${take}.mp4`))]) for (const file of [old, `${old}.model`]) rmSync(file, { force: true });
   if (!existsSync(raw) && !isVeo) {
     // Up to three takes: keep the first whose words are within one of the line, or else the closest.
     const line = spokenLine(item.prompt);
@@ -161,6 +172,7 @@ async function generate(item) {
       if (apart <= 1 && review.ok && fit === 0) break;
     }
     writeFileSync(raw, readFileSync(best.file));
+    writeFileSync(`${raw}.model`, modelOf(best.file));
   }
   if (!existsSync(raw)) {
     const started = await call(`${API}/models/${model}:predictLongRunning`, {
@@ -192,7 +204,7 @@ async function generate(item) {
   imagined.people[item.id] = {
     video: film,
     note: `Imagined with Google's ${isVeo ? "Veo" : "Gemini Omni Flash"} video model from the prompt in docs/flow-prompts.txt: an ordinary ${who} of the time and place, not a likeness.`,
-    credit: `Generated with Google ${isVeo ? "Veo" : "Gemini Omni Flash"} (${model}) through the Gemini API, ${month}.`,
+    credit: `Generated with Google ${isVeo ? "Veo" : "Gemini Omni Flash"} (${isVeo ? model : modelOf(raw)}) through the Gemini API, ${month}.`,
   };
   writeFileSync(imaginedFile, `${JSON.stringify(imagined, null, 2)}\n`);
   return size;

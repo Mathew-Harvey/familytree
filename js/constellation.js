@@ -86,7 +86,7 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
       <div class="hud-card hud-title">
         <h1>Deep time</h1>
         <p class="hud-count" id="sky-era">Every generation at once</p>
-        ${hudHelp ? hudHelp("Each light is a person in the file, set at the year they were born, so ten generations recede into the dark. Fly closer and a light opens into a window onto their world: a picture of their time and place, not of them. Choose someone who has died and their light grows into a ten-second film: a silhouette of their era stands in their world and says, from the record, who they were. The living share the near plane and keep their given names only. Drag to turn, scroll or pinch to move through the years, choose anyone to light their line to Elodie, or press Walk back for a tour.") : ""}
+        ${hudHelp ? hudHelp("Each light is a person in the file, set at the year they were born, so ten generations recede into the dark. Fly closer and a light opens into a window onto their world: a picture of their time and place, not of them. Fly right up to a light, or choose it, and it grows into their ten-second clip, and plays: made by AI from a family photo where the family gave one, and otherwise imagined from the record, in the dress and accent of their time and place. Move the pointer to bring back its controls. The living share the near plane and keep their given names only. Drag to turn, scroll or pinch to fly towards the pointer and through the years, choose anyone to light their line to Elodie, or press Walk back for a tour.") : ""}
       </div>
       ${familySwitch ? familySwitch(selectedId) : ""}
       <div class="hud-card segmented hud-modes" role="group" aria-label="Move through time">
@@ -97,7 +97,7 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
     </div>
     <div class="sky-ports" id="sky-ports" aria-hidden="true"></div>
     <div class="sky-screen" id="sky-screen" hidden></div>
-    <p class="sky-hint" id="sky-hint">Each light is someone in the file, set at the year they were born: the nearer, the more recent. Fly in and they open into their world, or press <b>Walk back</b> for a tour.</p>
+    <p class="sky-hint" id="sky-hint">Each light is someone in the file, set at the year they were born: the nearer, the more recent. Fly in and they open into their world; fly right up to one and their clip plays. Or press <b>Walk back</b> for a tour.</p>
     <div class="tree-hud sky-card" id="sky-card" hidden></div>
     <p class="sky-status" id="sky-status" role="status">Opening deep time…</p>
     <details class="sky-list">
