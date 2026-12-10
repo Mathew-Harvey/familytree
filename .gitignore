@@ -3,3 +3,6 @@
 
 # Raw clips downloaded by scripts/make-clips.mjs, before compression
 .clips/
+
+# Family photos of living people: never in the public repository
+private/
