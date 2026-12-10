@@ -18,7 +18,8 @@
  *
  * Options: --model <name> (default gemini-omni-1.2-flash, the newest video model the key can use; a veo-… name uses Veo), --include-recent (also
  * those within living memory, which are left out unless the family has agreed),
- * --dry-run (say what would be made, spend nothing).
+ * --dry-run (say what would be made, spend nothing), --patient (when the video quota is used
+ * up, wait it out ten minutes at a time instead of giving up on that person after 20 minutes).
  *
  * Every clip costs money: a 10-second Omni clip at 720p used about 58,000 output tokens
  * in December 2026; Veo is billed per second. A clip already in
@@ -104,6 +105,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // it (<take>.model), so the clip is credited to the model that made it.
 const fallback = option("--fallback", model === "gemini-omni-1.2-flash" ? "gemini-omni-1.1-flash" : "");
 const modelOf = (file) => (existsSync(`${file}.model`) ? readFileSync(`${file}.model`, "utf8").trim() : model);
+const patient = args.includes("--patient");
 async function omni(item, raw) {
   const waits = [60, 120, 180, 240, 300, 300];
   let flakes = 0;
@@ -125,9 +127,11 @@ async function omni(item, raw) {
       }
     }
     if (!limited && (flakes += 1) > 2) throw flaky;
-    if (attempt >= waits.length) throw limited || flaky;
-    process.stdout.write(`(${limited ? "rate limit" : "the model failed"}: waiting ${waits[attempt]} s) … `);
-    await wait(waits[attempt] * 1000);
+    // --patient: a used-up quota is waited out, ten minutes at a time, however long it takes.
+    const pause = waits[attempt] ?? (patient && limited ? 600 : 0);
+    if (!pause) throw limited || flaky;
+    process.stdout.write(`(${limited ? "rate limit" : "the model failed"}: waiting ${pause} s) … `);
+    await wait(pause * 1000);
   }
 }
 

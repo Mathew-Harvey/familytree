@@ -15,6 +15,7 @@
  *   node scripts/make-photo-clips.mjs --only I20,I21  just these
  *   node scripts/make-photo-clips.mjs --redo I20      make this one again
  *   (add --keep-takes to keep takes already made, and only make the ones missing)
+ *   (add --patient to wait out a used-up video quota, ten minutes at a time, however long)
  *   node scripts/make-photo-clips.mjs                 every one not yet made
  *
  * Needs the Gemini API key (as for scripts/make-clips.mjs) and ffmpeg. Every clip costs money.
@@ -79,6 +80,7 @@ export function photoPrompt(item) {
 // it (<take>.model), so the clip is credited to the model that made it.
 const fallback = option("--fallback", model === "gemini-omni-1.2-flash" ? "gemini-omni-1.1-flash" : "");
 const modelOf = (file) => (existsSync(`${file}.model`) ? readFileSync(`${file}.model`, "utf8").trim() : model);
+const patient = args.includes("--patient");
 async function omni(item, raw) {
   const waits = [60, 120, 180, 240, 300, 300];
   let flakes = 0;
@@ -100,9 +102,11 @@ async function omni(item, raw) {
       }
     }
     if (!limited && (flakes += 1) > 2) throw flaky;
-    if (attempt >= waits.length) throw limited || flaky;
-    process.stdout.write(`(${limited ? "rate limit" : "the model failed"}: waiting ${waits[attempt]} s) … `);
-    await wait(waits[attempt] * 1000);
+    // --patient: a used-up quota is waited out, ten minutes at a time, however long it takes.
+    const pause = waits[attempt] ?? (patient && limited ? 600 : 0);
+    if (!pause) throw limited || flaky;
+    process.stdout.write(`(${limited ? "rate limit" : "the model failed"}: waiting ${pause} s) … `);
+    await wait(pause * 1000);
   }
 }
 
