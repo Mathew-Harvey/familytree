@@ -118,8 +118,9 @@ async function omni(item, raw) {
       } catch (error) {
         // "There was a problem processing your request" (INVALID_ARGUMENT) comes and goes for
         // the same photo and prompt: try the other model, then once more after a wait.
-        if (/There was a problem processing|INTERNAL|UNAVAILABLE|\b50[03]\b/.test(error.message)) flaky = error;
-        else if (/RESOURCE_EXHAUSTED|\b429\b/.test(error.message)) limited = error;
+        // (A used-up quota comes with the same words, but the code RESOURCE_EXHAUSTED.)
+        if (/RESOURCE_EXHAUSTED|\b429\b/.test(error.message)) limited = error;
+        else if (/There was a problem processing|INTERNAL|UNAVAILABLE|\b50[03]\b/.test(error.message)) flaky = error;
         else throw error;
       }
     }
