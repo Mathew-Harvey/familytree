@@ -235,7 +235,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       const play = Object.assign(document.createElement("button"), { type: "button", className: "button sky-play", textContent: "Play their film" });
       play.addEventListener("click", () => {
         stopWalk();
-        openScreen(id);
+        openScreen(id, { tap: true });
       });
       actions?.prepend(play);
       actions?.querySelector('a.button:not(.button-quiet)')?.classList.add("button-quiet");
@@ -340,11 +340,11 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     const anim = disc.animate([{ transform: "none", opacity: 1 }, { transform: move, opacity: to ? 1 : 0 }], { duration: 480, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
     return anim.finished.then(done, done);
   };
-  const openScreen = (id, { autoplay = true } = {}) => {
+  const openScreen = (id, { autoplay = true, tap = false } = {}) => {
     const script = filmFor(id);
     if (!script || !alive) return null;
     if (film && filmId === id) {
-      if (autoplay) film.restart();
+      if (autoplay) film.restart({ tap });
       return film;
     }
     if (film) closeScreen({ animate: false });
@@ -372,7 +372,11 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       disc.animate([{ transform: start, opacity: from ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)" });
       film.el.querySelector(".film-bar").animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1 }], { duration: 900 });
     }
-    if (autoplay && !prefersReducedMotion()) film.ready.then(() => film && filmId === id && film.play());
+    // From a tap it plays at once, so a phone allows its sound; otherwise once it is ready.
+    if (autoplay && !prefersReducedMotion()) {
+      if (tap) film.play({ tap: true });
+      else film.ready.then(() => film && filmId === id && film.play());
+    }
     return film;
   };
 

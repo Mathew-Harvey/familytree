@@ -493,7 +493,8 @@ function wireMeet() {
     host.dataset.palette = script.shots[0]?.palette || script.palette || "";
     film = mountFilm(host, script, { esc });
     buttons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.meet === id)));
-    if (play && !reduce) film.ready.then(() => film?.play());
+    // Straight from the tap, not after the pictures load: a phone allows sound only then.
+    if (play && !reduce) film.play({ tap: true });
   };
   // A different one each day, so the page changes as it is revisited.
   const day = Math.floor(Date.now() / 86400000);
@@ -584,7 +585,8 @@ function openFilmDialog(id) {
   if (!filmDialog.open) filmDialog.showModal();
   filmDialog.querySelector(".film-big")?.focus({ preventScroll: true });
   const film = dialogFilm;
-  if (!prefersReducedMotion()) film.ready.then(() => { if (dialogFilm === film) film.play(); });
+  // Opened by a tap, so it plays straight away, with sound unless Voice was turned off.
+  if (!prefersReducedMotion()) film.play({ tap: true });
 }
 
 // Share a person's page: the phone's share sheet where there is one, otherwise the link is copied.

@@ -2092,6 +2092,10 @@ function projector() {
   filter.connect(gain).connect(context.destination);
   let source = null;
   audio = {
+    // Called from a tap: a phone keeps a sound context silent until a tap wakes it.
+    wake() {
+      if (context.state === "suspended") context.resume();
+    },
     start() {
       if (context.state === "suspended") context.resume();
       if (source) return;
@@ -2135,6 +2139,28 @@ function pickVoice(lang, sex) {
 // ---- The player ------------------------------------------------------------------
 
 const SOUND_KEY = "film-sound";
+// The visitor's choice of sound: "on" or "off" once they have chosen, nothing before.
+const soundPref = () => {
+  try { return localStorage.getItem(SOUND_KEY); } catch { return null; }
+};
+const setSoundPref = (on) => {
+  try { localStorage.setItem(SOUND_KEY, on ? "on" : "off"); } catch { /* private mode: for this page only */ }
+};
+// A phone plays sound only from a tap, so every tap that asks for sound comes here first:
+// it lets the page's sound play even with the phone's silent switch on (iPhone, Safari 16.4
+// and later), wakes the sound context, and speaks one silent word, after which iOS lets
+// the film's voice speak on its own as the film runs.
+let speechWoken = false;
+function wakeSound() {
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch { /* older browsers */ }
+  projector()?.wake();
+  const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
+  if (speechWoken || !synth || typeof SpeechSynthesisUtterance !== "function") return;
+  speechWoken = true;
+  const hush = new SpeechSynthesisUtterance(" ");
+  hush.volume = 0;
+  synth.speak(hush);
+}
 const reduceMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function transcriptHtml(script, esc) {
@@ -2261,7 +2287,12 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
     if (shot.say) cues.push({ at: i === 0 ? plan.shots[0].from + 2.0 : plan.shots[i].from + 0.35, text: shot.say });
   });
   if (script.kinSay) cues.push({ at: plan.end[1], text: script.kinSay });
-  const voiceOn = () => localStorage.getItem(SOUND_KEY) === "on";
+  const voiceOn = () => soundPref() === "on";
+  // Voice shows whether the film can be heard: a clip a browser made play silent shows off.
+  const showVoice = () => {
+    const heard = mode === "imagined" && video && !video.hidden ? !video.muted : voiceOn();
+    el.querySelector('[data-act="voice"]')?.setAttribute("aria-pressed", String(heard));
+  };
   const speak = (text) => {
     if (!voiceOn() || !window.speechSynthesis || !text) return;
     const utterance = new SpeechSynthesisUtterance(text);
@@ -2354,6 +2385,15 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
     if (video && !video.hidden) video.pause();
     setState("paused");
   };
+  // A tap on Play means to hear it, unless the visitor has turned Voice off.
+  const tapSound = () => {
+    if (soundPref() === null) setSoundPref(true);
+    if (voiceOn()) wakeSound();
+  };
+  const tapPlay = () => {
+    tapSound();
+    return play();
+  };
   const restart = () => {
     pause();
     t = 0;
@@ -2379,10 +2419,12 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
       bar.style.strokeDashoffset = String(100 - (video.currentTime / (video.duration || FILM_SECONDS)) * 100);
     };
     setState("playing");
+    showVoice();
     // A browser may refuse sound before a tap: then it plays silent, and Voice turns the sound on.
     return video.play().catch(() => {
       if (video.muted) return setState("paused");
       video.muted = true;
+      showVoice();
       return video.play().catch(() => setState("paused"));
     });
   };
@@ -2479,11 +2521,25 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
     const button = event.target.closest("[data-act]");
     if (!button) return;
     const act = button.dataset.act;
-    if (act === "toggle") (playing || (video && !video.hidden && !video.paused) ? pause() : play());
-    if (act === "restart") restart();
+    const running = playing || (video && !video.hidden && !video.paused);
+    const silent = video && mode === "imagined" && !video.hidden ? video.muted : !voiceOn();
+    // A tap on a film playing silently by itself starts it again with sound (unless Voice is off).
+    if (act === "toggle" && running && silent && button.classList.contains("film-big") && soundPref() !== "off") {
+      tapSound();
+      restart();
+      return;
+    }
+    if (act === "toggle") (running ? pause() : tapPlay());
+    if (act === "restart") {
+      tapSound();
+      restart();
+    }
     if (act === "voice") {
-      const on = !voiceOn();
-      localStorage.setItem(SOUND_KEY, on ? "on" : "off");
+      // From what can be heard now, not from the setting: a clip a browser made silent turns on.
+      const clipShowing = video && mode === "imagined" && !video.hidden;
+      const on = clipShowing ? video.muted || video.paused : !voiceOn();
+      setSoundPref(on);
+      if (on) wakeSound();
       button.setAttribute("aria-pressed", String(on));
       if (video && mode === "imagined") {
         // An imagined clip carries its own sound: Voice turns it on or off without starting again.
@@ -2501,7 +2557,7 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
     if (act === "save") save(button);
     if (act === "close") onClose?.();
   });
-  el.querySelector('[data-act="voice"]').setAttribute("aria-pressed", String(voiceOn()));
+  showVoice();
   if (imagined?.video && imagined.default !== false) {
     mode = "imagined";
     el.querySelector('[data-act="mode"]')?.setAttribute("aria-pressed", "true");
@@ -2511,9 +2567,13 @@ export function mountFilm(host, script, { esc, autoplay = false, compact = false
   const control = {
     el,
     ready,
-    play,
+    // play({ tap: true }) from a visitor's tap: with sound, unless they turned Voice off.
+    play: ({ tap = false } = {}) => (tap ? tapPlay() : play()),
     pause,
-    restart,
+    restart: ({ tap = false } = {}) => {
+      if (tap) tapSound();
+      return restart();
+    },
     get ended() { return ended; },
     get isPlaying() { return playing; },
     seek(time) {
@@ -2575,7 +2635,8 @@ function mountClip(host, script, { esc, autoplay = false, compact = false, onClo
   host.append(el);
   const video = el.querySelector(".film-video");
   const bar = el.querySelector(".film-ring-bar");
-  const voiceOn = () => localStorage.getItem(SOUND_KEY) === "on";
+  const voiceOn = () => soundPref() === "on";
+  const showVoice = () => el.querySelector('[data-act="voice"]')?.setAttribute("aria-pressed", String(!video.muted));
   let alive = true;
   let playing = false;
   let endResolve = null;
@@ -2604,6 +2665,7 @@ function mountClip(host, script, { esc, autoplay = false, compact = false, onClo
     video.muted = !voiceOn();
     playing = true;
     setState("playing");
+    showVoice();
     // A browser may refuse sound before a tap: then it plays silent, and Voice turns the sound on.
     return video.play().catch(() => {
       if (video.muted) {
@@ -2611,8 +2673,15 @@ function mountClip(host, script, { esc, autoplay = false, compact = false, onClo
         return setState("paused");
       }
       video.muted = true;
+      showVoice();
       return video.play().catch(() => { playing = false; setState("paused"); });
     });
+  };
+  // A tap on Play means to hear it, unless the visitor has turned Voice off.
+  const tapPlay = () => {
+    if (soundPref() === null) setSoundPref(true);
+    if (voiceOn()) wakeSound();
+    return play();
   };
   const pause = () => {
     playing = false;
@@ -2628,13 +2697,26 @@ function mountClip(host, script, { esc, autoplay = false, compact = false, onClo
     const button = event.target.closest("[data-act]");
     if (!button || !el.contains(button)) return;
     const act = button.dataset.act;
-    if (act === "toggle") (playing ? pause() : play());
-    if (act === "restart") restart();
+    // A tap on a clip playing silently by itself starts it again with sound (unless Voice is off).
+    if (act === "toggle" && playing && video.muted && button.classList.contains("film-big") && soundPref() !== "off") {
+      if (soundPref() === null) setSoundPref(true);
+      wakeSound();
+      restart();
+      return;
+    }
+    if (act === "toggle") (playing ? pause() : tapPlay());
+    if (act === "restart") {
+      if (soundPref() === null) setSoundPref(true);
+      if (voiceOn()) wakeSound();
+      restart();
+    }
     if (act === "voice") {
-      const on = !voiceOn();
-      localStorage.setItem(SOUND_KEY, on ? "on" : "off");
-      el.querySelector('[data-act="voice"]').setAttribute("aria-pressed", String(on));
+      // From what can be heard now, not from the setting: a clip a browser made silent turns on.
+      const on = video.muted || !playing;
+      setSoundPref(on);
+      if (on) wakeSound();
       video.muted = !on;
+      showVoice();
       if (on && !playing) restart();
     }
     if (act === "close") onClose?.();
@@ -2645,9 +2727,14 @@ function mountClip(host, script, { esc, autoplay = false, compact = false, onClo
   const control = {
     el,
     ready,
-    play,
+    // play({ tap: true }) from a visitor's tap: with sound, unless they turned Voice off.
+    play: ({ tap = false } = {}) => (tap ? tapPlay() : play()),
     pause,
-    restart,
+    restart: ({ tap = false } = {}) => {
+      if (tap && soundPref() === null) setSoundPref(true);
+      if (tap && voiceOn()) wakeSound();
+      return restart();
+    },
     get ended() { return ended; },
     get isPlaying() { return playing; },
     seek(time) { video.currentTime = Math.max(0, time); },
