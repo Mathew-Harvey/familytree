@@ -32,29 +32,7 @@
         "whitstable-dredging-1891.jpg",
         "whitstable-oyster-yawl.jpg"
       ],
-      "films": [
-        {
-          "kind": "youtube",
-          "id": "N9xzDovYm2U",
-          "title": "Majestic with her swelling sails (1931)",
-          "source": "British Pathé",
-          "caption": "Thames sailing barges under way."
-        },
-        {
-          "kind": "youtube",
-          "id": "R2kbwrwpghM",
-          "title": "Oyster fishing (1948)",
-          "source": "British Pathé",
-          "caption": "Dredging under sail."
-        },
-        {
-          "kind": "youtube",
-          "id": "st6v5oASpxg",
-          "title": "Oysters at Whitstable",
-          "source": "British Movietone",
-          "caption": "The Whitstable fishery on newsreel."
-        }
-      ]
+      "films": []
     },
     {
       "id": "carpenter",
@@ -92,21 +70,21 @@
           "id": "Nwwdpa3YWsY",
           "title": "Boat building (1950)",
           "source": "British Pathé",
-          "caption": "Timber work by hand and eye."
+          "caption": "Boatbuilding in 1950. Pathé's title gives no place. A related wood trade, not the house carpentry the Camburns and Harveys did."
         },
         {
           "kind": "youtube",
           "id": "NGkCrORQ0MM",
-          "title": "Soothing woodcarving (1961)",
+          "title": "Soothing woodcarving in the English countryside (1961)",
           "source": "British Pathé",
-          "caption": "Chisels and gouges."
+          "caption": "A woodcarver at work in the English countryside in 1961. Carving, not joinery. Pathé's title gives no village."
         },
         {
           "kind": "youtube",
           "id": "lkFew7oPAu8",
           "title": "Builders at work (1947)",
           "source": "British Pathé",
-          "caption": "A building site of the kind the Harveys ran."
+          "caption": "Builders on a site in 1947. Pathé's title gives no place, and nothing ties it to the Harvey firm."
         }
       ]
     },
@@ -146,14 +124,7 @@
           "id": "P1N70BwUBck",
           "title": "Funeral of Councillor W. Westcott (1920s)",
           "source": "British Pathé",
-          "caption": "A town funeral in the years Wallace Harvey joined the firm."
-        },
-        {
-          "kind": "youtube",
-          "id": "1csfUZfechY",
-          "title": "Building a house (1940s)",
-          "source": "British Pathé",
-          "caption": "Brick, mortar, joists."
+          "caption": "A councillor's funeral in the 1920s. Pathé does not say which town, and nothing ties it to this firm."
         }
       ]
     },
@@ -190,23 +161,16 @@
         {
           "kind": "youtube",
           "id": "hghhXhvHLbQ",
-          "title": "Women's Land Army (1917)",
+          "title": "Autumnal work of the Women's Land Army (1917)",
           "source": "British Pathé",
-          "caption": "The year of the move."
+          "caption": "England in 1917, the year the family moved to the farm at Ash. Pathé does not say which farm."
         },
         {
           "kind": "youtube",
           "id": "EY_VfFUd3VE",
           "title": "Farm life (1922)",
           "source": "British Pathé",
-          "caption": "Horses, hand tools, long days."
-        },
-        {
-          "kind": "youtube",
-          "id": "q-jfrdGFj6g",
-          "title": "Harvesting hops in Kent (1930)",
-          "source": "British Pathé",
-          "caption": "September in east Kent."
+          "caption": "A man on his farm somewhere in England in 1922. Pathé does not say where."
         }
       ]
     },
@@ -241,42 +205,21 @@
           "id": "ThzqxycrNLk",
           "title": "Grub à la carte (1957)",
           "source": "British Pathé",
-          "caption": "RAF cooks."
-        },
-        {
-          "kind": "youtube",
-          "id": "Plb-V5U1SHI",
-          "title": "Catering course school (1952)",
-          "source": "British Pathé",
-          "caption": "Service catering training."
+          "caption": "RAF cooks at Digby, Lincolnshire, win the Jolliffe Trophy for the best station food. Pathé News, December 1957. A trade, not a portrait of Brian Bishop."
         },
         {
           "kind": "youtube",
           "id": "TI_-0AlEeMU",
           "title": "Army cooks (1960)",
           "source": "British Pathé",
-          "caption": "A service kitchen at work."
+          "caption": "Army cooks at the Army Catering Corps training centre, Aldershot, in 1960. The Army, not the RAF."
         },
         {
           "kind": "youtube",
           "id": "4AlUJUWoIzY",
           "title": "Britain's H-bomb (1957)",
           "source": "British Pathé",
-          "caption": "Operation Grapple."
-        },
-        {
-          "kind": "youtube",
-          "id": "JrLib_pSB4U",
-          "title": "Singapore naval base opened (1938)",
-          "source": "British Pathé",
-          "caption": "The British military presence in Singapore."
-        },
-        {
-          "kind": "youtube",
-          "id": "lNYnxDEIJPk",
-          "title": "Feeding the troops in Malaya",
-          "source": "British Pathé",
-          "caption": "Service cooking in the Far East."
+          "caption": "Operation Grapple, filmed from Christmas Island and the control ship Narvik. The family says Brian was at the tests. No service record yet confirms it."
         }
       ]
     },
@@ -305,17 +248,10 @@
       "films": [
         {
           "kind": "youtube",
-          "id": "Supgbx1MCg8",
-          "title": "Chef at work (1957)",
-          "source": "British Pathé",
-          "caption": "Professional cookery of the period."
-        },
-        {
-          "kind": "youtube",
-          "id": "UsD5ogGRv5E",
-          "title": "Around Christchurch (1967)",
-          "source": "British Pathé",
-          "caption": "The city."
+          "id": "68lIwmNdgjo",
+          "title": "Christchurch 1974 (1973)",
+          "source": "Archives New Zealand",
+          "caption": "The National Film Unit's film of Christchurch before the 1974 Commonwealth Games. The city, not a teaching kitchen. No film of the cookery school was found."
         }
       ]
     },
@@ -349,17 +285,10 @@
       "films": [
         {
           "kind": "youtube",
-          "id": "x6sjDqUzOGE",
-          "title": "Whitstable oyster season (1938)",
-          "source": "British Pathé",
-          "caption": "The town he recorded."
-        },
-        {
-          "kind": "youtube",
           "id": "pVSgQMgV9h0",
-          "title": "Maundy money at Canterbury (1965)",
+          "title": "Maundy money ceremony at Canterbury (1965)",
           "source": "British Pathé",
-          "caption": "Canterbury in the year its university was chartered."
+          "caption": "The Royal Maundy at Canterbury Cathedral in 1965, the year the University of Kent received its charter."
         }
       ]
     },
@@ -398,14 +327,14 @@
           "id": "9MMzZM17Rvw",
           "title": "Gallant Devon fishermen (1921)",
           "source": "British Pathé",
-          "caption": "Devon boats and their crews, a generation after Charles Nathan's."
+          "caption": "Pathé Gazette, November 1921. The crew of the steam trawler Verity receive Board of Trade awards for rescuing the crew of a wrecked seaplane. The catalogue gives Plymouth. Trawlermen, not Teignmouth's beach fishermen."
         },
         {
           "kind": "youtube",
           "id": "7vwCSI8ukv4",
           "title": "The red trawlers of Brixham (1933)",
           "source": "British Pathé",
-          "caption": "The sailing trawlers of Brixham, across the bay from Teignmouth."
+          "caption": "Brixham's sailing trawlers under way in August 1933, probably at the regatta. Brixham is on Tor Bay, south of Teignmouth."
         },
         {
           "kind": "youtube",
@@ -413,13 +342,6 @@
           "title": "Old fishermen at Sidmouth (First World War)",
           "source": "CriticalPast",
           "caption": "Beach fishing on the east Devon coast with the young men away at war."
-        },
-        {
-          "kind": "youtube",
-          "id": "Y3mhcjYx-l8",
-          "title": "Devon fishing net industry (1911)",
-          "source": "Films by the Year",
-          "caption": "Net making in Devon before the First World War."
         }
       ]
     },
@@ -452,15 +374,7 @@
         "billingsgate-auction-1870.jpg",
         "teignmouth-beach.jpg"
       ],
-      "films": [
-        {
-          "kind": "youtube",
-          "id": "7vwCSI8ukv4",
-          "title": "The red trawlers of Brixham (1933)",
-          "source": "British Pathé",
-          "caption": "Landing and selling the catch on the Devon coast."
-        }
-      ]
+      "films": []
     },
     {
       "id": "farm-labourer",
@@ -494,29 +408,7 @@
         "hop-picking-1.jpg",
         "rijks-farm-family-interior-1821.jpg"
       ],
-      "films": [
-        {
-          "kind": "youtube",
-          "id": "rcyzAIkMwrg",
-          "title": "English harvest (1938)",
-          "source": "BFI",
-          "caption": "Horse-drawn harvest work, much as it had been done for a century."
-        },
-        {
-          "kind": "youtube",
-          "id": "5LpMTATMoO0",
-          "title": "A bumper crop (1933)",
-          "source": "British Pathé",
-          "caption": "Reaping and binding."
-        },
-        {
-          "kind": "youtube",
-          "id": "q-jfrdGFj6g",
-          "title": "Harvesting hops in Kent (1930)",
-          "source": "British Pathé",
-          "caption": "Hop picking, the cash crop of the Kent labourer's family."
-        }
-      ]
+      "films": []
     },
     {
       "id": "bricklayer",
@@ -547,29 +439,7 @@
         "exeter-high-street-c1895.jpg",
         "trades-etching-2.jpg"
       ],
-      "films": [
-        {
-          "kind": "youtube",
-          "id": "2v_6NnmEczU",
-          "title": "Bricks of old (1938)",
-          "source": "British Pathé",
-          "caption": "Brickmaking by hand."
-        },
-        {
-          "kind": "youtube",
-          "id": "jvXYB-pukNw",
-          "title": "Modern bricklaying (1948)",
-          "source": "British Pathé",
-          "caption": "The trade a generation after William Henry Holmes."
-        },
-        {
-          "kind": "youtube",
-          "id": "83ryJET0VR4",
-          "title": "Apprentice builders (1948)",
-          "source": "British Pathé",
-          "caption": "Learning the building trades."
-        }
-      ]
+      "films": []
     },
     {
       "id": "nurse",
@@ -602,21 +472,21 @@
           "id": "SfrrBx1tlHo",
           "title": "Children's hospital (1953)",
           "source": "British Pathé",
-          "caption": "A children's ward in the 1950s."
+          "caption": "A children's ward in 1953, filmed by Pathé. A British item, not Ferne Glenn's ward in New Brunswick."
         },
         {
           "kind": "youtube",
           "id": "njoqStJAxpg",
-          "title": "Nurses (1948)",
+          "title": "Trailer: Nurses (1948)",
           "source": "British Pathé",
-          "caption": "Training as a nurse after the war."
+          "caption": "A British cinema trailer about nursing, 1948. Not Canadian training."
         },
         {
           "kind": "youtube",
           "id": "6TYaxhGc7MA",
-          "title": "A hospital in the 1950s",
+          "title": "1950s UK hospital, nurses and patients",
           "source": "Kinolibrary",
-          "caption": "Wards, nurses and patients, 16 mm film."
+          "caption": "Wards, nurses and patients in a British hospital in the 1950s, on 16 mm film. Not a Canadian hospital."
         }
       ]
     },
@@ -656,22 +526,15 @@
           "kind": "youtube",
           "id": "BqO-fd4ShB0",
           "title": "Glimpses of New Brunswick (1938)",
-          "source": "Archive travelogue",
-          "caption": "The province as a promotional film showed it in Ferne Glenn's youth."
-        },
-        {
-          "kind": "youtube",
-          "id": "lHHACCG9B60",
-          "title": "Out of the forest (1920s)",
-          "source": "PeriscopeFilm",
-          "caption": "A 1920s educational film on lumbering and the log drive."
+          "source": "FitzPatrick TravelTalks (MGM), unofficial upload",
+          "caption": "An American colour travelogue of the province, shot in 1937. It is posted by an unrelated travel channel, not by an archive."
         },
         {
           "kind": "youtube",
           "id": "VUqbhMJw1q8",
           "title": "Canadian logging (1947)",
           "source": "British Pathé",
-          "caption": "Felling and hauling in the Canadian woods."
+          "caption": "Logging in Canada in 1947. Pathé's title does not name the province, so it may not be New Brunswick."
         },
         {
           "kind": "youtube",

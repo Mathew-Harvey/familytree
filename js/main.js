@@ -1749,7 +1749,7 @@ function renderCredits() {
   return `<section class="page-head">
     <p class="kicker">Pictures and sound</p>
     <h1>Credits</h1>
-    <p>Every picture is general history. None is a picture of this family. Photographs come from Wikimedia Commons; prints, drawings and early photographs from Wellcome Collection and the Rijksmuseum, all public domain or openly licensed. Films are embedded from British Pathé, British Movietone and Archives New Zealand on YouTube, and from the Internet Archive, and load only when played. Full notes are in <a href="assets/CREDITS.md">assets/CREDITS.md</a>.</p>
+    <p>Every picture is general history. None is a picture of this family. Photographs come from Wikimedia Commons; prints, drawings and early photographs from Wellcome Collection and the Rijksmuseum, all public domain or openly licensed. Films are embedded from British Pathé, Archives New Zealand and other archives on YouTube, and from the Internet Archive, and load only when played. Full notes are in <a href="assets/CREDITS.md">assets/CREDITS.md</a>.</p>
   </section>
   <section class="credits">
     ${audio ? `<h2>Sound</h2>

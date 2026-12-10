@@ -20,14 +20,14 @@ export const CHAPTERS = [
       id: "x6sjDqUzOGE",
       title: "Whitstable Oyster Season (1938)",
       source: "British Pathé",
-      caption: "British Pathé at Whitstable for the opening of the oyster season in 1938: the smacks, the dredges, the sorting sheds. The town at work, the year before the war. Nobody in it is identified as a member of this family.",
+      caption: "British Pathé at Whitstable for the oyster season of 1938, the year before the war. Pathé's title gives the town and the year. Nobody in it is identified as a member of this family.",
     },
     film2: {
       kind: "youtube",
       id: "KwCqHZ-Lq5c",
       title: "Whitstable Regatta (1910s)",
       source: "British Pathé",
-      caption: "The earliest moving picture of Whitstable found for this site: a regatta day in the 1910s. A crowd on the beach, boats under sail. It is the town, not a family outing.",
+      caption: "The earliest moving picture of Whitstable found for this site: a regatta day, which Pathé dates only to the 1910s. It is the town, not a family outing.",
     },
     sections: [
       {
@@ -96,7 +96,7 @@ export const CHAPTERS = [
       id: "b_5_mGtMhSI",
       title: "Danish King at Canterbury (1952)",
       source: "British Pathé",
-      caption: "British Pathé newsreel of a royal visit to Canterbury in 1952. It shows the city receiving a guest. It does not show this family.",
+      caption: "Pathé News, May 1952. King Frederik IX of Denmark, Colonel-in-Chief of the Buffs, comes to Canterbury to unveil the regiment's memorial window in the cathedral and to inspect troops at the barracks. It does not show this family.",
     },
     sections: [
       {
@@ -208,9 +208,9 @@ export const CHAPTERS = [
     film: {
       kind: "youtube",
       id: "5dsZr9vIJVw",
-      title: "Singapore before and after the Second World War",
+      title: "Singapore before and after the Second World War (British Pathé Gems no. 15)",
       source: "British Pathé",
-      caption: "British Pathé film of Singapore before and after the Second World War. The unverified family story does not say “during the war”. This film must not be read as if it did.",
+      caption: "A modern British Pathé compilation of film of Singapore from before and after the Second World War. Pathé gives no single year for it. The unverified family story does not say “during the war”. This film must not be read as if it did.",
     },
     film2: {
       kind: "youtube",
@@ -591,9 +591,9 @@ export const CHAPTERS = [
     film: {
       kind: "archive",
       id: "vancouver-in-1907-1080p",
-      title: "Street scenes filmed in Vancouver in 1907",
-      source: "Internet Archive",
-      caption: "A public-domain-marked restoration of street scenes filmed in Vancouver in 1907. The copy on the Internet Archive was restored and colourised later, and sound was added. It is a portrait of the city, not of this family, and not an original silent print.",
+      title: "Vancouver in 1907 (restored and colourised)",
+      source: "NASS restoration, mirrored on the Internet Archive",
+      caption: "William Harbeck filmed these streets from the front of a streetcar in May 1907. The first two and a half minutes are Victoria, filmed a few days earlier, not Vancouver. This copy was colourised and given sound by the channel NASS in 2022. A private uploader put it on the Internet Archive and marked it public domain. The original print is at Library and Archives Canada. It is the city, not this family.",
     },
     sections: [
       {

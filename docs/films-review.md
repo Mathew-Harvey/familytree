@@ -144,3 +144,95 @@ The now, Victorian, Georgian, early-Georgian and Stuart eras now have no films. 
 - **It happened in Windsor: Erie's shore.** This is a private collector's upload. The decade is his, and how much of the film is Windsor itself, rather than the Lake Erie shore, was not seen.
 - **Glimpses of New Brunswick.** It stays as an unofficial upload because no official one (MGM/Warner, Library and Archives Canada or NFB) was found. Replace it if one turns up.
 - **Out of scope.** `data/trades.json` and `js/worlds.js` carry their own film lists, which this review did not edit. Several of the same problems recur in `data/trades.json`: "Catering course school" captioned as service catering, "Devon fishing net industry" (actually Hastings and Ilfracombe), "Out of the forest" (American) and the unofficial "Glimpses of New Brunswick". Its other ids were not checked.
+
+## Trades and worlds
+
+This section covers the film lists that the "Out of scope" note above left open: the `films` of each trade in `data/trades.json`, and the `film` and `film2` of each place chapter in `js/worlds.js`. It was done on 10 December 2026.
+
+### How it was checked
+
+- **Live and embeddable.** All 43 YouTube ids (42 already shown, plus the one added) returned 200 from YouTube oEmbed. The Vancouver film's archive.org item has its files, and its embed page returned 200.
+- **Watch pages.** YouTube's watch pages were already rate-limited when this check began, so no description was read. The archive's own title and year (from oEmbed) are the main evidence. Where the first review read a description, that is cited.
+- **Catalogues.** The container could not open News on Screen (learningonscreen.ac.uk) or most other catalogue sites. Their records were read through web-search results, which quote the record's title, issue, date and place. Those are cited by URL below.
+- **The rule applied.** A trade's film must fall inside the trade's own years, shown on its page (for example "1820s–1880s"), and in or near its place, or its caption must name the real place plainly. This is the rule the first review used for eras and lives. No film exists before 1888, so four trades whose years end before film, or long before the films they had, now show no film: mariner (1820s–1880s), fish dealer (1840s–1870s), farm labourer (1830s–1870s) and bricklayer (1860s–1900s). A search for British film of bricklaying before 1910 found nothing to replace them. The page hides the film section when the list is empty.
+- **Same verdicts.** The first review's verdicts were applied to the same ids here: "Devon fishing net industry" and "Out of the forest" removed; "Glimpses of New Brunswick" kept as an unofficial upload of an American travelogue; "Catering course school" is a civilian London school.
+
+### Trades (`data/trades.json`)
+
+| Shown in | Id | Title as shown → as it really is | Year | Place | Verdict | Evidence |
+|---|---|---|---|---|---|---|
+| mariner (1820s–1880s) | N9xzDovYm2U | Majestic with her swelling sails (1931) | 1931 | Thames estuary | removed: 1931 film for 1820s–1880s. Already removed from William Camburn's life. | oE |
+| mariner | R2kbwrwpghM | Oyster fishing (1948) | 1948 | Not stated | removed: out of period, and the place is not given (as for the Victorian era) | oE |
+| mariner | st6v5oASpxg | Oysters at Whitstable | 1931, or 1930s footage reissued in 1974 | Whitstable | removed: a Movietone newsreel decades after the period | oE: "Oysters at Whitstable", British Movietone; https://learningonscreen.ac.uk/newsonscreen/search/index.php/story/30468 ; https://learningonscreen.ac.uk/newsonscreen/search/index.php/story/626 |
+| carpenter (1860s–1990s) | Nwwdpa3YWsY | Boat building (1950) | 1950 | Not stated | corrected caption. It is boatbuilding, not house carpentry. "By hand and eye" could not be checked. | oE |
+| carpenter | NGkCrORQ0MM | Soothing woodcarving (1961) → Soothing woodcarving in the English countryside (1961) | 1961 | English countryside | corrected title and caption (carving, not joinery) | oE: "Soothing Woodcarving in the English Countryside (1961) \| Archive highlights" |
+| carpenter | lkFew7oPAu8 | Builders at work (1947) | 1947 | Not stated | corrected caption. "A building site of the kind the Harveys ran" had nothing behind it. | oE |
+| builder-undertaker (1875–1945) | P1N70BwUBck | Funeral of Councillor W. Westcott (1920s) | 1920–29 | Town not given | corrected caption. It no longer ties the film to the firm or to 1927. | oE: "Funeral Of Councillor W Westcott (1920-1929)" |
+| builder-undertaker | 1csfUZfechY | Building a house (1940s) | 1940–49 | Not stated | removed. Pathé gives only the decade. Most of it falls after the firm was sold in 1945, and little house building went on in wartime. | oE: "Building A House (1940-1949)" |
+| farmer (1917–1927) | hghhXhvHLbQ | Women's Land Army (1917) → Autumnal work of the Women's Land Army (1917) | 1917 | England | corrected title; the caption says Pathé does not name the farm | oE |
+| farmer | EY_VfFUd3VE | Farm life (1922) | 1922 | A farm "somewhere in England" | corrected caption. "Horses, hand tools, long days" is not in the description. | oE; https://cinemacats.com/?p=19857 |
+| farmer | q-jfrdGFj6g | Harvesting hops in Kent (1930) | 1930 | Kent | removed: three years after the farm years. "East Kent" is not in Pathé's title. | oE; probably Pathé's "The Hop-Pickers Army", 1 Sep 1930: https://learningonscreen.ac.uk/newsonscreen/search/index.php/story/88613 |
+| service-cook (1954–1960s) | ThzqxycrNLk | Grub à la carte (1957) | Dec 1957 | RAF Digby, Lincolnshire | corrected caption (place, trophy, date) | https://learningonscreen.ac.uk/newsonscreen/search/index.php/story/107950 (Pathé News 57/100, 12 Dec 1957, Jolliffe Trophy) |
+| service-cook | Plb-V5U1SHI | Catering course school (1952) | 1952 | London | removed: a civilian school, two years before the period, captioned as service training | YT description (first review), film ID 1299.18 |
+| service-cook | TI_-0AlEeMU | Army cooks (1960) | 1960 | Army Catering Corps training centre, Aldershot | corrected caption: the Army, not the RAF | oE; https://scoutmagazine.ca/short-film-details-cooking-for-the-british-army-in-1960/ |
+| service-cook | 4AlUJUWoIzY | Britain's H-bomb (1957) | 1957 | Christmas Island and the ship Narvik | corrected caption (as in the eras) | YT description (first review), film ID 647.24 |
+| service-cook | JrLib_pSB4U | Singapore naval base opened (1938) | Feb 1938 | Singapore | removed: the Royal Navy, sixteen years before the period | oE; https://learningonscreen.ac.uk/newsonscreen/search/index.php/story/95740 |
+| service-cook | lNYnxDEIJPk | Feeding the troops in Malaya → Feeding the troops in Malaya (1950–1959) | 1950–59 | Malaya | removed. It is troops in Malaya, not RAF cooks or Singapore, and Pathé gives only the decade. | oE: "Feeding The Troops In Malaya (1950-1959)" |
+| chef-lecturer (1970s–1990s) | Supgbx1MCg8 | Chef at work (1957) | 1957 | Britain | removed: thirteen years before the period, and in Britain. Stays on Brian Bishop's life page. | oE |
+| chef-lecturer | UsD5ogGRv5E | Around Christchurch (1967) | 1967 | Probably Christchurch, NZ | removed: before the period, and the New Zealand city is probable, not proven | oE |
+| chef-lecturer | 68lIwmNdgjo | (added) Christchurch 1974 (1973) | 1973 | Christchurch, NZ | added. The trade had no film left. It is Archives New Zealand's own upload and is already on the site. | oE: "Christchurch 1974 (1973)", Archives New Zealand; https://www.nzonscreen.com/title/christchurch-74-1970 (the National Film Unit made a second "Christchurch 74" in 1973) |
+| historian (1948–2000) | x6sjDqUzOGE | Whitstable oyster season (1938) | 1938 | Whitstable | removed: ten years before the period. Stays on Wallace Harvey's life page. | oE |
+| historian | pVSgQMgV9h0 | Maundy money at Canterbury (1965) → Maundy money ceremony at Canterbury (1965) | 1965 | Canterbury Cathedral | corrected title and caption | oE; https://production.royalmint.com/royalty/royal-celebrations/maundy-money (1965: Canterbury Cathedral); https://www.kent.ac.uk/news/kentlife/3435/celebrating-the-signing-of-our-royal-charter (charter, 4 Jan 1965) |
+| fisherman (1840s–1930s) | 9MMzZM17Rvw | Gallant Devon fishermen (1921) | Nov 1921 | Plymouth | corrected caption. It is an awards story: the crew of the steam trawler Verity are honoured for rescuing a seaplane's crew. It is not boats at work. Charles Nathan was alive in 1921, so "a generation after" was wrong. | oE; https://learningonscreen.ac.uk/newsonscreen/search/index.php/story/82304 (Pathé Gazette 828, 28 Nov 1921) |
+| fisherman | 7vwCSI8ukv4 | The red trawlers of Brixham (1933) | Aug 1933 | Off Brixham | corrected caption. Brixham is on Tor Bay, south of Teignmouth, not across a bay from it. | https://learningonscreen.ac.uk/newsonscreen/search/index.php/story/90786 (Pathé Super Sound Gazette 33/67, 21 Aug 1933); https://www.sailing-by.org.uk/?p=1998 |
+| fisherman | H_zt3nPDuTs | Old fishermen at Sidmouth (First World War) | 1914–18 | Sidmouth | kept | oE: "Old fishermen work short-handed at Sidmouth, England, during World War I", CriticalPast |
+| fisherman | Y3mhcjYx-l8 | Devon fishing net industry (1911) | 1911 | Ilfracombe and Hastings | removed (first review's verdict) | https://player.bfi.org.uk/free/film/watch-devonfishing-net-industry-1911-online |
+| fish-dealer (1840s–1870s) | 7vwCSI8ukv4 | The red trawlers of Brixham (1933) | 1933 | Brixham | removed: sixty years after the period. It shows trawlers sailing, not "landing and selling the catch". | as above |
+| farm-labourer (1830s–1870s) | rcyzAIkMwrg | English harvest (1938) | 1938 | England | removed: out of period (as for the Georgian era, I51 and I67) | oE: BFI |
+| farm-labourer | 5LpMTATMoO0 | A bumper crop (1933) | 1933 | Not stated | removed: out of period | oE |
+| farm-labourer | q-jfrdGFj6g | Harvesting hops in Kent (1930) | 1930 | Kent | removed: out of period (as for I51, I52 and I67) | oE |
+| bricklayer (1860s–1900s) | 2v_6NnmEczU | Bricks of old (1938) | 1938 | Not stated | removed: three decades after the period. Stays on I58's life page. | oE |
+| bricklayer | jvXYB-pukNw | Modern bricklaying (1948) | 1948 | Britain | removed (as for I58) | oE |
+| bricklayer | 83ryJET0VR4 | Apprentice builders (1948) | 1948 | Britain | removed: out of period. Stays on I32's life page. | oE |
+| nurse (1940s–1980s) | SfrrBx1tlHo | Children's hospital (1953) | 1953 | Not stated; a British Pathé item | corrected caption: not Ferne Glenn's ward | oE |
+| nurse | njoqStJAxpg | Nurses (1948) → Trailer: Nurses (1948) | 1948 | Britain | corrected title and caption: a British trailer, not Canadian training | oE: "Trailer - Nurses (1948)" |
+| nurse | 6TYaxhGc7MA | A hospital in the 1950s → 1950s UK hospital, nurses and patients | 1950s | United Kingdom | corrected title and caption: British, not Canadian | oE: "1950s UK Hospital, Nurses, Patients, HD from 16mm", Kinolibrary |
+| nb-settler (1840s–1950s) | BqO-fd4ShB0 | Glimpses of New Brunswick (1938) | 1938 (shot 1937) | New Brunswick | corrected source ("Archive travelogue" → FitzPatrick TravelTalks (MGM), unofficial upload) and caption | oE: "YATRA HELPLINE"; https://pro.imdb.com/title/tt1458560 |
+| nb-settler | lHHACCG9B60 | Out of the forest (1920s) | 1920s | United States, place not stated | removed (first review's verdict) | https://stock.periscopefilm.com/?p=357329 |
+| nb-settler | VUqbhMJw1q8 | Canadian logging (1947) | 1947 | Canada, province not stated | corrected caption. "Felling and hauling" could not be checked, and it may not be New Brunswick. | oE |
+| nb-settler | _JTW9N1PlEA | Saint John in the 1920s | 1920s | Saint John | kept | oE: "1920s Saint John Tourism Video", DiscoverSaintJohn |
+
+### Place chapters (`js/worlds.js`)
+
+| Shown in | Id | Title as shown → as it really is | Year | Place | Verdict | Evidence |
+|---|---|---|---|---|---|---|
+| Whitstable (1700s–1950s) | x6sjDqUzOGE | Whitstable Oyster Season (1938) | 1938 | Whitstable | corrected caption. "The opening of the season" and "the smacks, the dredges, the sorting sheds" were not checked against the film. The one 1938 Pathé Gazette oyster story found, "Oysters Again" (5 Sep 1938), is described as girls in bathing suits hauling in oysters. It may or may not be this film. | oE; https://learningonscreen.ac.uk/newsonscreen/search/index.php/story/96345 |
+| Whitstable | KwCqHZ-Lq5c | Whitstable Regatta (1910s) | 1910–19 | Whitstable | corrected caption: dropped "a crowd on the beach, boats under sail", which was not checked | oE: "Whitstable Regatta (1910-1919)" |
+| Canterbury (about 1890–2000) | b_5_mGtMhSI | Danish King at Canterbury (1952) | May 1952 | Canterbury | corrected caption: King Frederik IX, Colonel-in-Chief of the Buffs, unveils the regiment's memorial window in the cathedral and inspects troops at the barracks | oE; https://learningonscreen.ac.uk/newsonscreen/search/index.php/story/104725 (Pathé News 52/40, 15 May 1952) |
+| Christchurch (about 1900–2011) | p8PVvm71DPk | Christchurch, Garden City of New Zealand (1952) | 1952 | Christchurch | kept | oE, Archives New Zealand |
+| Singapore (about 1910–1970) | 5dsZr9vIJVw | Singapore before and after the Second World War → … (British Pathé Gems no. 15) | Not given | Singapore | corrected title and caption: a modern Pathé compilation with no single year | oE: "Singapore Before & After WWII \| British Pathé Gems Nº15" |
+| Singapore | YqaxuRZQmgI | Princess Alexandra in Singapore (1969) | 1969 | Singapore | kept | oE |
+| Vancouver (about 1900–1907) | vancouver-in-1907-1080p (archive.org) | Street scenes filmed in Vancouver in 1907 → Vancouver in 1907 (restored and colourised) | May 1907 | Victoria for the first 2½ minutes, then Vancouver | corrected title, source and caption. It is William Harbeck's streetcar film, colourised with added sound by NASS in 2022. A private uploader mirrored it to archive.org and added the public-domain mark. The source was "Internet Archive". | https://archive.org/metadata/vancouver-in-1907-1080p (timeline: "00:00 Downtown Victoria"); https://globalnews.ca/news/2880963/historic-video-shows-vancouver-and-victoria-in-the-early-1900s/ |
+
+### Totals
+
+46 film entries (39 in trades, 7 in place chapters; 44 distinct films): **4 kept, 22 corrected, 20 removed, 1 added.** Trades: 2 kept, 17 corrected, 20 removed, 1 added. Place chapters: 2 kept, 5 corrected, none removed.
+
+### Found in passing
+
+These touch the eras and lives tables above. Those files were not edited here.
+
+- **Gallant Devon fishermen (9MMzZM17Rvw).** It is an awards story filmed at Plymouth, not boats at work. The captions on I60 ("Devon boats and crews") and I61 ("Devon fishing families after the war") say more than the film shows.
+- **The red trawlers of Brixham (7vwCSI8ukv4).** I60's caption says "Brixham, across Tor Bay from Teignmouth". Teignmouth is not on Tor Bay. The film is trawlers sailing off Brixham in August 1933, probably at the regatta.
+- **Christchurch 1974 (1973).** NZ On Screen says the National Film Unit made a second "Christchurch 74" in 1973, after the 1970 short. That settles the doubt noted under "Not verified".
+- **Grub à la carte.** News on Screen confirms Pathé News 57/100, 12 December 1957, at Digby, for the Jolliffe Trophy.
+- **Credits line.** The credits text in `js/main.js` still names British Movietone, whose only film on the site was removed here. It does not name Huntley Film Archives, Kinolibrary, CriticalPast, Discover Saint John, the Windsor collector or the MGM travelogue, which still supply films. It was not edited.
+
+### Not verified here
+
+- **Places Pathé leaves out of its title.** Boat building, Builders at work, Funeral of Councillor W. Westcott, Children's hospital and Canadian logging. The captions now say the place is not given.
+- **Army cooks (1960).** The Aldershot place rests on a magazine page that describes a 1960 Pathé film at the Army Catering Corps centre. The YouTube description was not read.
+- **Old fishermen at Sidmouth.** CriticalPast's catalogue page was not found. The entry rests on its YouTube title.
+- **Whitstable oyster season (1938).** Whether it shows the season's opening, or the "Oysters Again" stunt, is not known.
+- **Singapore before and after the Second World War.** The years of the footage in the compilation are not known.
+- **Vancouver in 1907.** The NASS copy is a re-edit. No upload by Library and Archives Canada or the City of Vancouver Archives was looked for, because nothing was removed. Replace it if one turns up.
