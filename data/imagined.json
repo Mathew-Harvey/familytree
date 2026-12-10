@@ -1,10 +1,58 @@
 {
-  "about": "Imagined clips: short videos made with an AI video tool from the prompts in docs/video-prompts.md, one per person who has died. Each is labelled on the site as imagined, AI, not a likeness. Never add one for a living person. Each entry needs video (a file under assets/films/ or an https URL), note (what it is and how it was made) and credit (tool and date). Optional: poster (an image shown before it plays). See GROK.md.",
+  "about": "Clips: short videos made with an AI video tool, at most one per person, living or dead. kind \"imagined\" (the default): made from the prompts in docs/video-prompts.md, labelled on the site as imagined, AI, not a likeness. kind \"photo\": made from a family photo of the person, with words the family gave, labelled as from a family photo, AI. Each entry needs video (a file under assets/films/ or an https URL), note (what it is and how it was made) and credit (tool and date). Optional: kind, poster (an image shown before it plays). Family photos themselves stay out of the repository. See GROK.md.",
   "people": {
     "I39": {
       "video": "assets/films/I39.mp4",
       "note": "Imagined with Google Flow from the prompt for Wallace Camburn: an ordinary Whitstable carpenter of about 1882, waving and saying his name, his trade and his town as the record gives them. An AI's invention, not a likeness of him.",
       "credit": "Generated with Google Flow, December 2026."
+    },
+    "I20": {
+      "kind": "photo",
+      "video": "assets/films/I20.mp4",
+      "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own."
+    },
+    "I19": {
+      "kind": "photo",
+      "video": "assets/films/I19.mp4",
+      "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own."
+    },
+    "I22": {
+      "kind": "photo",
+      "video": "assets/films/I22.mp4",
+      "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own."
+    },
+    "I1": {
+      "kind": "photo",
+      "video": "assets/films/I1.mp4",
+      "note": "Made from a family photo of him, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own."
+    },
+    "I25": {
+      "kind": "photo",
+      "video": "assets/films/I25.mp4",
+      "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own."
+    },
+    "I21": {
+      "kind": "photo",
+      "video": "assets/films/I21.mp4",
+      "note": "Made from a family photo of him, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own."
+    },
+    "I6": {
+      "kind": "photo",
+      "video": "assets/films/I6.mp4",
+      "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own."
+    },
+    "I125": {
+      "kind": "photo",
+      "video": "assets/films/I125.mp4",
+      "note": "Made from a family photo of him, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.1-flash) through the Gemini API, December 2026. Photo: the family's own."
     }
   }
 }
