@@ -68,7 +68,7 @@ export function photoPrompt(item) {
     "",
     `Style: ${item.look || "true to the photo's own colour, light and grain"}.`,
     "",
-    `Audio: only ${his} voice and the quiet sound of the place in the photo. No music.`,
+    `Audio: only ${his} own voice${item.accent ? `, speaking with ${item.accent.split(/[:,]/)[0]}` : ""}, and the quiet sound of the place in the photo. No music.`,
     "",
     "No on-screen text, captions, subtitles or watermarks, and no new writing on clothes, signs or anything else: only what can already be read in the photo.",
   ].join("\n");

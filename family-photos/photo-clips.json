@@ -106,9 +106,10 @@
     "id": "I26",
     "photo": "family-photos/clip-input/I26.png",
     "sex": "F",
-    "line": "Hello. I'm Peigi.",
+    "line": "Hello. I'm Peggy.",
     "about": "Her name, Peigi, is said like \"Peggy\".",
-    "accent": "a Canadian accent: the everyday North American English of Canada, not a British accent"
+    "accent": "a Canadian accent: the everyday North American English of Canada, not a British accent",
+    "say": "Peigi is said Peggy, so the line spells it that way for the voice."
   },
   {
     "id": "I27",
