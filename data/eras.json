@@ -27,15 +27,7 @@
         "whitstable-wheelers-oyster-bar-2017.jpg",
         "kingston-ontario-princess-street-2016.jpg"
       ],
-      "films": [
-        {
-          "kind": "youtube",
-          "id": "68lIwmNdgjo",
-          "title": "Christchurch (1974)",
-          "source": "Archives New Zealand",
-          "caption": "The city a generation before the earthquakes, as the government film unit saw it."
-        }
-      ],
+      "films": [],
       "worldEvents": [
         "The Christchurch earthquakes of 2010 and 2011",
         "A pandemic in 2020"
@@ -71,17 +63,24 @@
       "films": [
         {
           "kind": "youtube",
-          "id": "UsD5ogGRv5E",
-          "title": "Around Christchurch (1967)",
-          "source": "British Pathé",
-          "caption": "The Garden City in the year Brian Bishop's generation was settling into careers."
+          "id": "68lIwmNdgjo",
+          "title": "Christchurch 1974 (1973)",
+          "source": "Archives New Zealand",
+          "caption": "Christchurch filmed by the National Film Unit, ahead of the 1974 Commonwealth Games."
         },
         {
           "kind": "youtube",
-          "id": "FxTs8kSCKtI",
-          "title": "Notes on a New Zealand City (1971)",
-          "source": "Archives New Zealand",
-          "caption": "Christchurch filmed for the National Film Unit."
+          "id": "UsD5ogGRv5E",
+          "title": "Around Christchurch (1967)",
+          "source": "British Pathé",
+          "caption": "The Garden City in the years Brian Bishop's generation was settling into careers."
+        },
+        {
+          "kind": "youtube",
+          "id": "YqaxuRZQmgI",
+          "title": "Princess Alexandra in Singapore (1969)",
+          "source": "British Pathé",
+          "caption": "A royal visit for the 150th anniversary of the city's founding, four years after independence. The RAF was still there."
         },
         {
           "kind": "youtube",
@@ -95,7 +94,7 @@
           "id": "_yE-wA24xJ8",
           "title": "Decimalisation (1970)",
           "source": "British Pathé",
-          "caption": "Britain changes its money. The shilling Wallace Camburn was paid in disappears."
+          "caption": "Britain gets ready for decimal money. The shilling went on 15 February 1971."
         },
         {
           "kind": "youtube",
@@ -147,21 +146,21 @@
           "id": "ThzqxycrNLk",
           "title": "Grub à la carte (1957)",
           "source": "British Pathé",
-          "caption": "RAF cooks at work in the 1950s. A trade, not a portrait of Brian Bishop."
+          "caption": "RAF cooks at Digby, Lincolnshire, win a trophy for the best station food. A trade, not a portrait of Brian Bishop."
         },
         {
           "kind": "youtube",
           "id": "Plb-V5U1SHI",
           "title": "Catering course school (1952)",
           "source": "British Pathé",
-          "caption": "Service catering was taught formally. This is the kind of training a cook of the period went through."
+          "caption": "A catering school in London. Cooks, waiters and barmen learn the trade."
         },
         {
           "kind": "youtube",
           "id": "4AlUJUWoIzY",
           "title": "Britain's H-bomb (1957)",
           "source": "British Pathé",
-          "caption": "Operation Grapple, Christmas Island. The family says Brian was at the tests. The record does not yet say which."
+          "caption": "Operation Grapple, filmed from Christmas Island and the control ship Narvik. The family says Brian was at the tests. The record does not yet say which."
         },
         {
           "kind": "youtube",
@@ -172,29 +171,22 @@
         },
         {
           "kind": "youtube",
-          "id": "YqaxuRZQmgI",
-          "title": "Singapore (1950s)",
-          "source": "British Pathé",
-          "caption": "The colony in the years before independence."
-        },
-        {
-          "kind": "youtube",
           "id": "5G71QRZCzq4",
           "title": "East coast gale disaster (1953)",
           "source": "British Pathé",
-          "caption": "The North Sea flood. Whitstable's harbour streets were among those swamped."
+          "caption": "The North Sea flood of January 1953. Whitstable's harbour streets were among those flooded."
         },
         {
           "kind": "youtube",
           "id": "M5LL8xM85lA",
           "title": "Elizabeth is Queen (1953)",
           "source": "British Pathé",
-          "caption": "The Coronation, watched on new televisions."
+          "caption": "Pathé's colour film of the Coronation, June 1953."
         },
         {
           "kind": "youtube",
           "id": "p8PVvm71DPk",
-          "title": "Christchurch, Garden City (1952)",
+          "title": "Christchurch, Garden City of New Zealand (1952)",
           "source": "Archives New Zealand",
           "caption": "The city the family would make home."
         },
@@ -203,7 +195,7 @@
           "id": "a42UnqSKMyo",
           "title": "Housing in New Zealand (1946)",
           "source": "Archives New Zealand",
-          "caption": "The state houses and new suburbs that received post-war migrants."
+          "caption": "The state houses and new suburbs built after the war."
         },
         {
           "kind": "youtube",
@@ -217,14 +209,21 @@
           "id": "SfrrBx1tlHo",
           "title": "Children's hospital (1953)",
           "source": "British Pathé",
-          "caption": "A children's ward in Ferne Stevens's working years."
+          "caption": "A children's ward in 1953, filmed by Pathé. Not Ferne Stevens's hospital in New Brunswick."
+        },
+        {
+          "kind": "youtube",
+          "id": "njoqStJAxpg",
+          "title": "Trailer: Nurses (1948)",
+          "source": "British Pathé",
+          "caption": "A cinema trailer about nursing, Ferne's profession. British, not Canadian."
         },
         {
           "kind": "youtube",
           "id": "zaB61fsSIvA",
-          "title": "It happened in Windsor (1940s)",
-          "source": "Michael Evans",
-          "caption": "Windsor, Ontario, where Glenn Stevens was born in 1945."
+          "title": "It happened in Windsor: Erie's shore (1940s)",
+          "source": "Michael Evans, It Happened in Windsor",
+          "caption": "A 1940s promotional film from a Windsor collector's series. Glenn Stevens was born in Windsor, Ontario, in 1945."
         }
       ],
       "worldEvents": [
@@ -269,7 +268,7 @@
         {
           "kind": "youtube",
           "id": "hghhXhvHLbQ",
-          "title": "Women's Land Army (1917)",
+          "title": "Autumnal work of the Women's Land Army (1917)",
           "source": "British Pathé",
           "caption": "The year the Harveys moved to a farm at Ash."
         },
@@ -278,7 +277,7 @@
           "id": "EY_VfFUd3VE",
           "title": "Farm life (1922)",
           "source": "British Pathé",
-          "caption": "An English farm between the wars."
+          "caption": "A small farm somewhere in England between the wars."
         },
         {
           "kind": "youtube",
@@ -290,9 +289,16 @@
         {
           "kind": "youtube",
           "id": "P1N70BwUBck",
-          "title": "Funeral of a councillor (1920s)",
+          "title": "Funeral of Councillor W. Westcott (1920s)",
           "source": "British Pathé",
-          "caption": "An undertaker's work in the 1920s: horses, bearers, top hats. The Camburn-Harvey firm did this in Whitstable."
+          "caption": "A councillor's funeral in the 1920s. Pathé does not say which town. This was the Camburn-Harvey firm's work in Whitstable."
+        },
+        {
+          "kind": "youtube",
+          "id": "N9xzDovYm2U",
+          "title": "Majestic with her swelling sails (1931)",
+          "source": "British Pathé",
+          "caption": "Thames sailing barges under way in 1931. The estuary trade Whitstable lived by."
         },
         {
           "kind": "youtube",
@@ -318,14 +324,14 @@
         {
           "kind": "youtube",
           "id": "rzoHyM-Wq4g",
-          "title": "Canterbury bombed (1942)",
+          "title": "Canterbury bombed (1940)",
           "source": "British Pathé",
-          "caption": "The Baedeker raid on the cathedral city."
+          "caption": "Bomb damage in the cathedral city. Pathé dates the film 1940. Canterbury was bombed that October, and far worse in the Baedeker raid of June 1942."
         },
         {
           "kind": "youtube",
           "id": "KXmpK2PgqXM",
-          "title": "Life in the Blitz (1940)",
+          "title": "Britain, 1940: life in the Blitz",
           "source": "British Pathé",
           "caption": "What the Home Front looked like."
         },
@@ -339,9 +345,16 @@
         {
           "kind": "youtube",
           "id": "bH7AxAOfeIk",
-          "title": "Television comes to Alexandra Palace (1938)",
+          "title": "TV comes to Alexandra Palace (1938)",
           "source": "British Pathé",
-          "caption": "The new medium, born the same years as Brian Bishop."
+          "caption": "BBC television from Alexandra Palace. The service began in 1936, the year Brian Bishop was born."
+        },
+        {
+          "kind": "youtube",
+          "id": "9MMzZM17Rvw",
+          "title": "Gallant Devon fishermen (1921)",
+          "source": "British Pathé",
+          "caption": "Devon fishermen in 1921, the year Charlotte Nathan turned twenty."
         },
         {
           "kind": "youtube",
@@ -354,15 +367,15 @@
           "kind": "youtube",
           "id": "BqO-fd4ShB0",
           "title": "Glimpses of New Brunswick (1938)",
-          "source": "Archive travelogue",
-          "caption": "The province in Ferne Glenn's youth."
+          "source": "FitzPatrick TravelTalks (MGM), unofficial upload",
+          "caption": "An American colour travelogue of the province, shot in 1937. Ferne Glenn was seventeen."
         },
         {
           "kind": "youtube",
-          "id": "njoqStJAxpg",
-          "title": "Nurses (1948)",
-          "source": "British Pathé",
-          "caption": "Nursing, Ferne's profession."
+          "id": "_JTW9N1PlEA",
+          "title": "Saint John in the 1920s",
+          "source": "Discover Saint John",
+          "caption": "The port city where Leslie Glenn and Bella Carlin had married in 1907."
         }
       ],
       "worldEvents": [
@@ -417,23 +430,23 @@
         {
           "kind": "youtube",
           "id": "p_99Em8Y7f0",
-          "title": "Edwardian summer (1905–1910)",
+          "title": "Time to Remember: Edwardian summer (1905–1910)",
           "source": "British Pathé",
-          "caption": "Britain in the years around Wallace Harvey's birth."
+          "caption": "Film of 1905 to 1910, put together by Pathé in the 1950s. Britain in the years around Wallace Harvey's birth."
         },
         {
           "kind": "youtube",
           "id": "fGs_WaxLMao",
-          "title": "1890s street scenes",
+          "title": "1890s traffic scenes",
           "source": "British Pathé",
-          "caption": "Among the earliest film of English streets. Horses, bicycles, long skirts."
+          "caption": "London traffic in the 1890s. Horse buses, cabs and carts. Among the earliest film of English streets."
         },
         {
           "kind": "youtube",
           "id": "29ZN59-bS_s",
           "title": "London street scene (about 1910)",
           "source": "British Pathé",
-          "caption": "The city at the end of the Crab and Winkle and the Thames hoys."
+          "caption": "London about 1910, the market for Whitstable's oysters."
         },
         {
           "kind": "youtube",
@@ -441,34 +454,6 @@
           "title": "Queen Victoria's funeral (1901)",
           "source": "British Pathé",
           "caption": "The end of the century Wallace Camburn had lived through."
-        },
-        {
-          "kind": "youtube",
-          "id": "1csfUZfechY",
-          "title": "Building a house (1940s)",
-          "source": "British Pathé",
-          "caption": "Later film, but the trade hardly changed: brick, lime mortar, timber joists cut by hand."
-        },
-        {
-          "kind": "youtube",
-          "id": "Hs5WBTAzo6s",
-          "title": "The village blacksmith (1947)",
-          "source": "British Pathé",
-          "caption": "A craft trade of the kind the Camburn yard sat beside."
-        },
-        {
-          "kind": "youtube",
-          "id": "Y3mhcjYx-l8",
-          "title": "Devon fishing net industry (1911)",
-          "source": "Films by the Year",
-          "caption": "Net making in Devon the year Charlotte Nathan was ten."
-        },
-        {
-          "kind": "youtube",
-          "id": "_JTW9N1PlEA",
-          "title": "Saint John in the 1920s",
-          "source": "Discover Saint John",
-          "caption": "The port where Leslie Glenn and Bella Carlin married."
         }
       ],
       "worldEvents": [
@@ -510,43 +495,7 @@
         "rijks-teignmouth-lighthouse.jpg",
         "canada-railway-snow-1880.jpg"
       ],
-      "films": [
-        {
-          "kind": "youtube",
-          "id": "N9xzDovYm2U",
-          "title": "Majestic with her swelling sails (1931)",
-          "source": "British Pathé",
-          "caption": "Later film of Thames sailing barges. The rig and the work are what a Victorian mariner knew."
-        },
-        {
-          "kind": "youtube",
-          "id": "SwvfpWXlMto",
-          "title": "Sailing barges race (1963)",
-          "source": "British Pathé",
-          "caption": "The last working sail on the estuary William Camburn worked."
-        },
-        {
-          "kind": "youtube",
-          "id": "R2kbwrwpghM",
-          "title": "Oyster fishing (1948)",
-          "source": "British Pathé",
-          "caption": "Dredging under sail, filmed long after it was the whole town's living."
-        },
-        {
-          "kind": "youtube",
-          "id": "XUeCoSRQNoE",
-          "title": "Going down! Divers (1939)",
-          "source": "British Pathé",
-          "caption": "Helmet diving, which Whitstable men pioneered in the 1830s."
-        },
-        {
-          "kind": "youtube",
-          "id": "9MMzZM17Rvw",
-          "title": "Gallant Devon fishermen (1921)",
-          "source": "British Pathé",
-          "caption": "The Devon beach fishery of the Nathans, filmed two generations on."
-        }
-      ],
+      "films": [],
       "worldEvents": [
         "Civil registration, 1837",
         "Whitstable harbour opens, 1832",
@@ -588,15 +537,7 @@
         "haymakers-1857.jpg",
         "rijks-teignmouth-ness-rocks.jpg"
       ],
-      "films": [
-        {
-          "kind": "youtube",
-          "id": "rcyzAIkMwrg",
-          "title": "English harvest (1938)",
-          "source": "BFI",
-          "caption": "Horse-drawn harvest work, unchanged in its essentials since Isaac Harvey's day."
-        }
-      ],
+      "films": [],
       "worldEvents": [
         "American War, 1775–83",
         "Oyster Company Act, 1793",

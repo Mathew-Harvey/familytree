@@ -39,9 +39,9 @@
   "quotes": [],
   "images": ["singapore-harbour-junks.jpg", "singapore-c1880-2.jpg", "christchurch-square-c1910.jpg"],
   "films": [
-    { "kind": "youtube", "id": "ThzqxycrNLk", "title": "Grub à la carte (1957)", "source": "British Pathé", "caption": "RAF cooks in the year of Grapple. Not a film of him." },
+    { "kind": "youtube", "id": "ThzqxycrNLk", "title": "Grub à la carte (1957)", "source": "British Pathé", "caption": "RAF cooks at Digby, Lincolnshire, in the year of Grapple. Not a film of him." },
     { "kind": "youtube", "id": "4AlUJUWoIzY", "title": "Britain's H-bomb (1957)", "source": "British Pathé", "caption": "The test series the family story most plausibly describes." },
-    { "kind": "youtube", "id": "YqaxuRZQmgI", "title": "Singapore (1950s)", "source": "British Pathé", "caption": "The city the family remembers living in." },
+    { "kind": "youtube", "id": "YqaxuRZQmgI", "title": "Princess Alexandra in Singapore (1969)", "source": "British Pathé", "caption": "Singapore in 1969, on a royal visit. The family remembers living there. The years are not recorded." },
     { "kind": "youtube", "id": "UsD5ogGRv5E", "title": "Around Christchurch (1967)", "source": "British Pathé", "caption": "The city where he taught and died." },
     { "kind": "youtube", "id": "Supgbx1MCg8", "title": "Chef at work (1957)", "source": "British Pathé", "caption": "The trade in his record." }
   ]

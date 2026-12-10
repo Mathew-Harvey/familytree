@@ -82,13 +82,5 @@
     "fishwife-newhaven-1830s.jpg",
     "teignmouth-beach.jpg"
   ],
-  "films": [
-    {
-      "kind": "youtube",
-      "id": "7vwCSI8ukv4",
-      "title": "The red trawlers of Brixham (1933)",
-      "source": "British Pathé",
-      "caption": "Landing the catch on the Devon coast."
-    }
-  ]
+  "films": []
 }

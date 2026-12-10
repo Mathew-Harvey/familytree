@@ -30,7 +30,7 @@
   ],
   "images": ["whitstable-harbour-1999.jpg", "canterbury-west-gate-1904.jpg"],
   "films": [
-    { "kind": "youtube", "id": "rzoHyM-Wq4g", "title": "Canterbury bombed (1942)", "source": "British Pathé", "caption": "The raid seen from the coast." },
+    { "kind": "youtube", "id": "rzoHyM-Wq4g", "title": "Canterbury bombed (1940)", "source": "British Pathé", "caption": "Bomb damage in the cathedral city, a few miles from Whitstable. Pathé dates it 1940." },
     { "kind": "youtube", "id": "b8OHxdH7q6I", "title": "Seaside day (1954)", "source": "British Pathé", "caption": "The English seaside in the years her children grew up." }
   ]
 }

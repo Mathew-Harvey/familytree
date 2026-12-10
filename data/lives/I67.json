@@ -117,20 +117,5 @@
     "rijks-farm-family-interior-1821.jpg",
     "haymakers-1857.jpg"
   ],
-  "films": [
-    {
-      "kind": "youtube",
-      "id": "rcyzAIkMwrg",
-      "title": "English harvest (1938)",
-      "source": "BFI",
-      "caption": "Horse-drawn harvest work, little changed in a century."
-    },
-    {
-      "kind": "youtube",
-      "id": "q-jfrdGFj6g",
-      "title": "Harvesting hops in Kent (1930)",
-      "source": "British Pathé",
-      "caption": "The Kent labourer's family at the hop picking."
-    }
-  ]
+  "films": []
 }

@@ -37,7 +37,7 @@
   "quotes": [],
   "images": ["hop-picking-2.jpg", "rijks-farm-english-coast-1901.jpg", "whitstable-map.jpg"],
   "films": [
-    { "kind": "youtube", "id": "hghhXhvHLbQ", "title": "Women's Land Army (1917)", "source": "British Pathé", "caption": "The year of the move to Ash." },
+    { "kind": "youtube", "id": "hghhXhvHLbQ", "title": "Autumnal work of the Women's Land Army (1917)", "source": "British Pathé", "caption": "The year of the move to Ash." },
     { "kind": "youtube", "id": "wvJErlM29kQ", "title": "Two minutes in Kent (1924)", "source": "British Pathé", "caption": "Kent the year before he died." }
   ]
 }

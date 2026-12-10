@@ -40,8 +40,5 @@
     { "text": "The dredger, who works along a few miles of the coast, frequently encounters as much peril in his lively smack, as those who have to face it in deeper water and larger boats.", "source": "A. O. Collard, The Oyster and Dredgers of Whitstable, 1902", "year": 1902 }
   ],
   "images": ["sailor-woodcut.jpg", "rijks-collier-ship.jpg", "greenwich-thames-sunset.jpg", "lifeboat-launch.jpg", "greenwich-pensioners.jpg"],
-  "films": [
-    { "kind": "youtube", "id": "N9xzDovYm2U", "title": "Majestic with her swelling sails (1931)", "source": "British Pathé", "caption": "Sailing barges on the estuary he worked." },
-    { "kind": "youtube", "id": "XUeCoSRQNoE", "title": "Going down! Divers (1939)", "source": "British Pathé", "caption": "Whitstable men pioneered helmet diving in his lifetime." }
-  ]
+  "films": []
 }

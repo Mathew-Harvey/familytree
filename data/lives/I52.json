@@ -79,13 +79,5 @@
     "village-wedding.jpg",
     "hop-picking-2.jpg"
   ],
-  "films": [
-    {
-      "kind": "youtube",
-      "id": "q-jfrdGFj6g",
-      "title": "Harvesting hops in Kent (1930)",
-      "source": "British Pathé",
-      "caption": "Women and children at the hop picking."
-    }
-  ]
+  "films": []
 }

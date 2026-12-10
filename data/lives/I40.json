@@ -36,6 +36,6 @@
   ],
   "images": ["oyster-saloon.jpg", "village-wedding.jpg", "whitstable-harbour-station-c1920.jpg"],
   "films": [
-    { "kind": "youtube", "id": "fGs_WaxLMao", "title": "1890s street scenes", "source": "British Pathé", "caption": "England in her middle years." }
+    { "kind": "youtube", "id": "fGs_WaxLMao", "title": "1890s traffic scenes", "source": "British Pathé", "caption": "London traffic in her middle years." }
   ]
 }
