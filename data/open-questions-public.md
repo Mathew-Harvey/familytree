@@ -380,3 +380,13 @@ Carol (@I20@) is public by given name only, linked as their child and as Glenn S
 - **Camburn before 1778**: a researcher's compilation of Lawson descendants (Kit Withers, "LAWSON clues for Kent (1838–1899)", kitwithers.substack.com) names Michael Camburn, who married Elizabeth Lawson at Herne Hill in 1780, and George Camburn (1769–1845), who married Mary Lawson in 1801, and notes the spelling Canburn. Could either household hold James Camburn, born 1778? Unverified: a compilation, not a register.
 - **Camburns at sea, 1915**: Royal Museums Greenwich crew list RSS/CL/1915/3392/16 for the Estafette (official number 80516) names Edward Camburn, master, 44, born Whitstable, previous ship Sunshine of Faversham, and W. Camburn, boy, 14, born Whitstable. Relationship to Wallace Camburn's line not established.
 
+
+## Round 20: found while writing the clip lines (10 Dec 2026)
+Each clip now says something from the person's own record (data/clip-lines.json). Writing them turned up these conflicts. None is fixed; each clip line was written so it is true either way.
+1. **Thomas Philip Harvey (I17):** born 1882 (GRO index) or 1883 (censuses); married Sep quarter 1905 (index) or "1906" (1911 census). The archive says the farm passed to him "in 1927, after his father's death", but his father died in 1925.
+2. **Charles Harvey (I51):** the 1911 census has his household, with Israel and a Ruth, at Whitstable, not Womenswold. His 1917 death (Deal) is a candidate only, but the GEDCOM gives it as a plain death.
+3. **Glenns of Chipman:** Leslie (I81) married June or July 1907; Ferne (I79) buried at Chipman United Church or Red Bank; Juanita (I95) died at Vancouver or Chipman; a "Janie Fulton Glenn" memorial may be a second entry for Jennie Fulton (I84).
+4. **Rebecca Nathan (I64):** born Bristol (1851 census) or Devon (1841 census).
+5. **Frank Richard and Ruth Rebecca Harvey (I55, I56)** are both registered in the June quarter of 1881 at Bridge, pages 779 and 783: perhaps twins. Not said in any clip.
+6. **Olive Weston Harvey (I78):** her middle name matches the probable maiden name, Weston, of her grandmother Eliza Jenner, which supports that identification.
+7. **Lines that would be better with a fact from the family:** Phil's trade (I7); where Joel came from or what he did (I10); which army Ed Hodges served in (I125); Daphne's town (I133); birth years for Helen and Vernon Glenn (I96, I97); the first names of Brian's parents (I37, I38); Evaline's town and maiden name (I124).
