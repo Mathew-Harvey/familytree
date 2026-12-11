@@ -132,3 +132,16 @@ export function accentFits(asked, heard) {
 
 /** The accent a prompt asks for: the words between "In" and "he/she says:". */
 export const askedAccent = (prompt) => /\bIn (an? .+?), (?:he|she) says:/.exec(String(prompt || "").split("\n").find((row) => row.startsWith("Action:")) || "")?.[1] || "";
+
+/**
+ * How long a clip is asked to be, by the words it says: a clip is billed by its length
+ * (about 5,800 video tokens a second at 720p, December 2026), so it is no longer than its
+ * line needs. Sixteen words fitted in eight seconds with the wave.
+ */
+export function clipSeconds(line) {
+  const n = String(line || "").split(/\s+/).filter(Boolean).length;
+  return n <= 6 ? 6 : n <= 17 ? 8 : 10;
+}
+
+/** Whether a watcher's notes are only the hand and finger glitches a retake seldom mends. */
+export const minorOnly = (problems = []) => problems.length > 0 && problems.every((p) => /\b(hands?|fingers?|thumb|wrist|arm|wav(e|es|ing))\b/i.test(p) && !/\b(text|writing|modern|anachron|logo|sign|cut|still photo|face)\b/i.test(p));

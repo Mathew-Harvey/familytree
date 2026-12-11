@@ -22,7 +22,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync, rmSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
-import { accentFits, accentOf, hear, watch, wordsApart } from "./clip-check.mjs";
+import { accentFits, accentOf, clipSeconds, hear, minorOnly, watch, wordsApart } from "./clip-check.mjs";
 
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
   const again = spawnSync(process.execPath, ["--no-warnings", ...process.execArgv, ...process.argv.slice(1)], {
@@ -78,7 +78,9 @@ export function photoPrompt(item) {
 // or for the day (a cheap text call still works then). Try the older model, which has its
 // own quota, then wait and ask again, longer each time. Each take's model is written beside
 // it (<take>.model), so the clip is credited to the model that made it.
-const fallback = option("--fallback", model === "gemini-omni-1.2-flash" ? "gemini-omni-1.1-flash" : "");
+// No fallback by default: the older model costs more a clip, and the newer one comes back
+// after a wait. (--fallback gemini-omni-1.1-flash to allow it.)
+const fallback = option("--fallback", "");
 const modelOf = (file) => (existsSync(`${file}.model`) ? readFileSync(`${file}.model`, "utf8").trim() : model);
 const patient = args.includes("--patient");
 async function omni(item, raw) {
@@ -118,7 +120,7 @@ async function omniOnce(item, raw, use = model) {
     body: JSON.stringify({
       model: use, background: true, store: true,
       input: [{ type: "image", mime_type: mime, data: photo.toString("base64") }, { type: "text", text: photoPrompt(item) }],
-      response_format: { type: "video", aspect_ratio: "16:9", resolution: "720p", duration: "10s" },
+      response_format: { type: "video", aspect_ratio: "16:9", resolution: "720p", duration: `${clipSeconds(item.line)}s` },
     }),
   });
   if (!started.id) throw new Error(`no interaction returned: ${JSON.stringify(started).slice(0, 300)}`);
@@ -139,6 +141,8 @@ async function omniOnce(item, raw, use = model) {
     throw new Error(`no video in the answer (a safety filter may have blocked it)${said ? `: ${said.slice(0, 300)}` : ""}`);
   }
   writeFileSync(raw, Buffer.from(video.data, "base64"));
+  // The video tokens it was billed for, kept beside the take.
+  if (interaction.usage?.total_output_tokens) writeFileSync(`${raw}.usage`, `${interaction.usage.total_output_tokens}\n`);
 }
 
 if (!existsSync(path("family-photos/photo-clips.json"))) {
@@ -169,6 +173,7 @@ for (const item of queue) {
     if (redo.includes(item.id) && !flag("--keep-takes")) for (const old of [raw, path(`.clips/${item.id}-photo-2.mp4`), path(`.clips/${item.id}-photo-3.mp4`)]) for (const file of [old, `${old}.model`]) rmSync(file, { force: true });
     // Up to three takes: keep the first whose words are within one of the line, or else the closest.
     let best = null;
+    let lastFit = null;
     for (let take = 1; take <= 3; take += 1) {
       const file = take === 1 ? raw : path(`.clips/${item.id}-photo-${take}.mp4`);
       if (!existsSync(file)) {
@@ -185,7 +190,12 @@ for (const item of queue) {
       const score = apart + (review.ok ? 0 : 2) + fit;
       process.stdout.write(`take ${take}: "${said}" (${apart} off${heard ? `; accent ${heard}${fit ? fit === 1 ? ", close" : ", WRONG" : ""}` : ""}${review.ok ? "" : `; ${review.problems.join("; ")}`}) … `);
       if (!best || score < best.score) best = { file, score, said };
-      if (apart <= 1 && review.ok && fit === 0) break;
+      // Good enough: the words and the family's accent right, and nothing wrong but a warped hand.
+      if (apart <= 1 && fit === 0 && (review.ok || minorOnly(review.problems))) break;
+      // Two takes in a row with the same wrong accent: the face sets the voice, and a third take
+      // has never changed it (Susan, six takes). Keep the better.
+      if (fit === 3 && lastFit === 3) break;
+      lastFit = fit;
     }
     if (best.file !== raw) {
       writeFileSync(raw, readFileSync(best.file));

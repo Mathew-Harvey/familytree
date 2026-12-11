@@ -27,7 +27,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
-import { accentFits, accentOf, askedAccent, hear, spokenLine, watch, wordsApart } from "./clip-check.mjs";
+import { accentFits, accentOf, askedAccent, clipSeconds, hear, minorOnly, spokenLine, watch, wordsApart } from "./clip-check.mjs";
 
 // Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY is set when Node
 // starts. Behind a proxy that adds the key, a request that skips it reaches Google with
@@ -103,7 +103,9 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // or for the day (a cheap text call still works then). Try the older model, which has its
 // own quota, then wait and ask again, longer each time. Each take's model is written beside
 // it (<take>.model), so the clip is credited to the model that made it.
-const fallback = option("--fallback", model === "gemini-omni-1.2-flash" ? "gemini-omni-1.1-flash" : "");
+// No fallback by default: the older model costs more a clip, and the newer one comes back
+// after a wait. (--fallback gemini-omni-1.1-flash to allow it.)
+const fallback = option("--fallback", "");
 const modelOf = (file) => (existsSync(`${file}.model`) ? readFileSync(`${file}.model`, "utf8").trim() : model);
 const patient = args.includes("--patient");
 async function omni(item, raw) {
@@ -140,7 +142,7 @@ async function omniOnce(item, raw, use = model) {
     method: "POST",
     body: JSON.stringify({
       model: use, input: item.prompt, background: true, store: true,
-      response_format: { type: "video", aspect_ratio: "16:9", resolution: "720p", duration: "10s" },
+      response_format: { type: "video", aspect_ratio: "16:9", resolution: "720p", duration: `${clipSeconds(spokenLine(item.prompt))}s` },
     }),
   });
   if (!started.id) throw new Error(`no interaction returned: ${JSON.stringify(started).slice(0, 300)}`);
@@ -155,6 +157,8 @@ async function omniOnce(item, raw, use = model) {
     .flatMap((step) => step.content || []).find((part) => part.type === "video" && part.data);
   if (!video) throw new Error("no video in the answer (a safety filter may have blocked it)");
   writeFileSync(raw, Buffer.from(video.data, "base64"));
+  // The video tokens it was billed for, kept beside the take.
+  if (interaction.usage?.total_output_tokens) writeFileSync(`${raw}.usage`, `${interaction.usage.total_output_tokens}\n`);
 }
 
 async function generate(item) {
@@ -180,7 +184,9 @@ async function generate(item) {
       const score = apart + (review.ok ? 0 : 2) + fit;
       process.stdout.write(`take ${take}: "${said}" (${apart} off${heard ? `; accent ${heard}${fit ? fit === 1 ? ", close" : ", WRONG" : ""}` : ""}${review.ok ? "" : `; ${review.problems.join("; ")}`}) … `);
       if (!best || score < best.score) best = { file, score };
-      if (apart <= 1 && review.ok && fit === 0) break;
+      // Good enough: the words right, the accent right or close, and nothing wrong for the
+      // period (a warped hand alone is not worth paying for another take).
+      if (apart <= 1 && fit <= 1 && (review.ok || minorOnly(review.problems))) break;
     }
     writeFileSync(raw, readFileSync(best.file));
     writeFileSync(`${raw}.model`, modelOf(best.file));
