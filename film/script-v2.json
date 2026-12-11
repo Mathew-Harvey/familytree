@@ -188,12 +188,6 @@
           "basis": "CCA-U467: builder and undertaker (confirmed)."
         },
         {
-          "t": "still",
-          "img": "undertaker-etching-1.jpg",
-          "move": "right",
-          "hold": 3
-        },
-        {
           "t": "clip",
           "id": "I39",
           "name": "Wallace Camburn",
@@ -263,14 +257,6 @@
           ],
           "vo": "William. Isaac. Mary. Eliza. Mercy. Thomas. John. Charles. James. Sarah Ann. Rebecca. Ruth. Israel.",
           "basis": "Family F29. Mary is a guess."
-        },
-        {
-          "t": "clip",
-          "id": "I70",
-          "name": "Mercy Harvey",
-          "role": "Isaac's daughter",
-          "vo_after": "Mercy, at twenty-two, pulled pints at the Powell Arms in Birchington, with her sister Sarah Ann in service at the same inn. Their brother Charles stayed on the land.",
-          "basis": "FreeCEN 1861 Birchington; 1871 Telegraph Cottages (confirmed)."
         },
         {
           "t": "illustration",
@@ -592,12 +578,6 @@
             "Vernon"
           ],
           "each": 1.6
-        },
-        {
-          "t": "still",
-          "img": "nb-salmon-river-redbank-2008.jpg",
-          "vo": "Ten. Tillie lived to ninety-seven. Muriel died in New Zealand, in Taranaki. Juanita, her obituary says, in Vancouver. The river sent them everywhere.",
-          "basis": "Find a Grave; obituaries."
         },
         {
           "t": "motion",
@@ -965,7 +945,7 @@
       "beats": [
         {
           "t": "credits",
-          "dur": 60
+          "dur": 40
         }
       ]
     }

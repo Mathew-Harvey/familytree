@@ -38,9 +38,9 @@ MUSIC = BUILD / "music"
 OUT = BUILD / "chapters2"
 SCRIPT = json.loads((HERE / "script-v2.json").read_text())
 MANIFEST = json.loads((GFX / "manifest.json").read_text()) if (GFX / "manifest.json").exists() else {"maps": {}}
-LEAD, TAIL = 0.5, 0.9          # seconds before the voice starts in a beat, and after it ends
-CHORUS_EACH = 2.3              # seconds of each roll-call clip
-NARRATION_TEMPO = 0.93          # <1 slows the narrator a little (atempo keeps the pitch); 0.93 suited voice Aoede
+LEAD, TAIL = 0.4, 0.6          # seconds before the voice starts in a beat, and after it ends
+CHORUS_EACH = 2.0              # seconds of each roll-call clip
+NARRATION_TEMPO = 1.0           # >1 faster, <1 slower (atempo keeps the pitch)
 
 
 # ---------- material ----------
@@ -119,7 +119,7 @@ def beat_duration(ci, bi, beat):
     if t == "motion":
         return max(8.0 if not beat.get("vo") else 6.0, spoken, shown, 8.0 if hold else 0)
     if t in ("record", "notice"):
-        base = 3.5 + sum(words(line) for line in beat["lines"]) / 4.0 + hold
+        base = 3.0 + sum(words(line) for line in beat["lines"]) / 5.0 + min(hold, 2)
         return max(base if not beat.get("vo") else 0, spoken, shown, 5.0)
     if t == "map":
         return max(7.0, spoken, shown, 5.0 + hold)
