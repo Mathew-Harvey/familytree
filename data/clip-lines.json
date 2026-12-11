@@ -597,10 +597,10 @@
       "suggest": ""
     },
     "I122": {
-      "line": "Hello. I'm John Millington. Offa's Dyke, the old border bank, runs right through our parish.",
+      "line": "Hello. I'm John Millington. King Offa's great border bank runs right through our parish.",
       "source": "data/tree-public.ged:2199 (I122): born Forden 1913 (probable). His own work is not recorded, so the line speaks of the place.",
-      "basis": "The parish of Forden sits astride Offa's Dyke (Clwyd-Powys Archaeological Trust, historic landscape of Montgomery; Cadw scheduled sections in Forden with Leighton and Trelystan).",
-      "words": 15,
+      "basis": "The parish of Forden sits astride Offa's Dyke (Clwyd-Powys Archaeological Trust, historic landscape of Montgomery; Cadw scheduled sections in Forden with Leighton and Trelystan). (Reworded 11 Dec 2026 without the word 'Dyke': the video model refused the clip in two runs, perhaps reading the word as a slur.)",
+      "words": 14,
       "suggest": ""
     },
     "I123": {
