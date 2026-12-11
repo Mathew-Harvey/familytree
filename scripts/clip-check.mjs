@@ -144,11 +144,11 @@ export const askedAccent = (prompt) => /\bIn (an? .+?), (?:he|she) says:/.exec(S
 /**
  * How long a clip is asked to be, by the words it says: a clip is billed by its length
  * (about 5,800 video tokens a second at 720p, December 2026), so it is no longer than its
- * line needs. Sixteen words fitted in eight seconds with the wave.
+ * line needs. Fifteen words are spoken by about 6.8 seconds, seventeen fit in eight with the wave.
  */
 export function clipSeconds(line) {
   const n = String(line || "").split(/\s+/).filter(Boolean).length;
-  return n <= 6 ? 6 : n <= 17 ? 8 : 10;
+  return n <= 11 ? 6 : n <= 17 ? 8 : n <= 20 ? 9 : 10;
 }
 
 /**

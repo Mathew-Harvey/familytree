@@ -16,7 +16,8 @@
  *   node scripts/make-clips.mjs --redo I5         make this one again, from scratch
  *   node scripts/make-clips.mjs                   every one not yet made
  *
- * Options: --model <name> (default gemini-omni-1.2-flash, the newest video model the key can use; a veo-… name uses Veo), --include-recent (also
+ * Options: --frugal (on a tight budget: two takes at most, and the second only when the words
+ * come out wrong or something is out of period, never for the accent), --model <name> (default gemini-omni-1.2-flash, the newest video model the key can use; a veo-… name uses Veo), --include-recent (also
  * those within living memory, which are left out unless the family has agreed),
  * --dry-run (say what would be made, spend nothing), --patient (when the video quota is used
  * up, wait it out ten minutes at a time instead of giving up on that person after 20 minutes).
@@ -108,6 +109,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const fallback = option("--fallback", "");
 const modelOf = (file) => (existsSync(`${file}.model`) ? readFileSync(`${file}.model`, "utf8").trim() : model);
 const patient = args.includes("--patient");
+const frugal = args.includes("--frugal");
 async function omni(item, raw) {
   const waits = [60, 120, 180, 240, 300, 300];
   let flakes = 0;
@@ -168,7 +170,7 @@ async function generate(item) {
     // Up to three takes: keep the first whose words are within one of the line, or else the closest.
     const line = spokenLine(item.prompt);
     let best = null;
-    for (let take = 1; take <= 3; take += 1) {
+    for (let take = 1; take <= (frugal ? 2 : 3); take += 1) {
       const file = path(`.clips/${item.id}-take${take}.mp4`);
       if (!existsSync(file)) {
         try { await omni(item, file); } catch (error) { if (best) break; throw error; }
@@ -187,6 +189,8 @@ async function generate(item) {
       // Good enough: the words right, the accent right or close, and nothing wrong for the
       // period (a warped hand alone is not worth paying for another take).
       if (apart <= 1 && fit <= 1 && (review.ok || minorOnly(review.problems))) break;
+      // --frugal: the accent is not worth a second take; wrong words or an out-of-period scene are.
+      if (frugal && apart <= 1 && (review.ok || minorOnly(review.problems))) break;
     }
     writeFileSync(raw, readFileSync(best.file));
     writeFileSync(`${raw}.model`, modelOf(best.file));
@@ -244,7 +248,8 @@ for (const item of queue) {
   } catch (error) {
     failed.push(item.id);
     console.log(`failed: ${error.message}`);
-    if (/\b(401|403)\b/.test(error.message)) break;
+    // No key, or no credit left (402): every clip after this would fail the same way.
+    if (/\b(401|402|403)\b/.test(error.message)) break;
     if (/\b429\b/.test(error.message)) await wait(60000);
   }
 }
