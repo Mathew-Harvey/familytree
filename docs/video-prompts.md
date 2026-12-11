@@ -37,7 +37,7 @@ Start frame (optional, for image-to-video): `assets/images/christchurch-high-str
 >
 > Setting: a street in Christchurch, New Zealand, the Port Hills behind.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a plain English accent from Kent in the south-east of England (he grew up in England and came to New Zealand as a grown man), not a New Zealand accent, he says: "Hello. I'm Brian Bishop, a chef. Mary and I came out to New Zealand in the sixties." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a plain English accent from Kent in the south-east of England (he grew up in England and came to New Zealand as a grown man), not a New Zealand accent, he says: "I'm Brian Bishop. Kent, then Devon, then New Zealand. I teach cooking here." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -255,7 +255,7 @@ Start frame (optional, for image-to-video): `assets/images/whitstable-dredging-1
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Hello. I'm Julia Camburn, now Mrs Harvey. Our baby is Wallace, like my father, the builder." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "I'm Julia Camburn, now Mrs Harvey. Our baby is Wallace, after my father, the builder." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -591,7 +591,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Good day. I'm William Camburn, a mariner. The railway runs from our harbour up to Canterbury." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "I'm William Camburn, mariner. Coal from the Tyne, oysters to London. My boy's hands are for wood." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
@@ -726,7 +726,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women at cottage doors and a line of washing between weatherboard houses.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Kemp, wife to James Camburn. With this long war, bread is dear." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "I'm Elizabeth Kemp too, and I married the younger James. Two of us. The clerk must have smiled." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -816,7 +816,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with her: women and children stooping along the tideline, gathering stones into baskets.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "Good day. I'm Elizabeth Kemp. On the beach here, poor folk gather copperas stones, paid by the bushel." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, she says: "I'm Elizabeth Kemp. This spring I married James Camburn, at Whitstable church." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -1626,7 +1626,7 @@ Start frame (optional, for image-to-video): `assets/images/teignmouth-reading-ro
 >
 > Setting: a cottage doorway in a narrow street of West Teignmouth, Devon, the river and boats beyond.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "Good day. I'm Rebecca Nathan, a tailoress. I've four children at home, from Samuel down to William." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Devon accent, a rolling West Country burr, she says: "I'm Rebecca Nathan, tailoress. Four children, and a needle. We manage." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >
@@ -2573,13 +2573,13 @@ Start frame (optional, for image-to-video): `assets/images/nb-ship-lagertha.jpg`
 >
 > Setting: a farm clearing by a river near Chipman, New Brunswick: a wooden farmhouse, spruce woods. In the background, not with him: a cleared field, a log pile and spruce woods.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an Irish accent, he says: "Good day. I'm Matthew Glenn, out from Ireland. Come spring, the men drive logs down the Salmon River." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a strong rural Irish accent of the north of Ireland, unmistakably Irish, not American or Canadian, he says: "I'm Matthew Glenn, out from Ireland. Come spring, the men drive the logs down the Salmon River." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
 > Style: the look of an early photograph of the 1840s or 1850s brought to life: soft brown calotype tones, soft focus, still daylight. Clothes, buildings and objects true to the 1850s.
 >
-> Audio: his voice, with an Irish accent; birdsong and a little wind. No music.
+> Audio: his voice, with a strong rural Irish accent of the north of Ireland; birdsong and a little wind. No music.
 >
 > No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
@@ -3896,7 +3896,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a village in the hills of mid Wales. In the background, not with her: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech, she says: "Hello. I'm Rhoda Winifred Owen. A widow, Mary Owen, brought me up, and I married Cyril Millington." She lowers her hand and stands at ease.
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech, she says: "I'm Rhoda Owen. A widow, Mary Owen, brought me up in these hills, and I married Cyril Millington." She lowers her hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
 >

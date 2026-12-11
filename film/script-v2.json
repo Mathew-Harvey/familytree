@@ -13,7 +13,7 @@
       "Kore",
       "Leda"
     ],
-    "direction": "Read as the narrator of a quiet, warm documentary made for a girl of about ten, about her own ancestors. Unhurried. Close to the microphone. Plain where the record is plain; no swell on sad lines. Say numbers and dates in full. Pause at [pause]. Do not add words. Pronounce: Womenswold WIM-ins-wold; Teignmouth TIN-muth; Beaumaris bew-MARR-iss; Lyminge LIM-inj; Llandyssil hlan-DUSS-il; Bolbro BOL-bro; Woodnesborough WOONZ-bruh; Bekesbourne BEEKS-born; Quispamsis kwis-PAM-sis; Subiaco soo-bee-AH-ko; Mandurah MAN-jer-ah; Nathan NAY-thun; Regan REE-gan.",
+    "direction": "Read as the narrator of a warm documentary made for a girl of about ten, about her own ancestors. A natural, easy conversational pace, like telling a story at the kitchen table: not slow, not dragging, never sleepy. Close to the microphone. Plain where the record is plain; no swell on sad lines. Say numbers and dates in full. A dash means a short breath, no longer. Do not add words. Pronounce: Womenswold WIM-ins-wold; Teignmouth TIN-muth; Beaumaris bew-MARR-iss; Lyminge LIM-inj; Llandyssil hlan-DUSS-il; Bolbro BOL-bro; Woodnesborough WOONZ-bruh; Bekesbourne BEEKS-born; Quispamsis kwis-PAM-sis; Subiaco soo-bee-AH-ko; Mandurah MAN-jer-ah; Nathan NAY-thun; Regan REE-gan.",
     "test_line": "Elodie. You swim for Mandurah. Early mornings, lane ropes, the beep, and a long way still to go. You know what it is to be in the water with the end not yet in sight."
   },
   "chapters": [
@@ -29,8 +29,10 @@
       "ambience": "pool-then-sea",
       "beats": [
         {
-          "t": "silence",
-          "dur": 6,
+          "t": "motion",
+          "shot": "M22",
+          "prompt": "Cinematic, present day. An outdoor 50-metre swimming pool in Western Australia at first light: still blue water, lane ropes in red, white and blue, a thin steam rising off the surface, starting blocks at the near end, a line of Norfolk pines beyond, nobody in the water or on deck. Low angle just above the water, a very slow push along a lane. 8 seconds.",
+          "hold": 0,
           "sound": "water lapping, a lane rope knocking, a starter's beep, one breath"
         },
         {
@@ -146,13 +148,6 @@
           }
         },
         {
-          "t": "still",
-          "img": "smugglers.jpg",
-          "move": "left",
-          "vo": "It lived by smuggling too. A county historian wrote in seventeen ninety that the town lived by fishing, coal, the hoys to London, and above all the illicit trade of smuggling.",
-          "basis": "Hasted, 1790 (general history)."
-        },
-        {
           "t": "motion",
           "shot": "M3",
           "prompt": "Cinematic, 1830s. A deep-laden collier brig under sail off the North Foreland, grey-green sea, white caps, chalk cliffs faint on the horizon, seen from the water at wave height. Dark sails, spray. No people visible close. Slow track alongside. 8 seconds.",
@@ -162,7 +157,7 @@
         {
           "t": "illustration",
           "shot": "I2",
-          "prompt": "An oil-painting illustration, Victorian England, 1871: the inside of a small weatherboard cottage at night, one oil lamp on the table, an old mariner in a dark jersey, an old woman knitting, a young man of eighteen with a carpenter's plane on his knee, bare floorboards, a ship model on the mantel. Faces in shadow, not detailed. Warm lamplight, dark corners.",
+          "prompt": "An oil-painting illustration, Victorian England, 1871: the inside of a small weatherboard cottage at night, seen from behind three figures: an old mariner in a dark jersey and an old woman by the fire, their backs to us, and a young man of eighteen at the table with a carpenter's plane, his head bowed over it, face hidden. One oil lamp, bare floorboards, a ship model on the mantel. No faces visible at all.",
           "record": {
             "kind": "Census, 1871",
             "lines": [
@@ -182,7 +177,7 @@
           "name": "William Camburn",
           "role": "mariner · your 4× great-grandfather",
           "make": true,
-          "line": "I'm William Camburn, mariner. Coal down from the Tyne, oysters up to London. The boy's hands are for wood, not rope.",
+          "line": "I'm William Camburn, mariner. Coal from the Tyne, oysters to London. My boy's hands are for wood.",
           "accent": "Kentish, 1870s, an old seaman",
           "basis": "1871 census: mariner; son Wallace, carpenter"
         },
@@ -337,7 +332,7 @@
         {
           "t": "illustration",
           "shot": "I4",
-          "prompt": "An oil-painting illustration, Devon, 1841: a woman sewing by the light of a small window over a narrow court of whitewashed cottages, four children around her, one asleep, washing on a line outside, the sea a grey strip beyond the roofs. Faces turned away or soft. Cool morning light.",
+          "prompt": "An oil-painting illustration, Devon, 1841: a woman seen from behind, sewing by a small window that looks over a narrow court of whitewashed cottages, a sleeping child in a basket at her feet, three small children's shapes in the shadows of the room, washing on a line outside, the sea a grey strip beyond the roofs. No faces visible at all: backs, shadows and hands only. Cool morning light.",
           "hold": 3
         },
         {

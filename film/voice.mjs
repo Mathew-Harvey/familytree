@@ -45,7 +45,7 @@ for (const [ci, chapter] of script.chapters.entries()) {
   for (const [bi, beat] of chapter.beats.entries()) {
     for (const [suffix, raw] of linesOf(beat)) {
     const key = `${String(ci).padStart(2, "0")}-${String(bi).padStart(2, "0")}${suffix}`;
-    const text = raw.replace(/\s*\[pause\]\s*/g, " ... ");
+    const text = raw.replace(/\s*\[pause\]\s*/g, " — ");
     if (ONLY.size && !ONLY.has(key)) continue;
     if (PRINT) { console.log(`${key}\t${text}`); continue; }
     const file = join(out, `${key}.wav`);

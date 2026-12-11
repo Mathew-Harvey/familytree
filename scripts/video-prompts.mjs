@@ -311,7 +311,7 @@ const RECORD = {
   "@I80@": { place: "Windsor, Ontario, Canada", here: true, year: 1945, basis: "His son Glenn was born at Windsor in July 1945 (obituary). His own birthplace is not known." },
   "@I82@": { place: "Chipman, New Brunswick, Canada", from: "Saint John", here: true, basis: "Born and died at Saint John; married in 1907 and raised ten children at Chipman, 1908-1929." },
   "@I84@": { place: "Chipman, New Brunswick, Canada", here: true, accent: "a Maritime Canadian accent", basis: "Mother of Leslie Glenn, born Chipman 1883; the file gives her birthplace only as 'Canada', so the default setting was a street in Ontario." },
-  "@I85@": { place: "Chipman, New Brunswick, Canada", from: "Ireland", here: true, year: 1850, basis: "His son Joseph was born at Chipman in November 1849; he is buried there." },
+  "@I85@": { place: "Chipman, New Brunswick, Canada", from: "Ireland", here: true, year: 1850, accent: "a strong rural Irish accent of the north of Ireland, unmistakably Irish, not American or Canadian", basis: "His son Joseph was born at Chipman in November 1849; he is buried there. Born in Ireland in 1816, so at 34 his voice is still Irish." },
   "@I86@": { place: "Chipman, New Brunswick, Canada", from: "Nova Scotia", here: true, year: 1850, basis: "Her son Joseph was born at Chipman in 1849; she died there in 1903." },
   "@I90@": { place: "Chipman, New Brunswick, Canada", basis: "Born 'New Brunswick'; one of Leslie and Bella's ten children of Chipman; died at Chipman." },
   "@I91@": { place: "Chipman, New Brunswick, Canada", basis: "Born 'New Brunswick'; one of Leslie and Bella's ten children of Chipman." },

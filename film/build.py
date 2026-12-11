@@ -288,7 +288,7 @@ def draw_map(base, labels, beat, xy, t, dur):
         if a not in xy or b not in xy:
             continue
         pts = arc_points(xy[a], xy[b], lift=0.18 if beat["view"] == "world" else 0.25)
-        p = ease((t - 1.2 - i * 0.9) / 2.6)
+        p = ease((t - beat.get("route_start", 1.2) - i * beat.get("route_gap", 0.9)) / 2.6)
         if p <= 0:
             continue
         m = max(2, int(len(pts) * p))
@@ -303,7 +303,7 @@ def draw_map(base, labels, beat, xy, t, dur):
         cv2.circle(frame, (int(head[0] * k), int(head[1] * k)), 7 * k, CREAM, -1, cv2.LINE_AA, shift)
     # Places light up one after another.
     for i, pid in enumerate(places):
-        p = ease((t - 0.3 - i * 0.12) / 0.5)
+        p = ease((t - 0.3 - i * beat.get("stagger", 0.12)) / 0.5)
         if p <= 0:
             continue
         x, y = xy[pid]

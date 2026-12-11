@@ -10,3 +10,4 @@
 # The film build: its node packages and its working files (the finished chapters go to assets/film/)
 film/node_modules/
 film/build/
+film/__pycache__/

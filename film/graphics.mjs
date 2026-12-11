@@ -11,10 +11,25 @@ const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
-const out = join(here, "build", "gfx");
+// node film/graphics.mjs                         version 1 (film/script.json) into film/build/gfx
+// node film/graphics.mjs --script script-v2.json  version 2 into film/build/gfx2
+const scriptName = process.argv.includes("--script") ? process.argv[process.argv.indexOf("--script") + 1] : "script.json";
+const script = JSON.parse(readFileSync(join(here, scriptName), "utf8"));
+const V2 = (script.version || 1) >= 2;
+const out = join(here, "build", V2 ? "gfx2" : "gfx");
 mkdirSync(out, { recursive: true });
-
-const script = JSON.parse(readFileSync(join(here, "script.json"), "utf8"));
+// What each clip says, for the panel beside it: the line written for the film, else what version 1 shows, else the clip's line.
+const v1 = JSON.parse(readFileSync(join(here, "script.json"), "utf8"));
+const v1Say = new Map(v1.chapters.flatMap((c) => c.beats).filter((b) => b.t === "clip" && b.say).map((b) => [b.id, b.say]));
+const clipLines = JSON.parse(readFileSync(join(root, "data/clip-lines.json"), "utf8")).lines;
+const photoLines = JSON.parse(readFileSync(join(root, "family-photos/photo-clips.json"), "utf8"));
+function sayOf(beat) {
+  if (beat.say) return beat.say;
+  if (beat.make && beat.line) return beat.line;
+  if (v1Say.has(beat.id)) return v1Say.get(beat.id);
+  const photo = (Array.isArray(photoLines) ? photoLines : []).find((item) => item.id === beat.id || item.id === `@${beat.id}@`);
+  return photo?.line || clipLines[beat.id]?.line || "";
+}
 const credits = JSON.parse(readFileSync(join(root, "assets/credits.json"), "utf8")).images;
 const creditOf = new Map(credits.map((item) => [item.file, item]));
 const imagined = JSON.parse(readFileSync(join(root, "data/imagined.json"), "utf8")).people;
@@ -33,6 +48,7 @@ export const PLACES = {
   kitchener: ["Kitchener", 43.4516, -80.4925], vancouver: ["Vancouver", 49.2827, -123.1207], christchurch: ["Christchurch", -43.531, 172.6365],
   perth: ["Perth", -31.9505, 115.8605], singapore: ["Singapore", 1.2905, 103.852],
   stayner: ["Stayner", 44.4183, -80.0986], kingston: ["Kingston", 44.2312, -76.486],
+  llandyssil: ["Llandyssil", 52.5428, -3.2036], hay: ["Hay-on-Wye", 52.0742, -3.126], shrewsbury: ["Shrewsbury", 52.7073, -2.7553],
 };
 // [west, south, east, north] for each view; "world" is a whole-globe projection.
 const VIEWS = {
@@ -41,6 +57,7 @@ const VIEWS = {
   southwest: { box: [-5.6, 50.05, -0.9, 53.75], land: "land-10m.json" },
   atlantic: { box: [-92, 36, 2, 60], land: "land-50m.json" },
   ontario: { box: [-85.5, 41.2, -73.5, 46.6], land: "land-10m.json" },
+  wales: { box: [-5.2, 51.3, -1.2, 53.6], land: "land-10m.json" },
 };
 
 const esc = (value) => String(value ?? "").replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[char]));
@@ -94,7 +111,7 @@ function clipPanelHtml(beat) {
     <span class="pill">${esc(label)}</span>
     <h1 class="name">${esc(beat.name)}</h1>
     ${beat.role ? `<p class="role">${esc(beat.role)}</p>` : ""}
-    ${beat.say ? `<p class="say">“${esc(beat.say)}”</p>` : ""}
+    ${sayOf(beat) ? `<p class="say">“${esc(sayOf(beat))}”</p>` : ""}
   </div>`;
 }
 
@@ -109,7 +126,7 @@ function cardHtml(chapter, n) {
     .rule { width: 120px; height: 3px; background: #c97b4a; margin: 40px 0 0; }
   </style>
   <div class="wrap">
-    <p class="n">CHAPTER ${esc(n)}</p>
+    <p class="n">${V2 ? esc(["", "I", "II", "III", "IV", "V", "VI", "VII"][n] || n) : `CHAPTER ${esc(n)}`}</p>
     ${chapter.line ? `<p class="line">${esc(chapter.line)}</p>` : ""}
     <h1>${esc(chapter.title)}</h1>
     <div class="rule"></div>
@@ -165,8 +182,8 @@ function nameOf(id) {
     I89: "Bernice", I90: "Hollie", I91: "Tillie", I92: "Muriel", I93: "Everett", I79: "Ferne", I94: "Otty", I95: "Juanita", I96: "Helen", I97: "Vernon" }[id] || id;
 }
 function gridHtml(beat) {
-  const cols = beat.ids.length > 10 ? 6 : 5;
-  const size = cols === 6 ? 236 : 268;
+  const cols = beat.ids.length > 12 ? 7 : beat.ids.length > 10 ? 6 : 5;
+  const size = cols === 7 ? 206 : cols === 6 ? 236 : 268;
   return `<style>${fonts}
     body { background: radial-gradient(ellipse at 50% 40%, #2a1b12 0%, #0d0806 80%); }
     .g { position: absolute; left: 50%; top: ${beat.ids.length > 10 ? 70 : 110}px; transform: translateX(-50%); display: grid; grid-template-columns: repeat(${cols}, ${size}px); gap: 30px 34px; }
@@ -176,7 +193,7 @@ function gridHtml(beat) {
     .pill { position: absolute; right: 64px; top: 40px; font: 600 15px/1 Franklin, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #1a120c; background: #f0d9a8; padding: 9px 14px 8px; border-radius: 999px; }
   </style>
   <span class="pill">Stills from imagined clips · AI · not likenesses</span>
-  <div class="g">${beat.ids.map((id) => `<figure><img src="${posterOf(id)}"><figcaption>${esc(nameOf(id))}</figcaption></figure>`).join("")}</div>`;
+  <div class="g">${beat.ids.map((id, i) => `<figure><img src="${posterOf(id)}"><figcaption>${esc(beat.names?.[i] || nameOf(id))}</figcaption></figure>`).join("")}</div>`;
 }
 
 function splitLabelsHtml(beat) {
@@ -270,7 +287,86 @@ function labelsHtml(beat, xy) {
   }).join("")}`;
 }
 
+function pillHtml(label) {
+  return `<style>${fonts}
+    .pill { position: absolute; right: 56px; top: 44px; font: 600 15px/1 Franklin, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #1a120c; background: rgba(240,217,168,0.92); padding: 9px 14px 8px; border-radius: 999px; }
+  </style><span class="pill">${esc(label)}</span>`;
+}
+
+function creditOnlyHtml(file) {
+  return `<style>${fonts}
+    .credit { position: absolute; right: 64px; bottom: 34px; max-width: 900px; text-align: right; font: 500 17px/1.3 Franklin, sans-serif; color: rgba(255,248,239,0.7); text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+  </style><p class="credit">${esc(creditLine(file))}</p>`;
+}
+
+function smallRecordHtml(record) {
+  return `<style>${fonts}
+    .sheet { position: absolute; right: 90px; bottom: 90px; width: 760px; padding: 34px 44px 30px; background: rgba(239,228,207,0.97); color: #2b1d12; border-radius: 5px; transform: rotate(-1deg);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6); background-image: repeating-linear-gradient(to bottom, transparent 0 46px, rgba(110,70,40,0.16) 46px 48px); }
+    .kind { font: 600 17px/1 Franklin, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #7c2f2a; margin-bottom: 20px; }
+    .l { font: italic 400 32px/48px Serif4, serif; } .l:first-of-type { font-style: normal; font-weight: 600; }
+    .src { margin-top: 14px; font: 500 15px/1.3 Franklin, sans-serif; color: #6a5745; }
+  </style><div class="sheet"><p class="kind">${esc(record.kind)}</p>${record.lines.map((line) => `<p class="l">${esc(line)}</p>`).join("")}<p class="src">${esc(record.source)}</p></div>`;
+}
+
+function noticeHtml(beat) {
+  return `<style>${fonts}
+    body { background: radial-gradient(ellipse at 50% 45%, #1d1712 0%, #0a0806 75%); }
+    .paper { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); width: 980px; padding: 60px 76px 52px; background: #ece6da; color: #1d1813; border-radius: 3px;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.7); }
+    .kind { font: 600 18px/1 Franklin, sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: #6a5a4a; border-bottom: 1px solid #b9ab98; padding-bottom: 16px; margin-bottom: 28px; }
+    .l { font: 400 40px/1.42 Serif4, serif; }
+    .l:first-of-type { font-weight: 600; letter-spacing: 0.04em; margin-bottom: 8px; }
+    .src { margin-top: 30px; font: italic 400 22px/1.3 Serif4, serif; color: #5a4d40; }
+  </style><div class="paper"><p class="kind">${esc(beat.kind)}</p>${beat.lines.map((line) => `<p class="l">${esc(line)}</p>`).join("")}<p class="src">${esc(beat.source)}</p></div>`;
+}
+
+function chorusHtml(beat) {
+  // Name labels under a 5 × 2 grid of squares (the clips are drawn into the squares by build.py).
+  const size = 300, gapX = 46, gapY = 96, cols = 5;
+  const left = (W - (cols * size + (cols - 1) * gapX)) / 2, top = 120;
+  return `<style>${fonts}
+    .lab { position: absolute; width: ${size}px; text-align: center; font: 400 34px/1.1 Fraunces, serif; color: #fff3e0; }
+    .pill { position: absolute; right: 56px; top: 36px; font: 600 15px/1 Franklin, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #1a120c; background: #f0d9a8; padding: 9px 14px 8px; border-radius: 999px; }
+  </style><span class="pill">Imagined · AI · not likenesses</span>
+  ${beat.names.map((name, i) => `<p class="lab" style="left:${left + (i % cols) * (size + gapX)}px;top:${top + Math.floor(i / cols) * (size + gapY) + size + 12}px">${esc(name)}</p>`).join("")}`;
+}
+
+function creditsV2Html() {
+  const used = new Set();
+  for (const chapter of script.chapters) for (const beat of chapter.beats) if (beat.img) used.add(beat.img);
+  const pictures = [...used].map((file) => creditOf.get(file)).filter(Boolean)
+    .map((item) => `<li>${esc(item.caption)}<span>${esc([/unknown/i.test(item.creator) ? "" : item.creator, item.license, item.source].filter(Boolean).join(" · "))}</span></li>`).join("");
+  const motion = script.chapters.flatMap((c) => c.beats).filter((b) => b.t === "motion" && !b.reuse).length;
+  const illus = script.chapters.flatMap((c) => c.beats).filter((b) => b.t === "illustration").length;
+  return `<style>${fonts}
+    html, body { height: auto; background: #0b0705; }
+    .w { width: 1180px; margin: 0 auto; padding: 120px 0 220px; text-align: center; }
+    h2 { font: 600 22px/1.3 Franklin, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #e7b98b; margin: 90px 0 26px; }
+    p { font: 400 34px/1.45 Serif4, serif; color: #f3e7d4; }
+    ul { list-style: none; columns: 2; column-gap: 70px; text-align: left; }
+    li { break-inside: avoid; font: 400 24px/1.3 Serif4, serif; color: #f3e7d4; margin: 0 0 18px; }
+    li span { display: block; font: 500 17px/1.35 Franklin, sans-serif; color: rgba(243,231,212,0.6); margin-top: 4px; }
+    h1 { font: 400 96px/1 Fraunces, serif; color: #fff3e0; }
+  </style>
+  <div class="w">
+    <h1>Where you come from</h1>
+    <h2>Made for</h2><p>Elodie</p>
+    <h2>The record</h2><p>Every fact comes from the family file kept for Elodie and the research behind it: parish registers, censuses, the civil indexes of England and Wales, obituaries, cemetery records and a death notice, gathered in December 2026. Where the film says perhaps, probably, or the family says, the record does.</p>
+    <h2>The narrator</h2><p>A synthetic voice: Google Gemini text-to-speech, voice "${esc(script.narrator?.chosen || "Aoede")}".</p>
+    <h2>The people who speak</h2><p>Each clip was made with an AI video model, Google Gemini Omni Flash. "From a family photo" began from a family photograph, with words the family gave. "Imagined" began from the record alone, and is not a likeness. None of the voices are their own.</p>
+    <h2>Motion and illustrations</h2><p>${motion} moving shots and ${illus} illustrations were generated for this film by Google Gemini models, to the prompts in film/script-v2.json. Each is labelled on screen. None is a photograph of a place or of the family.</p>
+    <h2>Music</h2><p>Composed for this film by Google's Lyria model, to the briefs in the script.</p>
+    <h2>Pictures</h2><ul>${pictures}</ul>
+    <h2>Sound</h2><p>Sea waves, recorded by Ganesh Mohan T, CC BY-SA 4.0. Pool, wind and river made for this film.</p>
+    <h2>Maps</h2><p>Natural Earth, through the world-atlas package. Public domain. Lakes © OpenStreetMap contributors, ODbL, through geo-maps.</p>
+    <h2>Type</h2><p>Fraunces, Source Serif 4 and Libre Franklin, under the SIL Open Font License.</p>
+    <h2>&nbsp;</h2><p>Every AI image in this film is labelled as one.</p><p>From her family, December 2026.</p>
+  </div>`;
+}
+
 function creditsHtml() {
+  if (V2) return creditsV2Html();
   const used = new Set();
   const people = [];
   for (const chapter of script.chapters) for (const beat of chapter.beats) {
@@ -319,7 +415,31 @@ let n = 0;
 for (const [ci, chapter] of script.chapters.entries()) {
   for (const [bi, beat] of chapter.beats.entries()) {
     const key = `${String(ci).padStart(2, "0")}-${String(bi).padStart(2, "0")}`;
-    if (beat.t === "still") await shot(`${key}-cap`, captionHtml(beat.text, beat.img));
+    const words = V2 ? (beat.vo || "").replace(/\s*\[pause\]\s*/g, " ") : beat.text;
+    if (V2 && beat.t === "still") {
+      await shot(`${key}-cap`, captionHtml(words, beat.img));
+      await shot(`${key}-credit`, creditOnlyHtml(beat.img));
+    } else if (V2 && beat.t === "motion") {
+      await shot(`${key}-pill`, pillHtml("Motion · AI"));
+      if (words) await shot(`${key}-cap`, captionHtml(words, ""));
+    } else if (V2 && beat.t === "illustration") {
+      await shot(`${key}-pill`, pillHtml("Illustration · AI"));
+      if (words) await shot(`${key}-cap`, captionHtml(words, ""));
+      if (beat.record) await shot(`${key}-recordover`, smallRecordHtml(beat.record));
+    } else if (V2 && beat.t === "notice") {
+      await shot(`${key}-notice`, noticeHtml(beat), { transparent: false });
+    } else if (V2 && beat.t === "chorus") {
+      await shot(`${key}-labels`, chorusHtml(beat));
+    } else if (V2 && beat.t === "grid") {
+      await shot(`${key}-grid`, gridHtml({ ...beat }), { transparent: false });
+      if (words) await shot(`${key}-cap`, captionHtml(words, ""));
+    } else if (V2 && beat.t === "split") {
+      await shot(`${key}-labels`, splitLabelsHtml(beat));
+    } else if (V2 && (beat.t === "silence" || beat.t === "credits")) {
+      // nothing to draw
+    } else if (V2 && beat.t === "record") {
+      await shot(`${key}-record`, recordHtml({ ...beat, text: "" }), { transparent: false });
+    } else if (beat.t === "still") await shot(`${key}-cap`, captionHtml(beat.text, beat.img));
     else if (beat.t === "clip") await shot(`${key}-panel`, clipPanelHtml(beat));
     else if (beat.t === "card") await shot(`${key}-card`, cardHtml(chapter, beat.n), { transparent: false });
     else if (beat.t === "record") await shot(`${key}-record`, recordHtml(beat), { transparent: false });
@@ -339,7 +459,7 @@ for (const [ci, chapter] of script.chapters.entries()) {
       await page.screenshot({ path: join(out, `${key}-map.png`) });
       manifest.maps[key] = xy;
       await shot(`${key}-labels`, labelsHtml(beat, xy));
-      await shot(`${key}-cap`, captionHtml(beat.text, ""));
+      await shot(`${key}-cap`, captionHtml(V2 ? words : beat.text, ""));
     }
     n += 1;
   }
