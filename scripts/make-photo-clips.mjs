@@ -23,6 +23,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, statSync, rmSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { accentFits, accentOf, clipSeconds, hear, minorOnly, watch, wordsApart } from "./clip-check.mjs";
+import { posterFor } from "./clip-posters.mjs";
 
 if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
   const again = spawnSync(process.execPath, ["--no-warnings", ...process.execArgv, ...process.argv.slice(1)], {
@@ -214,6 +215,8 @@ for (const item of queue) {
     const current = JSON.parse(readFileSync(imaginedFile, "utf8"));
     current.people[item.id] = entry;
     writeFileSync(imaginedFile, `${JSON.stringify(current, null, 2)}\n`);
+    // The still of them waving that Deep time shows in their light (scripts/clip-posters.mjs).
+    await posterFor(item.id).catch((error) => console.log(`(no still: ${error.message})`));
     made += 1;
     console.log(`done, ${(statSync(path(film)).size / 1048576).toFixed(1)} MB`);
   } catch (error) {

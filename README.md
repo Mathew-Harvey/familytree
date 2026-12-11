@@ -84,6 +84,7 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 | `js/map.js` | Leaflet map and OpenStreetMap tiles. |
 | `js/selfcheck.mjs` | Node check that the parser and the layout match this file. Run `node js/selfcheck.mjs`. |
 | `scripts/validate.mjs` | Checks eras, trades, lives and credits against the GEDCOM and the images folder. |
+| `scripts/clip-posters.mjs` | A still of each clip's wave, for its light in Deep time: `node scripts/clip-posters.mjs` makes the missing ones (`assets/films/posters/`). The clip scripts call it for each clip they make. |
 | `GROK.md` | The contract for research contributions: files, rules, branches. |
 | `assets/images/` | Photographs stored with the site. |
 | `family-photos/` | The family's own photos, from which the photo clips are made, named by record id. In the repository by the family's leave; the Pages workflow leaves the folder out of the website (with **Source** set to **GitHub Actions**, below). |
@@ -110,7 +111,9 @@ The Fan draws every known ancestor in a half-circle, one ring a generation, colo
 
 Deep time puts the whole file in one 3D sky. Depth is the year of birth, so flying in is walking back. Choosing someone lights the line between them and Elodie and flies the camera there; "Walk back" travels era by era down Elodie's line. People with no year of birth are drawn faint at an estimated depth. Living people sit at "now" with no year. Without WebGL the view says so and points to the tree.
 
-Choosing someone in Deep time grows their dot into a round screen that plays their life film. "Walk back" plays each film in turn and waits for it to end before flying on. Esc, the Close button, or a click on the empty sky closes the screen and stops the walk.
+Colour is the year, on one scale from warm gold (now) through coral and violet to blue (the 1600s), with lightness falling steadily into the past: the lights, the rims of their windows, the rings and the gauge all use it. A ring circles the sky every ten years (brighter each fifty, named each century and half-century), eight rails run along the years to a vanishing point, a sparse dust drifts past as you move, and a haze fades far lights and windows into a sky that takes the colour of the year you are looking at. The gauge on the left shows that year, which way you face (the arrow), the stretch of years in view (the outlined band) and a tick for each person born; press it, or a century on it, to fly there.
+
+Fly close and a light opens into a window. Someone with a clip shows a still from it of them waving, inside the light and never bigger than it; others show a picture of their time and place. Nothing plays by itself: ▶ on a light (or "Play their film" on the chosen person's card) grows the light into a round screen, with their name above it, that plays the clip with sound. When it ends, or once its light leaves the view, it shrinks back into the light. "Walk back" plays each film in turn and waits for it to end before flying on. Esc, the Close button, or a click on the empty sky closes the screen and stops the walk.
 
 ### Life films
 
