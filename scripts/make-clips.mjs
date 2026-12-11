@@ -214,13 +214,16 @@ async function generate(item) {
   // A girl or boy (a child who died young, at the family's wish) is named so on the site.
   const young = /^Subject: an ordinary (girl|boy)\b/m.exec(item.prompt)?.[1];
   const who = young || (/\bshe\b/i.test(item.prompt.split("\n").find((row) => row.startsWith("Action:")) || "") ? "woman" : "man");
-  imagined.people[item.id] = {
+  const entry = imagined.people[item.id] = {
     ...(young ? { who } : {}),
     video: film,
     note: `Imagined with Google's ${isVeo ? "Veo" : "Gemini Omni Flash"} video model from the prompt in docs/flow-prompts.txt: an ordinary ${who} of the time and place, not a likeness.`,
     credit: `Generated with Google ${isVeo ? "Veo" : "Gemini Omni Flash"} (${isVeo ? model : modelOf(raw)}) through the Gemini API, ${month}.`,
   };
-  writeFileSync(imaginedFile, `${JSON.stringify(imagined, null, 2)}\n`);
+  // Read the file afresh and change only this entry, so an edit made while this ran is kept.
+  const current = JSON.parse(readFileSync(imaginedFile, "utf8"));
+  current.people[item.id] = entry;
+  writeFileSync(imaginedFile, `${JSON.stringify(current, null, 2)}\n`);
   return size;
 }
 

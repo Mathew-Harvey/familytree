@@ -194,13 +194,16 @@ for (const item of queue) {
     const film = `assets/films/${item.id}.mp4`;
     execFileSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-t", "10", "-vf", "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24",
       "-c:v", "libx264", "-crf", "26", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", path(film)]);
-    imagined.people[item.id] = {
+    const entry = imagined.people[item.id] = {
       kind: "photo",
       video: film,
       note: `Made from a family photo of ${item.sex === "F" ? "her" : "him"}, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.`,
       credit: `Generated with Google Gemini Omni Flash (${modelOf(raw)}) through the Gemini API, ${month}. Photo: the family's own.`,
     };
-    writeFileSync(imaginedFile, `${JSON.stringify(imagined, null, 2)}\n`);
+    // Read the file afresh and change only this entry, so an edit made while this ran is kept.
+    const current = JSON.parse(readFileSync(imaginedFile, "utf8"));
+    current.people[item.id] = entry;
+    writeFileSync(imaginedFile, `${JSON.stringify(current, null, 2)}\n`);
     made += 1;
     console.log(`done, ${(statSync(path(film)).size / 1048576).toFixed(1)} MB`);
   } catch (error) {
