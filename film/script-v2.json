@@ -636,13 +636,9 @@
           ],
           "source": "1891 census, via FreeCEN",
           "vo": "Green Lane, Bolbro, Llandyssil, in the hills of Montgomeryshire. A widow, Mary Owen, forty-four. Her daughter Ellen, fifteen. And Rhoda W. Owen, adopted daughter, one, born Seaforth, Lancashire. [pause] Who Rhoda's first parents were, nobody has found. She grew up in those hills, married Cyril Millington at Forden in nineteen twelve, and lived to ninety-three.",
-          "basis": "FreeCEN 1891; 1901 (probable); FreeBMD 1912."
-        },
-        {
-          "t": "motion",
-          "shot": "M14",
-          "prompt": "Cinematic, 1890s Montgomeryshire, Wales: green hills under a big sky, cloud shadows moving across small fields and stone walls, a flock of white-faced sheep, a slate-roofed cottage with smoke, Corndon Hill behind. No people, no modern objects. Slow drift. 8 seconds.",
-          "hold": 2
+          "basis": "FreeCEN 1891; 1901 (probable); FreeBMD 1912.",
+          "then": "M14",
+          "at": 0.42
         },
         {
           "t": "clip",
@@ -884,11 +880,6 @@
             [
               "forden",
               "kitchener",
-              "plain"
-            ],
-            [
-              "christchurch",
-              "vancouver",
               "plain"
             ],
             [

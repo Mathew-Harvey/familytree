@@ -126,7 +126,7 @@ function cardHtml(chapter, n) {
     .rule { width: 120px; height: 3px; background: #c97b4a; margin: 40px 0 0; }
   </style>
   <div class="wrap">
-    <p class="n">${V2 ? esc(["", "I", "II", "III", "IV", "V", "VI", "VII"][n] || n) : `CHAPTER ${esc(n)}`}</p>
+    <p class="n">${V2 ? `PART ${esc(["", "I", "II", "III", "IV", "V", "VI", "VII"][n] || n)}` : `CHAPTER ${esc(n)}`}</p>
     ${chapter.line ? `<p class="line">${esc(chapter.line)}</p>` : ""}
     <h1>${esc(chapter.title)}</h1>
     <div class="rule"></div>
@@ -439,6 +439,7 @@ for (const [ci, chapter] of script.chapters.entries()) {
       // nothing to draw
     } else if (V2 && beat.t === "record") {
       await shot(`${key}-record`, recordHtml({ ...beat, text: "" }), { transparent: false });
+      if (beat.then) await shot(`${key}-pill`, pillHtml("Motion · AI"));
     } else if (beat.t === "still") await shot(`${key}-cap`, captionHtml(beat.text, beat.img));
     else if (beat.t === "clip") await shot(`${key}-panel`, clipPanelHtml(beat));
     else if (beat.t === "card") await shot(`${key}-card`, cardHtml(chapter, beat.n), { transparent: false });

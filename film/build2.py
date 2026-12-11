@@ -237,6 +237,27 @@ def render_beat(ci, bi, beat, dur, last):
                 for f, frame in enumerate(src):
                     yield with_overlays(grade(frame), f / FPS)
             frames = gen()
+    elif t == "record" and beat.get("then") and motion_file(beat["then"]):
+        # The card first; part way through the narration it dissolves into a motion shot.
+        image = card_frame(GFX / f"{key}-record.png")
+        switch = int(n_frames * beat.get("at", 0.45))
+        fade = int(1.2 * FPS)
+        after = motion_frames(motion_file(beat["then"]), n_frames - switch + fade)
+
+        def gen():
+            for f in range(n_frames):
+                tt = f / FPS
+                card = zoom_static(image, tt, dur, 1.03)
+                if f < switch - fade:
+                    yield card
+                    continue
+                moving = grade(next(after))
+                w = ease(min(1.0, (f - (switch - fade)) / fade))
+                frame = cv2.addWeighted(moving, w, card, 1 - w, 0)
+                if pill:
+                    pill.apply(frame, w)
+                yield frame
+        frames = gen()
     elif t in ("card", "record", "text", "title", "notice"):
         name = {"card": "card", "record": "record", "text": "text", "title": "title", "notice": "notice"}[t]
         image = card_frame(GFX / f"{key}-{name}.png")
