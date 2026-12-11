@@ -27,7 +27,13 @@ export async function hear(file) {
 
 // Words apart, counting near-spellings ("esthetician", "aesthetician") as the same word.
 export function wordsApart(said, meant) {
-  const words = (text) => text.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
+  // A transcript writes "St. John" and "17" where the line says "Saint John" and "seventeen":
+  // the same words when spoken, so both are put in the same form first.
+  const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+  const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  const spell = (n) => (n < 20 ? ONES[n] : n < 100 ? `${TENS[Math.floor(n / 10)]}${n % 10 ? ` ${ONES[n % 10]}` : ""}` : String(n));
+  const words = (text) => text.toLowerCase().replace(/\bst\.?(?= [a-z])/g, "saint").replace(/\bmr\.?(?= )/g, "mister").replace(/\bmrs\.?(?= )/g, "missus").replace(/-/g, " ")
+    .replace(/\b\d{1,2}\b/g, (n) => spell(Number(n))).replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
   const chars = (a, b) => {
     const row = Array.from({ length: b.length + 1 }, (_, j) => j);
     for (let i = 1; i <= a.length; i += 1) {
