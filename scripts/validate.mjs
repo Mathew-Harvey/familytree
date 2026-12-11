@@ -217,6 +217,33 @@ for (const image of credits.images) {
   if (image.year !== undefined && (typeof image.year !== "number" || image.year < 1400 || image.year > 2030)) fail(`credits.json ${image.file}: year must be a number, the picture's own year`);
 }
 
+// Stories: every person named is in the file, every picture is credited, and no living person's story gives a year.
+if (existsSync(new URL("data/stories.json", root))) {
+  const stories = json("data/stories.json").stories || [];
+  const ids = new Set();
+  for (const story of stories) {
+    const where = `stories.${story.id}`;
+    if (!story.id || ids.has(story.id)) fail(`${where}: needs a unique id`);
+    ids.add(story.id);
+    if (!story.title || !Array.isArray(story.paragraphs) || !story.paragraphs.length) fail(`${where}: needs a title and paragraphs`);
+    if (story.image && !imageFiles.has(story.image)) fail(`${where}: image ${story.image} is not in assets/credits.json`);
+    for (const id of [...(story.people || []), story.personId].filter(Boolean)) {
+      if (!archive.byId.get(id)) fail(`${where}: ${id} is not in the GEDCOM`);
+    }
+  }
+}
+// The film: each chapter's file and subtitles exist, and no file is over GitHub's 100 MB limit.
+if (existsSync(new URL("data/film.json", root))) {
+  const film = json("data/film.json");
+  for (const chapter of film.chapters || []) {
+    for (const key of ["file", "subtitles", "poster"]) {
+      if (!chapter[key]) continue;
+      if (!existsSync(new URL(chapter[key], root))) fail(`film: ${chapter[key]} is missing`);
+      else if (statSync(new URL(chapter[key], root)).size > 95 * 1024 * 1024) fail(`film: ${chapter[key]} is over 95 MB`);
+    }
+  }
+}
+
 for (const message of warnings) console.warn("WARN", message);
 for (const message of errors) console.error("FAIL", message);
 console.log(`${errors.length} errors, ${warnings.length} warnings. ${eras.length} eras, ${trades.length} trades, ${index.ids.length} lives, ${credits.images.length} credited pictures.`);

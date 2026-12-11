@@ -1,0 +1,281 @@
+{
+  "about": "Written stories, one or more for each line of Elodie's family. Every sentence comes from the family file or its research notes (data/people-public.md), and keeps the file's own certainty: 'probably' for probable, 'the family says' for a family story, 'a guess' for a guess. General history of a place is labelled as such. Each story lists the people it names (record ids, with @) so their pages link back. Pictures must be in assets/credits.json. The site shows the stories in this order.",
+  "stories": [
+    {
+      "id": "oyster-town",
+      "title": "The oyster town",
+      "kicker": "The Camburns of Whitstable · 1692–1943",
+      "line": "Her father's father's mother's line",
+      "image": "whitstable-dredging-1891.jpg",
+      "alt": "Oyster dredgers working off Whitstable in 1891",
+      "caption": "Dredging for oysters off Whitstable, 1891. The town's trade, not a picture of the family.",
+      "summary": "Seven generations in one Kentish seaside town: oyster dredgers' daughters, a mariner on the colliers, and a carpenter who built houses and made coffins.",
+      "people": [
+        "@I47@",
+        "@I48@",
+        "@I45@",
+        "@I46@",
+        "@I43@",
+        "@I44@",
+        "@I41@",
+        "@I42@",
+        "@I39@",
+        "@I40@",
+        "@I18@"
+      ],
+      "paragraphs": [
+        "The oldest name in Elodie's tree with a record behind it is a burial. On 13 February 1780 the parish clerk at Blean, on the hill above Whitstable, wrote down the burial of Robert Camburn. An online family tree, WikiTree, says he was born at Whitstable in July 1692 and married Ann Baker at the little church of Seasalter, on the marsh, in 1727. Those two dates are a guess until someone reads the Whitstable registers, but the burial is real.",
+        "Whitstable then lived by the sea: oyster dredging on the flats, the coal trade, the hoys that sailed to London, and, a county historian wrote in 1790, 'above all the illicit trade of smuggling'. The dredgers handed their rights on the oyster grounds from father to son, and one of the old dredging families was called Kemp. In this line, a Camburn married a Kemp three times: James Camburn married Elizabeth Kemp in 1775, his son James married another Elizabeth Kemp in 1801, and in 1875 Wallace Camburn married Fanny Kemp. The first two marriages come from WikiTree and are marked guess; the third is in the official index, probably.",
+        "William Camburn, born in 1807, went to sea. The census of 1871 finds him at 12 Sydenham Street, Whitstable: a mariner of 63, with his wife Elizabeth and their son Wallace, a carpenter of 18, 'out of employ'. A Whitstable mariner then sailed the colliers that brought coal from the north to the harbour that opened in 1832, or the hoys to London. William died in May 1890 and lies in Whitstable Cemetery, grave J-7.",
+        "Wallace Camburn found work. He set up as a builder and undertaker, the kind of small-town firm where the joiner's shop made window frames, staircases and coffins, and the man who built your house buried you. His daughter Julia was born in 1876. He lived to see two world wars and died in Whitstable on 28 May 1943, aged 90. His grandson, Wallace Harvey, learned the trade in his yard and later wrote the history of the town."
+      ]
+    },
+    {
+      "id": "the-downs",
+      "title": "Labourers of the downs",
+      "kicker": "The Harveys of Womenswold · 1802–1925",
+      "line": "Her father's father's line",
+      "image": "womenswold-the-street-2007.jpg",
+      "alt": "The Street, Womenswold, a small village on the chalk downs of east Kent",
+      "caption": "The Street, Womenswold, Kent, 2007. The village, not the family.",
+      "summary": "Farm labourers in a tiny chalk-down parish, a gardener's daughter who lost her mother at eight, and the son who carried the Harvey name to Whitstable.",
+      "people": [
+        "@I100@",
+        "@I101@",
+        "@I67@",
+        "@I68@",
+        "@I51@",
+        "@I52@",
+        "@I107@",
+        "@I108@",
+        "@I17@",
+        "@I18@",
+        "@I70@",
+        "@I98@"
+      ],
+      "paragraphs": [
+        "The Harvey name, which Elodie's father's line carries, is followed back to Womenswold, a handful of houses on the chalk downs between Canterbury and Dover. There Isaac, son of William and Sarah Harvey, was baptised on 14 September 1806. Who William and Sarah were is not known; banns read at Adisham in 1802 for a William Harvey and a Sarah Beer of Womenswold are a guess.",
+        "On 20 August 1831 an Isaac John Harvey married Rebecca Drayson at Woodnesborough. She had been baptised at Lyminge in 1814, the daughter of Daniel, a labourer, and Mercy. Their son William Quested Harvey was baptised five months after the wedding. That the bridegroom is our Isaac is probable: the couple named a daughter Mercy, after Rebecca's mother, and a William is in their house in 1841. They raised about thirteen children on a labourer's wage. Mercy, at 22, was a barmaid at the Powell Arms in Birchington. Isaac probably died in 1869; in 1871 Rebecca was a widow at Telegraph Cottages, with her son Charles, an agricultural labourer.",
+        "Charles married Fanny Jenner at Womenswold on 26 November 1876. That is confirmed. Fanny, probably, was the daughter of Samuel Jenner, gardener at Howletts, the big house at Bekesbourne, and his wife Eliza, who was buried at Bekesbourne in May 1854, aged 35, when Fanny was eight. By 1871 Fanny was in service at Barham, the next parish. She and Charles had at least seven children. One of them they named Olive Weston, and Weston was probably the maiden name of Fanny's mother.",
+        "Their son Thomas Philip, born in 1882, left the downs for the coast. In 1905 he married Julia Camburn of Whitstable, the builder's daughter. In 1917, with the war on and food short, he moved his family to a farm at Paramour Street, Ash, near Sandwich. He died in February 1925, aged only 42, and was buried in Whitstable. His son Wallace was eighteen."
+      ]
+    },
+    {
+      "id": "wallace",
+      "title": "Whitstable's historian",
+      "kicker": "Wallace Harvey · 1906–2000",
+      "line": "Her father's father's father",
+      "personId": "@I14@",
+      "image": "whitstable-map.jpg",
+      "alt": "A 1938 plan of Whitstable harbour and the railway",
+      "caption": "Plan of Whitstable Harbour and the railway, 1938. A map of the town, not a family document.",
+      "summary": "Carpenter, builder, undertaker, magistrate and the man who wrote the history of his town. The file records an honorary Kent M.A. of 1995 and keeps beside it the family's memory of a Cambridge doctorate that no source supports.",
+      "people": [
+        "@I14@",
+        "@I15@",
+        "@I17@",
+        "@I18@",
+        "@I39@",
+        "@I7@"
+      ],
+      "paragraphs": [
+        "Wallace Harvey, Elodie's great-grandfather, was born in 1906 at 8 Argyle Road, Whitstable, and shared his first name with his mother's father, Wallace Camburn. He went to the board school and the Endowed School; at eleven he went with his family to the farm at Ash, and he came back to Whitstable after his father died. He was apprenticed as a carpenter and worked in his grandfather's building and undertaking firm. In 1945 he bought the undertaking business from his uncles.",
+        "In the Second World War it fell to him to prepare for burial the people killed in air raids on the town, and German airmen shot down over Kent in the Battle of Britain. In 1934 he had married Florence Josephine Child, born in 1910 and registered at Epsom, probably; they had two sons and three daughters. Their younger son is Elodie's grandfather, David.",
+        "He became the town's memory. He was a founder of the Whitstable Historical Society in 1947 and its Life President, helped found the Whitstable Museum, which opened in 1985, sat on the council and on the bench as a magistrate, was a Methodist local preacher and later a Church of England lay reader, and was a founder of the Whitstable Choral Society in 1929. He wrote books: on the French prisoners of war held at Whitstable, on Thomas Clark of Canterbury, on the Seasalter smugglers, on Robinson Crusoe, and on the merchant ships of Whitstable. For that last book the University of Kent at Canterbury made him an honorary Master of Arts in 1995. The family remembers a Cambridge doctorate; no record of one has been found, and the site keeps the two side by side.",
+        "He died in the Kent and Canterbury Hospital on 2 November 2000, aged 94. His papers, a hundred boxes, are in the Canterbury Cathedral Archives. Among them is a file called simply 'Harvey'."
+      ]
+    },
+    {
+      "id": "teignmouth",
+      "title": "The blind fisherman of Teignmouth",
+      "kicker": "The Nathans of Teignmouth · about 1806–1981",
+      "line": "Her father's mother's mother's line",
+      "image": "teignmouth-ness.jpg",
+      "alt": "The Ness headland at the mouth of the Teign, Teignmouth, Devon",
+      "caption": "The Ness at the mouth of the Teign, Teignmouth. The harbour the Nathans fished from, not a picture of them.",
+      "summary": "A tailoress raising four children alone, a fisherman who lost his sight, a wife who sold fish to keep them, and a girl from Anglesey who married into the boats.",
+      "people": [
+        "@I64@",
+        "@I62@",
+        "@I63@",
+        "@I60@",
+        "@I61@",
+        "@I115@",
+        "@I116@",
+        "@I33@",
+        "@I32@",
+        "@I6@"
+      ],
+      "paragraphs": [
+        "In 1841 the census taker in West Teignmouth, a fishing town at the mouth of the river Teign in Devon, found Rebecca Nathan, 35, a tailoress, at East Hayes with four children: Samuel, Philip, Sarah Ann and William Henry. No husband was in the house. Ten years later she was a 'hawker's wife' in Park Street, born, she said, in Bristol. She is the earliest Nathan the file has found, probably Elodie's five-times-great-grandmother.",
+        "Her son Philip became a fisherman. By 1871, when he was 37, the census marked him blind. His wife Ellen, born at Swanage in Dorset, is listed as a 'dealer in fish'. They lived in Ivy Lane, East Teignmouth, with five children, the youngest two months old. With Philip blind, it was very likely Ellen's trade that kept them: an inference, not a record.",
+        "Their son Charles went fishing too. In 1886 he married Annie Hope, who had come from Beaumaris on the island of Anglesey in north Wales, probably the daughter of a shoemaker, Robert Hope. In 1891 they were in Park Street, West Teignmouth, where his grandmother had lived, with two little girls. Their daughter Charlotte Laura May was born on 9 May 1901. Charles probably died in 1939, the year the second war began.",
+        "Charlotte married Ernest Holmes in 1924, and in 1937 their daughter Mary was born in the Totnes district. Mary is Elodie's father's grandmother. The name Nathan is often Jewish, and Devon had small Jewish communities in the 1800s, but nothing in the file says this family was. What the records show is a working family of the boats and the fish trade, holding on."
+      ]
+    },
+    {
+      "id": "sidmouth",
+      "title": "Painters of Sidmouth",
+      "kicker": "The Radfords and Holmeses of east Devon · 1797–1978",
+      "line": "Her father's mother's father's line",
+      "image": "sidmouth-from-the-cliffs-1832.jpg",
+      "alt": "Sidmouth seen from the cliffs, an engraving of 1832",
+      "caption": "Sidmouth from the cliffs, 1832. The resort the Radfords painted, not a picture of them.",
+      "summary": "Painters named William Radford in a Regency seaside resort, a labourer's daughter from the next parish, and a bricklayer's son born near Exeter in 1900.",
+      "people": [
+        "@I113@",
+        "@I114@",
+        "@I109@",
+        "@I110@",
+        "@I65@",
+        "@I66@",
+        "@I111@",
+        "@I112@",
+        "@I59@",
+        "@I58@",
+        "@I32@"
+      ],
+      "paragraphs": [
+        "Sidmouth, on the east Devon coast, became a fashionable resort in the years after 1800, with villas, a promenade and visiting royalty. On 26 January 1797 William Radford married Susan Webber at Sidmouth. Their son William, baptised in 1801, was a painter; so was his son William, baptised in 1828, who on 25 October 1849 married Elizabeth Denner, a labourer's daughter from the next parish, Salcombe Regis. These links are probable, from the parish registers.",
+        "In 1881 the youngest William, painter, 52, lived in Mill Street, Sidmouth, with Elizabeth and seven children. One of them, Eliza, baptised in 1868, married a bricklayer, William Henry Holmes, at the parish church on 26 January 1891. His father, also William, was a bricklayer too. One of the witnesses was a William Denner, probably from Eliza's mother's family.",
+        "The Holmeses moved inland. Their son Ernest Charles was born on 4 March 1900 in the St Thomas district, on the edge of Exeter, and in 1911 he was there with his parents and six brothers and sisters. In 1924 he married Charlotte Nathan, the Teignmouth fisherman's daughter, and they settled in south Devon. Their daughter Mary was born in the Totnes district late in 1937. Ernest died at Torbay in 1978, and Charlotte in 1981."
+      ]
+    },
+    {
+      "id": "brian",
+      "title": "From Devon to Christchurch",
+      "kicker": "Brian Bishop and Mary Holmes · 1936–2026",
+      "line": "Her father's mother's parents",
+      "personId": "@I5@",
+      "image": "lyttelton-wharves-1968.jpg",
+      "alt": "The wharves at Lyttelton, the port of Christchurch, in 1968",
+      "caption": "Lyttelton, the port of Christchurch, 1968. The city's harbour, not a picture of the family.",
+      "summary": "A Kentish boy who cooked for the air force, a Devon girl who married him at eighteen, Singapore, and a new life in New Zealand. The air force, Singapore and the bomb are family stories the file marks as unverified.",
+      "people": [
+        "@I5@",
+        "@I6@",
+        "@I32@",
+        "@I33@",
+        "@I36@"
+      ],
+      "paragraphs": [
+        "Brian Anthony Bishop was born on 24 February 1936, probably in the Blean district that takes in Whitstable, the same corner of Kent as the Harveys, though nothing links the two families then. His mother's maiden name was Stevenson; his parents' names are not yet known. A copy of his birth certificate would give them.",
+        "The family says Brian cooked for the Royal Air Force, and that he was there when Britain tested its nuclear bombs, probably Operation Grapple at Christmas Island in the Pacific in 1957 and 1958, which the RAF ran. No service record has been seen, so this stays the family's story. In the June quarter of 1956, in the Totnes district of Devon, he married Mary Holmes. She was eighteen.",
+        "The family also says they lived in Singapore when the children were young, where the RAF kept large stations until 1971. Then they went to New Zealand. Brian's cemetery record says he had lived there 44 years when he died, so they arrived about 1966. He became a teacher of cooks: the record calls him Chef Lecturer, and a man of his name taught at Otago Polytechnic in Dunedin in the 1980s. The family links the bowel cancer he died of to the radiation; that too is unverified.",
+        "Brian and Mary parted. He died in Christchurch on 16 August 2010, aged 74, less than three weeks before the first great Canterbury earthquake, and is buried in Memorial Park Cemetery, Bromley. Mary married again, to Ted, and died in Christchurch on 31 October 2026. Her death notice calls her a loving mother of Jennie and Karen, and a loved granny and great-granny. Karen is Elodie's grandmother; Elodie is one of the great-grandchildren."
+      ]
+    },
+    {
+      "id": "salmon-river",
+      "title": "From Ireland to the Salmon River",
+      "kicker": "The Glenns of Chipman, New Brunswick · 1816–2020",
+      "line": "Her mother's adoptive father's mother's line",
+      "image": "nb-salmon-river-bend-1902.jpg",
+      "alt": "A bend of the Salmon River, New Brunswick, about 1902",
+      "caption": "The Salmon River, New Brunswick, about 1902. The river Chipman stands on, not a picture of the family.",
+      "summary": "An Irishman and a Nova Scotian on a river in the New Brunswick woods, and four generations of Glenns at Chipman, with ten children in one house.",
+      "people": [
+        "@I85@",
+        "@I86@",
+        "@I83@",
+        "@I84@",
+        "@I81@",
+        "@I82@",
+        "@I79@",
+        "@I91@",
+        "@I92@",
+        "@I94@",
+        "@I95@"
+      ],
+      "paragraphs": [
+        "Matthew Glenn was born in Ireland in 1816. Isabella Whitney was born the same year in Nova Scotia. Their memorials at Chipman, on the Salmon River in Queens County, New Brunswick, say so; that they are the parents of the next Glenn rests on a single online family link, so it is marked between a guess and probable. When Matthew crossed the Atlantic is not known. He died in 1911, aged about 95.",
+        "Their son Joseph John Josiah Glenn was born at Chipman in November 1849 and died there in 1929. His son Leslie David Glenn was born at Chipman on 25 February 1883. In the summer of 1907 Leslie married Bella Carlin, of the port city of Saint John, and took her home to the river. Chipman, like the country round it, lived by farming, the woods and the coal of the Grand Lake field, and the Glenns had ten children: Bernice, Hollie, Tillie, Muriel, Everett, Ferne, Otty, Juanita, Helen and Vernon.",
+        "The ten scattered. Tillie lived to 97. Muriel died in 2004 at Oeo, in Taranaki, New Zealand, half a world away. Juanita, the youngest, died in 2020, in Vancouver by her obituary. Leslie died at Chipman in 1952, and Bella at Saint John in 1960. Their daughter Ferne became a nurse, and her son Glenn grew up to raise Elodie's mother."
+      ]
+    },
+    {
+      "id": "ferne",
+      "title": "Head nurse of pediatrics",
+      "kicker": "Ferne Glenn and Glenn Stevens · 1920–2022",
+      "line": "Her mother's adoptive father and his mother",
+      "personId": "@I79@",
+      "image": "childrens-ward-nurses.jpg",
+      "alt": "Nurses on a children's ward in the early twentieth century",
+      "caption": "Nurses on a children's ward. General history of the work, not Ferne's hospital.",
+      "summary": "A girl from Chipman who trained as a nurse, worked in wartime Windsor, and came home to run the children's wards in Fredericton; and her son Glenn.",
+      "people": [
+        "@I79@",
+        "@I80@",
+        "@I21@",
+        "@I81@",
+        "@I82@",
+        "@I133@",
+        "@I125@",
+        "@I124@"
+      ],
+      "paragraphs": [
+        "Ferne Rita Glenn was born at Chipman in 1920, one of Leslie and Bella Glenn's ten. She trained as a registered nurse and began at Woodstock, New Brunswick. Then she went west, to Windsor, Ontario, the car town across the river from Detroit, and worked there several years. She married George Stevens, and their son Glenn Robert Stevens was born at Windsor on 7 July 1945, two months after the war in Europe ended. They also had a daughter, Cheryl.",
+        "In 1960, the year her mother died, Ferne went home to New Brunswick, to the Victoria Public Hospital in Fredericton, and became Head Nurse of Pediatrics: in charge of the children's wards. She stayed on when the new Dr. Everett Chalmers Hospital replaced the Victoria, until she retired. She died there on 28 May 2005, after a long illness. Her obituary in the Daily Gleaner names her son Glenn and his wife Carol, and her granddaughter Skye.",
+        "Glenn Stevens worked in data centre security, the family says. He married Carol, the daughter of Ed and Evaline Hodges; a family photograph shows Ed as a young army officer. Glenn and Carol adopted a daughter, Skye, born in Kitchener, Ontario. Glenn died on 20 September 2022. Four months later, in January 2023, Carol's sister Daphne died at Kingston, Ontario; her obituary names her niece Skye and her great-niece, Elodie."
+      ]
+    },
+    {
+      "id": "rhoda",
+      "title": "Rhoda, adopted",
+      "kicker": "The Millingtons and the Welsh border · 1879–2018",
+      "line": "Her mother's birth family",
+      "personId": "@I121@",
+      "image": "forden-corndon-hill-1951.jpg",
+      "alt": "Corndon Hill above Forden, Montgomeryshire, in 1951",
+      "caption": "Corndon Hill, near Forden, Montgomeryshire, 1951. The country, not a picture of the family.",
+      "summary": "A baby from near Liverpool taken in by a couple in the Welsh hills, a railway town's daughter, and the family that crossed to Ontario. Two adoptions on one line.",
+      "people": [
+        "@I121@",
+        "@I131@",
+        "@I132@",
+        "@I120@",
+        "@I122@",
+        "@I123@",
+        "@I126@",
+        "@I127@",
+        "@I128@",
+        "@I130@",
+        "@I103@",
+        "@I104@"
+      ],
+      "paragraphs": [
+        "In 1891 a widow named Mary Owen lived at Green Lane, Bolbro, in the parish of Llandyssil, in the hills of Montgomeryshire on the Welsh border. With her, the census says, was 'Rhoda W. Owen, adopted daughter, 1', born at Seaforth, near Liverpool. Her birth had been registered as Rhoda Ward Owen in 1889, and later records give her birthday as 9 August. In 1901 the census names her father as Maurice Owen, who had died before 1891, and her mother as Mary Matilda. Who Rhoda's birth parents were is not known.",
+        "In 1912, at Forden, Rhoda married Cyril Frederick Millington, born in Cirencester in 1879. Their son John was born at Forden in 1913. In 1912 too, in Swindon, the Great Western Railway's town, Albert Griffiths, a Bristol shoemaker's son born at Wincanton, married Ellen Kemp, who had grown up in Swindon with her mother and a stepfather. Their daughter Marjorie was born in 1915. In 1935 John Millington and Marjorie Griffiths married at Hay, on the Wye. All of these links come from official indexes and censuses and are marked probable.",
+        "Their son Ernest was born in Wales in 1945, probably. At some date the file does not give, he went to Ontario. He married Susan, and they had two daughters, Alison and Teena. Teena died in 1987, aged fifteen, and is buried at Stayner, Ontario, where Ernest was buried in 2018. Cyril died in Shrewsbury in 1958, Marjorie at Hay in 1964, and Rhoda in Shrewsbury in 1983, aged 93.",
+        "Alison is Skye's birth mother. Skye was adopted, as Rhoda had been, and so the tree carries two adoptions on one line: a girl from near Liverpool raised in the Welsh hills, and her great-great-granddaughter, raised in Ontario. The site draws both families for Skye, the one that raised her and the one she was born into, as the family has chosen."
+      ]
+    },
+    {
+      "id": "the-lines-meet",
+      "title": "Where the lines meet",
+      "kicker": "Elodie · Perth and Mandurah",
+      "line": "Elodie",
+      "personId": "@I25@",
+      "image": "vancouver-skyline-seaplane-2015.jpg",
+      "alt": "Vancouver harbour and skyline with a seaplane, 2015",
+      "caption": "Vancouver, where Elodie's father was born, 2015. The city, not a picture of the family.",
+      "summary": "Kent, Devon, Anglesey, the Welsh border, Ireland, Nova Scotia and New Brunswick, by way of Christchurch, Vancouver and Kitchener, to a girl who swims for Mandurah.",
+      "people": [
+        "@I25@",
+        "@I1@",
+        "@I19@",
+        "@I3@",
+        "@I4@",
+        "@I21@",
+        "@I20@",
+        "@I22@"
+      ],
+      "paragraphs": [
+        "Elodie was born in Subiaco, Perth, and swims for Mandurah, on the estuary south of the city. Her father, Mathew, a marine scientist and software engineer, was born in Vancouver; her mother, Skye, a museum curator and event manager, in Kitchener, Ontario. Those are the details the family has chosen to share. Living people on this site keep their own dates and stories.",
+        "Behind her father stand his father David, a musician and retired draftsman, whose line runs back through Wallace Harvey to the oyster town of Whitstable and the labourers of the Kentish downs; and his mother Karen, a dog trainer, whose parents Brian and Mary went from Kent and Devon to New Zealand, by way, the family says, of Singapore. Through Mary the line goes back to the fishermen of Teignmouth, the painters of Sidmouth and a shoemaker's daughter from Anglesey.",
+        "Behind her mother stand two families. The one that raised Skye is Glenn Stevens, whose mother was a head nurse from a family of ten on the Salmon River in New Brunswick, descended from an Irishman, and Carol, the daughter of Ed and Evaline Hodges. The one she was born into is Alison's: the Millingtons of the Welsh border and the Griffiths of the Swindon railway works, who crossed to Ontario.",
+        "Ten generations, three oceans, and at least seven countries come together in her. The oldest date in the file with a parish register behind it is a burial in a Kentish churchyard in 1780; the newest name is a girl who swims for Mandurah."
+      ]
+    }
+  ]
+}
