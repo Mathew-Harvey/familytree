@@ -1167,7 +1167,7 @@ function renderHome() {
   const generations = Math.max(0, ...depth.values());
   // Large landscape pictures only: the hero is screen-wide.
   // index.html asks early for the first of these when the site opens on the home page.
-  const heroReel = ["canterbury-cathedral-1890.jpg", "teignmouth-ness.jpg", "chipman-nb-railway-trestle-2010.jpg", "sidmouth-from-the-cliffs-1832.jpg", "lyttelton-port-2024.jpg"];
+  const heroReel = ["canterbury-cathedral-1890.jpg", "perth-from-kings-park-2023.jpg", "teignmouth-ness.jpg", "chipman-nb-railway-trestle-2010.jpg", "sidmouth-from-the-cliffs-1832.jpg", "mandurah-peel-inlet-2006.jpg"];
   const eraStrip = content.eras.map((era) => {
     const image = (era.images || [])[0];
     return `<a class="era-stop era-stop-${esc(era.palette)}" data-palette="${esc(era.palette)}" href="#/journey/${esc(era.id)}">

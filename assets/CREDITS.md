@@ -1639,6 +1639,118 @@ Added so that the life films have a picture of the right place and time where th
 - Source page: https://wellcomecollection.org/works/mandcnc7
 - Credit line: Wellcome Collection (22880i); the catalogue title says "Yorkshire" in error
 
+### mandurah-estuary-bridge-2021.jpg
+
+- Commons title: Mandurah Estuary Bridge, October 2021 01.jpg
+- Creator: Calistemon
+- Licence: CC BY-SA 4.0
+- Source: https://commons.wikimedia.org/wiki/File%3AMandurah_Estuary_Bridge%2C_October_2021_01.jpg
+- Credit line: Own work
+
+### mandurah-estuary-2021.jpg
+
+- Commons title: Mandurah Estuary, October 2021 03.jpg
+- Creator: Calistemon
+- Licence: CC BY-SA 4.0
+- Source: https://commons.wikimedia.org/wiki/File%3AMandurah_Estuary%2C_October_2021_03.jpg
+- Credit line: Own work
+
+### mandurah-foreshore-2010.jpg
+
+- Commons title: Mandurah Foreshore Panorama (4449920881).jpg
+- Creator: Michael_Spencer from Perth, WA, Australia
+- Licence: CC BY 2.0
+- Source: https://commons.wikimedia.org/wiki/File%3AMandurah_Foreshore_Panorama_%284449920881%29.jpg
+- Credit line: Mandurah Foreshore Panorama
+
+### mandurah-peel-inlet-2006.jpg
+
+- Commons title: OIC mandurah peel inlet.jpg
+- Creator: User:Orderinchaos
+- Licence: CC BY-SA 3.0
+- Source: https://commons.wikimedia.org/wiki/File%3AOIC_mandurah_peel_inlet.jpg
+- Credit line: Own work
+
+### mandurah-halls-cottage-2021.jpg
+
+- Commons title: Hall's Cottage, Halls Head, October 2021 01.jpg
+- Creator: Calistemon
+- Licence: CC BY-SA 4.0
+- Source: https://commons.wikimedia.org/wiki/File%3AHall%27s_Cottage%2C_Halls_Head%2C_October_2021_01.jpg
+- Credit line: Own work
+
+### perth-from-kings-park-2023.jpg
+
+- Commons title: Skyline of Perth seen from Kings Park, October 2023 02.jpg
+- Creator: Calistemon
+- Licence: CC BY-SA 4.0
+- Source: https://commons.wikimedia.org/wiki/File%3ASkyline_of_Perth_seen_from_Kings_Park%2C_October_2023_02.jpg
+- Credit line: Own work
+
+### perth-foundation-1829.jpg
+
+- Commons title: The Foundation of Perth.jpg
+- Creator: George Pitt Morison
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AThe_Foundation_of_Perth.jpg
+- Credit line: http://foundingdocs.gov.au/resources/picturealbum/i_wa1_72_1829b.jpg
+
+### subiaco-market-square-2025.jpg
+
+- Commons title: Market Square Park, Subiaco, Western Australia, March 2025.jpg
+- Creator: Steelkamp
+- Licence: CC0
+- Source: https://commons.wikimedia.org/wiki/File%3AMarket_Square_Park%2C_Subiaco%2C_Western_Australia%2C_March_2025.jpg
+- Credit line: Own work
+
+### subiaco-king-edward-memorial-2015.jpg
+
+- Commons title: King Edward Memorial Hospital for Women - Block A, Main Entrance.jpg
+- Creator: Samuel Wiki
+- Licence: CC0
+- Source: https://commons.wikimedia.org/wiki/File%3AKing_Edward_Memorial_Hospital_for_Women_-_Block_A%2C_Main_Entrance.jpg
+- Credit line: Own work
+
+### fremantle-jetty-c1890.jpg
+
+- Commons title: Masonfreojetty1890c.jpg
+- Creator: Unknown authorUnknown author
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AMasonfreojetty1890c.jpg
+- Credit line: http://pickeringbrookheritagegroup.com/timbermason.html
+
+### berlin-ontario-king-street-c1907.jpg
+
+- Commons title: King Street West at Ontario Street, Kitchener, Ontario, c1907.jpg
+- Creator: Unknown authorUnknown author
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AKing_Street_West_at_Ontario_Street%2C_Kitchener%2C_Ontario%2C_c1907.jpg
+- Credit line: KPL.org: Description, Image
+
+### berlin-ontario-war-parade-1914.jpg
+
+- Commons title: First World War parade in downtown Berlin, Ontario.jpg
+- Creator: Unknown authorUnknown author
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AFirst_World_War_parade_in_downtown_Berlin%2C_Ontario.jpg
+- Credit line: https://images.ourontario.ca/waterloo/30773/data?n=4
+
+### kitchener-city-hall-2015.jpg
+
+- Commons title: Kitchener City Hall (17524795552).jpg
+- Creator: davecesarini
+- Licence: Public domain
+- Source: https://commons.wikimedia.org/wiki/File%3AKitchener_City_Hall_%2817524795552%29.jpg
+- Credit line: Kitchener City Hall
+
+### saint-john-partridge-island-2020.jpg
+
+- Commons title: Partridge Island in the Fog.jpg
+- Creator: Fundy Geopark
+- Licence: CC BY-SA 4.0
+- Source: https://commons.wikimedia.org/wiki/File%3APartridge_Island_in_the_Fog.jpg
+- Credit line: Own work
+
 ## The share card and app icons
 
 `assets/brand/share.jpg`, the picture shown when a link to the site is shared, is made from `canterbury-cathedral-1890.jpg` (above: public domain), cropped, toned and lettered. The icons in `assets/brand/` are the site's own mark.
