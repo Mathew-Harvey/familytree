@@ -1,6 +1,6 @@
 # Ten-second video prompts
 
-One prompt for each of the 100 people in the file who have died and whom the record can date. Made by `node scripts/video-prompts.mjs` from the same facts as the site's own films; run it again after the GEDCOM changes. Living people get a clip from a family photo (`scripts/make-photo-clips.mjs`); the 10 with no photo get an imagined one, from the `LIVING` table, at the family's wish, and the other 23 none here. 3 more are held back and left out of the list to make, each with its reason: a clip from a family photo already exists, or the record cannot carry a clip.
+One prompt for each of the 100 people in the file who have died and whom the record can date. Made by `node scripts/video-prompts.mjs` from the same facts as the site's own films; run it again after the GEDCOM changes. Living people get a clip from a family photo (`scripts/make-photo-clips.mjs`); the 10 with no photo get an imagined one, from the `LIVING` table, at the family's wish, and the other 23 none here. 4 more are held back and left out of the list to make, each with its reason: a clip from a family photo already exists, or the record cannot carry a clip.
 
 How to use them:
 
@@ -82,6 +82,8 @@ What the site's film says, from the record:
 
 Great-uncle of Elodie. Record id `@I7@`.
 
+**Not in the list to make: A clip made from a family photo is already on the site (data/imagined.json), so no imagined clip is needed.**
+
 > Within living memory: the family will have real photographs. Ask them before adding an imagined clip, and prefer a real photograph they choose to share.
 
 What the site's film says, from the record:
@@ -90,38 +92,6 @@ What the site's film says, from the record:
 - My world: the First World War, 1914–18.
 - My world: the General Strike, 1926.
 - I'm Elodie's great-uncle.
-
-No credited picture of this place within twenty years of the clip's year is in the archive yet: make the clip from the prompt alone.
-
-**Prompt**
-
-> An ordinary man of the 1960s waves and introduces himself in Whitstable, in about 1965.
->
-> Subject: an ordinary man, about 30 years old, in a sports jacket, a pullover, an open-necked shirt and grey trousers, his hair short. An anonymous face of the time, not a likeness of any real person.
->
-> Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: oyster boats laid up on the shingle and a building site on the edge of town.
->
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Phil Harvey, Wallace's son. The big freeze of sixty-three ruined Whitstable's oyster beds." He lowers his hand and stands at ease.
->
-> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
->
-> Style: the look of a 1960s or 1970s Super 8 colour home movie: warm, slightly faded colour, soft grain. Clothes, buildings and objects true to the 1960s.
->
-> Audio: his voice, with a broad Kentish country accent; gulls and small waves. No music.
->
-> No on-screen text, captions, subtitles or watermarks. Nothing modern.
-
-Save as `assets/films/I7.mp4` (cropped square, under 1.5 MB, with its sound):
-
-```bash
-ffmpeg -i I7.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I7.mp4
-```
-
-Then add to `data/imagined.json` under `people`:
-
-```json
-"I7": { "video": "assets/films/I7.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary man of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
-```
 
 ---
 
@@ -1251,7 +1221,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Frank Richard Harvey. Lord Kitchener himself has bought Broome Park, just over the downs." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Frank Richard Harvey. A great field marshal has bought Broome Park, just over the downs." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
