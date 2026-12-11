@@ -3470,6 +3470,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .sky-port[hidden] { display: none; }
 /* A drag that starts on a window moves the sky, not the page. */
 .sky-port { touch-action: none; }
+.sky-port a, .sky-port img { -webkit-user-drag: none; user-select: none; }
 /* A light is a bead of glass, not a sticker: a rim in its year's colour, a glow of the same,
    a highlight and an inner shade, and a shadow that grows as it nears. Far ones are hazed. */
 .sky-port-disc {
@@ -3803,6 +3804,9 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .sky-labels, .sky-names, .sky-marks, .sky-port-tag, .sky-wall figcaption { transition: opacity 0.35s ease; }
 .sky-app.is-moving .sky-labels, .sky-app.is-moving .sky-names, .sky-app.is-moving .sky-marks, .sky-app.is-moving .sky-port-tag, .sky-app.is-moving .sky-wall figcaption { opacity: 0; transition-duration: 0.12s; }
 .sky-name[hidden] { display: none; }
+/* The point the view turns round while you drag. */
+.sky-pivot { position: absolute; left: -9px; top: -9px; z-index: 5; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #fff6e6; box-shadow: 0 0 0 2px rgba(14, 10, 6, 0.7), 0 0 14px rgba(255, 246, 230, 0.6); pointer-events: none; }
+.sky-pivot[hidden] { display: none; }
 /* Zoom, always to hand on the right. */
 .sky-zoom { position: absolute; right: 1rem; top: 50%; z-index: 4; display: flex; flex-direction: column; gap: 0.4rem; transform: translateY(-50%); }
 .sky-zoom button {
