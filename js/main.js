@@ -1681,7 +1681,7 @@ function renderFilmPage() {
       <video id="film-video" controls playsinline preload="metadata" ${film.poster ? `poster="${esc(film.poster)}"` : ""} src="${esc(first.file)}">
         ${first.subtitles ? `<track kind="subtitles" srclang="en" label="English" src="${esc(first.subtitles)}" default>` : ""}
       </video>
-      <p class="film-now" aria-live="polite"><span class="fine">Chapter <span id="film-chapter-n">1</span> of ${film.chapters.length}</span> <strong id="film-chapter-name">${esc(first.title)}</strong></p>
+      <p class="film-now"><span aria-live="polite"><span class="fine">Chapter <span id="film-chapter-n">1</span> of ${film.chapters.length}</span> <strong id="film-chapter-name">${esc(first.title)}</strong></span>${film.download ? `<a class="film-download" href="${esc(film.download)}" download>Download the whole film${film.downloadNote ? ` <span class="fine">${esc(film.downloadNote)}</span>` : ""}</a>` : ""}</p>
     </div>
     <div class="film-below">
       <section class="film-chapters-wrap" aria-labelledby="film-chapters-title">
@@ -1691,7 +1691,6 @@ function renderFilmPage() {
       <section class="film-about">
         <h2>How it was made</h2>
         ${(film.about || []).map((text) => `<p>${esc(text)}</p>`).join("")}
-        ${film.download ? `<p><a class="button button-quiet" href="${esc(film.download)}" download>Download the whole film</a></p>` : ""}
         ${(film.credits || []).length ? `<details class="film-credits"><summary>Credits</summary><ul>${film.credits.map((line) => `<li>${esc(line)}</li>`).join("")}</ul></details>` : ""}
       </section>
     </div>

@@ -685,6 +685,38 @@ def publish():
     }
     (ROOT / "data/film.json").write_text(json.dumps(film, indent=2, ensure_ascii=False) + "\n")
     print(f"wrote data/film.json ({total / 60:.2f} min)")
+    download_copy()
+
+
+DOWNLOAD = "assets/film/where-you-come-from.mp4"
+
+
+def download_copy():
+    """The whole film in one file for the Film page's download button: 960 x 540, two-pass, sized to stay
+    under GitHub's 100 MB file limit (scripts/validate.mjs allows 95 MB)."""
+    master = BUILD / "where-you-come-from-v2-1080p.mp4"
+    if not master.exists():
+        raise SystemExit("publish first: the 1080p master is missing")
+    target = ROOT / DOWNLOAD
+    seconds = media_duration(master)
+    audio_k = 96
+    video_k = int((88 * 1024 * 1024 * 8 / seconds) / 1000) - audio_k  # about 88 MiB in all
+    log = BUILD / "download-2pass"
+    common = ["-vf", "scale=960:540:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-b:v", f"{video_k}k",
+              "-maxrate", f"{video_k * 2}k", "-bufsize", f"{video_k * 4}k", "-profile:v", "high", "-pix_fmt", "yuv420p",
+              "-passlogfile", str(log)]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(master), *common, "-pass", "1", "-an", "-f", "mp4", "/dev/null"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(master), *common, "-pass", "2",
+                    "-c:a", "aac", "-b:a", f"{audio_k}k", "-ar", "48000", "-movflags", "+faststart", str(target)], check=True)
+    for leftover in BUILD.glob("download-2pass*"):
+        leftover.unlink()
+    size = target.stat().st_size
+    film_path = ROOT / "data/film.json"
+    film = json.loads(film_path.read_text())
+    film["download"] = DOWNLOAD
+    film["downloadNote"] = f"One file, {size / 1e6:.0f} MB, 960 × 540"
+    film_path.write_text(json.dumps(film, indent=2, ensure_ascii=False) + "\n")
+    print(f"download copy {target.name} {size / 1e6:.1f} MB at {video_k} kb/s video", flush=True)
 
 
 def main():
@@ -693,9 +725,12 @@ def main():
     parser.add_argument("--only", default="")
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--download", action="store_true", help="only remake the one-file download from the 1080p master")
     args = parser.parse_args()
     if args.publish:
         return publish()
+    if args.download:
+        return download_copy()
     total, rows = plan()
     for cid, length, durs in rows:
         print(f"{cid:20s} {length / 60:5.2f} min  {len(durs)} beats")

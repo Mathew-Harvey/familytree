@@ -242,6 +242,11 @@ if (existsSync(new URL("data/film.json", root))) {
       else if (statSync(new URL(chapter[key], root)).size > 95 * 1024 * 1024) fail(`film: ${chapter[key]} is over 95 MB`);
     }
   }
+  // The one-file download, if the page offers one.
+  if (film.download) {
+    if (!existsSync(new URL(film.download, root))) fail(`film: download ${film.download} is missing`);
+    else if (statSync(new URL(film.download, root)).size > 95 * 1024 * 1024) fail(`film: download ${film.download} is over 95 MB`);
+  }
 }
 
 for (const message of warnings) console.warn("WARN", message);
