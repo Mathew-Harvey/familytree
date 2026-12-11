@@ -31,8 +31,11 @@ export function createRail({ camera, canvas, bounds, reduceMotion = () => false,
   let flight = null;
   const pointers = new Map();
   let pinch = 0;
+  // When the camera last moved, so the view can keep quiet while it moves.
+  let movedAt = 0;
 
   const apply = () => {
+    movedAt = performance.now();
     const sp = Math.sin(state.polar);
     camera.position.set(
       state.x + state.dist * sp * Math.cos(state.azim),
@@ -158,6 +161,10 @@ export function createRail({ camera, canvas, bounds, reduceMotion = () => false,
     },
     get flying() {
       return Boolean(flight);
+    },
+    /** performance.now() of the last camera move. */
+    get movedAt() {
+      return movedAt;
     },
     /** Put the camera somewhere at once. */
     set(next) {

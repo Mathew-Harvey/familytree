@@ -3329,8 +3329,7 @@ main .wall-group h2 { margin: 0; color: var(--ink-2); }
 .sky-marks { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 /* Year names sit on their rings; the tick beside each is the year's colour, the words stay in text ink. */
 .sky-mark { position: absolute; left: 0; top: 0; font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.12em; color: rgba(244, 238, 228, 0.72); padding: 0.15rem 0.45rem; border-left: 2px solid var(--tone, rgba(244, 238, 228, 0.35)); white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
-.sky-mark.is-minor { font-size: 0.66rem; color: rgba(244, 238, 228, 0.5); border-left-width: 1px; }
-.sky-mark-now { color: rgba(244, 238, 228, 0.9); }
+.sky-mark[hidden] { display: none; }
 .sky-status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; color: rgba(244, 238, 228, 0.8); font-family: var(--sans); text-align: center; max-width: 30rem; z-index: 2; }
 .sky-status a { color: #f0b56a; }
 .sky-card {
@@ -3518,6 +3517,8 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 /* On a still from an imagined clip the label sits at the top, clear of ▶, once the light is big enough to read it. */
 .sky-port.has-poster[data-imagined] .sky-port-disc::after { bottom: auto; top: 7%; font-size: 0.52rem; padding: 0.05rem 0.4rem; }
 .sky-port[data-imagined]:not(.is-big) .sky-port-disc::after { display: none; }
+/* On a still, the AI mark says it; the word "Imagined" is kept for the chosen light. */
+.sky-port.has-poster[data-imagined]:not(.is-current) .sky-port-disc::after { display: none; }
 .sky-port.has-poster .sky-grain { background: radial-gradient(circle, transparent 62%, rgba(10, 6, 3, 0.4) 100%); animation: none; }
 /* ▶ on the light's rim, low on the right: it plays the clip. Hidden while the light is tiny. */
 .sky-port-play {
@@ -3719,7 +3720,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   white-space: nowrap;
   pointer-events: none;
 }
-.sky-gauge-you b { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.sky-gauge-you b { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
 .sky-gauge-you { flex-wrap: wrap; max-width: 15rem; row-gap: 0; }
 .sky-gauge-you small { flex-basis: 100%; padding-left: 1.1rem; font-size: 0.66rem; line-height: 1.25; color: rgba(255, 246, 230, 0.78); white-space: nowrap; }
 .sky-gauge-you small:empty { display: none; }
@@ -3727,8 +3728,11 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .sky-gauge-you.is-low { transform: translateY(calc(-100% + 0.8rem)); }
 /* The rungs of Elodie's line: a white notch at each generation's middle year. */
 .sky-gauge-rungs { position: absolute; left: -8px; top: 0; bottom: 0; width: 7px; }
-.sky-gauge-rungs i { position: absolute; left: 0; width: 7px; height: 2px; border-radius: 1px; background: #fff6e6; opacity: 0.75; transform: translateY(-1px); }
-.sky-gauge-steps { position: absolute; left: -6px; top: calc(100% + 12px); display: flex; gap: 6px; pointer-events: auto; }
+.sky-gauge-rungs i { position: absolute; left: 0; width: 6px; height: 1.5px; border-radius: 1px; background: #fff6e6; opacity: 0.35; transform: translateY(-1px); }
+/* The step and turn buttons come up when the gauge is pointed at or focused (always on touch). */
+.sky-gauge-steps { position: absolute; left: -6px; top: calc(100% + 6px); padding-top: 6px; display: flex; gap: 6px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease 0.5s; }
+.sky-gauge:hover .sky-gauge-steps, .sky-gauge:focus-within .sky-gauge-steps { opacity: 1; pointer-events: auto; transition-delay: 0s; }
+@media (hover: none) { .sky-gauge-steps { opacity: 0.85; pointer-events: auto; } }
 .sky-gauge-steps button {
   display: grid;
   place-items: center;
@@ -3789,6 +3793,43 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .sky-family { display: flex; flex-direction: column; align-items: center; }
 .sky-family b { font: 600 0.98rem/1.2 var(--font-display, var(--serif)); color: rgba(255, 246, 230, 0.92); }
 .sky-family span { font-size: 0.66rem; color: rgba(255, 246, 230, 0.6); }
+/* Quiet while moving: the words go while the camera moves and come back once it is still. */
+.sky-labels, .sky-names, .sky-marks, .sky-port-tag, .sky-wall figcaption { transition: opacity 0.35s ease; }
+.sky-app.is-moving .sky-labels, .sky-app.is-moving .sky-names, .sky-app.is-moving .sky-marks, .sky-app.is-moving .sky-port-tag, .sky-app.is-moving .sky-wall figcaption { opacity: 0; transition-duration: 0.12s; }
+.sky-name[hidden] { display: none; }
+/* Tours: one button, its menu below it. */
+.sky-tours { position: relative; display: inline-flex; }
+.sky-tour-menu {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 60;
+  display: grid;
+  gap: 0.25rem;
+  min-width: 15.5rem;
+  padding: 0.4rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 240, 220, 0.14);
+  background: rgba(20, 15, 12, 0.97);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+.sky-tour-menu[hidden] { display: none; }
+.sky-tour-menu button {
+  display: grid;
+  gap: 0.1rem;
+  min-height: 2.9rem;
+  padding: 0.45rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #fff6e6;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.sky-tour-menu button:hover, .sky-tour-menu button:focus-visible { background: rgba(255, 246, 230, 0.1); }
+.sky-tour-menu b { font-weight: 600; font-size: 0.92rem; }
+.sky-tour-menu span { font-size: 0.75rem; color: rgba(255, 246, 230, 0.65); }
 .sky-find { display: block; padding: 0 0.9rem 0.5rem; }
 .sky-find input { width: 100%; min-height: 2.5rem; padding: 0.4rem 0.7rem; border-radius: 8px; border: 1px solid rgba(255, 240, 220, 0.25); background: rgba(255, 246, 230, 0.08); color: #f4eee4; font: 16px var(--font-ui, var(--sans)); }
 .sky-find input::placeholder { color: rgba(244, 238, 228, 0.5); }

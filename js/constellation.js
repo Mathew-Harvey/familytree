@@ -163,17 +163,20 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
       <div class="hud-card hud-title">
         <h1>Deep time</h1>
         <p class="hud-count" id="sky-era">Every generation at once</p>
-        ${hudHelp ? hudHelp("Each light is a person in the file, set at the year they were born, and a thread runs on from it to the year they died: dashed where the file has no death and the site assumes a life of up to 85 years. A child's thread begins on its parent's. Colour is the year: warm gold is now, cooling through coral and violet to blue in the 1600s. Rings mark every ten years, and each era is a band of the tunnel's wall, hung with pictures of its time and the public events of its years. Round the tunnel is where they were born: Kent on one side, Canada on another. Scroll, pinch, or swipe up and down to move along the years; drag to turn round them (right-drag or Shift-drag to move off the axis). Arrow keys move and turn, Page Up and Page Down step a generation of Elodie's line, T turns you round. The gauge on the left shows the year in view, the generation of Elodie's line born then, which way you face and the years in sight; press it to fly to a year. Fly closer and a light opens: someone with a clip shows a still of them waving, marked AI; others show a picture of their time and place, not of them. Press ▶ on a light to play their clip: made by AI from a family photo where the family gave one, and otherwise imagined from the record. Places lays everyone out on a map of where they were born (schematic, not to scale) with time running back from it. Walk back tours the eras from now; Play the line has Elodie's line say hello in turn, oldest first. The living share the near plane and keep their given names only.") : ""}
+        ${hudHelp ? hudHelp("Each light is a person in the file, set at the year they were born, with a thread on to the year they died (broken where the file has no death and the site assumes a life of up to 85 years). Colour is the year: warm gold is now, cooling to violet and blue in the 1600s. The gauge on the left is the year you are looking at, with the generation of Elodie's line born then; press it or drag it to go to a year, and Now goes back to now. Scroll, pinch or swipe up and down to move along the years; drag to turn round them. From afar you see families; closer, the lights and the era; up close, each light opens to a still of them (marked AI if it is from a clip) with ▶ to play it. Point at a light to see who it is, or choose it to light their line to Elodie. Inside an era, its pictures hang on the walls and its events are pinned up. Round the tunnel is where they were born. Places lays everyone on a map of where they were born (not to scale), with time standing up from it. Tours: Walk back goes from now an era at a time; Play the line has Elodie's line say hello, oldest first. Keys: arrows move and turn, Page Up and Page Down step a generation, T turns round, Home goes to now. The living share the near plane and keep their given names only.") : ""}
       </div>
       ${familySwitch ? familySwitch(selectedId) : ""}
       <div class="hud-card segmented hud-modes" role="group" aria-label="Move through time">
-        <button type="button" class="mode-btn" id="sky-now">Now</button>
+        <button type="button" class="mode-btn" id="sky-now" title="Back to now (Home)">Now</button>
         <button type="button" class="mode-btn" id="sky-all">All</button>
         <button type="button" class="mode-btn" id="sky-places" aria-pressed="false">Places</button>
-      </div>
-      <div class="hud-card segmented hud-modes" role="group" aria-label="Tours">
-        <button type="button" class="mode-btn" id="sky-walk">Walk back</button>
-        <button type="button" class="mode-btn" id="sky-line">Play the line</button>
+        <span class="sky-tours">
+          <button type="button" class="mode-btn" id="sky-tours" aria-haspopup="true" aria-expanded="false" aria-controls="sky-tour-menu">Tours</button>
+          <span class="sky-tour-menu" id="sky-tour-menu" hidden>
+            <button type="button" id="sky-walk"><b>Walk back</b><span>From now, an era at a time</span></button>
+            <button type="button" id="sky-line"><b>Play the line</b><span>The oldest first, each says hello</span></button>
+          </span>
+        </span>
       </div>
     </div>
     <div class="sky-ports" id="sky-ports" aria-hidden="true"></div>
@@ -193,7 +196,7 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
       <p class="visually-hidden" id="sky-gauge-live" aria-live="polite"></p>
     </div>
     <div class="sky-screen" id="sky-screen" hidden></div>
-    <p class="sky-hint" id="sky-hint">Each light is someone in the file, set at the year they were born, with a thread to the year they died. Colour is the year: gold is now, cooling to violet and blue in the 1700s. Scroll to move along the years, drag to turn; press <b>▶</b> on a light to play their clip.</p>
+    <p class="sky-hint" id="sky-hint">Each light is someone in the family, set at the year they were born. <b>Scroll</b> to go back in time, <b>drag</b> to look round, point at a light to see who it is. The gauge on the left shows the year; <b>Now</b> brings you back.</p>
     <div class="tree-hud sky-card" id="sky-card" hidden></div>
     <p class="sky-status" id="sky-status" role="status">Opening deep time…</p>
     <details class="sky-list">
@@ -649,32 +652,29 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     return;
   }
 
-  // Year names on the rings, nearest first.
-  marks.innerHTML = MARKS.map((year) => `<span class="sky-mark${year % 100 ? " is-minor" : ""}" data-year="${year}" style="--tone:${timeColour(year)}">${year}</span>`).join("") + `<span class="sky-mark sky-mark-now" data-year="${NOW}" style="--tone:${timeColour(NOW)}">Now</span>`;
+  // Year names on the rings: the centuries only. The gauge is the year's readout.
+  marks.innerHTML = MARKS.filter((year) => year % 100 === 0).map((year) => `<span class="sky-mark" data-year="${year}" style="--tone:${timeColour(year)}" hidden>${year}</span>`).join("");
   const markEls = [...marks.querySelectorAll(".sky-mark")];
-  // Names float beside the people on the lit line, and beside Elodie.
+  // A name beside a light that has come close, so anyone can say who it is.
   const names = document.createElement("div");
   names.className = "sky-names";
   marks.after(names);
-  let namedFor = null;
   const nameEls = new Map();
-  const syncNames = () => {
-    const wanted = new Set([archive.rootId, ...litNodes]);
-    const key = [...wanted].join("|");
-    if (key === namedFor) return;
-    namedFor = key;
-    names.innerHTML = "";
-    nameEls.clear();
-    for (const id of wanted) {
-      const node = byId.get(id);
-      if (!node) continue;
-      const el = document.createElement("span");
-      el.className = `sky-name${id === current ? " is-current" : ""}`;
-      el.textContent = node.person.living ? node.person.displayName : `${node.person.displayName} ${node.year || ""}`.trim();
+  const nameEl = (node) => {
+    let el = nameEls.get(node.id);
+    if (!el) {
+      el = document.createElement("span");
+      el.className = "sky-name";
+      el.textContent = node.person.displayName;
+      el.hidden = true;
       names.append(el);
-      nameEls.set(id, el);
+      nameEls.set(node.id, el);
     }
+    el.classList.toggle("is-current", node.id === current);
+    return el;
   };
+  // The light under the pointer: its tag shows.
+  let hoveredPort = "";
   // Windows: the nearer a person, the wider their light opens, to a point.
   // Someone with a clip shows a still of them waving, from the clip, inside the light, never
   // bigger than it, with a small AI mark; ▶ on the light plays the clip. Choosing the light
@@ -691,6 +691,12 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     stopWalk();
     dismissHint();
     openScreen(id, { tap: true });
+  });
+  ports.addEventListener("pointerover", (event) => {
+    hoveredPort = event.target.closest(".sky-port")?.dataset.id || "";
+  });
+  ports.addEventListener("pointerout", (event) => {
+    if (!event.relatedTarget?.closest?.(".sky-port")) hoveredPort = "";
   });
   const PORT_R = 9;
   const clipOf = (id) => {
@@ -734,7 +740,11 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   let focal = 1;
   const depthOf = (camera, x, y, z) => (x - camera.position.x) * dir.x + (y - camera.position.y) * dir.y + (z - camera.position.z) * dir.z;
   const underCover = (x1, y1, x2, y2) => covers.some((c) => x1 < c.x2 && x2 > c.x1 && y1 < c.y2 && y2 > c.y1);
-  const syncPorts = (camera) => {
+  // Windows open strictly by distance: a light becomes a window only once it has come close,
+  // and shows ▶, its AI mark and a name only closer still. From afar, only the chosen one.
+  const WINDOW_AT = { desk: 22, phone: 18 };
+  const CLOSE_AT = { desk: 28, phone: 22 };
+  const syncPorts = (camera, level = "middle") => {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
     const phone = w <= 600;
@@ -755,7 +765,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       const chosen = node.id === current;
       const raw = (PORT_R * focal) / depth;
       const r = chosen ? Math.max(capChosen * Math.tanh((raw * 1.2) / capChosen), 44) : cap * Math.tanh(raw / cap);
-      if (r < 12) continue;
+      if (!chosen && (level === "far" || r < (phone ? WINDOW_AT.phone : WINDOW_AT.desk))) continue;
       const point = graph.graph2ScreenCoords(x, y, z);
       if (!Number.isFinite(point.x) || point.x < -r || point.y < -r || point.x > w + r || point.y > h + r) continue;
       found.push({ node, r, raw, x: point.x, y: point.y, depth, chosen });
@@ -774,24 +784,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       if (shown.some((other) => Math.hypot(other.x - item.x, other.y - item.y) < (other.r + item.r) * 1.02)) continue;
       shown.push(item);
     }
-    // Labels only where they fit: none may cover another label or another window.
-    const boxes = shown.map((item) => ({ x1: item.x - item.r, x2: item.x + item.r, y1: item.y - item.r, y2: item.y + item.r }));
-    const overlaps = (box) => boxes.some((other) => box.x1 < other.x2 && box.x2 > other.x1 && box.y1 < other.y2 && box.y2 > other.y1);
-    let tags = 0;
-    for (const item of shown) {
-      item.left = item.x > w * 0.62;
-      item.tagged = false;
-      const wanted = item.chosen || (current ? litNodes.has(item.node.id) : true);
-      if (!wanted || item.r < (phone ? 20 : 26) || (!item.chosen && tags >= (phone ? 2 : 5))) continue;
-      const width = phone ? 150 : item.chosen ? 260 : 220;
-      const box = item.left
-        ? { x1: item.x - item.r - 10 - width, x2: item.x - item.r - 6, y1: item.y - 34, y2: item.y + 34 }
-        : { x1: item.x + item.r + 6, x2: item.x + item.r + 10 + width, y1: item.y - 34, y2: item.y + 34 };
-      if (!item.chosen && (overlaps(box) || underCover(box.x1, box.y1, box.x2, box.y2))) continue;
-      boxes.push(box);
-      item.tagged = true;
-      if (!item.chosen) tags += 1;
-    }
+    const discs = shown.map((item) => ({ x1: item.x - item.r, x2: item.x + item.r, y1: item.y - item.r, y2: item.y + item.r }));
     const keep = new Set(shown.map((item) => item.node.id));
     for (const [id, el] of portEls) {
       if (keep.has(id)) continue;
@@ -819,21 +812,19 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       el.style.setProperty("--haze", haze.toFixed(2));
       const offLine = current && !item.chosen && !litNodes.has(item.node.id);
       el.style.setProperty("--blur", `${(haze * 1.2 + (offLine ? 1.6 : 0)).toFixed(1)}px`);
-      const fade = Math.min(1, (item.r - 12) / 10);
+      const fade = Math.min(1, (item.r - (phone ? WINDOW_AT.phone : WINDOW_AT.desk) + 2) / 8);
       const dim = offLine ? 0.45 : 1;
       el.style.opacity = item.chosen ? "1" : (fade * dim * (1 - haze * 0.45)).toFixed(2);
-      el.style.zIndex = String(Math.max(1, Math.round(2000 - item.depth)) + (item.chosen ? 3000 : item.tagged ? 2500 : 0));
-      el.classList.toggle("is-tagged", item.tagged);
+      el.style.zIndex = String(Math.max(1, Math.round(2000 - item.depth)) + (item.chosen ? 3000 : 0));
       el.classList.toggle("is-current", item.chosen);
-      el.classList.toggle("is-left", item.left);
-      // The play button shows once the light is big enough to press.
-      el.classList.toggle("is-small", item.r < (phone ? 15 : 17));
+      // ▶ and the AI mark once the light is close enough to press.
+      el.classList.toggle("is-small", item.r < (phone ? CLOSE_AT.phone : CLOSE_AT.desk));
       el.classList.toggle("is-big", item.r >= 40);
       el.classList.toggle("is-ready", item.node.id === ready);
       // Sliding under the controls, it fades and lets the controls be pressed.
       el.classList.toggle("is-under", !item.chosen && underCover(item.x - item.r, item.y - item.r, item.x + item.r, item.y + item.r));
     }
-    return boxes;
+    return { shown, discs };
   };
 
   // The light nearest the pointer (or the middle of the screen), once you have flown up to it,
@@ -874,7 +865,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     const found = /(\d{4})(s)?/.exec(text);
     return found ? Number(found[1]) + (found[2] ? 5 : 0) : null;
   };
-  const events = eras.flatMap((era) => (era.worldEvents || []).map((text) => ({ text, year: eventYear(text) })).filter((event) => event.year && event.year >= era.from - 1 && event.year <= era.to + 1));
+  const events = eras.flatMap((era) => (era.worldEvents || []).map((text) => ({ text, year: eventYear(text), era: era.id })).filter((event) => event.year && event.year >= era.from - 1 && event.year <= era.to + 1));
   // Families seen from afar: the dead by surname, three or more, at the middle of them.
   const familyGroups = (() => {
     const groups = new Map();
@@ -891,12 +882,70 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       return { surname, members, years: `${years[0]}–${years[years.length - 1]}`, place: top ? REGION_LABEL[top] : "" };
     }).sort((a, b) => b.members.length - a.members.length);
   })();
-  const syncLabels = (camera, taken) => {
+  // The word budget: about five labels at once (three on a phone), given out in order: the
+  // chosen person, the light under the pointer, the lights that have come close, the era you
+  // are in, then the rest. What does not fit stays hidden. Detail goes strictly by distance:
+  // from afar only families; in the middle the era (and birthplaces, centuries); up close the
+  // names of the near lights, and the events of the era you are in.
+  const layoutWords = (camera, ports, level, eraNow) => {
     const w = stage.clientWidth;
     const h = stage.clientHeight;
-    const boxes = [...taken];
-    const used = new Set();
-    const place = (key, className, html, x, y, z, { min = 30, max = 900, anchor = "center", fade = true } = {}) => {
+    const phone = w <= 600;
+    let budget = phone ? 3 : 5;
+    const boxes = [...ports.discs];
+    const fits = (box) => !boxes.some((o) => box.x1 < o.x2 && box.x2 > o.x1 && box.y1 < o.y2 && box.y2 > o.y1) && !underCover(box.x1, box.y1, box.x2, box.y2);
+    const take = (box) => {
+      boxes.push(box);
+      budget -= 1;
+    };
+    const usedLabels = new Set();
+    const usedNames = new Set();
+    const usedTags = new Set();
+    const usedMarks = new Set();
+    // A light's full tag: who they are to Elodie, their years, what plays.
+    const tag = (item) => {
+      const el = portEls.get(item.node.id);
+      if (!el || budget <= 0) return false;
+      const width = phone ? 160 : item.chosen ? 262 : 232;
+      for (const left of item.x > w * 0.62 ? [true, false] : [false, true]) {
+        const box = left
+          ? { x1: item.x - item.r - 10 - width, x2: item.x - item.r - 6, y1: item.y - 36, y2: item.y + 36 }
+          : { x1: item.x + item.r + 6, x2: item.x + item.r + 10 + width, y1: item.y - 36, y2: item.y + 36 };
+        if (!item.chosen && !fits(box)) continue;
+        take(box);
+        el.classList.add("is-tagged");
+        el.classList.toggle("is-left", left);
+        el.style.zIndex = String(Number(el.style.zIndex || 0) + 2500);
+        usedTags.add(item.node.id);
+        return true;
+      }
+      return false;
+    };
+    // Just the name, beside a light that has come close.
+    const name = (node, x, y, r) => {
+      if (budget <= 0) return false;
+      const el = nameEl(node);
+      if (!el.dataset.w) {
+        el.hidden = false;
+        el.dataset.w = String(el.offsetWidth);
+        el.dataset.h = String(el.offsetHeight);
+      }
+      const nw = Number(el.dataset.w);
+      const nh = Number(el.dataset.h);
+      for (const left of x > w * 0.7 ? [true, false] : [false, true]) {
+        const x1 = left ? x - r - 8 - nw : x + r + 8;
+        const box = { x1: x1 - 3, x2: x1 + nw + 3, y1: y - nh / 2 - 2, y2: y + nh / 2 + 2 };
+        if (!fits(box)) continue;
+        take(box);
+        el.hidden = false;
+        el.style.transform = `translate(${x1.toFixed(0)}px, ${(y - nh / 2).toFixed(0)}px)`;
+        usedNames.add(node.id);
+        return true;
+      }
+      return false;
+    };
+    const place = (key, className, html, x, y, z, { min = 30, max = 900, fade = true } = {}) => {
+      if (budget <= 0) return false;
       const depth = depthOf(camera, x, y, z);
       if (depth < min || depth > max) return false;
       const point = graph.graph2ScreenCoords(x, y, z);
@@ -907,65 +956,95 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
         item.w = item.el.offsetWidth;
         item.h = item.el.offsetHeight;
       }
-      const x1 = anchor === "left" ? point.x : point.x - item.w / 2;
+      const x1 = point.x - item.w / 2;
       const box = { x1: x1 - 4, x2: x1 + item.w + 4, y1: point.y - item.h / 2 - 3, y2: point.y + item.h / 2 + 3 };
-      if (boxes.some((o) => box.x1 < o.x2 && box.x2 > o.x1 && box.y1 < o.y2 && box.y2 > o.y1) || underCover(box.x1, box.y1, box.x2, box.y2)) return false;
-      boxes.push(box);
-      used.add(key);
+      if (!fits(box)) return false;
+      take(box);
+      usedLabels.add(key);
       item.el.hidden = false;
       item.el.style.transform = `translate(${x1.toFixed(0)}px, ${(point.y - item.h / 2).toFixed(0)}px)`;
       const haze = fade && fog ? Math.max(0, Math.min(1, (depth - fog.near) / Math.max(1, fog.far - fog.near))) : 0;
-      item.el.style.opacity = (1 - haze * 0.75).toFixed(2);
+      item.el.style.opacity = (1 - haze * 0.7).toFixed(2);
       return true;
     };
+    const items = new Map(ports.shown.map((item) => [item.node.id, item]));
+    const pointed = hoveredPort || "";
+    // The chosen person, then the light under the pointer.
+    const chosenItem = items.get(current);
+    if (chosenItem) tag(chosenItem);
+    else if (current && byId.get(current)) {
+      const node = byId.get(current);
+      const point = graph.graph2ScreenCoords(node.x ?? 0, node.y ?? 0, node.z ?? node.fz);
+      if (Number.isFinite(point.x) && depthOf(camera, node.x ?? 0, node.y ?? 0, node.z ?? node.fz) > 5) name(node, point.x, point.y, 6);
+    }
+    if (pointed && pointed !== current && items.get(pointed)) tag(items.get(pointed));
+    // The lights that have come close: their names, the chosen line's first, then the nearest.
+    if (level !== "far") {
+      const close = ports.shown
+        .filter((item) => !usedTags.has(item.node.id) && item.r >= (phone ? CLOSE_AT.phone : CLOSE_AT.desk))
+        .sort((a, b) => (litNodes.has(b.node.id) ? 1 : 0) - (litNodes.has(a.node.id) ? 1 : 0) || b.r - a.r);
+      for (const item of close) name(item.node, item.x, item.y, item.r);
+    }
     const { x: cx, y: cy, r: R } = ringAt;
-    const lookZ = camera.position.z - Math.sign(rail?.state.facing || 1) * Math.min(rail?.state.dist || 300, 260);
-    // The era ahead, named on the tunnel's ceiling (or above the map) where it begins.
-    let named = 0;
-    const byNear = (z) => Math.abs(z - camera.position.z);
-    for (const era of [...eras].sort((a, b) => byNear(zOf(a.from)) - byNear(zOf(b.from)))) {
-      if (named >= 2) break;
-      const z = zOf(era.from);
-      const at = mapMode ? [mapBox.cx, mapBox.y2 + 50, z] : [cx, cy + R * 0.9, z];
-      if (place(`era:${era.id}`, "sky-era-name", `<b>${esc(era.title)}</b><span>${esc(era.years)}</span>`, ...at, { min: 50, max: 700 })) named += 1;
+    const ringDepth = (R * 0.9 * focal) / (Math.min(w, h) * 0.38);
+    const ringZ = camera.position.z + dir.z * ringDepth;
+    // The era you are in, on the ceiling ahead (above the map in Places).
+    if (level === "middle" && eraNow) {
+      const at = mapMode ? [mapBox.cx, mapBox.y2 + 50, zOf((eraNow.from + eraNow.to) / 2)] : [cx, cy + R * 0.86, ringZ];
+      place(`era:${eraNow.id}`, "sky-era-name", `<b>${esc(eraNow.title)}</b>`, ...at, { min: 20, max: 4000, fade: false });
     }
-    // Public events of the time, pinned to the upper walls at their year.
-    if (!mapMode) {
-      let pinned = 0;
-      events.map((event, i) => ({ event, i })).sort((a, b) => byNear(zOf(a.event.year)) - byNear(zOf(b.event.year))).forEach(({ event, i }) => {
-        if (pinned >= 4) return;
+    // The public events of the era you are in, pinned to the upper walls at their year.
+    if (level !== "far" && !phone && !mapMode && eraNow) {
+      const near = events.map((event, i) => ({ event, i })).filter(({ event }) => event.era === eraNow.id)
+        .sort((a, b) => Math.abs(zOf(a.event.year) - camera.position.z) - Math.abs(zOf(b.event.year) - camera.position.z));
+      for (const { event, i } of near) {
         const a = Math.PI * (0.5 + (i % 2 ? 0.3 : -0.3) + ((i % 5) - 2) * 0.04);
-        if (place(`event:${i}`, "sky-event", `<i aria-hidden="true"></i>${esc(event.text)}`, cx + Math.cos(a) * R * 0.98, cy + Math.sin(a) * R * 0.98, zOf(event.year), { min: 40, max: 520 })) pinned += 1;
-      });
-    }
-    // Where they were born: round the tunnel, the sectors; on the map, the places.
-    if (mapMode) {
-      // On the map, each place is named at the top of its column, the "now" end.
-      for (const [id, info] of mapPlaces) {
-        place(`place:${id}`, "sky-place", `<b>${esc(REGION_LABEL[id])}</b><span>${info.count}</span>`, info.x, info.y, zOf(NOW) + 34, { min: 20, max: 4000, fade: false });
+        place(`event:${i}`, "sky-event", `<i aria-hidden="true"></i>${esc(event.text)}`, cx + Math.cos(a) * R * 0.98, cy + Math.sin(a) * R * 0.98, zOf(event.year), { min: 40, max: 520 });
       }
-    } else {
-      // On the ring at the depth where it fills about three quarters of the screen's height.
-      const ringDepth = (R * 0.9 * focal) / (Math.min(w, h) * 0.38);
-      const ringZ = camera.position.z + dir.z * ringDepth;
-      for (const [id, count] of sectorCounts) {
+    }
+    // Where they were born: the places on the map; round the tunnel, in the middle distance.
+    if (mapMode) {
+      const placesBySize = [...mapPlaces.entries()].sort((a, b) => b[1].count - a[1].count);
+      for (const [id, info] of placesBySize) place(`place:${id}`, "sky-place", `<b>${esc(REGION_LABEL[id])}</b><span>${info.count}</span>`, info.x, info.y, zOf(NOW) + 34, { min: 20, max: 4000, fade: false });
+    } else if (level === "middle") {
+      const sectors = [...sectorCounts.entries()].sort((a, b) => b[1] - a[1]);
+      for (const [id, count] of sectors) {
         const a = ((REGION_ANGLE[id] + 0.24) / 8) * Math.PI * 2;
         place(`sector:${id}`, "sky-sector", `${esc(REGION_LABEL[id])} <span>${count}</span>`, cx + Math.cos(a) * R * 0.9, cy + Math.sin(a) * R * 0.9, ringZ, { min: 20, max: 2400, fade: false });
       }
     }
-    // From afar, families instead of a hundred unnamed dots.
-    let families = 0;
-    for (const group of familyGroups) {
-      if (families >= (w <= 600 ? 3 : 5)) break;
-      const members = group.members;
-      const gx = members.reduce((sum, node) => sum + (node.x ?? 0), 0) / members.length;
-      const gy = members.reduce((sum, node) => sum + (node.y ?? 0), 0) / members.length;
-      const gz = members.reduce((sum, node) => sum + (node.z ?? node.fz), 0) / members.length;
-      const near = members.some((node) => portEls.get(node.id) && !portEls.get(node.id).hidden);
-      if (near) continue;
-      if (place(`family:${group.surname}`, "sky-family", `<b>${esc(group.surname)} family</b><span>${esc([group.place, group.years].filter(Boolean).join(" · "))}</span>`, gx, gy, gz, { min: 380, max: 3000 })) families += 1;
+    // From afar, families instead of a hundred unnamed dots, and nothing else.
+    if (level === "far") {
+      for (const group of familyGroups) {
+        const members = group.members;
+        const gx = members.reduce((sum, node) => sum + (node.x ?? 0), 0) / members.length;
+        const gy = members.reduce((sum, node) => sum + (node.y ?? 0), 0) / members.length;
+        const gz = members.reduce((sum, node) => sum + (node.z ?? node.fz), 0) / members.length;
+        place(`family:${group.surname}`, "sky-family", `<b>${esc(group.surname)} family</b><span>${esc([group.place, group.years].filter(Boolean).join(" · "))}</span>`, gx, gy, gz, { min: 100, max: 4000, fade: false });
+      }
     }
-    for (const [key, item] of labelEls) if (!used.has(key) && !item.el.hidden) item.el.hidden = true;
+    // Last, the centuries on their rings, low on the left (west of the map in Places).
+    if (level !== "far") {
+      const ax = mapMode ? mapBox.x1 - 40 : cx + Math.cos(Math.PI * 1.22) * R;
+      const ay = mapMode ? -120 : cy + Math.sin(Math.PI * 1.22) * R;
+      for (const mark of [...markEls].reverse()) {
+        if (budget <= 0) break;
+        const z = zOf(Number(mark.dataset.year));
+        if (depthOf(camera, ax, ay, z) < 5) continue;
+        const point = graph.graph2ScreenCoords(ax, ay, z);
+        if (!Number.isFinite(point.x) || point.x < 0 || point.x > w - 60 || point.y < 0 || point.y > h - 20) continue;
+        const box = { x1: point.x - 4, x2: point.x + 62, y1: point.y - 4, y2: point.y + 22 };
+        if (!fits(box)) continue;
+        take(box);
+        usedMarks.add(mark);
+        mark.hidden = false;
+        mark.style.transform = `translate(${point.x.toFixed(0)}px, ${point.y.toFixed(0)}px)`;
+      }
+    }
+    for (const [key, item] of labelEls) if (!usedLabels.has(key) && !item.el.hidden) item.el.hidden = true;
+    for (const [id, el] of nameEls) if (!usedNames.has(id) && !el.hidden) el.hidden = true;
+    for (const [id, el] of portEls) if (!usedTags.has(id) && el.classList.contains("is-tagged")) el.classList.remove("is-tagged");
+    for (const mark of markEls) if (!usedMarks.has(mark) && !mark.hidden) mark.hidden = true;
   };
 
   // The eras' pictures, hung on the tunnel's side walls at their years like windows into the
@@ -998,8 +1077,8 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   };
   const WALL_W = 320;
   const WALL_H = 240;
-  const syncWalls = (camera) => {
-    const show = !mapMode && ringAt.r > 0;
+  const syncWalls = (camera, level, eraNow) => {
+    const show = !mapMode && ringAt.r > 0 && level !== "far" && stage.clientWidth > 600;
     const { x: cx, y: cy, r: R } = ringAt;
     const fromAxis = Math.hypot(camera.position.x - cx, camera.position.y - cy);
     let count = 0;
@@ -1014,7 +1093,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
         : [[x, cy + hgt / 2, zc + len / 2], [x, cy + hgt / 2, zc - len / 2], [x, cy - hgt / 2, zc + len / 2], [x, cy - hgt / 2, zc - len / 2]];
       const depths = corners.map(([a, b, c]) => depthOf(camera, a, b, c));
       const near = Math.min(...depths);
-      if (!show || fromAxis > R * 0.95 || near < 12 || near > (fog ? fog.far : 1400) * 0.85 || count >= 10) {
+      if (!show || item.era.id !== eraNow?.id || fromAxis > R * 0.95 || near < 12 || near > (fog ? fog.far : 1400) * 0.85 || count >= 4) {
         item.el.hidden = true;
         continue;
       }
@@ -1111,20 +1190,9 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       }
       add(group, points, { colour: timeColour(year), opacity });
     };
-    for (let year = FIRST; year < NOW; year += 10) ring(tunnel, cx, cy, R, year, year % 100 === 0 ? 0.55 : year % 50 === 0 ? 0.3 : 0.1);
-    ring(tunnel, cx, cy, R, NOW, 0.6);
-    for (const era of eras) ring(tunnel, cx, cy, R * 1.01, era.from, 0.5);
-    // Rails along the years, between the birthplace sectors.
-    for (let k = 0; k < 8; k += 1) {
-      const a = ((k + 0.74) / 8) * Math.PI * 2;
-      const points = [];
-      const colours = [];
-      for (let year = FIRST; year <= NOW; year += 5) {
-        points.push(cx + Math.cos(a) * R, cy + Math.sin(a) * R, zOf(Math.min(year, NOW)));
-        colours.push(...linear(timeColour(year)));
-      }
-      add(tunnel, points, { colours, opacity: 0.22 });
-    }
+    for (let year = FIRST; year < NOW; year += 10) ring(tunnel, cx, cy, R, year, year % 100 === 0 ? 0.3 : year % 50 === 0 ? 0.13 : 0.045);
+    ring(tunnel, cx, cy, R, NOW, 0.45);
+    for (const era of eras) ring(tunnel, cx, cy, R * 1.01, era.from, 0.22);
     // Each era's band of wall: a faint sleeve in its years' colour, the bands alternating.
     eras.forEach((era, e) => {
       const z0 = zOf(era.from);
@@ -1144,20 +1212,22 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       geometry.setAttribute("position", new three.Attribute(new Float32Array(pos), 3));
       geometry.setAttribute("normal", new three.Attribute(new Float32Array(nrm), 3));
       const tone = timeColour((era.from + era.to) / 2);
-      const material = new three.MeshMaterial({ color: tone, emissive: tone, emissiveIntensity: 0.35, transparent: true, opacity: e % 2 ? 0.05 : 0.085, side: 2, depthWrite: false });
+      const material = new three.MeshMaterial({ color: tone, emissive: tone, emissiveIntensity: 0.3, transparent: true, opacity: e % 2 ? 0.035 : 0.065, side: 2, depthWrite: false });
       const band = new three.Mesh(geometry, material);
       band.raycast = () => {};
       scene.add(band);
       tunnel.push(band);
     });
-    // Dust: short strokes along the years, a year long, in the colour of where they hang.
+    // Dust: a few short strokes along the years, a year long, in the colour of where they hang,
+    // to show you moving. None on a phone.
     let seed = 20261211;
     const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
     const dust = [];
     const dustColours = [];
     const near = zOf(NOW) + 60;
     const far = zOf(FIRST) - 40;
-    for (let i = 0; i < 520; i += 1) {
+    const motes = stage.clientWidth <= 600 ? 0 : 240;
+    for (let i = 0; i < motes; i += 1) {
       const a = random() * Math.PI * 2;
       const d = Math.sqrt(random()) * R * 1.5;
       const z = far + random() * (near - far);
@@ -1167,7 +1237,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       const c = linear(timeColour(yearOfZ(z)));
       dustColours.push(...c, ...c);
     }
-    add([], dust, { colours: dustColours, opacity: 0.5, segments: true });
+    if (motes) add([], dust, { colours: dustColours, opacity: 0.35, segments: true });
     // The map of places: a column for each place anyone was born, as wide as its people.
     const counts = new Map();
     for (const node of data.nodes) if (node.placeId && PLACES[node.placeId]) counts.set(node.placeId, (counts.get(node.placeId) || 0) + 1);
@@ -1520,8 +1590,10 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   };
 
   let lastEra = "";
+  let quiet = false;
   const tick = (now) => {
     if (!alive || !graph) return;
+    now ||= performance.now();
     const camera = graph.camera();
     rail?.tick(now);
     scaffold ||= buildScaffold();
@@ -1530,47 +1602,27 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       linksDirty -= 1;
       placeLinks();
     }
-    if (litObjects.length) syncLit(now || performance.now());
-    const taken = syncPorts(camera);
-    // Nearest first; a farther year that would land on a nearer one is hidden. The names sit on
-    // the rings, low on the left (on the map, to the west of it), and give way to the lights.
-    const placed = [];
-    let crowded = false;
-    const clear = (x, y) => !taken.some((box) => x + 70 > box.x1 - 22 && x - 6 < box.x2 + 22 && y + 24 > box.y1 - 22 && y - 6 < box.y2 + 22) && !underCover(x - 6, y - 6, x + 70, y + 24);
-    const ax = mapMode ? mapBox.x1 - 40 : ringAt.x + Math.cos(Math.PI * 1.22) * ringAt.r;
-    const ay = mapMode ? -120 : ringAt.y + Math.sin(Math.PI * 1.22) * ringAt.r;
-    for (let i = markEls.length - 1; i >= 0; i -= 1) {
-      const mark = markEls[i];
-      const z = zOf(Number(mark.dataset.year));
-      const behind = depthOf(camera, ax, ay, z) < 5;
-      const point = graph.graph2ScreenCoords(ax, ay, z);
-      // Once one year crowds a nearer one, the farther ones only crowd closer still.
-      crowded ||= placed.some((other) => Math.abs(other.x - point.x) < 64 && Math.abs(other.y - point.y) < 26);
-      mark.hidden = behind || !Number.isFinite(point.x) || crowded || !clear(point.x, point.y);
-      if (!mark.hidden) {
-        placed.push(point);
-        mark.style.transform = `translate(${point.x.toFixed(0)}px, ${point.y.toFixed(0)}px)`;
-      }
-    }
-    syncNames();
-    for (const [id, el] of nameEls) {
-      const node = byId.get(id);
-      const point = graph.graph2ScreenCoords(node.x ?? 0, node.y ?? 0, node.z ?? node.fz);
-      const behind = depthOf(camera, node.x ?? 0, node.y ?? 0, node.z ?? node.fz) < 5;
-      // A window with its own label says it already.
-      const port = portEls.get(id);
-      el.hidden = behind || !Number.isFinite(point.x) || Boolean(port && !port.hidden && port.classList.contains("is-tagged"));
-      if (!el.hidden) el.style.transform = `translate(${(point.x + 10).toFixed(0)}px, ${(point.y - 8).toFixed(0)}px)`;
-    }
+    if (litObjects.length) syncLit(now);
+    // How far back you stand: from afar, the middle distance, or up close.
+    const dist = rail ? rail.state.dist : 600;
+    const level = dist > 1000 ? "far" : dist > 300 ? "middle" : "near";
+    const ports = syncPorts(camera, level);
     const year = syncTime(camera);
-    syncLabels(camera, [...taken, ...placed.map((p) => ({ x1: p.x - 4, x2: p.x + 64, y1: p.y - 4, y2: p.y + 22 }))]);
-    syncWalls(camera);
-    // The era you are in, by the same year the gauge shows.
-    const era = eraForYear(content, Math.max(1673, Math.round(year)));
-    if (era && era.id !== lastEra) {
-      lastEra = era.id;
-      eraLine.textContent = `${era.years} · ${era.title}`;
-      app.dataset.palette = era.palette;
+    const eraNow = eraForYear(content, Math.max(1673, Math.round(year)));
+    // Quiet while moving: the words leave while the camera moves and come back once it has
+    // been still for half a second.
+    const moving = settling || Boolean(rail && now - rail.movedAt < 500);
+    if (moving !== quiet) {
+      quiet = moving;
+      app.classList.toggle("is-moving", moving);
+    }
+    if (!moving) layoutWords(camera, ports, level, eraNow);
+    syncWalls(camera, level, eraNow);
+    // The era you are in, by name: the gauge has the year.
+    if (eraNow && eraNow.id !== lastEra) {
+      lastEra = eraNow.id;
+      eraLine.textContent = eraNow.title;
+      app.dataset.palette = eraNow.palette;
     }
     frame = requestAnimationFrame(tick);
   };
@@ -1677,24 +1729,44 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   // Tours. Walk back flies from now down Elodie's line, one ancestor an era. Play the line goes
   // the other way: one generation at a time from the oldest, each saying hello in their clip,
   // down to Elodie. Each stop's film plays; the tour moves on when it ends. Press again to stop.
+  // Both live under one Tours button; while one runs, the button counts the stops and stops it.
   const walkButton = document.querySelector("#sky-walk");
   const lineButton = document.querySelector("#sky-line");
-  const tourButtons = [[walkButton, "Walk back"], [lineButton, "Play the line"]];
+  const toursButton = document.querySelector("#sky-tours");
+  const tourMenu = document.querySelector("#sky-tour-menu");
+  const showMenu = (open) => {
+    tourMenu.hidden = !open;
+    toursButton.setAttribute("aria-expanded", String(open));
+  };
+  toursButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (walking) return stopWalk();
+    showMenu(tourMenu.hidden);
+    if (!tourMenu.hidden) walkButton.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!tourMenu.hidden && !event.target.closest?.(".sky-tours")) showMenu(false);
+  });
+  tourMenu.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      showMenu(false);
+      toursButton.focus();
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      (document.activeElement === walkButton ? lineButton : walkButton).focus();
+    }
+  });
   const stopWalk = () => {
     if (!walking) return;
     walking = 0;
-    for (const [button, text] of tourButtons) {
-      button.textContent = text;
-      button.setAttribute("aria-pressed", "false");
-    }
+    toursButton.textContent = "Tours";
+    toursButton.setAttribute("aria-pressed", "false");
   };
-  const tour = async (button, steps) => {
+  const tour = async (steps) => {
+    showMenu(false);
     if (!graph || !rail) return;
-    if (walking) {
-      const mine = button.getAttribute("aria-pressed") === "true";
-      stopWalk();
-      if (mine) return;
-    }
+    stopWalk();
     if (!steps.length) return;
     dismissHint();
     if (reduce()) {
@@ -1704,10 +1776,10 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       return;
     }
     const token = (walking = Date.now());
-    button.setAttribute("aria-pressed", "true");
+    toursButton.setAttribute("aria-pressed", "true");
     for (const [i, node] of steps.entries()) {
       if (!alive || walking !== token) return;
-      button.textContent = `Stop · ${i + 1} of ${steps.length}`;
+      toursButton.textContent = `Stop · ${i + 1} of ${steps.length}`;
       history.replaceState(history.state, "", `#/constellation/${encodeURIComponent(node.id)}`);
       await closeScreen();
       if (!alive || walking !== token) return;
@@ -1747,9 +1819,9 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     };
     return best(archive.rootId).chain.map((id) => byId.get(id)).filter((node) => node && filmFor(node.id)).reverse();
   };
-  walkButton.addEventListener("click", () => tour(walkButton, walkSteps()));
-  lineButton.addEventListener("click", () => tour(lineButton, lineSteps()));
-  for (const [button] of tourButtons) button.setAttribute("aria-pressed", "false");
+  walkButton.addEventListener("click", () => tour(walkSteps()));
+  lineButton.addEventListener("click", () => tour(lineSteps()));
+  toursButton.setAttribute("aria-pressed", "false");
   document.querySelector("#sky-now").addEventListener("click", goNow);
   document.querySelector("#sky-all").addEventListener("click", () => {
     stopWalk();
