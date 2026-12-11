@@ -3354,10 +3354,12 @@ main .wall-group h2 { margin: 0; color: var(--ink-2); }
 /* Deep time */
 .sky-app { background: #09141c; }
 .sky-stage { position: absolute; inset: 0; }
-.sky-stage canvas { display: block; }
+.sky-stage canvas { display: block; cursor: grab; }
+.sky-app[data-cursor="grabbing"] .sky-stage canvas, .sky-app[data-cursor="grabbing"] .sky-port-disc { cursor: grabbing; }
+.sky-app[data-cursor="pointer"] .sky-stage canvas { cursor: pointer; }
 .sky-marks { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 /* Year names sit on their rings; the tick beside each is the year's colour, the words stay in text ink. */
-.sky-mark { position: absolute; left: 0; top: 0; font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.12em; color: rgba(244, 238, 228, 0.72); padding: 0.15rem 0.45rem; border-left: 2px solid var(--tone, rgba(244, 238, 228, 0.35)); white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.sky-mark { position: absolute; left: 0; top: 0; font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.08em; color: rgba(244, 238, 228, 0.88); padding: 0.15rem 0.45rem; border-left: 2px solid var(--tone, rgba(244, 238, 228, 0.35)); white-space: nowrap; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
 .sky-mark[hidden] { display: none; }
 .sky-status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; color: rgba(244, 238, 228, 0.8); font-family: var(--sans); text-align: center; max-width: 30rem; z-index: 2; }
 .sky-status a { color: #f0b56a; }
@@ -3413,7 +3415,7 @@ main .wall-group h2 { margin: 0; color: var(--ink-2); }
 .sky-person .sky-close { position: absolute; top: -0.3rem; right: -0.4rem; }
 .sky-person h2 { padding-right: 2.5rem; }
 .sky-names { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-.sky-name { position: absolute; left: 0; top: 0; font-family: var(--sans); font-size: 0.76rem; color: rgba(255, 246, 230, 0.9); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); white-space: nowrap; }
+.sky-name { position: absolute; left: 0; top: 0; padding: 0.1rem 0.45rem; border-radius: 6px; background: rgba(14, 10, 6, 0.55); font-family: var(--sans); font-size: 0.9rem; font-weight: 500; color: #fff6e6; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); white-space: nowrap; }
 .sky-name.is-current { font-size: 0.9rem; font-weight: 600; color: #ffe3b8; }
 .fan-key-strip { right: 4.5rem; max-width: calc(100% - 6.5rem); }
 .fan-app[data-drawer="open"] .fan-key-strip { max-width: calc(100% - var(--drawer-w) - 6.5rem); }
@@ -3659,19 +3661,19 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   font-family: var(--font-ui, var(--sans));
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   line-height: 1.3;
-  color: rgba(255, 246, 230, 0.8);
+  color: rgba(255, 246, 230, 0.9);
   pointer-events: auto;
   cursor: pointer;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
 .sky-port.is-left .sky-port-tag { left: auto; right: calc(var(--d) + 10px); border-left: 0; border-right: 2px solid var(--ring); text-align: right; }
 .sky-port.is-tagged .sky-port-tag { display: flex; }
-.sky-port-tag b { font-family: var(--font-display, var(--serif)); font-size: 0.95rem; font-weight: 600; color: #fff6e6; }
+.sky-port-tag b { font-family: var(--font-display, var(--serif)); font-size: 1.05rem; font-weight: 600; color: #fff6e6; }
 .sky-port-kin { color: var(--ring); font-weight: 600; letter-spacing: 0.02em; }
 .sky-port-detail { color: rgba(255, 246, 230, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 15rem; }
-.sky-port-film { color: rgba(255, 246, 230, 0.6); font-size: 0.66rem; letter-spacing: 0.03em; }
+.sky-port-film { color: rgba(255, 246, 230, 0.78); font-size: 0.76rem; letter-spacing: 0.02em; }
 .sky-port.is-current .sky-port-tag { font-size: 0.78rem; max-width: 18rem; }
 .sky-port.is-current .sky-port-tag b { font-size: 1.1rem; }
 @keyframes sky-pan { from { transform: scale(1) translate(-3%, -2%); } to { transform: scale(1.12) translate(3%, 2%); } }
@@ -3688,8 +3690,8 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   width: 4.6rem;
   max-height: 30rem;
   margin: auto 0;
-  font: 0.7rem/1.2 var(--font-ui, var(--sans));
-  color: rgba(255, 246, 230, 0.78);
+  font: 0.8rem/1.2 var(--font-ui, var(--sans));
+  color: rgba(255, 246, 230, 0.88);
   pointer-events: none;
 }
 .sky-gauge-bar {
@@ -3725,9 +3727,9 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   border: 0;
   border-radius: 6px;
   background: none;
-  color: rgba(255, 246, 230, 0.6);
+  color: rgba(255, 246, 230, 0.85);
   font: inherit;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   cursor: pointer;
   pointer-events: auto;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
@@ -3753,32 +3755,34 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 }
 .sky-gauge-you b { font-weight: 700; font-size: 0.92rem; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
 .sky-gauge-you { flex-wrap: wrap; max-width: 15rem; row-gap: 0; }
-.sky-gauge-you small { flex-basis: 100%; padding-left: 1.1rem; font-size: 0.66rem; line-height: 1.25; color: rgba(255, 246, 230, 0.78); white-space: nowrap; }
+.sky-gauge-you small { flex-basis: 100%; padding-left: 1.1rem; font-size: 0.76rem; line-height: 1.25; color: rgba(255, 246, 230, 0.88); white-space: nowrap; }
 .sky-gauge-you small:empty { display: none; }
 /* Low on the scale, the readout opens upwards, clear of the buttons below. */
 .sky-gauge-you.is-low { transform: translateY(calc(-100% + 0.8rem)); }
 /* The rungs of Elodie's line: a white notch at each generation's middle year. */
 .sky-gauge-rungs { position: absolute; left: -8px; top: 0; bottom: 0; width: 7px; }
 .sky-gauge-rungs i { position: absolute; left: 0; width: 6px; height: 1.5px; border-radius: 1px; background: #fff6e6; opacity: 0.35; transform: translateY(-1px); }
-/* The step and turn buttons come up when the gauge is pointed at or focused (always on touch). */
-.sky-gauge-steps { position: absolute; left: -6px; top: calc(100% + 6px); padding-top: 6px; display: flex; gap: 6px; opacity: 0; pointer-events: none; transition: opacity 0.2s ease 0.5s; }
-.sky-gauge:hover .sky-gauge-steps, .sky-gauge:focus-within .sky-gauge-steps { opacity: 1; pointer-events: auto; transition-delay: 0s; }
-@media (hover: none) { .sky-gauge-steps { opacity: 0.85; pointer-events: auto; } }
+/* A generation later or earlier: labelled buttons under the gauge, always there. */
+.sky-gauge-steps { position: absolute; left: -6px; top: calc(100% + 10px); display: flex; flex-direction: column; gap: 6px; pointer-events: auto; }
 .sky-gauge-steps button {
-  display: grid;
-  place-items: center;
-  width: 2.3rem;
-  height: 2.3rem;
-  padding: 0;
-  border: 1px solid rgba(255, 246, 230, 0.22);
-  border-radius: 50%;
-  background: rgba(14, 10, 6, 0.82);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.6rem;
+  padding: 0 0.8rem 0 0.6rem;
+  border: 1px solid rgba(255, 246, 230, 0.25);
+  border-radius: 999px;
+  background: rgba(14, 10, 6, 0.85);
   color: #fff6e6;
-  font-size: 0.8rem;
+  font: 600 0.88rem/1 var(--font-ui, var(--sans));
+  white-space: nowrap;
   cursor: pointer;
 }
+.sky-gauge-steps button span { font-size: 0.7rem; }
 .sky-gauge-steps button:hover, .sky-gauge-steps button:focus-visible { background: rgba(255, 246, 230, 0.14); border-color: rgba(255, 246, 230, 0.6); }
-#sky-turn span { font-size: 1.05rem; }
+/* The gauge is easy to grab: a wide zone round the thin bar, and the year readout itself drags. */
+.sky-gauge-bar::after { content: ""; position: absolute; left: -14px; right: -30px; top: -8px; bottom: -8px; }
+.sky-gauge-you { pointer-events: auto; cursor: ns-resize; }
 .sky-gauge-arrow { width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--you); position: relative; flex: none; }
 .sky-gauge-arrow::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-style: solid; border-width: 0.32rem 0.24rem 0 0.24rem; border-color: #1d160d transparent transparent transparent; transform: translate(-50%, -35%); transition: transform 0.25s ease; }
 .sky-gauge[data-facing="forward"] .sky-gauge-arrow::after { transform: translate(-50%, -65%) rotate(180deg); }
@@ -3810,26 +3814,26 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .sky-wall figcaption span { display: block; font-size: 10px; color: rgba(255, 246, 230, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Words in the sky: eras, events, birthplaces, families. Text ink, never the year's colour. */
 .sky-labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
-.sky-label { position: absolute; left: 0; top: 0; white-space: nowrap; color: rgba(255, 246, 230, 0.86); font-family: var(--font-ui, var(--sans)); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); will-change: transform; }
+.sky-label { position: absolute; left: 0; top: 0; white-space: nowrap; color: #fff6e6; font-family: var(--font-ui, var(--sans)); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); will-change: transform; }
 .sky-label[hidden] { display: none; }
 .sky-era-name { display: flex; flex-direction: column; align-items: center; gap: 0.05rem; }
-.sky-era-name b { font: 600 1.05rem/1.15 var(--font-display, var(--serif)); color: #fff6e6; }
+.sky-era-name b { font: 600 1.2rem/1.15 var(--font-display, var(--serif)); color: #fff6e6; }
 .sky-era-name span { font-size: 0.68rem; color: rgba(255, 246, 230, 0.62); letter-spacing: 0.04em; }
-.sky-event { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: rgba(255, 246, 230, 0.78); }
+.sky-event { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: rgba(255, 246, 230, 0.92); }
 .sky-event i { width: 6px; height: 6px; transform: rotate(45deg); background: rgba(255, 246, 230, 0.7); }
-.sky-sector { font-size: 0.7rem; letter-spacing: 0.04em; color: rgba(255, 246, 230, 0.6); }
-.sky-sector span, .sky-place span { color: rgba(255, 246, 230, 0.45); font-variant-numeric: tabular-nums; }
-.sky-place { display: inline-flex; gap: 0.35rem; align-items: baseline; font-size: 0.85rem; }
+.sky-sector { font-size: 0.85rem; letter-spacing: 0.02em; color: rgba(255, 246, 230, 0.88); }
+.sky-sector span, .sky-place span { color: rgba(255, 246, 230, 0.7); font-variant-numeric: tabular-nums; }
+.sky-place { display: inline-flex; gap: 0.35rem; align-items: baseline; font-size: 0.95rem; }
 .sky-place b { font-weight: 600; color: #fff6e6; }
 .sky-family { display: flex; flex-direction: column; align-items: center; }
-.sky-family b { font: 600 0.98rem/1.2 var(--font-display, var(--serif)); color: rgba(255, 246, 230, 0.92); }
-.sky-family span { font-size: 0.66rem; color: rgba(255, 246, 230, 0.6); }
+.sky-family b { font: 600 1.1rem/1.2 var(--font-display, var(--serif)); color: #fff6e6; }
+.sky-family span { font-size: 0.8rem; color: rgba(255, 246, 230, 0.8); }
 /* Quiet while moving: the words go while the camera moves and come back once it is still. */
 .sky-labels, .sky-names, .sky-marks, .sky-port-tag, .sky-wall figcaption { transition: opacity 0.35s ease; }
 .sky-app.is-moving .sky-labels, .sky-app.is-moving .sky-names, .sky-app.is-moving .sky-marks, .sky-app.is-moving .sky-port-tag, .sky-app.is-moving .sky-wall figcaption { opacity: 0; transition-duration: 0.12s; }
 .sky-name[hidden] { display: none; }
 /* Zoom, always to hand on the right. */
-.sky-zoom { position: absolute; right: 1rem; top: 50%; z-index: 3; display: flex; flex-direction: column; gap: 0.4rem; transform: translateY(-50%); }
+.sky-zoom { position: absolute; right: 1rem; top: 50%; z-index: 4; display: flex; flex-direction: column; gap: 0.4rem; transform: translateY(-50%); }
 .sky-zoom button {
   display: grid;
   place-items: center;
@@ -3844,6 +3848,10 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   cursor: pointer;
 }
 .sky-zoom button:hover, .sky-zoom button:focus-visible { background: rgba(255, 246, 230, 0.14); border-color: rgba(255, 246, 230, 0.6); }
+.sky-zoom button svg { width: 1.3rem; height: 1.3rem; }
+.sky-zoom button:disabled { opacity: 0.35; cursor: default; }
+.sky-zoom button[aria-expanded="true"] { background: #f4eee4; color: #1d160d; }
+#sky-back { margin-top: 0.5rem; }
 .sky-app[data-drawer="open"] .sky-zoom { top: 40%; }
 /* Tours: one button, its menu below it. */
 .sky-tours { position: relative; display: inline-flex; }
@@ -3891,15 +3899,36 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   margin: 0;
   width: max-content;
   max-width: min(34rem, calc(100% - 2rem));
-  padding: 0.6rem 1rem;
-  border-radius: 12px;
-  background: rgba(14, 10, 8, 0.72);
-  border: 1px solid rgba(255, 240, 220, 0.14);
-  color: rgba(255, 246, 230, 0.88);
-  font: 0.85rem/1.45 var(--font-ui, var(--sans));
-  text-align: center;
-  pointer-events: none;
+  padding: 0.85rem 1.1rem 0.75rem;
+  border-radius: 14px;
+  background: rgba(14, 10, 8, 0.9);
+  border: 1px solid rgba(255, 240, 220, 0.18);
+  color: #fff6e6;
+  font: 0.95rem/1.45 var(--font-ui, var(--sans));
+  text-align: left;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
 }
+.sky-hint[hidden] { display: none; }
+.sky-hint p { margin: 0; }
+.sky-hint-lede { margin-bottom: 0.5rem !important; }
+/* How to move: the mouse gestures or the touch ones, whichever this device has. */
+.sky-how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.3rem 1.2rem; margin: 0 0 0.55rem; padding: 0; list-style: none; }
+.sky-how li { padding-left: 0.9rem; position: relative; }
+.sky-how li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: #ffcf82; }
+.sky-hint[data-input="mouse"] .sky-how-touch, .sky-hint[data-input="touch"] .sky-how-mouse { display: none; }
+.sky-hint-foot { color: rgba(255, 246, 230, 0.8); font-size: 0.88rem; }
+.sky-hint-close { margin-left: 0.4rem; min-height: 2.2rem; padding: 0 0.9rem; border: 0; border-radius: 999px; background: #f4eee4; color: #1d160d; font: 600 0.88rem var(--font-ui, var(--sans)); cursor: pointer; }
+@media (max-width: 600px) { .sky-how { grid-template-columns: minmax(0, 1fr); } .sky-hint { font-size: 0.9rem; } }
+/* Find: a search box under its button, with what matches. */
+.sky-find-panel { min-width: min(20rem, 86vw); left: 0; right: auto; }
+/* The controls' menus open over the gauge and the lights. */
+.sky-app .tree-hud-top { z-index: 6; }
+/* Opened from its button, How to move shows even with a person's card open, higher up. */
+.sky-app[data-drawer="open"] .sky-hint.is-pinned { display: block; bottom: auto; top: 10rem; }
+.sky-find-panel input { width: 100%; min-height: 2.75rem; padding: 0.4rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255, 240, 220, 0.3); background: rgba(255, 246, 230, 0.08); color: #fff6e6; font: 16px var(--font-ui, var(--sans)); }
+.sky-find-panel input::placeholder { color: rgba(244, 238, 228, 0.55); }
+.sky-find-results { display: grid; gap: 0.15rem; max-height: 50vh; overflow: auto; }
+.sky-find-none { padding: 0.5rem 0.7rem; color: rgba(255, 246, 230, 0.7); font-size: 0.88rem; }
 .sky-app[data-drawer="open"] .sky-hint { display: none; }
 
 /* The chosen person's card: their world in a circle, then who they are */
@@ -3930,9 +3959,9 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   .sky-port-tag b { font-size: 0.82rem; }
   .sky-port-detail, .sky-port-film { display: none; }
   .sky-hint { font-size: 0.78rem; }
-  .sky-gauge { left: 0.45rem; top: 9.5rem; bottom: auto; height: min(17rem, calc(100% - 20rem)); margin: 0; width: 3.6rem; font-size: 0.62rem; }
+  .sky-gauge { left: 0.45rem; top: 9.5rem; bottom: auto; height: min(15rem, calc(100% - 24rem)); margin: 0; width: 3.6rem; font-size: 0.72rem; }
   .sky-gauge-you small { display: none; }
-  .sky-gauge-steps button { width: 2.6rem; height: 2.6rem; }
+  .sky-gauge-steps button { min-height: 2.75rem; font-size: 0.82rem; }
   .sky-gauge-you b { font-size: 0.7rem; }
 }
 /* Below this width the centred hint would sit on the "Everyone" list at the bottom left. */

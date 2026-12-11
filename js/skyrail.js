@@ -29,7 +29,7 @@ const signed = (s) => (s.facing > 0 ? s.polar : Math.PI - s.polar);
  *         isOverLight(): whether the pointer is over a light (a double-click there chooses it),
  *         reduceMotion: () => boolean, onInput(kind) } — onInput fires on any move by the visitor.
  */
-export function createRail({ camera, canvas, bounds, depthAt = () => null, isOverLight = () => false, reduceMotion = () => false, onInput = () => {} }) {
+export function createRail({ camera, canvas, bounds, depthAt = () => null, nearest = () => null, look = () => 150, isOverLight = () => false, reduceMotion = () => false, onInput = () => {} }) {
   const V = camera.position.constructor;
   const state = { x: 0, y: 0, z: 0, dist: 600, azim: -Math.PI / 2, polar: 0.1, facing: 1 };
   const vel = new V(0, 0, 0);
@@ -38,6 +38,17 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, isOve
   let gesture = null;
   let dragged = false;
   let lastTap = null;
+  let lastWheel = 0;
+  let streak = 0;
+  // Where you were before each jump, so Back can return there.
+  const history = [];
+  let lastInputAt = 0;
+  const remember = () => {
+    const last = history[history.length - 1];
+    if (last && Math.hypot(last.x - state.x, last.y - state.y, last.z - state.z) < 30 && Math.abs(wrap(last.azim - state.azim)) < 0.2) return;
+    history.push({ ...state });
+    if (history.length > 24) history.shift();
+  };
   // When the camera last moved, so the view can keep quiet while it moves.
   let movedAt = 0;
 
@@ -74,8 +85,14 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, isOve
   };
   const input = (kind) => {
     stopFlight();
+    // The start of a new run of moves is a place to come back to.
+    const now = performance.now();
+    if (now - lastInputAt > 1200) remember();
+    lastInputAt = now;
     onInput(kind);
   };
+  // How far off the nearest lights in front are: zooming and dragging go at a pace set by it.
+  const near = () => Math.max(40, Math.min(1400, nearest() ?? 300));
   const focal = () => (canvas.clientHeight || 600) / 2 / Math.tan((camera.fov * Math.PI) / 360);
   const local = (clientX, clientY) => {
     const box = canvas.getBoundingClientRect();
@@ -112,23 +129,25 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, isOve
     clamp();
     apply();
   };
-  // Zoom towards a point on the screen by some wheel notches (positive: in). The step is a share
-  // of the distance to what is there, so you slow as you near it and never fly through it.
+  // Zoom towards a point on the screen by some wheel notches (positive: in). It goes mostly
+  // straight ahead and partly towards the pointer, so you do not swing out of the sky, at a
+  // steady pace set by the nearest lights: slower among them, faster across empty years, and
+  // never stopping short (to go to someone, click them).
   const zoomAt = (clientX, clientY, notches, { glide = true } = {}) => {
-    const dir = ray(clientX, clientY);
+    const r = ray(clientX, clientY);
+    const f = forward();
+    const dir = new V(r.x * 0.55 + f.x * 0.45, r.y * 0.55 + f.y * 0.45, r.z * 0.55 + f.z * 0.45).normalize();
     const p = local(clientX, clientY);
-    const depth = depthAt(p.x, p.y);
-    const reach = depth ?? Math.max(160, state.dist * 0.7);
-    let step = notches * Math.max(3, Math.min(110, reach * 0.16));
-    if (depth && step > 0) step = Math.min(step, Math.max(0, depth - 22));
-    if (depth && notches > 0) pivotAt(Math.min(state.dist, Math.max(DIST_MIN, depth - step)));
-    // Zooming out widens what you turn round, so the view does not swing about too near a point.
-    if (notches < 0) pivotAt(Math.min(DIST_MAX, state.dist - step * 0.8));
+    const under = depthAt(p.x, p.y);
+    const ref = Math.min(under ?? Infinity, near() * 1.3);
+    const step = notches * Math.max(6, Math.min(140, ref * 0.17));
+    // From far off, what you turn round comes in towards the lights as you near them.
+    if (notches > 0 && state.dist > look()) pivotAt(Math.max(look(), Math.min(state.dist, near())));
     move(dir.x * step, dir.y * step, dir.z * step, glide);
   };
   // Move the view across the screen, so that what was under the pointer stays under it.
   const panBy = (dx, dy, depth) => {
-    const scale = (depth ?? state.dist) / focal();
+    const scale = (depth ?? Math.max(80, Math.min(900, near()))) / focal();
     const f = forward();
     let rx = -f.z;
     let rz = f.x;
@@ -157,8 +176,14 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, isOve
     const dy = event.deltaY * unit;
     const dx = event.deltaX * unit;
     input("wheel");
+    // A steady run of scrolling speeds up, so a careful notch stays small and a long scroll
+    // goes far; a pause starts slow again.
+    const now = performance.now();
+    streak = now - lastWheel < 140 ? Math.min(streak + 1, 30) : 0;
+    lastWheel = now;
+    const speed = 1 + Math.min(1.6, streak * 0.06);
     // A trackpad pinch comes as a wheel with ctrl held, in small steps.
-    const notches = Math.max(-3, Math.min(3, (-dy / 100) * (event.ctrlKey ? 3 : 1)));
+    const notches = Math.max(-3, Math.min(3, (-dy / 100) * (event.ctrlKey ? 3 : 1))) * speed;
     if (Math.abs(dy) >= Math.abs(dx)) zoomAt(event.clientX, event.clientY, notches);
     else pan(-dx, 0, null);
   };
@@ -197,8 +222,9 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, isOve
     p.x = event.clientX;
     p.y = event.clientY;
     if (!dx && !dy) return;
-    // A press that moves a few pixels is a drag, not a click.
-    if (!dragged && Math.hypot(p.x - p.sx, p.y - p.sy) < 5) return;
+    // A press that moves a little (more on a touch screen, and for unsteady hands) is a drag,
+    // not a click.
+    if (!dragged && Math.hypot(p.x - p.sx, p.y - p.sy) < (p.type === "touch" ? 12 : 8)) return;
     if (!dragged) input("drag");
     dragged = true;
     const dt = Math.max(1, now - p.lt);
@@ -212,9 +238,8 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, isOve
       const a = angle();
       if (gesture.spread > 0 && s > 0) {
         const factor = s / gesture.spread;
-        const reach = gesture.depth ?? Math.max(160, state.dist * 0.7);
-        let step = reach * (1 - 1 / factor);
-        if (gesture.depth && step > 0) step = Math.min(step, Math.max(0, gesture.depth - 22));
+        const reach = Math.max(80, Math.min(500, gesture.depth ?? near()));
+        const step = Math.max(-200, Math.min(200, reach * 0.8 * (1 - 1 / factor)));
         const dir = ray(mid.x, mid.y);
         move(dir.x * step, dir.y * step, dir.z * step, false);
         if (gesture.depth) gesture.depth = Math.max(30, gesture.depth - step);
@@ -281,6 +306,10 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, isOve
     grab(event) {
       onDown(event);
     },
+    /** Whether a finger or button is down on the sky now. */
+    get pressing() {
+      return pointers.size > 0;
+    },
     /** Whether the press that just ended moved the view (so it was not a click). */
     get dragged() {
       return dragged;
@@ -295,8 +324,9 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, isOve
       apply();
     },
     /** Fly there; resolves true on arrival, false if the visitor took over or another flight began. */
-    fly(next, ms = 1100) {
+    fly(next, ms = 1100, { remembered = true } = {}) {
       stopFlight();
+      if (remembered) remember();
       vel.set(0, 0, 0);
       const to = { ...state, ...next };
       to.polar = Math.max(POLAR_MIN, Math.min(POLAR_MAX, to.polar));
@@ -308,6 +338,20 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, isOve
       return new Promise((resolve) => {
         flight = { from: { ...state }, to, start: performance.now(), ms, resolve };
       });
+    },
+    /** Back to where you were before the last jump or run of moves. Resolves false if none. */
+    back() {
+      const prev = history.pop();
+      if (!prev) return Promise.resolve(false);
+      onInput("back");
+      return this.fly(prev, 900, { remembered: false });
+    },
+    get canGoBack() {
+      return history.length > 0;
+    },
+    /** Note where you are now as a place to come back to (before a drag along the gauge). */
+    mark() {
+      remember();
     },
     /** Zoom towards the middle of the view (positive: in), for buttons and keys. */
     zoom(notches) {
