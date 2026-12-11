@@ -770,7 +770,7 @@ export const CHAPTERS = [
         image: "shrewsbury-flower-show-1939.jpg",
         alt: "Crowds at the Shrewsbury Flower Show in 1939.",
         caption: "Crowds at the Shrewsbury Flower Show, 1939, photographed by Geoff Charles. CC BY-SA 4.0. A public occasion, not a family outing.",
-        text: "The Shrewsbury Flower Show has been held in the Quarry, the park by the river, since 1875, and the photograph is the show of 1939, the summer the Second World War began. The parents of the poet Wilfred Owen lived in Shrewsbury; the telegram telling them of his death in France reached them on 11 November 1918, as the bells were ringing for the Armistice. The deaths in the file come later, in 1958 and 1983.",
+        text: "The Shrewsbury Flower Show has been held in the Quarry, the park by the river, since 1875, and the photograph is the show of 1939, the summer the Second World War began. The parents of the poet Wilfred Owen lived in Shrewsbury; the telegram telling them of his death in France reached them on 11 November 1918, as the bells were ringing for the Armistice. Nothing connects them to Rhoda Millington's Owens of Llandyssil. The deaths in the file come later, in 1958 and 1983.",
       },
       {
         theme: "Transport",

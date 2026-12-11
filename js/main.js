@@ -55,7 +55,7 @@ const WORLD_EVENTS = [
   { sort: 19530201, year: "1953", title: "The North Sea flood", text: "31 January and 1 February 1953. East-coast towns, Whitstable among them, were flooded.", chapter: "whitstable" },
   { sort: 19530602, year: "1953", title: "Coronation of Elizabeth II", text: "2 June 1953." },
   { sort: 19540910, year: "1954", title: "Christchurch runs its last timetabled tram", text: "10 September 1954. A heritage line came back long afterwards.", chapter: "christchurch" },
-  { sort: 19570515, year: "1957", title: "Operation Grapple", text: "Britain's hydrogen bomb trials in the Pacific, 1957 and 1958, run from Christmas Island. The family says Brian Bishop was there as an RAF cook; no service record has been seen." },
+  { sort: 19570515, year: "1957", title: "Operation Grapple", text: "Britain's hydrogen bomb trials in the Pacific, 1957 and 1958, run from Christmas Island. The family says Brian Bishop, an RAF cook, was at Britain's nuclear tests, most likely these; no service record has been seen." },
   { sort: 19600601, year: "1960", title: "Television begins in New Zealand", text: "A national start, not a date from the family file.", chapter: "christchurch" },
   { sort: 19650104, year: "1965", title: "The University of Kent at Canterbury is chartered", text: "4 January 1965. The honorary degree in this archive is dated 1995, thirty years later.", chapter: "canterbury" },
   { sort: 19650809, year: "1965", title: "Singapore becomes an independent republic", text: "9 August 1965. Public history of the city named only in an unverified story.", chapter: "singapore" },
