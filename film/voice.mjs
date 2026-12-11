@@ -1,5 +1,5 @@
 // Narration for the film: one WAV per beat that has words, from Gemini text-to-speech.
-// Run: node film/voice.mjs [--voice Sulafat] [--model gemini-3.8-flash-tts] [--only 01-02,01-03]
+// Run: node film/voice.mjs [--script script-v2.json] [--voice Sulafat] [--model gemini-3.8-flash-tts] [--only 01-02,01-03] [--print]
 // Writes film/build/voice/<chapter>-<beat>.wav; film/build.py then speaks those beats instead of
 // showing their words, and keeps the words as subtitles. Skips files already made.
 // Needs a Gemini key: GEMINI_API_KEY, or a network secret for generativelanguage.googleapis.com
@@ -20,9 +20,16 @@ const VOICE = opt("--voice", "Sulafat");
 const MODEL = opt("--model", "gemini-3.8-flash-tts");
 const ONLY = new Set((opt("--only", "") || "").split(",").filter(Boolean));
 const KEY = process.env.GEMINI_API_KEY || "set-by-proxy";
-const script = JSON.parse(readFileSync(join(here, "script.json"), "utf8"));
+const SCRIPT = opt("--script", "script-v2.json");
+const script = JSON.parse(readFileSync(join(here, SCRIPT), "utf8"));
+const PRINT = args.includes("--print");
 
-const STYLE = "Read this as the narrator of a quiet, warm family-history documentary made for a young girl about her ancestors. A gentle, unhurried British voice, close to the microphone, with natural pauses. Do not add any words.";
+// Version 2 scripts carry the narration as `vo` (and `vo_after`, spoken once the clip has ended) and their own direction.
+const STYLE = script.narrator?.direction || "Read this as the narrator of a quiet, warm family-history documentary made for a young girl about her ancestors. A gentle, unhurried British voice, close to the microphone, with natural pauses. Do not add any words.";
+const linesOf = (beat) => {
+  if (script.version >= 2) return [["", beat.vo], ["-after", beat.vo_after]].filter(([, text]) => text);
+  return ["still", "map", "grid", "split", "record", "text"].includes(beat.t) && beat.text ? [["", beat.text]] : [];
+};
 
 function wav(pcm, rate = 24000) {
   const header = Buffer.alloc(44);
@@ -36,9 +43,11 @@ function wav(pcm, rate = 24000) {
 let made = 0;
 for (const [ci, chapter] of script.chapters.entries()) {
   for (const [bi, beat] of chapter.beats.entries()) {
-    const key = `${String(ci).padStart(2, "0")}-${String(bi).padStart(2, "0")}`;
-    const text = ["still", "map", "grid", "split", "record", "text"].includes(beat.t) ? beat.text : "";
-    if (!text || (ONLY.size && !ONLY.has(key))) continue;
+    for (const [suffix, raw] of linesOf(beat)) {
+    const key = `${String(ci).padStart(2, "0")}-${String(bi).padStart(2, "0")}${suffix}`;
+    const text = raw.replace(/\s*\[pause\]\s*/g, " ... ");
+    if (ONLY.size && !ONLY.has(key)) continue;
+    if (PRINT) { console.log(`${key}\t${text}`); continue; }
     const file = join(out, `${key}.wav`);
     if (existsSync(file)) continue;
     const body = {
@@ -58,6 +67,7 @@ for (const [ci, chapter] of script.chapters.entries()) {
     writeFileSync(file, bytes.subarray(0, 4).toString() === "RIFF" ? bytes : wav(bytes, rate));
     made += 1;
     console.log("voiced", key, text.slice(0, 60));
+    }
   }
 }
 console.log(`${made} narration files made in ${out}`);
