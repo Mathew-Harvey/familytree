@@ -170,6 +170,14 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
         <button type="button" class="mode-btn" id="sky-now" title="Back to now (Home)">Now</button>
         <button type="button" class="mode-btn" id="sky-all">All</button>
         <button type="button" class="mode-btn" id="sky-places" aria-pressed="false">Places</button>
+        <span class="sky-tours sky-finder">
+          <button type="button" class="mode-btn" id="sky-find-open" aria-haspopup="true" aria-expanded="false" aria-controls="sky-find-panel">Find</button>
+          <span class="sky-tour-menu sky-find-panel" id="sky-find-panel" hidden>
+            <label for="sky-find-input" class="visually-hidden">Find someone by name</label>
+            <input type="search" id="sky-find-input" placeholder="Type a name" autocomplete="off" enterkeyhint="go">
+            <span class="sky-find-results" id="sky-find-results" role="listbox" aria-label="People found"></span>
+          </span>
+        </span>
         <span class="sky-tours">
           <button type="button" class="mode-btn" id="sky-tours" aria-haspopup="true" aria-expanded="false" aria-controls="sky-tour-menu">Tours</button>
           <span class="sky-tour-menu" id="sky-tour-menu" hidden>
@@ -189,18 +197,35 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
       </div>
       <ol class="sky-gauge-ticks">${[NOW, 2000, 1900, 1800, 1700].map((year) => `<li style="top:${(((NOW - year) / (NOW - FIRST)) * 100).toFixed(1)}%"><button type="button" data-year="${year}" aria-label="Fly to ${year === NOW ? "now" : `the ${year}s`}">${year === NOW ? "Now" : year}</button></li>`).join("")}</ol>
       <div class="sky-gauge-steps">
-        <button type="button" id="sky-newer" aria-label="One generation nearer now" title="One generation nearer now (Page Up)"><span aria-hidden="true">▲</span></button>
-        <button type="button" id="sky-older" aria-label="One generation further back" title="One generation further back (Page Down)"><span aria-hidden="true">▼</span></button>
-        <button type="button" id="sky-turn" aria-label="Turn round" title="Turn round (T)"><span aria-hidden="true">⟲</span></button>
+        <button type="button" id="sky-newer" title="One generation nearer now (Page Up)"><span aria-hidden="true">▲</span> Later</button>
+        <button type="button" id="sky-older" title="One generation further back (Page Down)"><span aria-hidden="true">▼</span> Earlier</button>
       </div>
       <p class="visually-hidden" id="sky-gauge-live" aria-live="polite"></p>
     </div>
-    <div class="sky-zoom" role="group" aria-label="Zoom">
-      <button type="button" id="sky-zoom-in" aria-label="Zoom in" title="Zoom in (+)"><span aria-hidden="true">+</span></button>
-      <button type="button" id="sky-zoom-out" aria-label="Zoom out" title="Zoom out (−)"><span aria-hidden="true">−</span></button>
+    <div class="sky-zoom" role="group" aria-label="Move the view">
+      <button type="button" id="sky-zoom-in" aria-label="Zoom in, back in time" title="Zoom in, back in time (+)"><span aria-hidden="true">+</span></button>
+      <button type="button" id="sky-zoom-out" aria-label="Zoom out, towards now" title="Zoom out, towards now (−)"><span aria-hidden="true">−</span></button>
+      <button type="button" id="sky-back" aria-label="Back to where you were" title="Back to where you were (B)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M4 12h11a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="sky-turn" aria-label="Turn round" title="Turn round (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="sky-how" aria-label="How to move" title="How to move" aria-expanded="false" aria-controls="sky-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div class="sky-screen" id="sky-screen" hidden></div>
-    <p class="sky-hint" id="sky-hint">Each light is someone in the family, set at the year they were born. <b>Zoom</b> in to go back in time, <b>drag</b> to move, click a light to see who it is. The gauge on the left shows the year; <b>Now</b> brings you back.</p>
+    <div class="sky-hint" id="sky-hint" role="note" aria-label="How to move">
+      <p class="sky-hint-lede">Each light is someone in the family, set at the year they were born. Zoom in to go back in time.</p>
+      <ul class="sky-how sky-how-mouse">
+        <li><b>Scroll</b> or <b>+ −</b> zoom in and out</li>
+        <li><b>Drag</b> to move round</li>
+        <li><b>Click a light</b> to see who it is</li>
+        <li><b>Right-drag</b> to turn</li>
+      </ul>
+      <ul class="sky-how sky-how-touch">
+        <li><b>Pinch</b> or <b>+ −</b> zoom in and out</li>
+        <li><b>Drag</b> with one finger to move round</li>
+        <li><b>Tap a light</b> to see who it is</li>
+        <li><b>Twist</b> two fingers to turn</li>
+      </ul>
+      <p class="sky-hint-foot"><b>Now</b> brings you back to today, <b>Back</b> undoes a jump, <b>Find</b> looks someone up. <button type="button" class="sky-hint-close" id="sky-hint-close">Got it</button></p>
+    </div>
     <div class="tree-hud sky-card" id="sky-card" hidden></div>
     <p class="sky-status" id="sky-status" role="status">Opening deep time…</p>
     <details class="sky-list">
@@ -336,7 +361,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   let covers = [];
   const measureCovers = () => {
     const box = stage.getBoundingClientRect();
-    covers = [...app.querySelectorAll(".tree-hud-top > *, .sky-gauge, .sky-zoom, .sky-card:not([hidden]), .sky-list")].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height)
+    covers = [...app.querySelectorAll(".tree-hud-top > *, .sky-gauge, .sky-gauge-steps, .sky-zoom, .sky-card:not([hidden]), .sky-list")].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height)
       .map((r) => ({ x1: r.left - box.left - 6, x2: r.right - box.left + 6, y1: r.top - box.top - 6, y2: r.bottom - box.top + 6 }));
   };
 
@@ -404,9 +429,11 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   app.addEventListener("pointermove", wake, { passive: true });
   // Where the pointer is over the sky: the light there is made ready to play.
   let pointer = null;
+  let pointerKind = "mouse";
   app.addEventListener("pointermove", (event) => {
     const box = stage.getBoundingClientRect();
     pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+    pointerKind = event.pointerType;
   }, { passive: true });
   app.addEventListener("pointerleave", () => { pointer = null; });
   app.addEventListener("pointerdown", wake, { passive: true });
@@ -535,7 +562,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
 
   // Flying to a person: the rail carries the camera to them, keeping the way you face and the
   // side you look from, so the sky does not spin round on the way.
-  const flyToNode = (node, { dist = 175, ms = 1100 } = {}) => {
+  const flyToNode = (node, { dist = LOOK_AHEAD, ms = 1100 } = {}) => {
     if (!rail) return Promise.resolve(false);
     const back = standBack();
     return rail.fly({ x: node.x ?? 0, y: node.y ?? 0, z: node.z ?? node.fz, dist: dist * back, polar: Math.max(0.38, Math.min(0.75, rail.state.polar)) }, ms);
@@ -639,6 +666,21 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       Home: () => goNow(),
       t: () => turnRound(),
       T: () => turnRound(),
+      b: () => goBack(),
+      B: () => goBack(),
+      // Game keys: W and S in and out, A and D across, Q and E turn.
+      w: () => rail.zoom(1.5),
+      W: () => rail.zoom(1.5),
+      s: () => rail.zoom(-1.5),
+      S: () => rail.zoom(-1.5),
+      a: () => rail.pan(60, 0),
+      A: () => rail.pan(60, 0),
+      d: () => rail.pan(-60, 0),
+      D: () => rail.pan(-60, 0),
+      q: () => rail.turn(0.12),
+      Q: () => rail.turn(0.12),
+      e: () => rail.turn(-0.12),
+      E: () => rail.turn(-0.12),
     };
     const act = keys[event.key];
     if (!act) return;
@@ -650,14 +692,28 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   document.addEventListener("keydown", onKey);
   onLeave(stop);
 
-  // The first-visit hint goes once the reader starts moving.
+  // How to move: on a first visit it shows until the reader starts moving; opened from its
+  // button, it stays while they try the gestures, until "Got it" or the button again. It shows
+  // the mouse or the touch gestures, whichever this device has.
   const hint = document.querySelector("#sky-hint");
+  const howButton = document.querySelector("#sky-how");
+  const touchFirst = typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
+  hint.dataset.input = touchFirst ? "touch" : "mouse";
+  let hintPinned = false;
   if (sessionStorage.getItem("sky-hint") === "seen") hint.hidden = true;
-  const dismissHint = () => {
-    if (hint.hidden) return;
-    hint.hidden = true;
-    sessionStorage.setItem("sky-hint", "seen");
+  const showHint = (open) => {
+    hint.hidden = !open;
+    hintPinned = open;
+    hint.classList.toggle("is-pinned", open);
+    howButton.setAttribute("aria-expanded", String(open));
+    if (!open) sessionStorage.setItem("sky-hint", "seen");
   };
+  const dismissHint = () => {
+    if (hint.hidden || hintPinned) return;
+    showHint(false);
+  };
+  howButton.addEventListener("click", () => showHint(!hintPinned));
+  document.querySelector("#sky-hint-close").addEventListener("click", () => showHint(false));
 
   if (!webglAvailable()) {
     status.innerHTML = `This browser cannot draw 3D here. The same people are in <a href="#/fan">the fan</a> and <a href="#/lifelines">the lifelines</a>, and in the list below.`;
@@ -688,6 +744,27 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   // The light under the pointer: its tag shows.
   let hoveredPort = "";
   let hoveredNode = "";
+  // The light nearest a point on the screen, within some pixels (or its own drawn size).
+  const lightAt = (px, py, radius) => {
+    if (!graph || !dir) return null;
+    const camera = graph.camera();
+    let best = null;
+    for (const node of data.nodes) {
+      if (node.__threeObj && !node.__threeObj.visible) continue;
+      const x = node.x ?? 0;
+      const y = node.y ?? 0;
+      const z = node.z ?? node.fz;
+      const depth = depthOf(camera, x, y, z);
+      if (depth < 8) continue;
+      const point = graph.graph2ScreenCoords(x, y, z);
+      const size = (3.8 * focal) / depth;
+      const away = Math.hypot(point.x - px, point.y - py);
+      if (away > Math.max(radius, size + 6)) continue;
+      const score = away - Math.min(8, size);
+      if (!best || score < best.score) best = { node, score };
+    }
+    return best?.node || null;
+  };
   // The depth of the nearest light drawn near a point on the screen, or null: zooming slows as
   // it nears what you point at, and a drag holds what you grabbed under the pointer.
   const depthAt = (px, py) => {
@@ -822,7 +899,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     found.sort((a, b) => rank(b) - rank(a) || b.r - a.r);
     const shown = [];
     for (const item of found) {
-      if (shown.length >= (phone ? 5 : 9)) break;
+      if (shown.length >= (phone ? 6 : 9)) break;
       if (shown.some((other) => Math.hypot(other.x - item.x, other.y - item.y) < (other.r + item.r) * 1.02)) continue;
       shown.push(item);
     }
@@ -833,7 +910,10 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     for (const node of data.nodes) {
       const obj = node.__threeObj;
       if (!obj) continue;
-      const visible = !keep.has(node.id) && depthOf(camera, node.x ?? 0, node.y ?? 0, node.z ?? node.fz) > 80;
+      const depth = depthOf(camera, node.x ?? 0, node.y ?? 0, node.z ?? node.fz);
+      // A dot drawn bigger than a small light would read as a blob: only windows get that big.
+      const drawn = depth > 0 ? ((node.id === archive.rootId ? 5.7 : 3.8) * focal) / depth : Infinity;
+      const visible = !keep.has(node.id) && depth > 80 && drawn < 10;
       if (obj.visible !== visible) obj.visible = visible;
     }
     for (const [id, el] of portEls) {
@@ -1028,6 +1108,11 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       if (Number.isFinite(point.x) && depthOf(camera, node.x ?? 0, node.y ?? 0, node.z ?? node.fz) > 5) name(node, point.x, point.y, 6);
     }
     if (pointed && pointed !== current && items.get(pointed)) tag(items.get(pointed));
+    else if (hoveredNode && hoveredNode !== current && !items.get(hoveredNode) && byId.get(hoveredNode)) {
+      const node = byId.get(hoveredNode);
+      const point = graph.graph2ScreenCoords(node.x ?? 0, node.y ?? 0, node.z ?? node.fz);
+      if (Number.isFinite(point.x)) name(node, point.x, point.y, 6);
+    }
     // The lights that have come close: their names, the chosen line's first, then the nearest.
     if (level !== "far") {
       const close = ports.shown
@@ -1555,6 +1640,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   let scrubbing = false;
   gaugeBar.addEventListener("pointerdown", (event) => {
     scrubbing = true;
+    rail?.mark();
     gaugeBar.setPointerCapture?.(event.pointerId);
   });
   gaugeBar.addEventListener("pointermove", (event) => {
@@ -1573,6 +1659,12 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   document.querySelector("#sky-newer").addEventListener("click", () => stepGeneration(-1));
   document.querySelector("#sky-older").addEventListener("click", () => stepGeneration(1));
   document.querySelector("#sky-turn").addEventListener("click", turnRound);
+  const backButton = document.querySelector("#sky-back");
+  const goBack = () => {
+    stopWalk();
+    rail?.back();
+  };
+  backButton.addEventListener("click", goBack);
   // The gauge starts below the controls, however many rows they take.
   const hudTop = app.querySelector(".tree-hud-top");
   const placeGauge = () => {
@@ -1671,6 +1763,12 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       quiet = moving;
       app.classList.toggle("is-moving", moving);
     }
+    // The light under the mouse (not a finger): its name shows and the pointer becomes a hand.
+    if (rail && pointer && pointerKind === "mouse" && !rail.pressing) hoveredNode = lightAt(pointer.x, pointer.y, 22)?.id || "";
+    else if (pointerKind !== "mouse") hoveredNode = "";
+    const cursor = rail?.pressing && rail.dragged ? "grabbing" : hoveredNode ? "pointer" : "grab";
+    if (app.dataset.cursor !== cursor) app.dataset.cursor = cursor;
+    if (rail && backButton.disabled === rail.canGoBack) backButton.disabled = !rail.canGoBack;
     if (!moving) layoutWords(camera, ports, level, eraNow);
     syncWalls(camera, level, eraNow);
     // The era you are in, by name: the gauge has the year.
@@ -1718,11 +1816,8 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
         const dim = current && !litNodes.has(node.id);
         return `${node.ink}${node.estimated ? "70" : dim ? "5c" : ""}`;
       })
-      .nodeLabel((node) => {
-        const kin = kinship.get(node.id) || "";
-        const kinText = kin && kinship.relativeToRoot?.has(node.id) ? `${kin} of Elodie` : kin;
-        return `<div class="sky-tip"><b>${esc(node.person.displayName)}</b>${node.person.living ? "<br>Living" : `<br>${esc(node.person.years)}`}${kinText ? `<br>${esc(kinText)}` : ""}${node.estimated ? "<br><i>Depth estimated from the generation: no year in the file</i>" : ""}</div>`;
-      })
+      // Who a light is shows beside it (see layoutWords), not in a tooltip that needs a steady hand.
+      .nodeLabel(() => "")
       // Parent to child: from the parent's thread at the year the child was born, across to
       // the child's light. A move between birthplaces (an emigration) is drawn brighter.
       .linkColor((link) => {
@@ -1744,19 +1839,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
         linksDirty = 2;
         graph.cooldownTicks(0);
       })
-      .onNodeHover((node) => { hoveredNode = node?.id || ""; })
-      .onNodeClick((node) => {
-        stopWalk();
-        history.replaceState(history.state, "", `#/constellation/${encodeURIComponent(node.id)}`);
-        focus(node.id);
-      })
-      .onBackgroundClick(() => {
-        stopWalk();
-        closeScreen();
-        if (!current) return;
-        history.replaceState(history.state, "", "#/constellation");
-        focus("", { fly: false });
-      });
+      ;
     graph.d3Force("charge").strength(-36);
     graph.d3Force("home", homeForce);
     // The rail drives the camera; the library's own controls stand aside.
@@ -1766,8 +1849,10 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     rail = createRail({
       camera: graph.camera(),
       canvas,
-      bounds: () => ({ minZ: zOf(FIRST) - 120, maxZ: zOf(NOW) + 700, cx: mapMode ? mapBox.cx : ringAt.x, cy: mapMode ? 0 : ringAt.y, maxR: mapMode ? 1400 : 900 }),
+      bounds: () => ({ minZ: zOf(FIRST) - 150, maxZ: zOf(NOW) + 1200, cx: mapMode ? mapBox.cx : ringAt.x, cy: mapMode ? 0 : ringAt.y, maxR: mapMode ? 1400 : 900 }),
       depthAt,
+      nearest: () => lastNearest,
+      look: () => LOOK_AHEAD * standBack(),
       isOverLight: () => Boolean(hoveredNode || hoveredPort),
       reduceMotion: reduce,
       onInput: () => {
@@ -1776,6 +1861,24 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       },
     });
     rail.set(nowView());
+    // A click or tap chooses the light nearest to it, within a generous reach, so a small or
+    // far light does not need a steady hand; anywhere else on the sky lets the chosen one go.
+    canvas.addEventListener("click", (event) => {
+      if (rail.dragged) return;
+      const box = canvas.getBoundingClientRect();
+      const coarse = event.pointerType === "touch" || event.pointerType === "pen" || touchFirst;
+      const node = lightAt(event.clientX - box.left, event.clientY - box.top, coarse ? 34 : 22);
+      stopWalk();
+      if (node) {
+        history.replaceState(history.state, "", `#/constellation/${encodeURIComponent(node.id)}`);
+        focus(node.id);
+        return;
+      }
+      closeScreen();
+      if (!current) return;
+      history.replaceState(history.state, "", "#/constellation");
+      focus("", { fly: false });
+    });
     status.hidden = true;
     document.addEventListener("visibilitychange", onVisibility);
     frame = requestAnimationFrame(tick);
@@ -1799,6 +1902,7 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   toursButton.addEventListener("click", (event) => {
     event.stopPropagation();
     if (walking) return stopWalk();
+    if (tourMenu.hidden) showFind(false);
     showMenu(tourMenu.hidden);
     if (!tourMenu.hidden) walkButton.focus();
   });
@@ -1814,6 +1918,72 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       event.preventDefault();
       (document.activeElement === walkButton ? lineButton : walkButton).focus();
     }
+  });
+  // Find: type a name, choose from what matches, and fly there.
+  const findButton = document.querySelector("#sky-find-open");
+  const findPanel = document.querySelector("#sky-find-panel");
+  const findInput = document.querySelector("#sky-find-input");
+  const findResults = document.querySelector("#sky-find-results");
+  const showFind = (open) => {
+    findPanel.hidden = !open;
+    findButton.setAttribute("aria-expanded", String(open));
+    if (open) {
+      showMenu(false);
+      findInput.value = "";
+      listMatches();
+      findInput.focus();
+    }
+  };
+  const listMatches = () => {
+    const words = findInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const found = ordered.filter((node) => words.every((word) => `${node.person.displayName} ${node.person.years || ""}`.toLowerCase().includes(word)));
+    const shown = (words.length ? found : found.filter((node) => rootLine.has(node.id))).slice(0, 8);
+    findResults.innerHTML = shown.length
+      ? shown.map((node) => `<button type="button" role="option" data-id="${esc(node.id)}"><b>${esc(node.person.displayName)}</b><span>${esc([node.person.living ? "Living" : node.person.years, kinFor(node.id)].filter(Boolean).join(" · "))}</span></button>`).join("")
+      : `<span class="sky-find-none">No one by that name</span>`;
+  };
+  const goFound = (id) => {
+    showFind(false);
+    stopWalk();
+    location.hash = `#/constellation/${encodeURIComponent(id)}`;
+  };
+  findButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    showFind(findPanel.hidden);
+  });
+  findInput.addEventListener("input", listMatches);
+  findInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      const first = findResults.querySelector("button");
+      if (first) goFound(first.dataset.id);
+    }
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      findResults.querySelector("button")?.focus();
+    }
+    if (event.key === "Escape") {
+      showFind(false);
+      findButton.focus();
+    }
+  });
+  findResults.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-id]");
+    if (button) goFound(button.dataset.id);
+  });
+  findResults.addEventListener("keydown", (event) => {
+    const buttons = [...findResults.querySelectorAll("button")];
+    const at = buttons.indexOf(document.activeElement);
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      (buttons[at + (event.key === "ArrowDown" ? 1 : -1)] || findInput).focus();
+    }
+    if (event.key === "Escape") {
+      showFind(false);
+      findButton.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!findPanel.hidden && !event.target.closest?.(".sky-finder")) showFind(false);
   });
   const stopWalk = () => {
     if (!walking) return;
