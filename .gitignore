@@ -6,3 +6,7 @@
 
 # The old name of family-photos/, kept as a link while a run started before the move ends
 /private
+
+# The film build: its node packages and its working files (the finished chapters go to assets/film/)
+film/node_modules/
+film/build/

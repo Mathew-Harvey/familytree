@@ -53,9 +53,11 @@ function recordedDetail(entry, era) {
   if (bornInEra) return startWord;
   const ageFrom = fromYear - startYear;
   const ageTo = toYear - startYear;
-  if (diedInEra) return `aged ${about}${ageFrom}–${ageTo} · died ${died}`;
-  if (lastInEra) return `aged ${about}${ageFrom}–${ageTo} · last recorded ${span.recordedEnd}`;
-  return `aged ${about}${ageFrom}–${ageTo}`;
+  // One year in the era is one age, not a range ("aged 74", never "aged 74–74").
+  const ages = ageFrom === ageTo ? `${ageFrom}` : `${ageFrom}–${ageTo}`;
+  if (diedInEra) return `aged ${about}${ages} · died ${died}`;
+  if (lastInEra) return `aged ${about}${ages} · last recorded ${span.recordedEnd}`;
+  return `aged ${about}${ages}`;
 }
 
 /** Someone who may have been alive: dates only, never an age. */

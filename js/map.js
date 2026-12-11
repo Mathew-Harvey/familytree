@@ -16,7 +16,11 @@ const LEAFLET = "assets/vendor/leaflet-1.9.4/";
 
 /** Broad areas the map can jump to. A marker outside all of them gets an area of its own. */
 const AREAS = [
+  // Welsh places carry area "wales" in the gazetteer; a box cannot part Hay from Shrewsbury.
+  { id: "wales", label: "Wales", test: () => false },
   { id: "england", label: "England", test: (lat, lng) => lat > 49 && lat < 56 && lng > -6.5 && lng < 2 },
+  { id: "ireland", label: "Ireland", test: (lat, lng) => lat > 51 && lat < 55.5 && lng > -10.8 && lng < -6 },
+  { id: "australia", label: "Australia", test: (lat, lng) => lat < -10 && lat > -45 && lng > 110 && lng < 155 },
   { id: "nz", label: "New Zealand", test: (lat, lng) => lat < -33 && lng > 165 },
   { id: "canada", label: "Canada", test: (lat, lng) => lat > 41 && lat < 70 && lng < -52 },
   { id: "singapore", label: "Singapore", test: (lat, lng) => Math.abs(lat - 1.3) < 1 && Math.abs(lng - 103.8) < 1 },
@@ -60,7 +64,7 @@ export function peopleAt(marker) {
 }
 
 function areaOf(marker) {
-  return AREAS.find((area) => area.test(marker.lat, marker.lng)) || { id: marker.id, label: marker.label.split(",")[0] };
+  return AREAS.find((area) => area.id === marker.area) || AREAS.find((area) => area.test(marker.lat, marker.lng)) || { id: marker.id, label: marker.label.split(",")[0] };
 }
 
 /** The areas that hold markers, largest first, with how many places and people each has. */

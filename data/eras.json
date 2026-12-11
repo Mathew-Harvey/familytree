@@ -1,6 +1,6 @@
 {
   "$schema": "./schema/eras.schema.json",
-  "about": "The walk back through time. Each era is a stop on the journey from Elodie backwards to the 1690s. Everything here is general history of the places the archive names. A person is listed under an era only because their recorded dates overlap it. Grok: edit this file freely; keep ids stable, keep every film an id that embeds, and keep images listed in assets/credits.json.",
+  "about": "The walk back through time. Each era is a stop on the journey from Elodie backwards to the 1670s. Everything here is general history of the places the archive names. A person is listed under an era only because their recorded dates overlap it. Grok: edit this file freely; keep ids stable, keep every film an id that embeds, and keep images listed in assets/credits.json.",
   "eras": [
     {
       "id": "now",
@@ -9,28 +9,32 @@
       "from": 2010,
       "to": 2026,
       "palette": "colour",
-      "place": "Christchurch and the wider world",
-      "lede": "Where the record starts. A child, two parents, two grandparents on each side, and a tree that climbs away from her into the past.",
+      "place": "Perth and Mandurah, Western Australia, and the wider world",
+      "lede": "Where the record starts: a girl born in Subiaco, Perth, who swims for Mandurah, with grandparents from England, New Zealand and Canada, and a tree that climbs away from her into the past.",
       "text": [
-        "The living people in this record are shown by given name only. That is a rule of the site, not a gap in the family's memory. Everything they know about each other is theirs to keep.",
-        "Two deaths in this era are in the file: Brian Bishop in Christchurch in August 2010, a fortnight before the first Canterbury earthquake, and Mary Regan, also in Christchurch, in October 2026. The city they died in was shaken, rebuilt, and is still being rebuilt.",
+        "Elodie was born in Subiaco, the inner Perth suburb that has been home since 1916 to King Edward Memorial Hospital, where much of Perth is born; the file names the suburb, not a hospital. She swims for Mandurah, the estuary town on the coast south of the city, where the Peel Inlet and the Harvey Estuary open to the Indian Ocean and dolphins come in along the channel. Perth stands on Whadjuk Noongar country, and Mandurah on Bindjareb Noongar country.",
+        "Her father was born in Vancouver and her mother in Kitchener, Ontario: birthplaces the family chose to share. Their own dates stay private, as every living person's do on this site. Her father's father is English, and his mother's parents went from Devon to New Zealand. Her mother was adopted, and the tree follows both the family that raised her, from Ontario and New Brunswick, and the one she was born into, a Welsh-border family that crossed to Ontario.",
+        "On her father's side, two deaths in this era are in the file: Brian Bishop in Christchurch in August 2010, a fortnight before the first Canterbury earthquake, and his first wife Mary Regan, also in Christchurch, in October 2026. On her mother's side, Ernest Millington, her birth great-grandfather, was buried at Stayner, Ontario, in 2018; Glenn Stevens, her mother's adoptive father, died in September 2022; and his wife's sister Daphne Kingsbury died at Kingston, Ontario, in January 2023, her obituary naming Elodie as her great-niece.",
         "Every other stop on this walk is the world before Elodie. It gets older, slower, darker and quieter as you go."
       ],
       "senses": {
-        "sound": "Traffic, phones, the nor'wester in the trees.",
-        "light": "Electric, everywhere, all night.",
-        "news": "Arrives in seconds."
+        "sound": "Lane ropes, a starter's beep, the afternoon sea breeze off the Indian Ocean.",
+        "light": "Hard Western Australian sun on the water; a screen in every hand.",
+        "news": "Arrives in seconds, on a phone."
       },
       "images": [
-        "christchurch-botanic-gardens-footbridge-2019.jpg",
-        "lyttelton-port-2024.jpg",
-        "whitstable-wheelers-oyster-bar-2017.jpg",
-        "kingston-ontario-princess-street-2016.jpg"
+        "perth-from-kings-park-2023.jpg",
+        "mandurah-peel-inlet-2006.jpg",
+        "mandurah-estuary-bridge-2021.jpg",
+        "subiaco-market-square-2025.jpg",
+        "kitchener-city-hall-2015.jpg",
+        "vancouver-skyline-seaplane-2015.jpg",
+        "christchurch-botanic-gardens-footbridge-2019.jpg"
       ],
       "films": [],
       "worldEvents": [
         "The Christchurch earthquakes of 2010 and 2011",
-        "A pandemic in 2020"
+        "A pandemic in 2020; Western Australia shuts its border, 2020–22"
       ]
     },
     {
@@ -40,13 +44,14 @@
       "from": 1965,
       "to": 2009,
       "palette": "colour",
-      "place": "Christchurch, New Zealand; Kent, England; Torbay, Devon; Fredericton, New Brunswick",
+      "place": "Christchurch, New Zealand; Kent, England; Torbay, Devon; Fredericton and Stayner, Canada; Swindon and Shrewsbury",
       "lede": "Two grandfathers in two hemispheres: a chef teaching at a polytechnic in Christchurch, and a retired builder writing the history of Whitstable.",
       "text": [
         "Brian Bishop's cemetery record gives his trade as Chef Lecturer. In Christchurch that most plausibly means the Christchurch Technical Institute, renamed Christchurch Polytechnic in the 1980s, which taught professional cookery. The family says he came from the air force. That order of events, service cook to teaching chef, was a common path for men of his generation. It is an inference, and it is marked as one on his page.",
         "Wallace Harvey, in Whitstable, spent these decades turning a lifetime in the building and undertaking trade into books: the French prisoners of war, the Seasalter smugglers, the merchant ships. The University of Kent at Canterbury, chartered in 1965, gave him an honorary M.A. in 1995. He died in the Kent and Canterbury Hospital in November 2000, aged 94.",
         "Between the two men lies a migration the file records only by its endpoints: a family born in England and buried in New Zealand.",
-        "Ernest Holmes died at Torbay in 1978 and Charlotte in 1981. Ferne Stevens retired from the Dr. Everett Chalmers Hospital in Fredericton, which had replaced the Victoria in 1976, and died there in May 2005, her obituary naming her son Glenn, his wife, and her granddaughter Skye."
+        "Ernest Holmes died at Torbay in 1978 and Charlotte in 1981. Ferne Stevens retired from the Dr. Everett Chalmers Hospital in Fredericton, which had replaced the Victoria in 1976, and died there in May 2005, her obituary naming her son Glenn, his wife, and her granddaughter Skye.",
+        "On the other side of Elodie's mother's tree, the Welsh-border family had crossed the Atlantic. Ernest Millington, born in Wales in 1945, lies in Stayner Union Cemetery, Ontario, south of Georgian Bay, so at some date the file does not give, he crossed the Atlantic. His daughter Teena was born in 1972 and died in 1987, aged fifteen; she is buried at Stayner too, and Ernest was buried there in 2018. In England his grandmothers outlived the century's middle: Ellen Griffiths, born Kemp, died in Swindon in 1975, and Rhoda Millington, the adopted girl from the Montgomeryshire hills, died in Shrewsbury in 1983, aged 93."
       ],
       "senses": {
         "sound": "Colour television, the first home computers, the last steam.",
@@ -118,14 +123,15 @@
       "from": 1945,
       "to": 1964,
       "palette": "kodachrome",
-      "place": "RAF stations in Britain, the Pacific and the Far East; Whitstable; Totnes and Torbay, Devon; Fredericton, New Brunswick",
+      "place": "RAF stations in Britain, the Pacific and the Far East; Whitstable; Totnes and Torbay, Devon; Fredericton, New Brunswick; Hay and Shrewsbury, on the Welsh border; Windsor, Ontario",
       "lede": "National Service, cookhouses, the H-bomb tests, Singapore under the RAF, and the ten-pound passage to a new country.",
       "text": [
         "Brian Bishop was born in February 1936. Every British man born then was liable for National Service at eighteen, so 1954 to 1956 is the window in which he would have been called up. The family says he was a cook in the air force and that he was present at British nuclear tests. Britain's hydrogen bomb trials, Operation Grapple, were run from Christmas Island in 1957 and 1958, and the airfield there was run by the RAF. An RAF cook at Grapple is a coherent story. No service record has been seen, so it is written here as the family's story, not as fact.",
         "The family also lived in Singapore 'when the children were young'. The RAF kept large stations there, at Changi, Tengah and Seletar, until 1971, with married quarters and schools for families. That fits a serviceman's posting in the 1960s. Again, no record, so no year is given.",
         "In Whitstable, the family building and undertaking business that had started with Wallace Camburn was sold by Wallace Harvey's uncles in 1945. The oyster trade was a shadow of its Victorian self. The North Sea flood of 31 January 1953 put the harbour streets under water.",
         "Across these years a flow of British families went to New Zealand on assisted passages. The file does not say how or when the Bishops went. It says only that they died in Christchurch.",
-        "Mary Holmes married Brian Bishop in the Totnes district in 1956, aged 18, and at some date not in the file they went to New Zealand. Her parents stayed in Devon and died at Torbay in 1978 and 1981. In Canada, Ferne Stevens went back to Fredericton in 1960, the year her mother died, and became head nurse of pediatrics at the Victoria Public Hospital; her son Glenn was fifteen."
+        "Mary Holmes married Brian Bishop in the Totnes district in 1956, aged 18, and at some date not in the file they went to New Zealand. Her parents stayed in Devon and died at Torbay in 1978 and 1981. In Canada, Ferne Stevens went back to Fredericton in 1960, the year her mother died, and became head nurse of pediatrics at the Victoria Public Hospital; her son Glenn was fifteen.",
+        "In Wales, Ernest Millington was born in 1945, the son, probably, of John and Marjorie Millington, who had married at Hay. His grandfather Cyril died in Shrewsbury in 1958, and his mother Marjorie at Hay in 1964, aged only 49. At some date the file does not give, Ernest went to Ontario. In Windsor, across the river from Detroit, Glenn Stevens grew up in a car town: the Ford strike of 1945, the year he was born, won Canadian workers the union dues check-off."
       ],
       "senses": {
         "sound": "Jet engines, the wireless, the clatter of a service cookhouse.",
@@ -242,13 +248,14 @@
       "from": 1914,
       "to": 1944,
       "palette": "silver",
-      "place": "Whitstable, Ash and Canterbury, Kent; Newton Abbot and Totnes, Devon; Chipman, New Brunswick; Windsor, Ontario",
+      "place": "Whitstable, Ash and Canterbury, Kent; Newton Abbot and Totnes, Devon; Chipman, New Brunswick; Windsor, Ontario; Swindon, Wiltshire; Forden and Hay, on the Welsh border",
       "lede": "A farm at Paramour Street, a father dead at 42, a return to the family firm, and a town in the front line of the air war.",
       "text": [
         "In 1917, with the war on and food short, Thomas Philip Harvey moved his family from Whitstable to a farm at Paramour Street, Ash, in the flat country near Sandwich. The Women's Land Army was being formed that year and every acre was being pushed to grow more. Wallace Harvey was eleven. He would have walked to the village school, or been sent to Sandwich.",
         "Thomas Philip died in February 1925, aged 42, his death registered in the Eastry district that covered Ash. He was buried in Whitstable Cemetery. By 1927 the family was back in Whitstable, and Wallace, now 21, was in the building and undertaking business his grandfather had founded. Wallace Camburn, the founder, was still alive and in his seventies.",
         "Brian Bishop was born in February 1936, the year of the Jarrow march and the first BBC television service. He was three when the war began, nine when it ended, a wartime child who grew up on ration books.",
         "On the night of 31 May 1942 Canterbury's centre burned in a Baedeker raid. Whitstable, under the bomber route to London, was in the front line through the whole war. Wallace Camburn died in Whitstable in May 1943, aged 90, having seen the oyster town become a seaside town and the sailing smacks give way to motor boats. In 1945 his sons sold the business.",
+        "Two weddings in 1912 began the line of Elodie's mother's birth family. At Forden, in Montgomeryshire, Cyril Millington, born in Cirencester, married Rhoda Owen, the adopted daughter of Maurice and Mary Owen of Llandyssil; their son John was born at Forden the next year. In Swindon, the Great Western Railway's town, Albert Griffiths, a Bristol shoemaker's son, married Ellen Kemp, and their daughter Marjorie was born in 1915. John Millington and Marjorie Griffiths married at Hay-on-Wye in 1935. In February 1939 Ed and Evaline Hodges had a daughter, Daphne; her sister Carol would one day raise Elodie's mother.",
         "In Devon, Ernest Holmes and Charlotte Nathan married in the Newton Abbot district in 1924, and their daughter Mary was born in the Totnes district in the last quarter of 1937. In New Brunswick, Ferne Glenn was born at Chipman in 1920, the sixth of ten children on the Salmon River, trained as a nurse and went to Windsor, Ontario, in the war; her son Glenn was born there in July 1945, two months after the war in Europe ended. Charles Nathan, the Teignmouth fisherman, died in the month the second war began."
       ],
       "senses": {
@@ -395,13 +402,14 @@
       "from": 1875,
       "to": 1913,
       "palette": "sepia",
-      "place": "Whitstable and Womenswold, Kent; Teignmouth and Exeter, Devon; Chipman and Saint John, New Brunswick",
+      "place": "Whitstable and Womenswold, Kent; Teignmouth and Exeter, Devon; Chipman and Saint John, New Brunswick; Swindon and Cirencester; Montgomeryshire",
       "lede": "Wallace Camburn's workshop makes houses and coffins. Julia marries Thomas Philip. A boy called Wallace is born in 1906.",
       "text": [
         "Wallace Camburn, a carpenter of 18 in the 1871 census, married Fanny Kemp in 1875 and set up as a builder and undertaker. In a small town the same joiner's shop made window frames, staircases and coffins, and the man who built your house buried you. His daughter Julia was born in 1876.",
         "The 1898 Medical Officer of Health's report on Whitstable (quoted on the Whitstable stop of this walk) describes a town of about 6,000 with influenza and measles in the spring, a water company laying mains, and a sailor with enteric fever off a ship in the harbour. The oyster company employed about 120 men, and 300 dredgers and flatsmen worked 80 smacks.",
         "Julia Camburn married Thomas Philip Harvey in the autumn of 1905, in the Blean district. Wallace Harvey was born in Whitstable about eight months later, in 1906. The Whitstable of his childhood had the Crab and Winkle railway, gaslight, the oyster season starting on Partridge Day, and the beginnings of a summer trade in visitors to Tankerton.",
-        "In 1876 Charles Harvey married Fanny Jenner at Womenswold; their son Thomas Philip, born 1882, would marry into the Camburn firm. In 1886 Charles Nathan, fisherman, married Annie Hope from Anglesey at Newton Abbot; their daughter Charlotte was born at Teignmouth in 1901. In 1891 William Henry Holmes, bricklayer, married Eliza Radford at Sidmouth, and their son Ernest was born in St Thomas, Exeter, in 1900. Across the Atlantic, Leslie Glenn married Bella Carlin at Saint John in 1907 and took her home to Chipman. Four weddings, four parishes, and the two lines that would become Mary's and Skye's."
+        "In 1876 Charles Harvey married Fanny Jenner at Womenswold; their son Thomas Philip, born 1882, would marry into the Camburn firm. In 1886 Charles Nathan, fisherman, married Annie Hope from Anglesey at Newton Abbot; their daughter Charlotte was born at Teignmouth in 1901. In 1891 William Henry Holmes, bricklayer, married Eliza Radford at Sidmouth, and their son Ernest was born in St Thomas, Exeter, in 1900. Across the Atlantic, Leslie Glenn married Bella Carlin at Saint John in 1907 and took her home to Chipman. Four weddings, four parishes, and the two lines that would become Mary's and Skye's.",
+        "In the same years the Welsh-border line was gathering. Cyril Millington was born in Cirencester in 1879. Albert Griffiths was born at Wincanton in 1886 and grew up at Rushy Platt in Swindon, where his father John, from Bristol, made shoes. Ellen Selina Kemp, born that same year at Waltham Cross, was living by 1891 in Catherine Street, Swindon, with her mother Tomozine and a stepfather. And in 1891 a widow named Mary Owen, at Green Lane, Bolbro, in the parish of Llandyssil, had with her 'Rhoda W. Owen, adopted daughter, 1', born at Seaforth, near Liverpool. Rhoda's birth parents are not known."
       ],
       "senses": {
         "sound": "Hammers and saws in the yard, the harbour railway, hymns at the cemetery.",

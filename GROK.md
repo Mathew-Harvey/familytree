@@ -15,7 +15,8 @@ This file is the contract between the research side (Grok, pushing findings on f
 | `data/lives/<id>.json` | Per-person "Life and times": known facts, labelled inferences, an imagined scene, dated world events, quotes, pictures, films. | Either side. |
 | `data/lives/index.json` | The list of life files. Add the id when you add a file. | Whoever adds a life. |
 | `data/imagined.json` | Optional AI-generated clips, keyed by id without `@`: imagined from the record, or made from a family photo (`kind: "photo"`, for the living too). | Whoever makes a clip. |
-| `js/worlds.js` | Place chapters (Whitstable, Canterbury, Christchurch, Singapore and the rest). | Site. Propose text changes in a PR; the structure is code. |
+| `js/worlds.js` | Place chapters (Perth and Mandurah, Whitstable, Womenswold, Teignmouth, Sidmouth, the Welsh border, Swindon, Chipman and the Salmon River, Ontario, Christchurch and the rest). | Site. Propose text changes in a PR; the structure is code. |
+| `data/stories.json` | Written stories, one or more per line of the family. Every sentence from the file, with its certainty. | Either side. |
 | `assets/images/` + `assets/credits.json` + `assets/CREDITS.md` | Every picture and its licence. | Whoever adds a picture. |
 
 The browser reads all of these at load time. There is no build step. Push a data change and the site shows it.

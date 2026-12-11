@@ -45,13 +45,15 @@ Brian Bishop’s death, burial, and the cemetery occupation “Chef Lecturer” 
 
 ## The walk back through time
 
-Beyond the record, the site is a "multimedia walk back through time": nine eras from Elodie's Christchurch to a Kentish parish in the 1670s, the trades people did, a lifelines chart, and for each deceased person a "Life and times" page. All of that content lives in plain JSON under `data/` so that research can update it without touching code:
+Beyond the record, the site is a "multimedia walk back through time": nine eras from Elodie's Perth and Mandurah to a Kentish parish in the 1670s, the trades people did, a lifelines chart, and for each deceased person a "Life and times" page. All of that content lives in plain JSON under `data/` so that research can update it without touching code:
 
 | File | Holds |
 | --- | --- |
 | `data/eras.json` | The eras: years, palette (`colour`, `kodachrome`, `silver`, `sepia`, `engraving`), text, senses, world events, pictures and films. |
 | `data/trades.json` | Each occupation: a working day, pay, risks, sources, pictures and films, and who held it (recorded or inferred). |
 | `data/lives/<id>.json` | Per person: `known` (sourced, with confirmed/probable/guess), `inferred` (with a basis and likely/possible/family story), an imagined `vignette`, `world` events, `quotes`, pictures, films. |
+| `data/stories.json` | The Stories pages: one or more written stories for every line of the family (the oyster town, the downs, Teignmouth, Sidmouth, Devon to Christchurch, the Salmon River, the head nurse, Rhoda, where the lines meet). Each keeps the file's certainty and lists the people it names. |
+| `data/film.json` | The film "Where you come from": its chapters in `assets/film/` (video, subtitles), poster, and how it was made. Written by `python3 film/build.py --publish`; see `film/README.md`. |
 
 The site never shows an inference as a fact: every inferred line is labelled and says why. See `GROK.md` for the full contract and `scripts/validate.mjs` for the checks.
 
@@ -72,7 +74,7 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 | `js/motion.js` | View Transitions between pages, the fan glide, and the glow along a lineage. |
 | `js/kinship.js` | Kinship to Elodie from GEDCOM links only ("Birth grandmother", "Emma's husband"). |
 | `assets/vendor/` | Third-party code kept with the site, with its licence and checksum (3d-force-graph, MIT). |
-| `js/main.js` | Pages: record, people, timeline, stories, questions; routing. |
+| `js/main.js` | Pages: record, people, timeline, stories, the film, questions; routing. Elodie's page opens with "Where you come from": each grandparent's line, how far back it reaches, the countries, and the ancestors found in each generation. |
 | `js/journey.js` | The walk back through time: scroll-driven eras, picture reels, film grids. |
 | `js/trades.js` | The trades index and trade pages. |
 | `js/lifelines.js` | The lifelines chart, 1670 to 2030. |
@@ -87,6 +89,8 @@ Pictures come from Wikimedia Commons, Wellcome Collection (public domain, via II
 | `scripts/validate.mjs` | Checks eras, trades, lives and credits against the GEDCOM and the images folder. |
 | `scripts/clip-posters.mjs` | A still of each clip's wave, for its light in Deep time: `node scripts/clip-posters.mjs` makes the missing ones (`assets/films/posters/`). The clip scripts call it for each clip they make. |
 | `GROK.md` | The contract for research contributions: files, rules, branches. |
+| `film/` | The film's script (`script.json`) and its build (`graphics.mjs`, `build.py`). See `film/README.md`. |
+| `assets/film/` | The film's chapters at 720p, their subtitles and the poster. |
 | `assets/images/` | Photographs stored with the site. |
 | `family-photos/` | The family's own photos, from which the photo clips are made, named by record id. In the repository by the family's leave; the Pages workflow leaves the folder out of the website (with **Source** set to **GitHub Actions**, below). |
 | `assets/brand/` | The app icons and the picture shown when a link is shared (`og:image` in `index.html`, which needs the site's full address: change it there if the site moves). |
@@ -142,6 +146,8 @@ An AI-generated clip can be shown in place of the drawn film. `node scripts/vide
 Movement follows `prefers-reduced-motion`: with it on, views jump instead of gliding.
 
 ### The map
+
+The gazetteer in `js/gedcom.js` knows every place the file names, in England, Wales, Ireland, Canada, New Zealand and Australia. A living person appears only at a birthplace the family chose to share, with no date and no line.
 
 A line is drawn only between places named for the same deceased person, in the order of those facts, and only when both are in the gazetteer. The line is not a journey. Singapore is a marker with no line, because it appears only in an unverified note. Totnes, Teignmouth, Newton Abbot, Sidmouth, and Vancouver are named in the file and are family places. Australia and Dunedin are not named, so no path runs through them.
 

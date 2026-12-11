@@ -544,6 +544,64 @@
           "caption": "The port city where Leslie Glenn and Bella Carlin married in 1907."
         }
       ]
+    },
+    {
+      "id": "shoemaker",
+      "title": "Shoemaker",
+      "era": "1850s–1900s",
+      "recordedFor": [
+        "@I115@",
+        "@I128@"
+      ],
+      "inferredFor": [],
+      "summary": "Two men in the file made and mended boots and shoes, in two very different towns. Robert Hope, shoemaker, of the Green, Beaumaris, is named as the father when his daughter Ann Jane was baptised there in October 1865; that she is the Annie Hope who later married a Teignmouth fisherman is probable, not proved. John Griffiths, born in Bristol about 1861, was a shoemaker of 30 at Rushy Platt, Swindon, in the 1891 census, with his wife Alice and four children; that he is the father of the Albert Griffiths who married at Swindon in 1912 is probable. Their working years are the years when boots stopped being made by hand in every town and began to come from factories.",
+      "day": [
+        "At the bench by the window for the light, sitting low, the work held on the knee or on a last. A shoemaker working for himself in a small town opened early and worked as long as there was daylight and custom.",
+        "Making a pair by hand: the leather cut from the hide with a knife, the sole soaked and beaten hard on a lapstone, the upper stitched, the sole sewn to it with an awl and waxed thread pulled tight with both arms, then the heel built up and nailed, and the edges trimmed and blacked.",
+        "Much of the day was repairs: new soles and heels, patches, hobnails for working boots. In a small county town with farms round it, and in a railway town of men walking to the works, boots were worn hard.",
+        "By the later nineteenth century ready-made boots from the factories of Northampton, Leicester and other towns were sold in the shops, and many town shoemakers lived more and more by mending them."
+      ],
+      "risks": "Long hours bent over the work, with the last pressed against the body; the hollow it could wear in the breastbone was known as 'cobbler's chest'. Poor light, strained eyes, and a sedentary life in a damp workshop. A man on his own account depended on custom and credit, and factory boots undercut the hand trade.",
+      "pay": "Paid by the pair or by the job, not by the week. A journeyman made up work for a master at piece rates; a man with his own bench lived on what came through the door, and repairs paid less than new work. The file gives no figures for either man.",
+      "sources": [
+        "Beaumaris baptism register, 12 October 1865: Ann Jane, daughter of Robert Hope, shoemaker, of the Green (FreeREG)",
+        "Beaumaris marriage register, 22 December 1864: Robert Hope and Elizabeth Davey (FreeREG)",
+        "1891 census, 21 Rushy Platt, Swindon (FreeCEN)",
+        "1901 census, Swindon (FamilySearch, as relayed)",
+        "General history of the trade: hand tools, the last and the lapstone, piece rates, and the coming of the factory boot"
+      ],
+      "images": [
+        "trades-etching-1.jpg",
+        "beaumaris-from-bulkeley-park-c1860.jpg",
+        "swindon-new-swindon-institution-1854.jpg"
+      ],
+      "films": []
+    },
+    {
+      "id": "gardener",
+      "title": "Gardener",
+      "era": "1840s–1880s",
+      "recordedFor": [
+        "@I107@"
+      ],
+      "inferredFor": [],
+      "summary": "Samuel Jenner is called a gardener, of Howletts, in the Bekesbourne baptism registers from 1847 to 1859, when his children were baptised there. Howletts was a country house in its own grounds at Bekesbourne, a few miles south-east of Canterbury. The register gives his trade and his abode; it does not name an employer, so that he worked in the gardens of the house is the likeliest reading, not a record. He was probably born about 1823 at St Stephen's (Hackington), Canterbury. His first wife Eliza, of Howletts, was buried at Bekesbourne in May 1854, aged 35. His daughter Fanny, probably, married Charles Harvey at Womenswold in 1876.",
+      "day": [
+        "Up at first light, earlier in summer. In a country-house garden the men worked under a head gardener; the young ones, journeymen and garden boys, often lodged together in a bothy by the walled garden.",
+        "The kitchen garden fed the house: vegetables in rotation all year, fruit trained on the warm walls, hotbeds of fermenting manure under glass frames to bring on early salads and melons. Digging, trenching, sowing, pricking out, and watering by can.",
+        "Glasshouses grew grapes, peaches and flowers for the house. The duty on glass was abolished in 1845, glass grew cheaper, and glasshouses multiplied in the years the file finds Samuel Jenner at Howletts. In winter their stoves had to be stoked, and on frosty nights someone sat up with them.",
+        "Lawns were mown with the scythe early in the day, while the dew was on the grass, though mowing machines were coming in; walks were raked and edges cut, and in the 1850s and 1860s the fashion was for bright bedding plants set out in patterns each summer."
+      ],
+      "risks": "Cold, wet and heavy work in all weathers; backs and knees worn out by digging. Tobacco smoke and nicotine washes were used against pests under glass, and arsenical sprays later in the century. A gardener could be dismissed at the owner's word, and where a cottage went with the place, it went with the job.",
+      "pay": "An under-gardener earned roughly a labourer's wage, sometimes with a cottage, vegetables or a bed in the bothy; a head gardener earned more, with a house. The file gives no figure for Samuel Jenner.",
+      "sources": [
+        "Bekesbourne baptism registers, 1847–1859, naming Samuel Jenner, gardener, of Howletts (FreeREG)",
+        "Bekesbourne burial register, 14 May 1854: Eliza Jenner of Howletts, aged 35 (FreeREG)",
+        "Tunstall christening of Fanny Jenner, 1846, and the 1851, 1861 and 1871 censuses (FamilySearch, as relayed)",
+        "J. C. Loudon, An Encyclopaedia of Gardening (1822, and later editions), for a gardener's work in his time"
+      ],
+      "images": [],
+      "films": []
     }
   ]
 }

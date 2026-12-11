@@ -32,10 +32,15 @@ let shore = null;
 let shoreOn = false;
 
 const WORLD_EVENTS = [
+  { sort: 18290812, year: "1829", title: "Perth is founded", text: "12 August 1829, the capital of the new Swan River Colony, on Whadjuk Noongar country. Elodie was born in Subiaco, Perth, long afterwards.", chapter: "perth-mandurah" },
+  { sort: 18430102, year: "1843", title: "The Great Western Railway's works open at Swindon", text: "The works made New Swindon a railway town. The Griffiths and Kemp families in this archive lived there; the file records no railway job for them.", chapter: "swindon" },
+  { sort: 18470601, year: "1847", title: "The Famine year at Saint John", text: "Thousands of Irish emigrants reached Saint John, New Brunswick, in 1847, many held on Partridge Island in quarantine. Matthew Glenn, born in Ireland in 1816, came to New Brunswick at a date the file does not give.", chapter: "new-brunswick" },
   { sort: 18370701, year: "1837", title: "Civil registration begins in England and Wales", text: "1 July 1837. Births, marriages, and deaths start to be indexed by quarter. Many dates in this archive are those index entries. The index is not a parish register.", chapter: "blean" },
+  { sort: 18670701, year: "1867", title: "Confederation of Canada", text: "1 July 1867. New Brunswick, home of the Glenns of Chipman, is one of the four founding provinces.", chapter: "new-brunswick" },
   { sort: 18710402, year: "1871", title: "Census of England and Wales", text: "Taken on 2 April 1871. A Whitstable household in this archive is listed in it. The census is a national count, not a family diary.", chapter: "whitstable" },
   { sort: 19060210, year: "1906", title: "HMS Dreadnought is launched", text: "The ship that reset the naval race. World history in the year a birth in this archive is also recorded. They are not the same event." },
   { sort: 19140728, year: "1914", title: "The First World War begins", text: "Britain entered the war in August 1914. World history, not a service record." },
+  { sort: 19160901, year: "1916", title: "Berlin, Ontario, becomes Kitchener", text: "In the war the town of Berlin took a new name, after Lord Kitchener. Elodie's mother was born there, long afterwards.", chapter: "ontario" },
   { sort: 19181111, year: "1918", title: "The Armistice", text: "11 November 1918. The influenza pandemic was moving through the same years." },
   { sort: 19260504, year: "1926", title: "The General Strike in Britain", text: "May 1926. A national event, not a family one." },
   { sort: 19310101, year: "1931", title: "Last passenger train to Whitstable", text: "Passenger services on the Canterbury and Whitstable Railway ended on 1 January 1931.", chapter: "whitstable" },
@@ -45,10 +50,12 @@ const WORLD_EVENTS = [
   { sort: 19420504, year: "1942", title: "Exeter is bombed", text: "May 1942, one of the Baedeker raids. Exeter is not a place in the family file.", chapter: "exeter" },
   { sort: 19420601, year: "1942", title: "Canterbury is bombed", text: "The night of 31 May to 1 June 1942. Much of the centre burned. The cathedral stood. City history.", chapter: "canterbury" },
   { sort: 19450508, year: "1945", title: "Victory in Europe", text: "8 May 1945." },
+  { sort: 19450912, year: "1945", title: "The Ford strike at Windsor, Ontario", text: "September to December 1945. Its settlement, the Rand formula, shaped Canadian unions for decades. Glenn Stevens had been born in Windsor that July.", chapter: "ontario" },
   { sort: 19480705, year: "1948", title: "The National Health Service begins", text: "5 July 1948, in Britain." },
   { sort: 19530201, year: "1953", title: "The North Sea flood", text: "31 January and 1 February 1953. East-coast towns, Whitstable among them, were flooded.", chapter: "whitstable" },
   { sort: 19530602, year: "1953", title: "Coronation of Elizabeth II", text: "2 June 1953." },
   { sort: 19540910, year: "1954", title: "Christchurch runs its last timetabled tram", text: "10 September 1954. A heritage line came back long afterwards.", chapter: "christchurch" },
+  { sort: 19570515, year: "1957", title: "Operation Grapple", text: "Britain's hydrogen bomb trials in the Pacific, 1957 and 1958, run from Christmas Island. The family says Brian Bishop, an RAF cook, was at Britain's nuclear tests, most likely these; no service record has been seen." },
   { sort: 19600601, year: "1960", title: "Television begins in New Zealand", text: "A national start, not a date from the family file.", chapter: "christchurch" },
   { sort: 19650104, year: "1965", title: "The University of Kent at Canterbury is chartered", text: "4 January 1965. The honorary degree in this archive is dated 1995, thirty years later.", chapter: "canterbury" },
   { sort: 19650809, year: "1965", title: "Singapore becomes an independent republic", text: "9 August 1965. Public history of the city named only in an unverified story.", chapter: "singapore" },
@@ -56,6 +63,7 @@ const WORLD_EVENTS = [
   { sort: 19730101, year: "1973", title: "Britain joins the European Communities", text: "1 January 1973." },
   { sort: 20100904, year: "2010", title: "The Darfield earthquake", text: "4 September 2010, Canterbury, New Zealand. A death in this archive is dated 16 August 2010, before this quake.", chapter: "christchurch" },
   { sort: 20110222, year: "2011", title: "The Christchurch earthquake", text: "22 February 2011. Buildings fell, including the cathedral tower. City history.", chapter: "christchurch" },
+  { sort: 19621122, year: "1962", title: "Perth hosts the Commonwealth Games", text: "The British Empire and Commonwealth Games, Perth, November 1962. City history.", chapter: "perth-mandurah" },
   { sort: 20200311, year: "2020", title: "Covid-19 is called a pandemic", text: "The World Health Organization’s description, 11 March 2020. World history." },
 ];
 
@@ -630,6 +638,99 @@ function filmButton(id, { label = "Play their film", quiet = false, icon = false
   return `<button type="button" class="button${quiet ? " button-quiet" : ""} button-film" data-film="${esc(id)}"><span class="button-film-icon" aria-hidden="true"></span>${esc(label)}</button>`;
 }
 
+/** What the family told of a living person (their work, a club), from the public notes, without dates or places. */
+function familyTells(person) {
+  if (!person.living || !person.narrative?.body || person.narrative.heading !== person.displayName) return [];
+  return person.narrative.body.split("\n")
+    .map((line) => line.replace(/^\s*-\s*/, "").trim())
+    .filter((line) => line && !/^living\b|^clip on the site|@I\d+@|\d{4}/i.test(line.replace(/\s*\((?:mat|as told)[^)]*\)\s*\.?$/i, "")))
+    .map((line) => line.replace(/\s*\((?:mat|as told)[^)]*\)\s*\.?$/i, "").replace(/\.?$/, "."));
+}
+
+// Elodie's page is the front door: each grandparent's line, how far back it reaches, and where it came from.
+const COUNTRY_OF = [
+  [/wales|anglesey|montgomeryshire|brecknockshire/i, "Wales"],
+  [/ireland/i, "Ireland"],
+  [/new brunswick|nova scotia|ontario|british columbia|canada/i, "Canada"],
+  [/new zealand/i, "New Zealand"],
+  [/australia/i, "Australia"],
+  [/england|kent|devon|dorset|wiltshire|somerset|gloucestershire|hertfordshire|shropshire|surrey|bristol/i, "England"],
+];
+function countryOf(place) {
+  return COUNTRY_OF.find(([test]) => test.test(place || ""))?.[1] || "";
+}
+function lineAncestors(startId) {
+  const seen = new Map();
+  const walk = (id, gen) => {
+    if (!id || seen.has(id)) return;
+    seen.set(id, gen);
+    for (const parent of p(id)?.parents || []) walk(parent.id, gen + 1);
+  };
+  walk(startId, 0);
+  return [...seen.entries()].map(([id, gen]) => ({ person: p(id), gen })).filter((item) => item.person);
+}
+function earliestYear(person) {
+  const years = person.publicFacts.filter((fact) => ["BIRT", "BAPM", "CHR"].includes(fact.tag) && fact.date?.year).map((fact) => fact.date.year);
+  return years.length ? Math.min(...years) : null;
+}
+function rootHub(root) {
+  const grand = [];
+  for (const parentLink of root.parents) {
+    const parent = p(parentLink.id);
+    for (const link of parent?.parents || []) {
+      const person = p(link.id);
+      if (person) grand.push({ person, via: parent, pedi: link.pedi });
+    }
+  }
+  const stories = content.stories || [];
+  const cards = grand.map(({ person, via, pedi }) => {
+    const line = lineAncestors(person.id);
+    const dead = line.filter((item) => !item.person.living);
+    const surnames = [...new Set(dead.map((item) => item.person.surn).filter((name) => name && !/unknown/i.test(name)))];
+    const oldest = dead.map((item) => ({ ...item, year: earliestYear(item.person) })).filter((item) => item.year).sort((a, b) => a.year - b.year)[0];
+    const countries = [...new Set(line.flatMap((item) => [item.person.living ? item.person.sharedBirthplace : birthFact(item.person)?.place, ...item.person.publicFacts.map((fact) => fact.place)]).map(countryOf).filter(Boolean))];
+    const ids = new Set(line.map((item) => item.person.id));
+    const told = stories.filter((story) => (story.people || []).some((id) => ids.has(id)) && story.id !== "the-lines-meet");
+    const role = pedi === "adopted" ? "raised" : pedi === "birth" ? "birth" : "";
+    const who = `${via.displayName}'s ${role === "birth" ? "birth " : role === "raised" ? "" : ""}${person.sex === "F" ? "mother" : "father"}`;
+    return `<article class="hub-card">
+      <p class="kicker">${esc(who)}</p>
+      <h3>${personLink(person.id)}${filmFor(person) ? filmButton(person.id, { icon: true, inline: true }) : ""}</h3>
+      <p class="fine">${esc(kinText(person.id) || "")}${person.living ? "" : ` · ${esc(person.years)}`}</p>
+      ${surnames.length ? `<p><span class="hub-label">Names on this line</span> ${surnames.map(esc).join(", ")}</p>` : ""}
+      ${oldest ? `<p><span class="hub-label">Furthest back</span> <a href="#/person/${encodeURIComponent(oldest.person.id)}">${esc(oldest.person.displayName)}</a>, ${esc(oldest.year)}, ${esc(oldest.gen + 2)} generations above Elodie</p>` : ""}
+      ${countries.length ? `<p><span class="hub-label">From</span> ${countries.map(esc).join(", ")}</p>` : ""}
+      ${told.length ? `<p class="hub-stories">${told.map((story) => `<a href="#/story/${esc(story.id)}">${esc(story.title)}</a>`).join(" · ")}</p>` : ""}
+    </article>`;
+  }).join("");
+  // Ancestors known in each generation. Her mother was adopted, so a generation can hold more than 2ⁿ.
+  const depths = new Map();
+  for (const item of lineAncestors(root.id)) {
+    if (item.gen === 0) continue;
+    depths.set(item.gen, (depths.get(item.gen) || 0) + 1);
+  }
+  const maxGen = Math.max(0, ...depths.keys());
+  const bars = Array.from({ length: maxGen }, (_, i) => i + 1).map((gen) => {
+    const known = depths.get(gen) || 0;
+    const label = gen === 1 ? "Parents" : gen === 2 ? "Grandparents" : gen === 3 ? "Great-grandparents" : `${gen - 2}× great`;
+    return `<li><span class="gen-label">${esc(label)}</span><span class="gen-bar"><span style="width:${Math.min(100, (known / Math.max(...depths.values())) * 100)}%"></span></span><span class="gen-count">${known}</span></li>`;
+  }).join("");
+  const allCountries = [...new Set(lineAncestors(root.id).flatMap((item) => [item.person.living ? item.person.sharedBirthplace : "", ...item.person.publicFacts.map((fact) => fact.place)]).map(countryOf).filter(Boolean))];
+  return `<section class="root-hub" aria-labelledby="hub-title">
+    <div class="hub-intro">
+      <h2 id="hub-title">Where you come from</h2>
+      <p>Four grandparents' lines meet in Elodie, and through her mother's adoption, two families on her mother's side: the one that raised Skye and the one she was born into. Between them they reach back ${maxGen} generations, to the 1600s, across ${allCountries.length} countries: ${allCountries.map(esc).join(", ")}.</p>
+      <p><a class="button button-film-page" href="#/film">Watch the film: Where you come from</a> <a class="button button-quiet" href="#/stories">Read the stories</a></p>
+    </div>
+    <div class="hub-grid">${cards}</div>
+    <div class="hub-gens">
+      <h3>Ancestors found, generation by generation</h3>
+      <ol class="gen-bars">${bars}</ol>
+      <p class="fine">Counted from the family file, birth and adoptive lines both. A full generation of ancestors doubles each step back; the gaps are people nobody has found yet. <a href="#/questions">Open questions</a>.</p>
+    </div>
+  </section>`;
+}
+
 function personArticle(person, { compact = false } = {}) {
   const isRoot = person.id === archive.rootId;
   const birth = person.living ? null : birthFact(person);
@@ -641,6 +742,8 @@ function personArticle(person, { compact = false } = {}) {
   const status = person.living
     ? `<p class="person-status">Shown by given name only. Dates and surnames are not in the public file, and none are added here.${person.sharedBirthplace ? ` Born in ${esc(person.sharedBirthplace)}, a place the family chose to share.` : ""}</p>`
     : "";
+  const tells = familyTells(person);
+  const toldHtml = tells.length ? `<p class="person-told"><span class="hub-label">As the family tells it</span> ${tells.map(esc).join(" ")}</p>` : "";
   const caption = person.narrative?.caption
     ? `<p class="caption-line">The written record heads this entry: ${esc(person.narrative.caption)}.</p>`
     : "";
@@ -649,7 +752,7 @@ function personArticle(person, { compact = false } = {}) {
   const narrative = person.narrative?.body && !person.living
     ? `<section class="narrative"><h2>In the written record</h2>${renderMd(tidyDraft(person.narrative.body), { level: 3 })}</section>`
     : "";
-  const story = compact ? "" : [extra, lifeHtml(person, content, { badge }), narrative, researchNotesHtml(person)].join("").trim();
+  const story = compact ? "" : [isRoot ? rootHub(person) : "", extra, lifeHtml(person, content, { badge }), narrative, researchNotesHtml(person)].join("").trim();
   const record = `<aside class="person-record" aria-labelledby="record-title">
       <h2 class="record-title" id="record-title" tabindex="-1">The record</h2>
       ${facts ? `<p class="fine">From the family file. Open a line to see why it is marked as it is, and its sources.</p><ul class="record-facts">${facts}</ul>` : ""}
@@ -666,6 +769,7 @@ function personArticle(person, { compact = false } = {}) {
       ${kinLine(person, "kin-line")}
       ${person.qualifier ? `<p class="fine">${esc(person.qualifier)}</p>` : ""}
       ${status}
+      ${toldHtml}
       ${aka}
       ${caption}
       ${personActions(person, { jump: Boolean(story) })}
@@ -1063,7 +1167,7 @@ function renderHome() {
   const generations = Math.max(0, ...depth.values());
   // Large landscape pictures only: the hero is screen-wide.
   // index.html asks early for the first of these when the site opens on the home page.
-  const heroReel = ["canterbury-cathedral-1890.jpg", "singapore-c1880-2.jpg", "lyttelton-nz.jpg", "christchurch-square-c1910.jpg"];
+  const heroReel = ["canterbury-cathedral-1890.jpg", "perth-from-kings-park-2023.jpg", "teignmouth-ness.jpg", "chipman-nb-railway-trestle-2010.jpg", "sidmouth-from-the-cliffs-1832.jpg", "mandurah-peel-inlet-2006.jpg"];
   const eraStrip = content.eras.map((era) => {
     const image = (era.images || [])[0];
     return `<a class="era-stop era-stop-${esc(era.palette)}" data-palette="${esc(era.palette)}" href="#/journey/${esc(era.id)}">
@@ -1079,11 +1183,15 @@ function renderHome() {
     <div class="hero-copy">
       <p class="eyebrow">${esc(latest)} back to ${esc(earliest ?? "")}${generations ? ` · ${generations} generations on file` : ""}</p>
       <h1>Where you come from</h1>
-      <p class="lede">A record of your family made only from the archive set aside for you, and around it the world each of them lived in: the oyster town, the carpenter's yard, the service cookhouse, the garden city.</p>
+      <p class="lede">A record of your family made only from the archive set aside for you, and around it the world each of them lived in: an oyster town in Kent, a fishing harbour in Devon, a river village in New Brunswick, a railway town and the Welsh border, a teaching kitchen in Christchurch, and the water at Mandurah, where you swim.</p>
       <div class="hero-doors">
+        ${content.film ? `<a class="hero-door hero-door-film" href="#/film">
+          <span class="hero-door-title">Watch the film <span class="card-arrow" aria-hidden="true">→</span></span>
+          <span class="hero-door-line">Where you come from: ${esc(Math.round(content.film.chapters.reduce((sum, chapter) => sum + (chapter.duration || 0), 0) / 60))} minutes, from the oldest names to the water at Mandurah.</span>
+        </a>` : ""}
         <a class="hero-door" href="#/journey">
           <span class="hero-door-title">Walk back through time <span class="card-arrow" aria-hidden="true">→</span></span>
-          <span class="hero-door-line">Nine stops, from Elodie's Christchurch to a Kentish parish in the 1670s.</span>
+          <span class="hero-door-line">Nine stops, from Elodie's Mandurah to a Kentish parish in the 1670s.</span>
         </a>
         <a class="hero-door" href="#/constellation">
           <span class="hero-door-title">Fly through deep time <span class="card-arrow" aria-hidden="true">→</span></span>
@@ -1110,14 +1218,15 @@ function renderHome() {
     <div class="era-strip">${eraStrip}</div>
   </section>
   <section class="card-grid card-grid-home">
-    ${card("#/journey", "The walk back", "Scroll from Elodie's Christchurch to a Kentish parish under William III. Colour fades to sepia to engraving. Every era says who in the family was alive, with film of the time.")}
+    ${card("#/journey", "The walk back", "Scroll from Elodie's Perth and Mandurah to a Kentish parish under William III. Colour fades to sepia to engraving. Every era says who in the family was alive, with film of the time.")}
     ${card("#/trades", "The trades", "Mariner, carpenter, builder and undertaker, farmer at Ash, RAF cook, chef lecturer, historian. What a day was like, what it paid, what it risked.")}
     ${card("#/tree", "The tree", "Elodie at the foot, close family around her. Cards are tinted by the era of a birth. Choose anyone and their line to Elodie lights up.")}
     ${card("#/fan", "The fan", "Every known ancestor in a half-circle, one ring a generation, coloured by era, by birthplace, or by how much the file knows.")}
     ${card("#/people", "The people", "Everyone in the file as a wall of cards: kinship to Elodie, trade, era and how much is recorded, with filters by line, era and place.")}
     ${card("#/lifelines", "Lifelines", "Every dated life on one chart, 1670 to 2030, with what is recorded drawn solid and what is assumed drawn faint.")}
-    ${card("#/worlds", "Places", "Whitstable, Canterbury, Christchurch, Singapore and the villages: photographs, film and the life of each town.")}
-    ${card("#/stories", "Two stories", "Wallace Harvey, Whitstable's historian, and Brian Bishop, the chef with a family story about Singapore and the bomb.")}
+    ${card("#/worlds", "Places", "Perth and Mandurah, Whitstable, Teignmouth, the Salmon River, the Welsh border, Christchurch and more: photographs, film and the life of each town.")}
+    ${card("#/stories", "Stories", "The oyster town, the blind fisherman of Teignmouth, the painters of Sidmouth, the Glenns of the Salmon River, Rhoda the adopted girl, and the rest: every line of the family, told from the record.")}
+    ${content.film ? card("#/film", "The film", "Where you come from: the whole family in one telling, from the oldest names in Kent to Elodie in Mandurah, with the clips of the people themselves.") : ""}
   </section>
   <section class="how">
     <h2>How to read it</h2>
@@ -1539,57 +1648,145 @@ function renderWorlds() {
   <div class="card-grid">${cards}</div>`;
 }
 
-const STORIES = [
-  {
-    id: "wallace",
-    find: isWallace,
-    image: "whitstable-map.jpg",
-    alt: "A 1938 plan of Whitstable harbour and the railway",
-    caption: "Plan of Whitstable Harbour and the railway, 1938. A map of the town, not a family document.",
-    summary: "Whitstable's historian. The file records the honorary Kent M.A. of 1995, with its source, and keeps beside it the family's memory of a Cambridge doctorate that no source supports.",
-  },
-  {
-    id: "brian",
-    find: isBrian,
-    image: "christchurch-square-c1910.jpg",
-    alt: "Cathedral Square, Christchurch, about 1910",
-    caption: "Cathedral Square, Christchurch, about 1910. The city, long before he lived there; not a picture of the family.",
-    summary: "A confirmed death and burial in Christchurch, and a cemetery occupation, Chef Lecturer. The air force, Singapore and the nuclear tests are family stories the file marks as unverified.",
-  },
-];
+// Written stories, from data/stories.json: one or more for every line of the family.
+function storyPeople(story) {
+  return (story.people || []).map((id) => p(id)).filter(Boolean);
+}
+
+function clock(seconds) {
+  const total = Math.max(0, Math.round(seconds || 0));
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
+}
+
+/** The film page: one player that runs the chapters in turn, a chapter list, and what it is made of. */
+function renderFilmPage() {
+  const film = content.film;
+  if (!film) {
+    return `<section class="page-head"><p class="kicker">A film for Elodie</p><h1>Where you come from</h1><p>The film is not in this copy of the site yet.</p></section>`;
+  }
+  let start = 0;
+  const chapters = film.chapters.map((chapter, i) => {
+    const at = start;
+    start += chapter.duration || 0;
+    return `<li><button type="button" class="film-chapter" data-chapter="${i}"><span class="film-chapter-time">${clock(at)}</span><span class="film-chapter-title">${esc(chapter.title)}</span>${chapter.years ? `<span class="film-chapter-years">${esc(chapter.years)}</span>` : ""}</button></li>`;
+  }).join("");
+  const first = film.chapters[0];
+  return `<article class="film-page">
+    <header class="film-head">
+      <p class="kicker">A film for Elodie · ${esc(clock(start))}</p>
+      <h1>${esc(film.title || "Where you come from")}</h1>
+      ${film.lede ? `<p class="lede">${esc(film.lede)}</p>` : ""}
+    </header>
+    <div class="film-stage">
+      <video id="film-video" controls playsinline preload="metadata" ${film.poster ? `poster="${esc(film.poster)}"` : ""} src="${esc(first.file)}">
+        ${first.subtitles ? `<track kind="subtitles" srclang="en" label="English" src="${esc(first.subtitles)}" default>` : ""}
+      </video>
+      <p class="film-now" aria-live="polite"><span class="fine">Chapter <span id="film-chapter-n">1</span> of ${film.chapters.length}</span> <strong id="film-chapter-name">${esc(first.title)}</strong></p>
+    </div>
+    <div class="film-below">
+      <section class="film-chapters-wrap" aria-labelledby="film-chapters-title">
+        <h2 id="film-chapters-title">Chapters</h2>
+        <ol class="film-chapters">${chapters}</ol>
+      </section>
+      <section class="film-about">
+        <h2>How it was made</h2>
+        ${(film.about || []).map((text) => `<p>${esc(text)}</p>`).join("")}
+        ${film.download ? `<p><a class="button button-quiet" href="${esc(film.download)}" download>Download the whole film</a></p>` : ""}
+        ${(film.credits || []).length ? `<details class="film-credits"><summary>Credits</summary><ul>${film.credits.map((line) => `<li>${esc(line)}</li>`).join("")}</ul></details>` : ""}
+      </section>
+    </div>
+  </article>`;
+}
+
+function wireFilmPage() {
+  const film = content.film;
+  const video = document.querySelector("#film-video");
+  if (!film || !video) return;
+  let current = 0;
+  const buttons = [...document.querySelectorAll(".film-chapter")];
+  const load = (i, play) => {
+    const chapter = film.chapters[i];
+    if (!chapter) return;
+    current = i;
+    video.querySelectorAll("track").forEach((track) => track.remove());
+    video.src = chapter.file;
+    if (chapter.subtitles) {
+      const track = Object.assign(document.createElement("track"), { kind: "subtitles", srclang: "en", label: "English", src: chapter.subtitles, default: true });
+      video.append(track);
+    }
+    document.querySelector("#film-chapter-n").textContent = String(i + 1);
+    document.querySelector("#film-chapter-name").textContent = chapter.title;
+    buttons.forEach((button, j) => button.setAttribute("aria-current", String(j === i)));
+    if (play) video.play().catch(() => {});
+  };
+  buttons.forEach((button) => button.addEventListener("click", () => {
+    load(Number(button.dataset.chapter), true);
+    video.scrollIntoView({ behavior: prefersReducedMotion() ? "instant" : "smooth", block: "center" });
+  }));
+  video.addEventListener("ended", () => {
+    if (current + 1 < film.chapters.length) load(current + 1, true);
+  });
+  buttons[0]?.setAttribute("aria-current", "true");
+  teardown.push(() => { video.pause(); video.removeAttribute("src"); video.load(); });
+}
 
 function renderStories() {
-  const cards = STORIES.map((story) => {
-    const person = archive.people.find(story.find);
-    if (!person) return "";
-    const kin = kinText(person.id);
-    return `<a class="story-card" href="#/story/${story.id}">
+  const stories = content.stories || [];
+  const cards = stories.map((story) => `<a class="story-card" href="#/story/${esc(story.id)}">
       ${figure(story.image, story.alt, story.caption, { className: "plate story-plate" })}
       <span class="story-card-body">
-        <span class="kicker">${esc([kin, person.years].filter(Boolean).join(" · "))}</span>
-        <span class="story-card-title">${esc(person.displayName)}</span>
-        <span class="story-card-text">${esc(story.summary)}</span>
-        <span class="story-card-more">Read the record</span>
+        <span class="kicker">${esc(story.kicker || "")}</span>
+        <span class="story-card-title">${esc(story.title)}</span>
+        ${story.line ? `<span class="story-card-line">${esc(story.line)}</span>` : ""}
+        <span class="story-card-text">${esc(story.summary || "")}</span>
+        <span class="story-card-more">Read the story</span>
       </span>
-    </a>`;
-  }).join("");
+    </a>`).join("");
   return `<section class="page-head">
-    <p class="kicker">Two records, told carefully</p>
+    <p class="kicker">${stories.length ? `${stories.length} stories, told carefully` : "Stories"}</p>
     <h1>Stories</h1>
-    <p>These pages gather what the archive already says about two people whose lives the family talks about most. They keep a conflict in view where the family remembers one thing and a source says another. They do not add a life that is not in the file.</p>
+    <p>Where Elodie comes from, line by line: the oyster town and the chalk downs of Kent, the fishing harbour and the resort in Devon, the Salmon River in New Brunswick, the Welsh border, and how they all meet in Mandurah. Every sentence comes from the family file and keeps its certainty: "probably" where the file says probable, "the family says" for a family story. Where a story moves into general history it says so.</p>
+    <p><a class="button button-film-page" href="#/film">Watch the film: Where you come from</a></p>
   </section>
-  ${cards ? `<div class="story-grid">${cards}</div>` : `<p>Neither person is in the current file, so no story is shown.</p>`}
+  ${cards ? `<div class="story-grid">${cards}</div>` : `<p>No stories are in this copy of the site.</p>`}
   <p class="fine story-note">Pictures on these pages are general history of the places. None is a picture of the family. <a href="#/credits">Picture credits</a>.</p>`;
 }
 
 function renderStory(which) {
-  const person = which === "brian"
-    ? archive.people.find(isBrian)
-    : archive.people.find(isWallace);
-  if (!person) {
-    return `<section class="page-head"><h1>Not in this file</h1><p>The current GEDCOM does not contain that person. The story is not shown, because the site does not keep a biography the file has dropped.</p></section>`;
+  const stories = content.stories || [];
+  const index = stories.findIndex((story) => story.id === which);
+  const story = stories[index];
+  if (!story) {
+    return `<section class="page-head"><h1>No such story</h1><p>That story is not in this copy of the site. <a href="#/stories">All the stories</a>.</p></section>`;
   }
-  return personArticle(person);
+  const people = storyPeople(story);
+  const chips = people.map((person) => `<li>${personLink(person.id)}${filmFor(person) || content.imagined?.has(person.id) ? filmButton(person.id, { icon: true, inline: true }) : ""}<span class="fine">${esc(kinText(person.id) || person.years || "")}</span></li>`).join("");
+  const record = story.personId && p(story.personId) ? `<a class="button button-quiet" href="#/person/${encodeURIComponent(story.personId)}">${esc(p(story.personId).displayName)}: the full record</a>` : "";
+  const prev = stories[index - 1];
+  const next = stories[index + 1];
+  return `<article class="story-page">
+    <header class="story-head">
+      <p class="kicker">${esc(story.kicker || "")}</p>
+      <h1>${esc(story.title)}</h1>
+      ${story.line ? `<p class="story-line">${esc(story.line)}</p>` : ""}
+      <p class="lede">${esc(story.summary || "")}</p>
+    </header>
+    ${figure(story.image, story.alt, story.caption, { className: "plate story-hero-plate", lazy: false })}
+    <div class="story-body">
+      <div class="story-text">${story.paragraphs.map((text) => `<p>${esc(text)}</p>`).join("")}</div>
+      <aside class="story-aside">
+        <h2>People in this story</h2>
+        <ul class="story-people">${chips}</ul>
+        ${record}
+        <p class="fine">Each name opens the person's record, where every fact carries its source and how sure it is.</p>
+      </aside>
+    </div>
+    <nav class="story-nav" aria-label="More stories">
+      ${prev ? `<a class="story-nav-prev" href="#/story/${esc(prev.id)}"><span class="fine">Previous</span>${esc(prev.title)}</a>` : "<span></span>"}
+      <a class="story-nav-all" href="#/stories">All the stories</a>
+      ${next ? `<a class="story-nav-next" href="#/story/${esc(next.id)}"><span class="fine">Next</span>${esc(next.title)}</a>` : `<a class="story-nav-next" href="#/film"><span class="fine">Then</span>Watch the film</a>`}
+    </nav>
+  </article>`;
 }
 
 const WITHHELD_LINE = /^\s*-\s*Living \(given name only; details withheld\)\.?\s*$/i;
@@ -1769,6 +1966,7 @@ function render() {
     else if (name === "map") html = renderMapPage();
     else if (name === "worlds") html = renderWorlds();
     else if (name === "world") html = chapterById(arg) ? chapterHtml(chapterById(arg)) : missing();
+    else if (name === "film") html = renderFilmPage();
     else if (name === "stories") html = renderStories();
     else if (name === "story") html = renderStory(arg);
     else if (name === "questions") html = renderQuestions(questionsMd);
@@ -1834,6 +2032,7 @@ function wire(name, arg, rest) {
     stopReels = wireReels(main, { interval: 6000 });
     wireMeet();
   }
+  if (name === "film") wireFilmPage();
   if (name === "people") wirePeople();
   if (name === "fan") wireFan(arg, rest);
   if (name === "tree") wireTree(arg);
@@ -2647,7 +2846,7 @@ function wireTimeline() {
   const row = (event, showYear) => {
     const year = `<span class="tl-year">${showYear ? esc(event.year) : `<span class="visually-hidden">${esc(event.year)}</span>`}</span>`;
     if (event.kind === "world") {
-      const chapter = event.chapter ? ` <a class="tl-chapter" href="#/world/${event.chapter}">Place chapter</a>` : "";
+      const chapter = event.chapter && chapterById(event.chapter) ? ` <a class="tl-chapter" href="#/world/${event.chapter}">Place chapter</a>` : "";
       return `<li class="tl-event tl-world">${year}<span class="tl-body"><span class="tl-tag">World</span> <strong class="tl-title">${esc(event.title)}</strong> <span class="tl-meta">${esc(event.text)}</span>${chapter}</span></li>`;
     }
     const { fact } = event;

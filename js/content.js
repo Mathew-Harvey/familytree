@@ -33,10 +33,12 @@ export async function loadContent() {
     const ids = Array.isArray(index?.ids) ? index.ids : [];
     return { ids, files: ids.map((id) => getJson(`data/lives/${encodeURIComponent(id)}.json`)) };
   }));
-  const [erasFile, tradesFile, imaginedFile, list] = await Promise.all([
+  const [erasFile, tradesFile, imaginedFile, storiesFile, filmFile, list] = await Promise.all([
     getJson("data/eras.json"),
     getJson("data/trades.json"),
     getJson("data/imagined.json"),
+    getJson("data/stories.json"),
+    getJson("data/film.json"),
     livesList,
   ]);
   const lives = new Map();
@@ -51,7 +53,10 @@ export async function loadContent() {
   const imagined = new Map(Object.entries(imaginedFile?.people || {})
     .filter(([, entry]) => entry && entry.video && entry.note && entry.credit)
     .map(([key, entry]) => [key.startsWith("@") ? key : `@${key}@`, entry]));
-  return { eras, trades, lives, imagined, erasById: new Map(eras.map((era) => [era.id, era])), tradesById: new Map(trades.map((trade) => [trade.id, trade])) };
+  const stories = Array.isArray(storiesFile?.stories) ? storiesFile.stories.filter((story) => story?.id && Array.isArray(story.paragraphs)) : [];
+  // The film "Where you come from": chapters played one after another, with subtitles.
+  const film = Array.isArray(filmFile?.chapters) && filmFile.chapters.length ? filmFile : null;
+  return { eras, trades, lives, imagined, stories, film, erasById: new Map(eras.map((era) => [era.id, era])), tradesById: new Map(trades.map((trade) => [trade.id, trade])) };
 }
 
 /** The longest life the site assumes when a birth or a death is missing. An assumption, never shown as a fact. */
