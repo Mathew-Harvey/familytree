@@ -1,0 +1,900 @@
+{
+  "title": "Where you come from",
+  "about": "The film 'Where you come from', for Elodie. Each beat is a picture with a line of the story, a clip of one of the family, a record transcribed, a map, or a card. Every line keeps the family file's certainty: probably, the family says, a guess. The lines are shown on screen; with a narrator's voice (film/build.py --voice) they are spoken instead and kept as subtitles. Pictures are from assets/images (credited in assets/credits.json); clips from assets/films (AI, labelled as the site labels them). Kinship words are Elodie's.",
+  "chapters": [
+    {
+      "id": "prologue",
+      "title": "For Elodie",
+      "music": {
+        "file": "NocturneOp62no2inEmajor.mp3",
+        "start": 0,
+        "gain": -16
+      },
+      "ambience": "sea",
+      "beats": [
+        {
+          "t": "text",
+          "text": "For Elodie",
+          "style": "dedication",
+          "dur": 4.5
+        },
+        {
+          "t": "clip",
+          "id": "I25",
+          "name": "Elodie",
+          "role": "",
+          "say": "Hello. I'm Elodie, and I swim for Mandurah."
+        },
+        {
+          "t": "map",
+          "view": "world",
+          "places": [
+            "whitstable",
+            "womenswold",
+            "teignmouth",
+            "sidmouth",
+            "beaumaris",
+            "forden",
+            "swindon",
+            "ireland",
+            "chipman",
+            "windsor",
+            "kitchener",
+            "vancouver",
+            "christchurch",
+            "perth"
+          ],
+          "glow": "perth",
+          "text": "Behind you stand ten generations: farm labourers and fishermen, a mariner, painters, a nurse, an undertaker who wrote history. They lived in seven countries, on three oceans."
+        },
+        {
+          "t": "text",
+          "text": "This is where they came from.",
+          "dur": 4
+        },
+        {
+          "t": "title",
+          "text": "Where you come from",
+          "sub": "A film for Elodie",
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "oyster-town",
+      "title": "The oyster town",
+      "years": "1692–1890",
+      "place": "Whitstable, Kent",
+      "line": "Your father's father's mother's people",
+      "music": {
+        "file": "MazurkaOp17no4inAminor.mp3",
+        "start": 0,
+        "gain": -17
+      },
+      "ambience": "sea",
+      "beats": [
+        {
+          "t": "card",
+          "n": 1
+        },
+        {
+          "t": "map",
+          "view": "kent",
+          "places": [
+            "whitstable",
+            "seasalter",
+            "blean",
+            "harbledown",
+            "canterbury"
+          ],
+          "glow": "whitstable",
+          "text": "On the north coast of Kent, where the Thames estuary opens to the sea, there is a small town that lived by oysters: Whitstable."
+        },
+        {
+          "t": "still",
+          "img": "whitstable-dredging-1891.jpg",
+          "text": "Dredgers worked the oyster beds by tide and season, and handed their rights on from father to son. One of the old dredging families was called Kemp."
+        },
+        {
+          "t": "still",
+          "img": "seasalter-church.jpg",
+          "text": "In 1727, an online family tree says, Robert Camburn married Ann Baker here, at the little church of Seasalter on the marsh. Nobody has yet checked the parish book."
+        },
+        {
+          "t": "clip",
+          "id": "I48",
+          "name": "Ann Baker",
+          "role": "your 7× great-grandmother, perhaps",
+          "say": "Good day. I'm Ann Baker, from Whitstable, where women and children gathered copperas stones on the beach."
+        },
+        {
+          "t": "still",
+          "img": "smugglers.jpg",
+          "move": "left",
+          "text": "The town lived by smuggling too. In 1790 a county historian wrote that Whitstable lived, 'above all', by the illicit trade. Brandy came ashore on the marsh at Seasalter."
+        },
+        {
+          "t": "record",
+          "kind": "Burial",
+          "lines": [
+            "Robert Camburn",
+            "buried 13 February 1780",
+            "Blean, Kent"
+          ],
+          "source": "Blean parish register, as transcribed by FreeREG",
+          "text": "The oldest date in your family with a parish register behind it is a burial: Robert Camburn, on the hill at Blean, in 1780."
+        },
+        {
+          "t": "split",
+          "ids": [
+            "I46",
+            "I44"
+          ],
+          "labels": [
+            "Elizabeth Kemp, married 1775",
+            "Elizabeth Kemp, married 1801"
+          ],
+          "text": "His son James married Elizabeth Kemp. His grandson, another James, married another Elizabeth Kemp. Two generations of the family tree online; a guess until the registers are read."
+        },
+        {
+          "t": "still",
+          "img": "rijks-collier-ship.jpg",
+          "move": "up",
+          "text": "William Camburn, born in 1807, went to sea. A Whitstable mariner sailed the colliers that brought coal down from the north, or the hoys to London."
+        },
+        {
+          "t": "clip",
+          "id": "I41",
+          "name": "William Camburn",
+          "role": "mariner · your 4× great-grandfather",
+          "say": "Good day. I'm William Camburn, a mariner here in Whitstable."
+        },
+        {
+          "t": "record",
+          "kind": "Census, 1871",
+          "lines": [
+            "12 Sydenham Street, Whitstable",
+            "William Camburn, head, 63, mariner",
+            "Elizabeth, wife, 63",
+            "Wallace, son, 18, carpenter, out of employ"
+          ],
+          "source": "1871 census, RG10/974, via FreeCEN",
+          "text": ""
+        },
+        {
+          "t": "still",
+          "img": "muybridge-carpenter-sawing.jpg",
+          "text": "Wallace Camburn found his work on land. He became a builder and an undertaker: in a small town, the man who built your house would one day bury you."
+        },
+        {
+          "t": "clip",
+          "id": "I39",
+          "name": "Wallace Camburn",
+          "role": "builder and undertaker · your 3× great-grandfather",
+          "say": "Good day. I'm Wallace Camburn, a carpenter, then a builder and undertaker here in Whitstable."
+        }
+      ]
+    },
+    {
+      "id": "the-downs",
+      "title": "The downs",
+      "years": "1806–1925",
+      "place": "Womenswold, Kent",
+      "line": "Your father's father's father's people",
+      "music": {
+        "file": "MazurkaOp24no2inCmajor.mp3",
+        "start": 0,
+        "gain": -18
+      },
+      "ambience": "wind",
+      "beats": [
+        {
+          "t": "card",
+          "n": 2
+        },
+        {
+          "t": "still",
+          "img": "womenswold-the-street-2007.jpg",
+          "text": "Ten miles inland, on the chalk downs between Canterbury and Dover, is Womenswold: a church, a farm or two, a lane of cottages. This is where the Harvey name is found."
+        },
+        {
+          "t": "record",
+          "kind": "Baptism",
+          "lines": [
+            "Isaac, son of William and Sarah Harvey",
+            "14 September 1806",
+            "Womenswold, Kent"
+          ],
+          "source": "Canterbury parish registers, via FamilySearch",
+          "text": ""
+        },
+        {
+          "t": "clip",
+          "id": "I100",
+          "name": "William Harvey",
+          "role": "your 5× great-grandfather, probably",
+          "say": "Good day. I'm William Harvey. Up on Barham Downs, the Admiralty telegraph signals to London."
+        },
+        {
+          "t": "still",
+          "img": "haymakers-1857.jpg",
+          "text": "Isaac worked the land. In 1831 he married Rebecca Drayson, a labourer's daughter from Lyminge, and they raised about thirteen children on a labourer's wage."
+        },
+        {
+          "t": "grid",
+          "ids": [
+            "I98",
+            "I102",
+            "I69",
+            "I70",
+            "I71",
+            "I72",
+            "I51",
+            "I73",
+            "I74",
+            "I75",
+            "I76",
+            "I77"
+          ],
+          "text": "William, Isaac, Eliza, Mercy, Thomas, John, Charles, James, Sarah Ann, Rebecca, Ruth, Israel."
+        },
+        {
+          "t": "clip",
+          "id": "I69",
+          "name": "Eliza Harvey",
+          "role": "Isaac's daughter",
+          "say": "Good day. I'm Eliza Harvey. Come September, whole families here go hop-picking, babies and all."
+        },
+        {
+          "t": "still",
+          "img": "barham-church-2010.jpg",
+          "text": "In 1876 Isaac's son Charles married Fanny Jenner at Womenswold. Fanny was probably a gardener's daughter from Howletts, the great house. Her mother had died when she was eight."
+        },
+        {
+          "t": "clip",
+          "id": "I52",
+          "name": "Fanny Jenner",
+          "role": "your 3× great-grandmother",
+          "say": "Good day. I'm Fanny Jenner, a servant from Tunstall, here in Barham."
+        },
+        {
+          "t": "still",
+          "img": "hop-picking-2.jpg",
+          "text": "Their son Thomas Philip left the downs for the coast. In 1905 he married the builder's daughter, Julia Camburn. In 1906 they had a son, and called him Wallace."
+        },
+        {
+          "t": "clip",
+          "id": "I18",
+          "name": "Julia Camburn",
+          "role": "your 2× great-grandmother",
+          "say": "Hello. I'm Julia Camburn, from Whitstable, where most women kept house for the dredgers or went into service."
+        },
+        {
+          "t": "still",
+          "img": "hop-picking-1.jpg",
+          "text": "In 1917, with the war on and food short, Thomas Philip took the family to a farm at Ash, near Sandwich. He died in 1925, aged 42. Wallace was eighteen."
+        }
+      ]
+    },
+    {
+      "id": "historian",
+      "title": "The historian",
+      "years": "1906–2000",
+      "place": "Whitstable, Kent",
+      "line": "Your great-grandfather",
+      "music": {
+        "file": "NocturneOp15no1InFmajor.mp3",
+        "start": 0,
+        "gain": -17
+      },
+      "ambience": "sea",
+      "beats": [
+        {
+          "t": "card",
+          "n": 3
+        },
+        {
+          "t": "still",
+          "img": "whitstable-harbour-station-c1920.jpg",
+          "text": "Wallace Harvey, your great-grandfather, grew up in the Whitstable of the Crab and Winkle railway, gaslight, and the oyster season that opened every September."
+        },
+        {
+          "t": "still",
+          "img": "muybridge-carpenter-planing.jpg",
+          "text": "He was apprenticed as a carpenter in his grandfather's yard, became a builder, and in 1945 bought the undertaking business from his uncles."
+        },
+        {
+          "t": "still",
+          "img": "canterbury-cathedral-bomb-site-1942.jpg",
+          "text": "In the Second World War it fell to him to prepare for burial the people killed in the air raids, and German airmen shot down over Kent."
+        },
+        {
+          "t": "clip",
+          "id": "I15",
+          "name": "Florence Josephine Harvey",
+          "role": "his wife · your great-grandmother",
+          "say": "Hello. I'm Florence Josephine Harvey, here in Whitstable, where women kept shop and house, and in wartime did men's work."
+        },
+        {
+          "t": "still",
+          "img": "whitstable-map.jpg",
+          "move": "right",
+          "text": "And he became the town's memory: a founder of its historical society and its museum, a magistrate, a councillor, a lay preacher, and the author of five books."
+        },
+        {
+          "t": "record",
+          "kind": "Honorary degree",
+          "lines": [
+            "Wallace Harvey",
+            "Master of Arts, honoris causa",
+            "University of Kent at Canterbury, 1995",
+            "for The Merchant Ships of Whitstable"
+          ],
+          "source": "Archaeologia Cantiana 122; Times Higher Education, 4 August 1995",
+          "text": ""
+        },
+        {
+          "t": "clip",
+          "id": "I14",
+          "name": "Wallace Harvey",
+          "role": "1906–2000 · your great-grandfather",
+          "say": "Hello. I'm Wallace Harvey, a carpenter, builder and undertaker, and a local historian here in Whitstable."
+        },
+        {
+          "t": "still",
+          "img": "whitstable-harbour-1999.jpg",
+          "text": "He died in 2000, aged 94. His papers fill a hundred boxes in the Canterbury Cathedral Archives. One of the files is called, simply, 'Harvey'."
+        },
+        {
+          "t": "clip",
+          "id": "I7",
+          "name": "Phil Harvey",
+          "role": "his elder son",
+          "say": "Hello. I'm Phil Harvey, Wallace and Florence's eldest. I grew up in Whitstable, in Kent."
+        },
+        {
+          "t": "text",
+          "text": "His younger son, David, is your grandfather.",
+          "dur": 4
+        }
+      ]
+    },
+    {
+      "id": "devon",
+      "title": "Fishermen and painters",
+      "years": "1797–1937",
+      "place": "Teignmouth and Sidmouth, Devon",
+      "line": "Your father's mother's mother's people",
+      "music": {
+        "file": "PreludeOp28no15.mp3",
+        "start": 0,
+        "gain": -17
+      },
+      "ambience": "sea",
+      "beats": [
+        {
+          "t": "card",
+          "n": 4
+        },
+        {
+          "t": "map",
+          "view": "southwest",
+          "places": [
+            "teignmouth",
+            "sidmouth",
+            "exeter",
+            "totnes",
+            "swanage",
+            "beaumaris"
+          ],
+          "routes": [
+            [
+              "swanage",
+              "teignmouth"
+            ],
+            [
+              "beaumaris",
+              "teignmouth"
+            ]
+          ],
+          "glow": "teignmouth",
+          "text": "Two hundred miles west, at the mouth of the river Teign in Devon, lived a family of fishermen called Nathan."
+        },
+        {
+          "t": "record",
+          "kind": "Census, 1841",
+          "lines": [
+            "East Hayes, West Teignmouth",
+            "Rebecca Nathan, 35, tailoress",
+            "Samuel 12 · Philip 9 · Sarah Ann 5 · William Henry 2"
+          ],
+          "source": "1841 census, via FreeCEN",
+          "text": "No husband is in the house."
+        },
+        {
+          "t": "clip",
+          "id": "I64",
+          "name": "Rebecca Nathan",
+          "role": "your 5× great-grandmother, probably",
+          "say": "Good day. I'm Rebecca Nathan, a tailoress. I've four children at home, from Samuel down to William."
+        },
+        {
+          "t": "still",
+          "img": "rijks-teignmouth-lighthouse.jpg",
+          "text": "Her son Philip went fishing. By the time he was 37, the census marked him blind. His wife Ellen, from Swanage in Dorset, is listed as a dealer in fish: very likely it was her trade that fed their five children."
+        },
+        {
+          "t": "clip",
+          "id": "I63",
+          "name": "Ellen Nathan",
+          "role": "your 4× great-grandmother",
+          "say": "Good day. I'm Ellen Nathan, Dorset born, a dealer in fish, and mother of five."
+        },
+        {
+          "t": "still",
+          "img": "beaumaris-from-bulkeley-park-c1860.jpg",
+          "text": "Their son Charles fished too. In 1886 he married a girl from Beaumaris, on the island of Anglesey in north Wales: Annie Hope, probably a shoemaker's daughter."
+        },
+        {
+          "t": "clip",
+          "id": "I61",
+          "name": "Annie Hope",
+          "role": "your 3× great-grandmother",
+          "say": "Good day. I'm Annie Hope, a shoemaker's daughter from Beaumaris, now a fisherman's wife."
+        },
+        {
+          "t": "still",
+          "img": "sidmouth-from-the-cliffs-1832.jpg",
+          "text": "Along the coast at Sidmouth, a fashionable resort of new villas, a father and son, both called William Radford, worked as painters."
+        },
+        {
+          "t": "clip",
+          "id": "I109",
+          "name": "William Radford",
+          "role": "painter · your 5× great-grandfather",
+          "say": "Good day. I'm William Radford, painter. Princess Victoria spent a winter here as a baby."
+        },
+        {
+          "t": "still",
+          "img": "sidmouth-beach-1845.jpg",
+          "text": "In 1891 a painter's daughter, Eliza Radford, married a bricklayer, William Henry Holmes. Their son Ernest was born near Exeter in 1900."
+        },
+        {
+          "t": "still",
+          "img": "totnes-fore-street.jpg",
+          "text": "In 1924 Ernest Holmes married the fisherman's daughter, Charlotte Nathan. In 1937, at Totnes, they had a daughter, Mary."
+        },
+        {
+          "t": "clip",
+          "id": "I33",
+          "name": "Charlotte Nathan",
+          "role": "your 2× great-grandmother",
+          "say": "Hello. I'm Charlotte Nathan, from Teignmouth, where girls went into service, the shops, or the seaside hotels."
+        }
+      ]
+    },
+    {
+      "id": "atlantic",
+      "title": "Across the Atlantic",
+      "years": "1816–2022",
+      "place": "Chipman, New Brunswick",
+      "line": "Your mother's father's people",
+      "music": {
+        "file": "NocturneOp55no1inFminor.mp3",
+        "start": 0,
+        "gain": -17
+      },
+      "ambience": "river",
+      "beats": [
+        {
+          "t": "card",
+          "n": 5
+        },
+        {
+          "t": "map",
+          "view": "atlantic",
+          "places": [
+            "ireland",
+            "nova-scotia",
+            "chipman",
+            "saint-john",
+            "fredericton",
+            "windsor"
+          ],
+          "routes": [
+            [
+              "ireland",
+              "chipman"
+            ]
+          ],
+          "glow": "chipman",
+          "text": "Across the Atlantic, Matthew Glenn was born in Ireland in 1816. When he crossed the ocean, nobody has recorded."
+        },
+        {
+          "t": "clip",
+          "id": "I85",
+          "name": "Matthew Glenn",
+          "role": "your mother's 3× great-grandfather",
+          "say": "Good day. I'm Matthew Glenn, out from Ireland. Come spring, the men drive logs down the Salmon River."
+        },
+        {
+          "t": "still",
+          "img": "nb-salmon-river-bend-1902.jpg",
+          "text": "He made his home at Chipman, on the Salmon River in New Brunswick, with Isabella Whitney from Nova Scotia. Their memorials there say so."
+        },
+        {
+          "t": "clip",
+          "id": "I86",
+          "name": "Isabella Whitney",
+          "role": "your mother's 3× great-grandmother",
+          "say": "Good day. I'm Isabella Whitney, from Nova Scotia. Our baby Joseph was born here last fall."
+        },
+        {
+          "t": "still",
+          "img": "nb-iron-bound-cove-1902.jpg",
+          "text": "Four generations of Glenns lived at Chipman, by farming, the woods and the river. In 1907 Leslie Glenn married Bella Carlin, from the port city of Saint John."
+        },
+        {
+          "t": "clip",
+          "id": "I81",
+          "name": "Leslie Glenn",
+          "role": "your mother's great-grandfather",
+          "say": "Hello. I'm Leslie David Glenn, Chipman born. The railway here carries coal from the Minto mines."
+        },
+        {
+          "t": "grid",
+          "ids": [
+            "I89",
+            "I90",
+            "I91",
+            "I92",
+            "I93",
+            "I79",
+            "I94",
+            "I95",
+            "I96",
+            "I97"
+          ],
+          "text": "They had ten children: Bernice, Hollie, Tillie, Muriel, Everett, Ferne, Otty, Juanita, Helen and Vernon."
+        },
+        {
+          "t": "clip",
+          "id": "I91",
+          "name": "Tillie Glenn",
+          "role": "Leslie's daughter",
+          "say": "Hello. I'm Matilda Jane Glenn, but everybody calls me Tillie, here in Chipman."
+        },
+        {
+          "t": "still",
+          "img": "childrens-ward-nurses.jpg",
+          "text": "Their daughter Ferne became a nurse: years in wartime Windsor, Ontario, where her son Glenn was born in 1945, then Head Nurse of Pediatrics at Fredericton, in charge of the children's wards."
+        },
+        {
+          "t": "clip",
+          "id": "I79",
+          "name": "Ferne Glenn",
+          "role": "your mother's grandmother",
+          "say": "Hello. I'm Ferne Rita Glenn. After years in Windsor, I'm nursing at the Victoria Public Hospital."
+        },
+        {
+          "t": "clip",
+          "id": "I21",
+          "name": "Glenn Stevens",
+          "role": "1945–2022 · your mother's father",
+          "say": "Hello. I'm Glenn Stevens, Windsor born. I kept data centres secure, and made my home at Stayner."
+        }
+      ]
+    },
+    {
+      "id": "welsh-border",
+      "title": "The Welsh border",
+      "years": "1879–2018",
+      "place": "Montgomeryshire, Swindon and Hay",
+      "line": "Your mother's birth family",
+      "music": {
+        "file": "PreludeOp28no13.mp3",
+        "start": 0,
+        "gain": -17
+      },
+      "ambience": "wind",
+      "beats": [
+        {
+          "t": "card",
+          "n": 6
+        },
+        {
+          "t": "record",
+          "kind": "Census, 1891",
+          "lines": [
+            "Green Lane, Bolbro, Llandyssil, Montgomeryshire",
+            "Mary M. Owen, widow, 44",
+            "Ellen, daughter, 15",
+            "Rhoda W. Owen, adopted daughter, 1, born Seaforth, Lancashire"
+          ],
+          "source": "1891 census, via FreeCEN",
+          "text": ""
+        },
+        {
+          "t": "still",
+          "img": "forden-corndon-hill-1951.jpg",
+          "text": "In the hills of Montgomeryshire, on the Welsh border, a widow named Mary Owen had a little adopted daughter, Rhoda. Who Rhoda's birth parents were is not known."
+        },
+        {
+          "t": "clip",
+          "id": "I121",
+          "name": "Rhoda Owen",
+          "role": "your mother's 2× great-grandmother",
+          "say": "Hello. I'm Rhoda Winifred Owen. A widow, Mary Owen, brought me up, and I married Cyril…"
+        },
+        {
+          "t": "still",
+          "img": "forden-st-michaels-church-2003.jpg",
+          "text": "In 1912, at Forden, Rhoda married Cyril Millington, from Cirencester. Their son John was born there the next year."
+        },
+        {
+          "t": "still",
+          "img": "swindon-works-a-shop-1953.jpg",
+          "text": "The same year, in Swindon, the railway town, Albert Griffiths, a Bristol shoemaker's son, married Ellen Kemp. In 1915 they had a daughter, Marjorie."
+        },
+        {
+          "t": "clip",
+          "id": "I123",
+          "name": "Marjorie Griffiths",
+          "role": "your mother's great-grandmother",
+          "say": "Hello. I'm Marjorie Griffiths. Come July, half the town goes off on Trip, the railway works holiday."
+        },
+        {
+          "t": "still",
+          "img": "hay-on-wye-1823.jpg",
+          "text": "In 1935 John Millington and Marjorie Griffiths married at Hay, on the river Wye. Their son Ernest was born in Wales in 1945."
+        },
+        {
+          "t": "clip",
+          "id": "I103",
+          "name": "Ernest Millington",
+          "role": "1945–2018 · your mother's birth grandfather",
+          "say": "Hello. I'm Ernest Millington. My father was born at Forden, and my mother came from Swindon."
+        },
+        {
+          "t": "still",
+          "img": "stayner-ontario-2012.jpg",
+          "text": "Ernest crossed the Atlantic to Ontario, at a date the file does not give. He is buried at Stayner, where his daughter Teena, who died at fifteen, is buried too."
+        },
+        {
+          "t": "clip",
+          "id": "I22",
+          "name": "Alison",
+          "role": "Ernest's daughter · your mother's birth mother",
+          "say": "Hello. I'm Alison, a pole walking instructor."
+        },
+        {
+          "t": "text",
+          "text": "Rhoda was adopted. So was your mother. The family keeps both her families in the tree.",
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "leaving",
+      "title": "Leaving",
+      "years": "1936–2026",
+      "place": "Devon to Christchurch",
+      "line": "Your father's mother's parents",
+      "music": {
+        "file": "NocturneOp72No1InEMinor.mp3",
+        "start": 0,
+        "gain": -17
+      },
+      "ambience": "harbour",
+      "beats": [
+        {
+          "t": "card",
+          "n": 7
+        },
+        {
+          "t": "still",
+          "img": "totnes-station-1958.jpg",
+          "text": "Brian Bishop was born in 1936, probably in Kent. In 1956, in the Totnes district of Devon, he married Mary Holmes, the fisherman's granddaughter. She was eighteen."
+        },
+        {
+          "t": "clip",
+          "id": "I6",
+          "name": "Mary Regan",
+          "role": "born Mary Holmes · your great-grandmother",
+          "say": "Hello. I'm Mary Regan. I was born Mary Holmes in Devon, and made my home in Christchurch."
+        },
+        {
+          "t": "still",
+          "img": "singapore-keppel-harbour-ferry-1951.jpg",
+          "text": "The family says Brian cooked for the Royal Air Force, that he was there when Britain tested its nuclear bombs, and that they lived in Singapore when the children were young. No record of it has been found yet."
+        },
+        {
+          "t": "map",
+          "view": "world",
+          "places": [
+            "whitstable",
+            "totnes",
+            "singapore",
+            "christchurch"
+          ],
+          "routes": [
+            [
+              "totnes",
+              "singapore",
+              "story"
+            ],
+            [
+              "singapore",
+              "christchurch",
+              "story"
+            ]
+          ],
+          "glow": "christchurch",
+          "text": "About 1966 they reached New Zealand. Brian's cemetery record says he had lived there forty-four years."
+        },
+        {
+          "t": "still",
+          "img": "lyttelton-wharves-1968.jpg",
+          "text": "In Christchurch Brian taught other people to cook. His record calls him Chef Lecturer."
+        },
+        {
+          "t": "clip",
+          "id": "I5",
+          "name": "Brian Bishop",
+          "role": "1936–2010 · your great-grandfather",
+          "say": "Hello. I'm Brian Bishop, a chef lecturer here in Christchurch."
+        },
+        {
+          "t": "still",
+          "img": "christchurch-high-street-1970.jpg",
+          "text": "Brian and Mary had two daughters, Jenny and Karen. Karen is your grandmother."
+        },
+        {
+          "t": "clip",
+          "id": "I4",
+          "name": "Karen",
+          "role": "your grandmother",
+          "say": "Hello. I'm Karen, a dog trainer."
+        },
+        {
+          "t": "still",
+          "img": "christchurch-memorial-park-cemetery-2024.jpg",
+          "text": "Brian died in Christchurch in 2010. Mary died there on 31 October 2026. Her death notice calls her a loved granny and great-granny. You are one of the great-grandchildren."
+        }
+      ]
+    },
+    {
+      "id": "the-lines-meet",
+      "title": "Where the lines meet",
+      "years": "Now",
+      "place": "Perth and Mandurah",
+      "line": "You",
+      "music": {
+        "file": "NocturneOp62no2inEmajor.mp3",
+        "start": 0,
+        "gain": -15
+      },
+      "ambience": "sea",
+      "beats": [
+        {
+          "t": "card",
+          "n": 8
+        },
+        {
+          "t": "clip",
+          "id": "I3",
+          "name": "David",
+          "role": "Wallace Harvey's son · your grandfather",
+          "say": "Hello. I'm David, a musician and a retired draftsman."
+        },
+        {
+          "t": "still",
+          "img": "vancouver-skyline-seaplane-2015.jpg",
+          "text": "David and Karen's son was born in Vancouver, on the Pacific coast of Canada. He is your father."
+        },
+        {
+          "t": "clip",
+          "id": "I1",
+          "name": "Mathew",
+          "role": "your father",
+          "say": "Hello. I'm Mathew, a marine scientist and a software engineer."
+        },
+        {
+          "t": "clip",
+          "id": "I20",
+          "name": "Carol",
+          "role": "Glenn Stevens's wife · your grandmother",
+          "say": "Hello. I'm Carol, a retired aesthetician."
+        },
+        {
+          "t": "map",
+          "view": "ontario",
+          "places": [
+            "windsor",
+            "kitchener",
+            "stayner",
+            "kingston"
+          ],
+          "glow": "kitchener",
+          "text": "In Kitchener, Ontario, a girl was born to Alison, and adopted by Glenn and Carol Stevens. She is your mother."
+        },
+        {
+          "t": "clip",
+          "id": "I19",
+          "name": "Skye",
+          "role": "your mother",
+          "say": "Hello. I'm Skye, a museum curator and an event manager."
+        },
+        {
+          "t": "map",
+          "view": "world",
+          "places": [
+            "whitstable",
+            "womenswold",
+            "teignmouth",
+            "forden",
+            "ireland",
+            "chipman",
+            "kitchener",
+            "vancouver",
+            "christchurch",
+            "perth"
+          ],
+          "routes": [
+            [
+              "vancouver",
+              "perth",
+              "plain"
+            ],
+            [
+              "kitchener",
+              "perth",
+              "plain"
+            ]
+          ],
+          "glow": "perth",
+          "text": "Your father and mother made their home in Western Australia. And in Subiaco, Perth, you were born."
+        },
+        {
+          "t": "text",
+          "text": "Kent. Devon. Anglesey. The Welsh border. Ireland. Nova Scotia. New Brunswick. Ontario. New Zealand.",
+          "dur": 7
+        },
+        {
+          "t": "text",
+          "text": "Ten generations, three oceans, and all of them in you.",
+          "dur": 5
+        },
+        {
+          "t": "clip",
+          "id": "I25",
+          "name": "Elodie",
+          "role": "",
+          "say": "Hello. I'm Elodie, and I swim for Mandurah."
+        },
+        {
+          "t": "title",
+          "text": "Where you come from",
+          "sub": "For Elodie, from her family · December 2026",
+          "dur": 7
+        }
+      ]
+    },
+    {
+      "id": "credits",
+      "title": "Credits",
+      "music": {
+        "file": "NocturneOp9no2inEflatmajor.mp3",
+        "start": 0,
+        "gain": -17
+      },
+      "ambience": "",
+      "beats": [
+        {
+          "t": "credits",
+          "dur": 36
+        }
+      ]
+    }
+  ]
+}
