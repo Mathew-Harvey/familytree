@@ -45,11 +45,11 @@
   },
   {
     "id": "I6",
-    "photo": "family-photos/clip-input/I6.png",
+    "photo": "family-photos/clip-input/I6-new.png",
     "sex": "F",
     "line": "Hello. I'm Mary Regan. I was born Mary Holmes in Devon, and made my home in Christchurch.",
-    "accent": "a soft Devon accent, a gentle West Country burr",
-    "about": "She is in her seventies, with short grey-brown hair, a round, kindly face, glasses and a broad, warm smile, in a mint-green cardigan over a white top with a flower on it, as in the photo. Keep her face exactly as it is in the photo: do not make it thinner, older or sterner."
+    "accent": "a New Zealand accent",
+    "about": "She is an older woman with short grey hair, glasses and a broad, warm smile, in a magenta-striped top, at home with shelves and a window behind her, as in the photo. Keep her face exactly as it is in the photo."
   },
   {
     "id": "I125",
@@ -123,13 +123,6 @@
     "photo": "family-photos/clip-input/I9.png",
     "sex": "F",
     "line": "Hello. I'm Dot.",
-    "accent": "an English accent"
-  },
-  {
-    "id": "I16",
-    "photo": "family-photos/clip-input/I16.png",
-    "sex": "F",
-    "line": "Hello. I'm Rosemary.",
     "accent": "an English accent"
   },
   {
