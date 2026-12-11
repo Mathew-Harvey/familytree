@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>For Elodie · The family record</title>
-  <meta name="description" content="A public, redacted family record for Elodie: a walk back through time from Christchurch to eighteenth-century Kent, with the tree, the trades, the places, and film and pictures of each era.">
+  <meta name="description" content="A public, redacted family record for Elodie: a walk back through time from Perth and Mandurah to seventeenth-century Kent, through Devon, the Welsh border, New Brunswick and New Zealand, with the tree, the trades, the places, a film, and pictures of each era.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -13,7 +13,7 @@
   <!-- The preview when the link is shared. Scrapers need a full address for the picture. -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="For Elodie · The family record">
-  <meta property="og:description" content="Ten generations, from a Kentish parish in the 1670s to Christchurch now: the tree, a walk back through time, and a short film for everyone in it who has died.">
+  <meta property="og:description" content="Ten generations, from a Kentish parish in the 1670s to Mandurah now: the tree, a walk back through time, a fifteen-minute film of where Elodie comes from, and a short clip for nearly everyone in it.">
   <meta property="og:image" content="https://mathew-harvey.github.io/familytree/assets/brand/share.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -47,7 +47,7 @@
     // Ask for the archive's files now, while the scripts load; boot() takes them from here.
     (() => {
       const get = (url) => fetch(url, { cache: "no-cache" }).catch(() => null);
-      const files = ["data/tree-public.ged", "data/people-public.md", "data/open-questions-public.md", "assets/credits.json", "data/eras.json", "data/trades.json", "data/imagined.json"];
+      const files = ["data/tree-public.ged", "data/people-public.md", "data/open-questions-public.md", "assets/credits.json", "data/eras.json", "data/trades.json", "data/imagined.json", "data/stories.json", "data/film.json"];
       window.earlyFiles = Object.fromEntries(files.map((url) => [url, get(url)]));
       // The lives are named in an index: fetch it, then each life it names.
       window.earlyLives = get("data/lives/index.json")
@@ -88,6 +88,7 @@
     <nav id="site-nav" aria-label="Primary" data-open="false">
       <ul class="nav-list">
         <li><a href="#/" data-nav="home">Home</a></li>
+        <li><a href="#/film" data-nav="film">Film</a></li>
         <li><a href="#/journey" data-nav="journey">Walk back</a></li>
         <li><a href="#/constellation" data-nav="constellation">Deep time</a></li>
         <li class="nav-family">
