@@ -1,5 +1,15 @@
 # Production plan: "Where you come from", the polished film
 
+**Built 11 December 2026.** What happened, against the plan below:
+- Prices measured in step 0: narrator ≈ $0.007 a line (pro voice); music ≈ $0.04 a cue of about two minutes (Lyria 3.5 returns MP3); motion ≈ $0.74 a shot at 720p, $1.11 at 1080p (69,504 tokens); illustrations ≈ $0.05. So every motion shot was made at 1080p.
+- Narrator: Gemini picked voice **Aoede** (Australian, warmest, the only one to say Mandurah right) from Sulafat, Aoede, Kore and Leda. The first direction ("unhurried") read at 117 words a minute and sounded flat; "a natural, easy conversational pace" fixed it. A dash replaces "…" for a pause. A line that begins like an instruction ("Start where the writing starts") was dropped by the voice until the words were sent as quoted text to read. Every line was transcribed and compared with the script; three were retaken.
+- Clips: eight remade with the film's lines (`data/clip-lines.json`); Matthew Glenn needed a second take to sound Irish.
+- Extra shot M22 (an empty pool at dawn) opens the film instead of black.
+- Illustrations I2 and I4 were retaken to hide faces.
+- Cut for length: the smugglers still, Mercy's clip, the Redbank still, the second undertaker print, the separate Welsh hills beat (Rhoda's census card now dissolves into it). The film runs about 18¾ minutes with credits: the narration alone is about 12 minutes at a warm pace.
+- The final map no longer draws Christchurch to Vancouver: the record does not say anyone made that journey.
+- Spent, by the ledger in `film/build/spend.json` (estimates from token counts): about $37 of the $90.
+
 For the session that builds it. Written 11 December 2026 after the first (words-on-screen) version shipped. The script is `film/script-v2.json`; `film/SCRIPT.md` and `film/narration.txt` are generated from it by `python3 film/script-doc.py`. Nothing here waits on new photos or footage from the family: the film is made from the family's existing clips, the archive pictures already on the site, and what the Gemini credit generates.
 
 ## What is being made
