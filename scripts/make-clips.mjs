@@ -29,6 +29,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, statSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { accentFits, accentOf, askedAccent, clipSeconds, hear, minorOnly, spokenLine, watch, wordsApart } from "./clip-check.mjs";
+import { posterFor } from "./clip-posters.mjs";
 
 // Node's built-in fetch ignores HTTPS_PROXY unless NODE_USE_ENV_PROXY is set when Node
 // starts. Behind a proxy that adds the key, a request that skips it reaches Google with
@@ -234,6 +235,8 @@ async function generate(item) {
   const current = JSON.parse(readFileSync(imaginedFile, "utf8"));
   current.people[item.id] = entry;
   writeFileSync(imaginedFile, `${JSON.stringify(current, null, 2)}\n`);
+  // The still of them waving that Deep time shows in their light (scripts/clip-posters.mjs).
+  await posterFor(item.id).catch((error) => console.log(`(no still: ${error.message})`));
   return size;
 }
 

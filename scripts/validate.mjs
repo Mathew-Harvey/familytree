@@ -197,6 +197,8 @@ if (existsSync(new URL("data/imagined.json", root))) {
     if (!["imagined", "photo"].includes(kind)) fail(`${where}: kind must be "imagined" or "photo", not ${JSON.stringify(kind)}`);
     else if (kind === "photo" && entry?.note && !/photo/i.test(entry.note)) warn(`${where}: the note should say the clip was made from a family photo`);
     else if (kind === "imagined" && entry?.note && !/imagin|ai|not a likeness/i.test(entry.note)) warn(`${where}: the note should say the clip is imagined and not a likeness`);
+    // Deep time shows the still in the person's light; without one it shows a picture of their time.
+    if (entry?.video && !entry.poster) warn(`${where}: no still of them waving; run node scripts/clip-posters.mjs ${key}`);
     for (const field of ["video", "poster"]) {
       const value = entry?.[field];
       if (!value || /^https:\/\//.test(value)) continue;
