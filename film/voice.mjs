@@ -51,7 +51,7 @@ for (const [ci, chapter] of script.chapters.entries()) {
     const file = join(out, `${key}.wav`);
     if (existsSync(file)) continue;
     const body = {
-      contents: [{ parts: [{ text: `${STYLE}\n\n${text}` }] }],
+      contents: [{ parts: [{ text: `${STYLE}\n\nThe words to read aloud, every one of them, from the first word:\n"${text}"` }] }],
       generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } } },
     };
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
