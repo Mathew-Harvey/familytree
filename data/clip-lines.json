@@ -693,6 +693,13 @@
       "basis": "",
       "suggest": "Her town and maiden name, from the family, would make a better line.",
       "words": 15
+    },
+    "I104": {
+      "line": "Hello. I'm Teena Millington.",
+      "source": "data/tree-public.ged (I104): Teena Millington, 1972–1987, buried at Stayner, Ontario (Find a Grave 269493309).",
+      "basis": "Mat asked for a clip of everyone (11 Dec 2026). She died at 15, so she says only her name.",
+      "words": 4,
+      "suggest": ""
     }
   }
 }

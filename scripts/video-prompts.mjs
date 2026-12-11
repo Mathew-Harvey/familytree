@@ -365,6 +365,10 @@ const RECORD = {
   "@I121@": { place: "Forden, Montgomeryshire, Wales", here: true, accent: "a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech", basis: "Born at Seaforth, Lancashire (1891 census), but raised from a baby at Llandyssil (Forden district); married there 1912; son John born Forden 1913. Shrewsbury is only where she died, in 1983." },
   "@I122@": { year: 1933, age: 20, basis: "Born Forden 1913; married at Hay in 1935, where he then lived. The clip is set at Forden before he married." },
   "@I123@": { year: 1934, age: 19, basis: "Born Swindon 1915; married at Hay in 1935. The clip is set at Swindon before she married." },
+  "@I104@": { asked: "Mat asked for a clip of everyone in the tree (11 Dec 2026).", place: "Ontario, Canada", year: 1986, age: 14,
+    setting: "a quiet residential street in a small Ontario town in the mid-1980s, clapboard houses and maple trees",
+    dress: "mid-1980s teenage clothes: jeans, a loose sweatshirt and white sneakers",
+    basis: "Died in 1987 aged 15 and buried at Stayner, Ontario (Find a Grave 269493309). She died young, so she says only her name; the clip is set the year before, at 14, in an Ontario town." },
   "@I124@": { place: "Ontario, Canada", here: true, year: 1950, age: 35, recent: true, accent: "a Canadian accent", setting: "a quiet residential street in a small Ontario town, clapboard houses and maple trees", basis: "Carol's mother, named by Mat (9 Dec 2026). No place or date is in the record: Carol and her sister Daphne (born 1939, died at Kingston, Ontario) are Canadian, and Carol lived at Stayner, Ontario, so the clip is set in an Ontario town in 1950, when both her daughters were born; her age is a guess. A photo clip would be better if the family has one: they gave one of her husband." },
   "@I125@": { recent: true, basis: "Presumed deceased (guess): father of a woman born in the 1940s, so probably died within living memory. Place unknown." },
   "@I126@": { place: "Swindon, Wiltshire, England", from: "Wincanton", here: true, basis: "At Swindon in 1891 and 1901; married and died there." },
@@ -472,7 +476,8 @@ for (const person of archive.people) {
   const adult = age !== null ? `about ${age} years old` : "an adult";
   const who = sex === "F" ? (age !== null && age < 18 ? "girl" : "woman") : (age !== null && age < 18 ? "boy" : "man");
   const recent = rec.recent || Boolean(span?.to && span.to >= 1990);
-  const young = span?.from && span?.to && span.to - span.from < 18;
+  // A child who died young gets no clip, unless the family asked for one (rec.asked).
+  const young = span?.from && span?.to && span.to - span.from < 18 && !rec.asked;
   // A clip that should not be made: a family photo clip exists, or the record cannot carry one.
   const hold = photoClips.has(person.id) ? "A clip made from a family photo is already on the site (data/imagined.json), so no imagined clip is needed." : rec.hold || "";
   count += 1;
@@ -483,7 +488,7 @@ for (const person of archive.people) {
   const He = he[0].toUpperCase() + he.slice(1);
   // A registration district is no one's home town: say the county instead ("from Kent").
   const town = (cleanPlace(place || "").split(",").map((part) => part.trim()).find((part) => part && !/district|registration|cemetery|churchyard|crematorium|burial/i.test(part)) || "").replace(/^the /i, "");
-  const common = work ? null : commonFor(place, sex, year);
+  const common = work || rec.asked ? null : commonFor(place, sex, year);
   const settingBase = rec.setting || LOCAL_SETTING.find(([test]) => test.test(place))?.[1] || settingFor(place) || (rec.place === undefined ? settingFor(script.shots.map((shot) => shot.caption).join(" ")) : "") || "a street or field of the time and region";
   const setting = common ? `${settingBase}. In the background, not with ${him}: ${common.background}` : settingBase;
   const named = rec.name || (script.name && !/\[|unknown/i.test(script.name));

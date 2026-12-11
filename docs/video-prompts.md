@@ -3369,14 +3369,44 @@ Then add to `data/imagined.json` under `people`:
 
 Birth great-aunt of Elodie. Record id `@I104@`.
 
-**No prompt: died young. Left to the family.**
-
 What the site's film says, from the record:
 - This is Teena Millington.
 - Teena was probably born in 1972. _(probable)_
 - Her world: the late twentieth century.
 - She probably died in 1987, aged about 15. _(probable)_
 - She is Elodie's birth great-aunt.
+
+No credited picture of this place within twenty years of the clip's year is in the archive yet: make the clip from the prompt alone.
+
+**Prompt**
+
+> An ordinary girl of the 1980s waves and introduces herself in Ontario, in about 1986.
+>
+> Subject: an ordinary girl, about 14 years old, in mid-1980s teenage clothes: jeans, a loose sweatshirt and white sneakers. An anonymous face of the time, not a likeness of any real person.
+>
+> Setting: a quiet residential street in a small Ontario town in the mid-1980s, clapboard houses and maple trees.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent, she says: "Hello. I'm Teena Millington." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a home video camcorder of the 1980s or 1990s: soft video colour. Clothes, buildings and objects true to the 1980s.
+>
+> Audio: her voice, with a Canadian accent; the quiet sounds of a street of the time. No music.
+>
+> No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+Save as `assets/films/I104.mp4` (cropped square, under 1.5 MB, with its sound):
+
+```bash
+ffmpeg -i I104.mp4 -t 10 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=720:720,fps=24" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart assets/films/I104.mp4
+```
+
+Then add to `data/imagined.json` under `people`:
+
+```json
+"I104": { "video": "assets/films/I104.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary girl of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
+```
 
 ---
 

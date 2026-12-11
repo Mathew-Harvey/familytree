@@ -2190,7 +2190,7 @@ export function clipLabels(entry, sex) {
     badge: "Imagined · AI · not a likeness",
     button: "Imagined clip",
     fine: "Imagined clip · AI · not a likeness.",
-    honest: `An AI video tool imagined this ${sex === "F" ? "woman" : "man"} of ${her} time and place from the record's facts: not a likeness, and nothing in it is evidence.`,
+    honest: `An AI video tool imagined this ${entry?.who || (sex === "F" ? "woman" : "man")} of ${her} time and place from the record's facts: not a likeness, and nothing in it is evidence.`,
   };
 }
 
