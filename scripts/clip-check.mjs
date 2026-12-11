@@ -106,7 +106,9 @@ export async function accentOf(file, { model = "gemini-3.5-flash" } = {}) {
 // Asked-for accent → what a listener may call it: [asked, fits, close].
 const ACCENT_FITS = [
   [/welsh|wales/i, /welsh|wales/i, /english|west country|shropshire|midland/i],
-  [/devon|west country|burr/i, /west country|devon|somerset|cornish|cornwall|bristol|wiltshire|gloucester|dorset|south[- ]?west/i, /rural|country|english/i],
+  // The video model has never given a West Country voice, even with the sounds described
+  // (Dec 2026: every Devon take came back RP), so a plain English voice is close, not wrong.
+  [/devon|west country|burr/i, /west country|devon|somerset|cornish|cornwall|bristol|wiltshire|gloucester|dorset|south[- ]?west/i, /rural|country|english|rp|received|british/i],
   [/kent|south-east|south east/i, /south[- ]?east|kent|london|estuary|cockney|essex|home counties|sussex|surrey/i, /english|rp|received|british/i],
   [/lancashire/i, /lancashire|northern|liverpool|scouse|manchester/i, /english|yorkshire/i],
   [/shropshire/i, /shropshire|midland|welsh border|west country/i, /english|welsh/i],
