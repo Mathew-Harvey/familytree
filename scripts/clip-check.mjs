@@ -145,5 +145,13 @@ export function clipSeconds(line) {
   return n <= 6 ? 6 : n <= 17 ? 8 : 10;
 }
 
-/** Whether a watcher's notes are only the hand and finger glitches a retake seldom mends. */
-export const minorOnly = (problems = []) => problems.length > 0 && problems.every((p) => /\b(hands?|fingers?|thumb|wrist|arm|wav(e|es|ing))\b/i.test(p) && !/\b(text|writing|modern|anachron|logo|sign|cut|still photo|face)\b/i.test(p));
+/**
+ * Whether a watcher's notes are only what a retake seldom mends or another check already
+ * judges: a warped hand, or the accent (heard and scored on its own by accentOf). Writing,
+ * a cut, the wrong face or age, stray sound or anything out of period still counts.
+ */
+const HANDS = /\b(hands?|fingers?|thumb|wrist|arm|wav(e|es|ing)|trowel|basket|cup|spoon)\b/i;
+const ACCENT = /\b(accent|pronunciation|received|rp|burr|dialect|drawl|twang)\b/i;
+const SERIOUS = /\b(text|writing|logo|sign|caption|subtitle|cut|still photo|face|music|applause|age|years old|older|younger)\b/i;
+export const minorOnly = (problems = []) => problems.length > 0 && problems.every((p) => !SERIOUS.test(p)
+  && (ACCENT.test(p) || (HANDS.test(p) && !/\b(modern|anachron)/i.test(p))));
