@@ -22,7 +22,7 @@ A film of about fifteen minutes for Elodie, told as a letter to her that a stran
 
 ## Length
 
-Six movements and a prologue, about 15:30 before the credits. Narration 1607 words (about 10 minutes at a narrator's pace); 25 clips of the family (about 3½ minutes); the rest is record cards, maps, music and silence. The build trims each clip after its line is spoken and shortens holds to land the film at 15:30 ± 30 s.
+Six movements and a prologue, about 15:30 before the credits. Narration 1608 words (about 10 minutes at a narrator's pace); 25 clips of the family (about 3½ minutes); the rest is record cards, maps, music and silence. The build trims each clip after its line is spoken and shortens holds to land the film at 15:30 ± 30 s.
 
 Visual types: **M** motion shot (AI video, 8 s, no faces, labelled "Motion · AI"); **S** archive still (credited); **I** illustration (AI image, labelled); **C** clip (the family's existing AI clips; **new** = to be made with the line given); **R** record card; **N** a notice read verbatim; **MAP**; **T** text card; **—** silence or music only.
 
@@ -35,8 +35,8 @@ Music cue `theme-piano`: A quiet solo piano theme for a family-history film: sim
 
 | # | Visual | Sound | Narration (VO) | Basis |
 | --- | --- | --- | --- | --- |
-| 0.1 | **M M22** · Cinematic, present day. An outdoor 50-metre swimming pool in Western Australia at first light: still blue water, lane ropes in red, white an… |  |  |  |
-| 0.2 | **M M1** · Cinematic, photoreal. The tidal channel at Mandurah, Western Australia, before sunrise: flat silver water, a channel marker buoy, the far ba… |  | Elodie. You swim for Mandurah. Early mornings, lane ropes, the beep, and a long way still to go. You know what it is to be in the water with the end not yet in sight. | Elodie swims for Mandurah (Mat, 10 Dec 2026). |
+| 0.1 | **M M22** · Cinematic, present day. An outdoor 50-metre swimming pool in Western Australia in the late afternoon after school: clear blue water catching… |  |  |  |
+| 0.2 | **M M1** · Cinematic, photoreal, present day. The tidal channel at Mandurah, Western Australia, in the late afternoon: calm water glittering under a lo… |  | Elodie. You swim for Mandurah. Afternoons after school: lane ropes, the beep, and a long way still to go. You know what it is to be in the water with the end not yet in sight. | Elodie swims for Mandurah (Mat, 10 Dec 2026). |
 | 0.3 | **C** Elodie (existing) | the clip |  |  |
 | 0.4 | **MAP** world: whitstable, womenswold, teignmouth, sidmouth, beaumaris, forden, swindon, ireland, nova-scotia, chipman, kitchener, vancouver, christchurch, perth |  | This is a story about water. Every person you come from crossed some to reach you. An oyster flat in Kent. A fishing harbour in Devon. The Atlantic, twice. The Pacific. The Indian Ocean, here. [pause] Ten generations. Six countries. And not one of them knew who they were carrying it to. | The places the file names. |
 | 0.5 | **T** *Where you come from* · A film for Elodie |  |  |  |
@@ -149,7 +149,7 @@ New or remade clips in this chapter:
 
 ## V. Leaving — Totnes to Christchurch · 1956–2026
 
-Music cue `leaving-strings`: A slow string underscore for a chapter about emigration and a recent death: sustained strings, a solo cello line, restrained, no swell, thinning to a single held note near the end and then stopping, n… (fallback: NocturneOp72No1InEMinor.mp3). Ambience: harbour.
+Music cue `leaving-strings`: A slow, restrained string underscore for a chapter about emigration and a recent death: a small string ensemble with a solo cello line, sustained and tender, no swell, gradually thinning to a single h… (fallback: NocturneOp72No1InEMinor.mp3). Ambience: harbour.
 
 | # | Visual | Sound | Narration (VO) | Basis |
 | --- | --- | --- | --- | --- |
@@ -171,7 +171,7 @@ New or remade clips in this chapter:
 
 ## VI. Where the lines meet — Perth and Mandurah · Now
 
-Music cue `theme-full`: The film's main theme returning in full: the solo piano melody from the opening, now with warm strings and a soft low whistle, in slow 3/4, building gently to a quiet, open resolution, then falling ba… (fallback: NocturneOp62no2inEmajor.mp3). Ambience: sea.
+Music cue `theme-full`: Intimate chamber music for the final chapter of a family-history film: solo piano carrying a simple, warm melody in a slow 3/4, joined halfway by a soft string quartet, gentle and hopeful, quiet throu… (fallback: NocturneOp62no2inEmajor.mp3). Ambience: sea.
 
 | # | Visual | Sound | Narration (VO) | Basis |
 | --- | --- | --- | --- | --- |

@@ -14,7 +14,7 @@
       "Leda"
     ],
     "direction": "Read as the narrator of a warm documentary made for a girl of about ten, about her own ancestors. A natural, easy conversational pace, like telling a story at the kitchen table: not slow, not dragging, never sleepy. Close to the microphone. Plain where the record is plain; no swell on sad lines. Say numbers and dates in full. A dash means a short breath, no longer. Do not add words. Pronounce: Womenswold WIM-ins-wold; Teignmouth TIN-muth; Beaumaris bew-MARR-iss; Lyminge LIM-inj; Llandyssil hlan-DUSS-il; Bolbro BOL-bro; Woodnesborough WOONZ-bruh; Bekesbourne BEEKS-born; Quispamsis kwis-PAM-sis; Subiaco soo-bee-AH-ko; Mandurah MAN-jer-ah; Nathan NAY-thun; Regan REE-gan.",
-    "test_line": "Elodie. You swim for Mandurah. Early mornings, lane ropes, the beep, and a long way still to go. You know what it is to be in the water with the end not yet in sight."
+    "test_line": "Elodie. You swim for Mandurah. Afternoons after school: lane ropes, the beep, and a long way still to go. You know what it is to be in the water with the end not yet in sight."
   },
   "chapters": [
     {
@@ -31,7 +31,7 @@
         {
           "t": "motion",
           "shot": "M22",
-          "prompt": "Cinematic, present day. An outdoor 50-metre swimming pool in Western Australia at first light: still blue water, lane ropes in red, white and blue, a thin steam rising off the surface, starting blocks at the near end, a line of Norfolk pines beyond, nobody in the water or on deck. Low angle just above the water, a very slow push along a lane. 8 seconds.",
+          "prompt": "Cinematic, present day. An outdoor 50-metre swimming pool in Western Australia in the late afternoon after school: clear blue water catching low golden sunlight, lane ropes in red, white and blue, long shadows across the deck, starting blocks at the near end, a line of Norfolk pines beyond, nobody in the water or on deck. Low angle just above the water, a very slow push along a lane. 8 seconds.",
           "hold": 0,
           "sound": "water lapping, a lane rope knocking, a starter's beep, one breath"
         },
@@ -39,8 +39,8 @@
           "t": "motion",
           "shot": "M1",
           "res": "1080p",
-          "prompt": "Cinematic, photoreal. The tidal channel at Mandurah, Western Australia, before sunrise: flat silver water, a channel marker buoy, the far bank's house lights, a pelican gliding low, no people. Slow push forward over the water. Natural light, blue hour. 8 seconds.",
-          "vo": "Elodie. You swim for Mandurah. Early mornings, lane ropes, the beep, and a long way still to go. You know what it is to be in the water with the end not yet in sight.",
+          "prompt": "Cinematic, photoreal, present day. The tidal channel at Mandurah, Western Australia, in the late afternoon: calm water glittering under a low golden sun, a channel marker buoy, the far bank's houses and Norfolk pines, a pelican gliding low over the water, no people. Slow push forward over the water. Warm natural light. 8 seconds.",
+          "vo": "Elodie. You swim for Mandurah. Afternoons after school: lane ropes, the beep, and a long way still to go. You know what it is to be in the water with the end not yet in sight.",
           "basis": "Elodie swims for Mandurah (Mat, 10 Dec 2026)."
         },
         {
@@ -683,7 +683,7 @@
       "place": "Totnes to Christchurch",
       "music": {
         "cue": "leaving-strings",
-        "prompt": "A slow string underscore for a chapter about emigration and a recent death: sustained strings, a solo cello line, restrained, no swell, thinning to a single held note near the end and then stopping, no drums, no vocals, about two and a half minutes.",
+        "prompt": "A slow, restrained string underscore for a chapter about emigration and a recent death: a small string ensemble with a solo cello line, sustained and tender, no swell, gradually thinning to a single held cello note that fades out completely to silence at the end. Strictly no drums, no percussion, no choir, no voices, no piano. About two and a half minutes.",
         "fallback": "NocturneOp72No1InEMinor.mp3",
         "gain": -17
       },
@@ -800,7 +800,7 @@
       "place": "Perth and Mandurah",
       "music": {
         "cue": "theme-full",
-        "prompt": "The film's main theme returning in full: the solo piano melody from the opening, now with warm strings and a soft low whistle, in slow 3/4, building gently to a quiet, open resolution, then falling back to solo piano at the end, no drums, no vocals, about two and a half minutes.",
+        "prompt": "Intimate chamber music for the final chapter of a family-history film: solo piano carrying a simple, warm melody in a slow 3/4, joined halfway by a soft string quartet, gentle and hopeful, quiet throughout, never loud, no swell into a climax. Strictly no drums, no percussion, no choir, no voices, no synthesizers, no brass. About two and a half minutes, ending on a long, soft piano chord that fades to silence.",
         "fallback": "NocturneOp62no2inEmajor.mp3",
         "gain": -15
       },
