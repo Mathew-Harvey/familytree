@@ -3482,7 +3482,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
     0 0 0 2px var(--ring),
     0 0 calc(var(--d) * 0.4) color-mix(in srgb, var(--ring) 45%, transparent),
     0 calc(var(--d) * 0.12) calc(var(--d) * 0.3) rgba(0, 0, 0, 0.55);
-  filter: saturate(calc(1 - var(--haze) * 0.65)) brightness(calc(1 - var(--haze) * 0.35));
+  filter: saturate(calc(1 - var(--haze) * 0.65)) brightness(calc(1 - var(--haze) * 0.35)) blur(var(--blur, 0px));
   pointer-events: auto;
   cursor: pointer;
   text-decoration: none;
@@ -3550,6 +3550,31 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .sky-port.is-ready .sky-port-play { transform: scale(1.18); box-shadow: 0 0 0 2px var(--ring), 0 0 0 6px color-mix(in srgb, var(--ring) 35%, transparent), 0 0 22px color-mix(in srgb, var(--ring) 70%, transparent), 0 4px 12px rgba(0, 0, 0, 0.5); animation: sky-ready 2.4s ease-in-out infinite; }
 @keyframes sky-ready { 0%, 100% { box-shadow: 0 0 0 2px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 30%, transparent), 0 0 16px color-mix(in srgb, var(--ring) 55%, transparent), 0 4px 12px rgba(0, 0, 0, 0.5); } 50% { box-shadow: 0 0 0 2px var(--ring), 0 0 0 9px color-mix(in srgb, var(--ring) 0%, transparent), 0 0 26px color-mix(in srgb, var(--ring) 80%, transparent), 0 4px 12px rgba(0, 0, 0, 0.5); } }
 .sky-port.is-ready .sky-port-disc { box-shadow: 0 0 0 2.5px var(--ring), 0 0 calc(var(--d) * 0.55) color-mix(in srgb, var(--ring) 60%, transparent), 0 calc(var(--d) * 0.12) calc(var(--d) * 0.3) rgba(0, 0, 0, 0.55); }
+/* Every still from a clip carries a small AI mark on its rim, upper left, at any readable size. */
+.sky-ai {
+  --a: clamp(17px, calc(var(--d) * 0.22), 24px);
+  position: absolute;
+  left: calc(var(--d) * 0.146 - var(--a) / 2);
+  top: calc(var(--d) * 0.146 - var(--a) / 2);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--a);
+  height: var(--a);
+  border-radius: 50%;
+  background: #1d160d;
+  box-shadow: 0 0 0 1.5px var(--ring);
+  color: #fff6e6;
+  font: 700 calc(var(--a) * 0.42)/1 var(--font-ui, var(--sans));
+  letter-spacing: 0.02em;
+  font-style: normal;
+  pointer-events: auto;
+  cursor: help;
+}
+.sky-port.is-small .sky-ai { display: none; }
+/* A light sliding under the controls fades and lets the controls be pressed. */
+.sky-port.is-under { opacity: 0.12 !important; }
+.sky-port.is-under, .sky-port.is-under * { pointer-events: none !important; }
 /* Its film is playing on the screen: the light keeps a bright rim. */
 .sky-port.is-playing .sky-port-disc { box-shadow: 0 0 0 3px #fff3dc, 0 0 0 5px var(--ring), 0 0 calc(var(--d) * 0.6) color-mix(in srgb, var(--ring) 70%, transparent); }
 /* Era tone: the picture is coloured the way the era's own photographs were */
@@ -3626,7 +3651,7 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   position: absolute;
   left: 1.1rem;
   top: calc(5.6rem + 1px);
-  bottom: 5.2rem;
+  bottom: 8rem;
   z-index: 3;
   width: 4.6rem;
   max-height: 30rem;
@@ -3695,6 +3720,30 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   pointer-events: none;
 }
 .sky-gauge-you b { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+.sky-gauge-you { flex-wrap: wrap; max-width: 15rem; row-gap: 0; }
+.sky-gauge-you small { flex-basis: 100%; padding-left: 1.1rem; font-size: 0.66rem; line-height: 1.25; color: rgba(255, 246, 230, 0.78); white-space: nowrap; }
+.sky-gauge-you small:empty { display: none; }
+/* Low on the scale, the readout opens upwards, clear of the buttons below. */
+.sky-gauge-you.is-low { transform: translateY(calc(-100% + 0.8rem)); }
+/* The rungs of Elodie's line: a white notch at each generation's middle year. */
+.sky-gauge-rungs { position: absolute; left: -8px; top: 0; bottom: 0; width: 7px; }
+.sky-gauge-rungs i { position: absolute; left: 0; width: 7px; height: 2px; border-radius: 1px; background: #fff6e6; opacity: 0.75; transform: translateY(-1px); }
+.sky-gauge-steps { position: absolute; left: -6px; top: calc(100% + 12px); display: flex; gap: 6px; pointer-events: auto; }
+.sky-gauge-steps button {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  border: 1px solid rgba(255, 246, 230, 0.22);
+  border-radius: 50%;
+  background: rgba(14, 10, 6, 0.82);
+  color: #fff6e6;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.sky-gauge-steps button:hover, .sky-gauge-steps button:focus-visible { background: rgba(255, 246, 230, 0.14); border-color: rgba(255, 246, 230, 0.6); }
+#sky-turn span { font-size: 1.05rem; }
 .sky-gauge-arrow { width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--you); position: relative; flex: none; }
 .sky-gauge-arrow::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0; height: 0; border-style: solid; border-width: 0.32rem 0.24rem 0 0.24rem; border-color: #1d160d transparent transparent transparent; transform: translate(-50%, -35%); transition: transform 0.25s ease; }
 .sky-gauge[data-facing="forward"] .sky-gauge-arrow::after { transform: translate(-50%, -65%) rotate(180deg); }
@@ -3703,6 +3752,46 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 .sky-gauge-you::after { content: ""; position: absolute; left: 0.75rem; width: 2px; height: 1.6rem; border-radius: 2px; opacity: 0; transition: opacity 0.3s ease; }
 .sky-gauge[data-moving="back"] .sky-gauge-you::after { opacity: 1; bottom: 100%; background: linear-gradient(to top, var(--you), transparent); }
 .sky-gauge[data-moving="forward"] .sky-gauge-you::after { opacity: 1; top: 100%; background: linear-gradient(to bottom, var(--you), transparent); }
+
+/* The eras' pictures on the tunnel's side walls, in perspective, with caption and credit. */
+.sky-walls { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.sky-wall {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 320px;
+  height: 240px;
+  margin: 0;
+  transform-origin: 0 0;
+  background: #120d09;
+  box-shadow: 0 0 0 3px rgba(255, 246, 230, 0.12), 0 0 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.sky-wall[hidden] { display: none; }
+.sky-wall img { display: block; width: 100%; height: 194px; object-fit: cover; filter: sepia(0.25) saturate(0.9); }
+.sky-wall figcaption { height: 46px; padding: 5px 9px; font: 12px/1.3 var(--font-ui, var(--sans)); color: rgba(255, 246, 230, 0.86); overflow: hidden; }
+.sky-wall figcaption span { display: block; font-size: 10px; color: rgba(255, 246, 230, 0.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Words in the sky: eras, events, birthplaces, families. Text ink, never the year's colour. */
+.sky-labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.sky-label { position: absolute; left: 0; top: 0; white-space: nowrap; color: rgba(255, 246, 230, 0.86); font-family: var(--font-ui, var(--sans)); text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); will-change: transform; }
+.sky-label[hidden] { display: none; }
+.sky-era-name { display: flex; flex-direction: column; align-items: center; gap: 0.05rem; }
+.sky-era-name b { font: 600 1.05rem/1.15 var(--font-display, var(--serif)); color: #fff6e6; }
+.sky-era-name span { font-size: 0.68rem; color: rgba(255, 246, 230, 0.62); letter-spacing: 0.04em; }
+.sky-event { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.72rem; color: rgba(255, 246, 230, 0.78); }
+.sky-event i { width: 6px; height: 6px; transform: rotate(45deg); background: rgba(255, 246, 230, 0.7); }
+.sky-sector { font-size: 0.7rem; letter-spacing: 0.04em; color: rgba(255, 246, 230, 0.6); }
+.sky-sector span, .sky-place span { color: rgba(255, 246, 230, 0.45); font-variant-numeric: tabular-nums; }
+.sky-place { display: inline-flex; gap: 0.35rem; align-items: baseline; font-size: 0.85rem; }
+.sky-place b { font-weight: 600; color: #fff6e6; }
+.sky-family { display: flex; flex-direction: column; align-items: center; }
+.sky-family b { font: 600 0.98rem/1.2 var(--font-display, var(--serif)); color: rgba(255, 246, 230, 0.92); }
+.sky-family span { font-size: 0.66rem; color: rgba(255, 246, 230, 0.6); }
+.sky-find { display: block; padding: 0 0.9rem 0.5rem; }
+.sky-find input { width: 100%; min-height: 2.5rem; padding: 0.4rem 0.7rem; border-radius: 8px; border: 1px solid rgba(255, 240, 220, 0.25); background: rgba(255, 246, 230, 0.08); color: #f4eee4; font: 16px var(--font-ui, var(--sans)); }
+.sky-find input::placeholder { color: rgba(244, 238, 228, 0.5); }
 
 .sky-hint {
   position: absolute;
@@ -3752,7 +3841,9 @@ h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   .sky-port-tag b { font-size: 0.82rem; }
   .sky-port-detail, .sky-port-film { display: none; }
   .sky-hint { font-size: 0.78rem; }
-  .sky-gauge { left: 0.45rem; top: 9.5rem; bottom: auto; height: min(19rem, calc(100% - 17rem)); margin: 0; width: 3.6rem; font-size: 0.62rem; }
+  .sky-gauge { left: 0.45rem; top: 9.5rem; bottom: auto; height: min(17rem, calc(100% - 20rem)); margin: 0; width: 3.6rem; font-size: 0.62rem; }
+  .sky-gauge-you small { display: none; }
+  .sky-gauge-steps button { width: 2.6rem; height: 2.6rem; }
   .sky-gauge-you b { font-size: 0.7rem; }
 }
 /* Below this width the centred hint would sit on the "Everyone" list at the bottom left. */
