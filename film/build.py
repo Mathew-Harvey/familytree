@@ -424,7 +424,7 @@ def render_beat(ci, bi, beat, dur, voiced):
         frames = gen()
     elif t == "split":
         a, b = beat["ids"]
-        size = 820
+        size = 700
         ca = clip_frames(ROOT / "assets/films" / f"{a}.mp4", size)
         cb = clip_frames(ROOT / "assets/films" / f"{b}.mp4", size)
         back = np.full((H, W, 3), (10, 14, 20), np.uint8)
@@ -435,7 +435,7 @@ def render_beat(ci, bi, beat, dur, voiced):
             for f in range(t_frames):
                 tt = f / FPS
                 frame = back.copy()
-                for clip, x in ((ca, 100), (cb, W - 100 - size)):
+                for clip, x in ((ca, 200), (cb, W - 200 - size)):
                     src = clip[min(f, len(clip) - 1)].astype(np.float32)
                     region = frame[30:30 + size, x:x + size].astype(np.float32)
                     frame[30:30 + size, x:x + size] = (region * (1 - mask) + src * mask).astype(np.uint8)

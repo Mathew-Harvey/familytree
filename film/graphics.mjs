@@ -69,8 +69,9 @@ function creditLine(file) {
   return [item.caption, creator, item.license].filter(Boolean).join(" · ");
 }
 
-function captionHtml(text, file) {
+function captionHtml(text, file, wide = false) {
   return `<style>${fonts}
+    ${wide ? ".cap { left: 160px !important; right: 160px; width: auto !important; bottom: 70px !important; text-align: center; font-size: 40px !important; } .scrim { height: 300px !important; }" : ""}
     .scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 520px; background: linear-gradient(to top, rgba(12,8,5,0.86) 0%, rgba(12,8,5,0.62) 42%, rgba(12,8,5,0) 100%); }
     .cap { position: absolute; left: 128px; bottom: 118px; width: 1180px; font: 400 44px/1.36 Serif4, serif; text-shadow: 0 2px 18px rgba(0,0,0,0.55); text-wrap: pretty; }
     .credit { position: absolute; right: 64px; bottom: 34px; max-width: 900px; text-align: right; font: 500 17px/1.3 Franklin, sans-serif; color: rgba(255,248,239,0.62); letter-spacing: 0.01em; }
@@ -180,11 +181,11 @@ function gridHtml(beat) {
 
 function splitLabelsHtml(beat) {
   return `<style>${fonts}
-    .lab { position: absolute; top: 862px; width: 860px; text-align: center; font: 400 38px/1.2 Fraunces, serif; color: #fff3e0; }
+    .lab { position: absolute; top: 742px; width: 860px; text-align: center; font: 400 34px/1.2 Fraunces, serif; color: #fff3e0; }
     .pill { position: absolute; right: 64px; top: 40px; font: 600 15px/1 Franklin, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #1a120c; background: #f0d9a8; padding: 9px 14px 8px; border-radius: 999px; }
   </style>
   <span class="pill">Imagined · AI · not likenesses</span>
-  <p class="lab" style="left:80px">${esc(beat.labels[0])}</p><p class="lab" style="left:980px">${esc(beat.labels[1])}</p>`;
+  <p class="lab" style="left:120px">${esc(beat.labels[0])}</p><p class="lab" style="left:940px">${esc(beat.labels[1])}</p>`;
 }
 
 function mapHtml(beat, view) {
@@ -329,7 +330,7 @@ for (const [ci, chapter] of script.chapters.entries()) {
       await shot(`${key}-cap`, captionHtml(beat.text, ""));
     } else if (beat.t === "split") {
       await shot(`${key}-labels`, splitLabelsHtml(beat));
-      await shot(`${key}-cap`, captionHtml(beat.text, ""));
+      await shot(`${key}-cap`, captionHtml(beat.text, "", true));
     } else if (beat.t === "map") {
       const view = VIEWS[beat.view];
       await page.setContent(`<!doctype html><html><head><meta charset="utf-8"></head><body>${mapHtml(beat, view)}</body></html>`, { waitUntil: "load" });
