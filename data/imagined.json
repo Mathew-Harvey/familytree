@@ -148,10 +148,11 @@
       "poster": "assets/films/posters/I5-ec6c8a9c.jpg"
     },
     "I7": {
+      "kind": "photo",
       "video": "assets/films/I7.mp4",
-      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
-      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
-      "poster": "assets/films/posters/I7-8f4eb57d.jpg"
+      "note": "Made from a family photo of him, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "poster": "assets/films/posters/I7-396600cc.jpg"
     },
     "I14": {
       "video": "assets/films/I14.mp4",
@@ -302,6 +303,55 @@
       "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary woman of the time and place, not a likeness.",
       "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
       "poster": "assets/films/posters/I56-465db1f9.jpg"
+    },
+    "I8": {
+      "kind": "photo",
+      "video": "assets/films/I8.mp4",
+      "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "poster": "assets/films/posters/I8-1534e013.jpg"
+    },
+    "I29": {
+      "kind": "photo",
+      "video": "assets/films/I29.mp4",
+      "note": "Made from a family photo of him, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "poster": "assets/films/posters/I29-cd504c56.jpg"
+    },
+    "I30": {
+      "kind": "photo",
+      "video": "assets/films/I30.mp4",
+      "note": "Made from a family photo of him, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "poster": "assets/films/posters/I30-d71b0f9d.jpg"
+    },
+    "I119": {
+      "kind": "photo",
+      "video": "assets/films/I119.mp4",
+      "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "poster": "assets/films/posters/I119-89d46416.jpg"
+    },
+    "I28": {
+      "kind": "photo",
+      "video": "assets/films/I28.mp4",
+      "note": "Made from a family photo of him, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "poster": "assets/films/posters/I28-47dd58f1.jpg"
+    },
+    "I88": {
+      "kind": "photo",
+      "video": "assets/films/I88.mp4",
+      "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "poster": "assets/films/posters/I88-7ae97fe9.jpg"
+    },
+    "I31": {
+      "kind": "photo",
+      "video": "assets/films/I31.mp4",
+      "note": "Made from a family photo of her, brought to life by an AI video model. The words are the ones the family gave; the voice is the AI's.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026. Photo: the family's own.",
+      "poster": "assets/films/posters/I31-38235c98.jpg"
     }
   }
 }
