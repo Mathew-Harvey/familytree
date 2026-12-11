@@ -163,7 +163,7 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
       <div class="hud-card hud-title">
         <h1>Deep time</h1>
         <p class="hud-count" id="sky-era">Every generation at once</p>
-        ${hudHelp ? hudHelp("Each light is a person in the file, set at the year they were born, with a thread on to the year they died (broken where the file has no death and the site assumes a life of up to 85 years). Colour is the year: warm gold is now, cooling to violet and blue in the 1600s. The gauge on the left is the year you are looking at, with the generation of Elodie's line born then; press it or drag it to go to a year, and Now goes back to now. Zoom (scroll, pinch, + and −, or double-click) towards anything to fly to it, back in time; drag (one finger on a phone) to move the view; right-drag, Shift-drag or a two-finger twist turns it. From afar you see families; closer, the lights and the era; up close, each light opens to a still of them (marked AI if it is from a clip) with ▶ to play it. Point at a light to see who it is, or choose it to light their line to Elodie. Inside an era, its pictures hang on the walls and its events are pinned up. Round the tunnel is where they were born. Places lays everyone on a map of where they were born (not to scale), with time standing up from it. Tours: Walk back goes from now an era at a time; Play the line has Elodie's line say hello, oldest first. Keys: up and down zoom, left and right turn, Shift and the arrows move the view, Page Up and Page Down step a generation, T turns round, Home goes to now. The living share the near plane and keep their given names only.") : ""}
+        ${hudHelp ? hudHelp("Each light is a person in the file, set at the year they were born, with a thread on to the year they died (broken where the file has no death and the site assumes a life of up to 85 years). Colour is the year: warm gold is now, cooling to violet and blue in the 1600s. The gauge on the left is the year you are looking at, with the generation of Elodie's line born then; press it or drag it to go to a year, and Now goes back to now. Zoom (scroll, pinch, + and −, or double-click) towards anything to fly to it, back in time. With a mouse, drag to turn the view round the light or spot you press, and right-drag or Shift-drag to move it; on a phone, one finger moves the view and a two-finger twist turns it. From afar you see families; closer, the lights and the era; up close, each light opens to a still of them (marked AI if it is from a clip) with ▶ to play it. Point at a light to see who it is, or choose it to light their line to Elodie. Inside an era, its pictures hang on the walls and its events are pinned up. Round the tunnel is where they were born. Places lays everyone on a map of where they were born (not to scale), with time standing up from it. Tours: Walk back goes from now an era at a time; Play the line has Elodie's line say hello, oldest first. Keys: up and down zoom, left and right turn, Shift and the arrows move the view, Page Up and Page Down step a generation, T turns round, Home goes to now. The living share the near plane and keep their given names only.") : ""}
       </div>
       ${familySwitch ? familySwitch(selectedId) : ""}
       <div class="hud-card segmented hud-modes" role="group" aria-label="Move through time">
@@ -214,9 +214,9 @@ export function renderConstellation(selectedId, { familySwitch, hudHelp } = {}) 
       <p class="sky-hint-lede">Each light is someone in the family, set at the year they were born. Zoom in to go back in time.</p>
       <ul class="sky-how sky-how-mouse">
         <li><b>Scroll</b> or <b>+ −</b> zoom in and out</li>
-        <li><b>Drag</b> to move round</li>
+        <li><b>Drag</b> to turn round the spot you press</li>
         <li><b>Click a light</b> to see who it is</li>
-        <li><b>Right-drag</b> to turn</li>
+        <li><b>Right-drag</b> or <b>Shift-drag</b> to move</li>
       </ul>
       <ul class="sky-how sky-how-touch">
         <li><b>Pinch</b> or <b>+ −</b> zoom in and out</li>
@@ -741,8 +741,9 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     el.classList.toggle("is-current", node.id === current);
     return el;
   };
-  // The light under the pointer: its tag shows.
+  // The light under the pointer: its tag shows. The one pressed on, while the view turns round it.
   let hoveredPort = "";
+  let pressedId = "";
   let hoveredNode = "";
   // The light nearest a point on the screen, within some pixels (or its own drawn size).
   const lightAt = (px, py, radius) => {
@@ -804,6 +805,8 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
   // A drag that starts on a window moves the view, as on the open sky; only a press that did not
   // move counts as a click.
   ports.addEventListener("pointerdown", (event) => rail?.grab(event));
+  // Not the browser's own drag of a link or picture, which would cancel the gesture.
+  ports.addEventListener("dragstart", (event) => event.preventDefault());
   ports.addEventListener("click", (event) => {
     if (!rail?.dragged) return;
     event.preventDefault();
@@ -884,7 +887,10 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       const chosen = node.id === current;
       const raw = (PORT_R * focal) / depth;
       const r = chosen ? Math.max(capChosen * Math.tanh((raw * 1.2) / capChosen), 44) : cap * Math.tanh(raw / cap);
-      if (!chosen && (level === "far" || r < (phone ? WINDOW_AT.phone : WINDOW_AT.desk))) continue;
+      // A window already open stays open a little below the size it opened at, so a light at
+      // the edge does not flicker between window and dot as the view turns.
+      const open = (portEls.get(node.id) && !portEls.get(node.id).hidden) || node.id === pressedId;
+      if (!chosen && (level === "far" || r < (phone ? WINDOW_AT.phone : WINDOW_AT.desk) - (open ? 4 : 0))) continue;
       const point = graph.graph2ScreenCoords(x, y, z);
       if (!Number.isFinite(point.x) || point.x < -r || point.y < -r || point.x > w + r || point.y > h + r) continue;
       found.push({ node, r, raw, x: point.x, y: point.y, depth, chosen });
@@ -894,12 +900,13 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       if (found.some((item) => item.node.id === filmId)) filmSeen = true;
       else if (filmSeen) closeScreen();
     }
-    // The chosen person first, then their line to Elodie, then the nearest.
-    const rank = (item) => (item.chosen ? 2 : litNodes.has(item.node.id) ? 1 : 0);
+    // The chosen person first, then the one the view is turning round, then their line to
+    // Elodie, then the nearest.
+    const rank = (item) => (item.chosen ? 3 : item.node.id === pressedId ? 2 : litNodes.has(item.node.id) ? 1 : 0);
     found.sort((a, b) => rank(b) - rank(a) || b.r - a.r);
     const shown = [];
     for (const item of found) {
-      if (shown.length >= (phone ? 6 : 9)) break;
+      if (shown.length >= (phone ? 8 : 12)) break;
       if (shown.some((other) => Math.hypot(other.x - item.x, other.y - item.y) < (other.r + item.r) * 1.02)) continue;
       shown.push(item);
     }
@@ -911,9 +918,10 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       const obj = node.__threeObj;
       if (!obj) continue;
       const depth = depthOf(camera, node.x ?? 0, node.y ?? 0, node.z ?? node.fz);
-      // A dot drawn bigger than a small light would read as a blob: only windows get that big.
+      // A dot drawn much bigger than a light would read as a blob: hide only those, so a light
+      // that missed a window is still seen as a dot.
       const drawn = depth > 0 ? ((node.id === archive.rootId ? 5.7 : 3.8) * focal) / depth : Infinity;
-      const visible = !keep.has(node.id) && depth > 80 && drawn < 10;
+      const visible = !keep.has(node.id) && depth > 60 && drawn < 22;
       if (obj.visible !== visible) obj.visible = visible;
     }
     for (const [id, el] of portEls) {
@@ -1570,7 +1578,17 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       placeLink(obj?.children?.length && obj.type !== "Line" && obj.type !== "Mesh" ? obj.children[0] : obj, link.source, link.target);
     }
   };
-  // Birthplace pulls each person towards their sector of the tunnel, or their column on the map.
+  // Couples: the file links parents to children only, so someone who married in and has no
+  // children in it (Jannet, Joel, Ted, Mike) had nothing to hold them, and the lights' push sent
+  // them off into the dark. A gentle pull keeps each couple together.
+  const couples = [];
+  for (const person of archive.people) {
+    for (const spouse of person.spouses || []) {
+      if (person.id < spouse.id && byId.has(person.id) && byId.has(spouse.id)) couples.push([byId.get(person.id), byId.get(spouse.id)]);
+    }
+  }
+  // Birthplace pulls each person towards their sector of the tunnel, or their column on the map;
+  // couples draw together; and in the tunnel no one strays far beyond its wall.
   const homeForce = (alpha) => {
     for (const node of data.nodes) {
       const home = mapMode ? node.mapHome : node.home;
@@ -1578,6 +1596,25 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
       const k = (mapMode ? 0.2 : 0.05) * alpha;
       node.vx += (home.x - node.x) * k;
       node.vy += (home.y - node.y) * k;
+    }
+    for (const [a, b] of couples) {
+      if (!Number.isFinite(a.x) || !Number.isFinite(b.x)) continue;
+      const k = 0.06 * alpha;
+      const dx = (b.x - a.x) * k;
+      const dy = (b.y - a.y) * k;
+      a.vx += dx;
+      a.vy += dy;
+      b.vx -= dx;
+      b.vy -= dy;
+    }
+    if (mapMode) return;
+    for (const node of data.nodes) {
+      if (!Number.isFinite(node.x)) continue;
+      const r = Math.hypot(node.x, node.y);
+      if (r <= 150) continue;
+      const pull = ((r - 150) / r) * 0.15 * alpha;
+      node.vx -= node.x * pull;
+      node.vy -= node.y * pull;
     }
   };
 
@@ -1846,11 +1883,43 @@ export function wireConstellation(selectedId, { archive, content, kinship, filmF
     graph.enableNavigationControls(false);
     graph.renderer().setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     const canvas = graph.renderer().domElement;
+    // A small ring where you pressed, while the view turns round it.
+    const pivotMark = document.createElement("i");
+    pivotMark.className = "sky-pivot";
+    pivotMark.hidden = true;
+    pivotMark.setAttribute("aria-hidden", "true");
+    app.append(pivotMark);
     rail = createRail({
       camera: graph.camera(),
       canvas,
       bounds: () => ({ minZ: zOf(FIRST) - 150, maxZ: zOf(NOW) + 1200, cx: mapMode ? mapBox.cx : ringAt.x, cy: mapMode ? 0 : ringAt.y, maxR: mapMode ? 1400 : 900 }),
       depthAt,
+      // What the view turns round: the window or light under the pointer, if any.
+      pointAt: (px, py) => {
+        const box = stage.getBoundingClientRect();
+        let node = null;
+        for (const [id, el] of portEls) {
+          if (el.hidden) continue;
+          const r = el.querySelector(".sky-port-disc").getBoundingClientRect();
+          if (Math.hypot(px + box.left - (r.left + r.width / 2), py + box.top - (r.top + r.height / 2)) <= r.width / 2 + 4) {
+            node = byId.get(id);
+            break;
+          }
+        }
+        node ||= lightAt(px, py, 26);
+        pressedId = node?.id || "";
+        return node ? { x: node.x ?? 0, y: node.y ?? 0, z: node.z ?? node.fz } : null;
+      },
+      onPivot: (at) => {
+        if (!at) {
+          pivotMark.hidden = true;
+          pressedId = "";
+          return;
+        }
+        const box = app.getBoundingClientRect();
+        pivotMark.style.transform = `translate(${(at.x - box.left).toFixed(0)}px, ${(at.y - box.top).toFixed(0)}px)`;
+        pivotMark.hidden = false;
+      },
       nearest: () => lastNearest,
       look: () => LOOK_AHEAD * standBack(),
       isOverLight: () => Boolean(hoveredNode || hoveredPort),

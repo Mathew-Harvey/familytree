@@ -1,10 +1,11 @@
 // Deep time's camera, moved the way maps and 3D viewers are: zoom towards what you point at,
-// drag to move the view, turn with a right-drag or a two-finger twist, click or tap to choose.
+// turn the view round the spot you press, move it with a right-drag, click or tap to choose.
 // Depth is the year, so zooming in is going back in time.
 //
 //   computer: wheel or trackpad scroll (or pinch) zooms towards the pointer; sideways scroll
-//             moves sideways; left-drag moves the view; right-drag, or Shift/Ctrl/Alt-drag, turns
-//             (sideways) and tilts (up and down); double-click zooms in
+//             moves sideways; left-drag turns the view round the light or spot under the
+//             pointer when pressed (sideways round, up and down over); right-drag, middle-drag,
+//             or Shift/Ctrl/Alt-drag moves the view; double-click zooms in
 //   phone:    one finger moves the view (and flings it); pinch zooms towards the fingers; a
 //             two-finger twist turns; the two fingers moving together move the view; a double tap
 //             zooms in
@@ -14,7 +15,8 @@
 // turned round, looking forward). Turning and tilting swing the camera round the target.
 
 const POLAR_MIN = 0.04;
-const POLAR_MAX = 1.18;
+// Up to side-on to the years; looking straight up or down is kept out by apply().
+const POLAR_MAX = Math.PI / 2 - 0.001;
 const GLIDE = 0.84; // how much of a zoom or a fling carries to the next frame
 const DIST_MIN = 60;
 const DIST_MAX = 2400;
@@ -29,7 +31,7 @@ const signed = (s) => (s.facing > 0 ? s.polar : Math.PI - s.polar);
  *         isOverLight(): whether the pointer is over a light (a double-click there chooses it),
  *         reduceMotion: () => boolean, onInput(kind) } — onInput fires on any move by the visitor.
  */
-export function createRail({ camera, canvas, bounds, depthAt = () => null, nearest = () => null, look = () => 150, isOverLight = () => false, reduceMotion = () => false, onInput = () => {} }) {
+export function createRail({ camera, canvas, bounds, depthAt = () => null, nearest = () => null, look = () => 150, isOverLight = () => false, onPivot = () => {}, pointAt = () => null, reduceMotion = () => false, onInput = () => {} }) {
   const V = camera.position.constructor;
   const state = { x: 0, y: 0, z: 0, dist: 600, azim: -Math.PI / 2, polar: 0.1, facing: 1 };
   const vel = new V(0, 0, 0);
@@ -54,6 +56,9 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, neare
 
   const apply = () => {
     movedAt = performance.now();
+    // Never quite straight up or down, where the camera's own "up" would be lost.
+    const side = Math.abs(Math.sin(state.azim));
+    if (side * Math.sin(state.polar) > 0.94) state.polar = Math.asin(Math.min(1, 0.94 / side));
     const sp = Math.sin(state.polar);
     camera.position.set(
       state.x + state.dist * sp * Math.cos(state.azim),
@@ -164,6 +169,77 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, neare
     const [x, y, z] = panBy(dx, dy, depth);
     move(x, y, z, false);
   };
+  // The point in the sky under the pointer: the light there if there is one, else where the
+  // line of sight passes the axis of the years, else a little way in.
+  const pivotUnder = (clientX, clientY) => {
+    const p = local(clientX, clientY);
+    // The light you pressed on, exactly, so it stays under the pointer as the view turns.
+    const hit = pointAt(p.x, p.y);
+    if (hit) return new V(hit.x, hit.y, hit.z);
+    const r = ray(clientX, clientY);
+    const f = forward();
+    const depth = depthAt(p.x, p.y);
+    let t = depth != null ? depth / Math.max(0.2, r.x * f.x + r.y * f.y + r.z * f.z) : null;
+    if (t == null) {
+      const { cx = 0, cy = 0 } = bounds();
+      const across = r.x * r.x + r.y * r.y;
+      if (across > 0.01) {
+        const at = -((camera.position.x - cx) * r.x + (camera.position.y - cy) * r.y) / across;
+        if (at > 40 && at < 3000) t = at;
+      }
+    }
+    if (t == null) t = near();
+    return camera.position.clone().addScaledVector(r, t);
+  };
+  // Set the camera from where it stands and what it looks at.
+  const setFrom = (eye, target) => {
+    const off = eye.clone().sub(target);
+    const dist = off.length() || 1;
+    off.multiplyScalar(1 / dist);
+    state.x = target.x;
+    state.y = target.y;
+    state.z = target.z;
+    state.dist = dist;
+    state.facing = off.z >= 0 ? 1 : -1;
+    state.polar = Math.acos(Math.min(1, Math.abs(off.z)));
+    if (state.polar > 0.002) state.azim = Math.atan2(off.y, off.x);
+  };
+  const turnAbout = (v, axis, angle) => {
+    // Rodrigues: v cos + (k × v) sin + k (k · v)(1 − cos)
+    const c = Math.cos(angle);
+    const sn = Math.sin(angle);
+    const kv = axis.x * v.x + axis.y * v.y + axis.z * v.z;
+    return new V(
+      v.x * c + (axis.y * v.z - axis.z * v.y) * sn + axis.x * kv * (1 - c),
+      v.y * c + (axis.z * v.x - axis.x * v.z) * sn + axis.y * kv * (1 - c),
+      v.z * c + (axis.x * v.y - axis.y * v.x) * sn + axis.z * kv * (1 - c),
+    );
+  };
+  // Turn the whole view round a point: sideways round the upright through it, up and down over
+  // it. The point stays where it was on the screen.
+  const orbit = (dx, dy, pivot) => {
+    const eye = camera.position.clone();
+    const target = new V(state.x, state.y, state.z);
+    const up = new V(0, 1, 0);
+    let e = turnAbout(eye.clone().sub(pivot), up, -dx * 0.004);
+    let t = turnAbout(target.clone().sub(pivot), up, -dx * 0.004);
+    // Over: about the camera's own right-hand direction after the turn.
+    const look = t.clone().sub(e).normalize();
+    const right = new V(-look.z, 0, look.x);
+    if (right.lengthSq() > 1e-6) {
+      right.normalize();
+      const e2 = turnAbout(e, right, -dy * 0.004);
+      const t2 = turnAbout(t, right, -dy * 0.004);
+      const look2 = t2.clone().sub(e2).normalize();
+      // Not over the top: keep clear of looking straight up or down.
+      if (Math.abs(look2.y) < 0.9) {
+        e = e2;
+        t = t2;
+      }
+    }
+    setFrom(e.add(pivot), t.add(pivot));
+    apply();
+  };
   const turn = (dx, dy) => {
     state.azim = wrap(state.azim - dx * 0.006);
     state.polar = Math.max(POLAR_MIN, Math.min(POLAR_MAX, state.polar + dy * 0.005));
@@ -207,8 +283,12 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, neare
   const onDown = (event) => {
     if (event.pointerType === "mouse" && event.button > 2) return;
     const p = local(event.clientX, event.clientY);
-    const turning = event.pointerType === "mouse" && (event.button === 1 || event.button === 2 || event.shiftKey || event.altKey || event.ctrlKey);
-    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, sx: event.clientX, sy: event.clientY, t: performance.now(), type: event.pointerType, turning, depth: depthAt(p.x, p.y), vx: 0, vy: 0, lt: performance.now() });
+    // A mouse turns the view round the spot pressed; a right, middle or modified drag moves it.
+    // (On a touch screen one finger moves the view, as before.)
+    const mouse = event.pointerType === "mouse";
+    const panning = mouse && (event.button === 1 || event.button === 2 || event.shiftKey || event.altKey || event.ctrlKey);
+    const orbiting = mouse && !panning;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, sx: event.clientX, sy: event.clientY, t: performance.now(), type: event.pointerType, orbiting, pivot: orbiting ? pivotUnder(event.clientX, event.clientY) : null, depth: depthAt(p.x, p.y), vx: 0, vy: 0, lt: performance.now() });
     dragged = false;
     vel.set(0, 0, 0);
     if (pointers.size === 2) startTwo();
@@ -225,7 +305,10 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, neare
     // A press that moves a little (more on a touch screen, and for unsteady hands) is a drag,
     // not a click.
     if (!dragged && Math.hypot(p.x - p.sx, p.y - p.sy) < (p.type === "touch" ? 12 : 8)) return;
-    if (!dragged) input("drag");
+    if (!dragged) {
+      input("drag");
+      if (p.orbiting) onPivot({ x: p.sx, y: p.sy });
+    }
     dragged = true;
     const dt = Math.max(1, now - p.lt);
     p.vx = p.vx * 0.5 + (dx / dt) * 0.5;
@@ -252,12 +335,13 @@ export function createRail({ camera, canvas, bounds, depthAt = () => null, neare
       apply();
       return;
     }
-    if (p.turning || event.shiftKey) turn(dx, dy);
+    if (p.orbiting) orbit(dx, dy, p.pivot);
     else pan(dx, dy, p.depth);
   };
   const onUp = (event) => {
     const p = pointers.get(event.pointerId);
     pointers.delete(event.pointerId);
+    if (p?.orbiting) onPivot(null);
     if (pointers.size === 2) startTwo();
     else gesture = null;
     if (!p) return;
