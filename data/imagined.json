@@ -744,6 +744,30 @@
       "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
       "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
       "poster": "assets/films/posters/I98-916107dc.jpg"
+    },
+    "I99": {
+      "video": "assets/films/I99.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary woman of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "poster": "assets/films/posters/I99-3b7c0777.jpg"
+    },
+    "I100": {
+      "video": "assets/films/I100.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "poster": "assets/films/posters/I100-d8fd5af2.jpg"
+    },
+    "I101": {
+      "video": "assets/films/I101.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary woman of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "poster": "assets/films/posters/I101-44647ab2.jpg"
+    },
+    "I102": {
+      "video": "assets/films/I102.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary woman of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026.",
+      "poster": "assets/films/posters/I102-3d982b71.jpg"
     }
   }
 }
