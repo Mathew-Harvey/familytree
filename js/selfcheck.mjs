@@ -148,10 +148,17 @@ assert(geo.paths.some((path) => path.personId === mary.id && path.points.some((p
 assert(geo.markers.some((marker) => marker.id === "singapore" && marker.unverified), "singapore unverified");
 assert(geo.paths.some((path) => path.personId === wallace.id), "wallace path");
 assert(!geo.paths.some((path) => /dunedin|australia/i.test(JSON.stringify(path))), "no invented route");
+// The living are on the map only at a birthplace the family chose to share: no date, no line.
 for (const marker of geo.markers) {
   for (const hit of marker.hits) {
-    assert(!archive.byId.get(hit.personId).living, `living place ${hit.name}`);
+    const person = archive.byId.get(hit.personId);
+    if (!person.living) continue;
+    assert(hit.living && !hit.date && hit.place === person.sharedBirthplace, `living place ${hit.name}`);
   }
+}
+assert(!geo.paths.some((path) => archive.byId.get(path.personId).living), "a line for a living person");
+for (const id of ["subiaco", "kitchener", "chipman", "forden", "swindon", "womenswold", "beaumaris"]) {
+  assert(geo.markers.some((marker) => marker.id === id), `${id} marker`);
 }
 
 const placeholders = archive.people.filter((person) => person.givn === "[Unknown]");
