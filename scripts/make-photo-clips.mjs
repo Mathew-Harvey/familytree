@@ -222,7 +222,8 @@ for (const item of queue) {
   } catch (error) {
     failed.push(item.id);
     console.log(`failed: ${error.message}`);
-    if (/\b(401|403)\b/.test(error.message)) break;
+    // No key, or no credit left (402): every clip after this would fail the same way.
+    if (/\b(401|402|403)\b/.test(error.message)) break;
     if (/\b429\b/.test(error.message)) await wait(60000);
   }
 }

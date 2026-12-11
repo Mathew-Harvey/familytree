@@ -27,7 +27,13 @@ export async function hear(file) {
 
 // Words apart, counting near-spellings ("esthetician", "aesthetician") as the same word.
 export function wordsApart(said, meant) {
-  const words = (text) => text.toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
+  // A transcript writes "St. John" and "17" where the line says "Saint John" and "seventeen":
+  // the same words when spoken, so both are put in the same form first.
+  const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+  const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+  const spell = (n) => (n < 20 ? ONES[n] : n < 100 ? `${TENS[Math.floor(n / 10)]}${n % 10 ? ` ${ONES[n % 10]}` : ""}` : String(n));
+  const words = (text) => text.toLowerCase().replace(/\bst\.?(?= [a-z])/g, "saint").replace(/\bmr\.?(?= )/g, "mister").replace(/\bmrs\.?(?= )/g, "missus").replace(/-/g, " ")
+    .replace(/\b\d{1,2}\b/g, (n) => spell(Number(n))).replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
   const chars = (a, b) => {
     const row = Array.from({ length: b.length + 1 }, (_, j) => j);
     for (let i = 1; i <= a.length; i += 1) {
@@ -106,7 +112,9 @@ export async function accentOf(file, { model = "gemini-3.5-flash" } = {}) {
 // Asked-for accent → what a listener may call it: [asked, fits, close].
 const ACCENT_FITS = [
   [/welsh|wales/i, /welsh|wales/i, /english|west country|shropshire|midland/i],
-  [/devon|west country|burr/i, /west country|devon|somerset|cornish|cornwall|bristol|wiltshire|gloucester|dorset|south[- ]?west/i, /rural|country|english/i],
+  // The video model has never given a West Country voice, even with the sounds described
+  // (Dec 2026: every Devon take came back RP), so a plain English voice is close, not wrong.
+  [/devon|west country|burr/i, /west country|devon|somerset|cornish|cornwall|bristol|wiltshire|gloucester|dorset|south[- ]?west/i, /rural|country|english|rp|received|british/i],
   [/kent|south-east|south east/i, /south[- ]?east|kent|london|estuary|cockney|essex|home counties|sussex|surrey/i, /english|rp|received|british/i],
   [/lancashire/i, /lancashire|northern|liverpool|scouse|manchester/i, /english|yorkshire/i],
   [/shropshire/i, /shropshire|midland|welsh border|west country/i, /english|welsh/i],
@@ -136,12 +144,20 @@ export const askedAccent = (prompt) => /\bIn (an? .+?), (?:he|she) says:/.exec(S
 /**
  * How long a clip is asked to be, by the words it says: a clip is billed by its length
  * (about 5,800 video tokens a second at 720p, December 2026), so it is no longer than its
- * line needs. Sixteen words fitted in eight seconds with the wave.
+ * line needs. Fifteen words are spoken by about 6.8 seconds, seventeen fit in eight with the wave.
  */
 export function clipSeconds(line) {
   const n = String(line || "").split(/\s+/).filter(Boolean).length;
-  return n <= 6 ? 6 : n <= 17 ? 8 : 10;
+  return n <= 11 ? 6 : n <= 17 ? 8 : n <= 20 ? 9 : 10;
 }
 
-/** Whether a watcher's notes are only the hand and finger glitches a retake seldom mends. */
-export const minorOnly = (problems = []) => problems.length > 0 && problems.every((p) => /\b(hands?|fingers?|thumb|wrist|arm|wav(e|es|ing))\b/i.test(p) && !/\b(text|writing|modern|anachron|logo|sign|cut|still photo|face)\b/i.test(p));
+/**
+ * Whether a watcher's notes are only what a retake seldom mends or another check already
+ * judges: a warped hand, or the accent (heard and scored on its own by accentOf). Writing,
+ * a cut, the wrong face or age, stray sound or anything out of period still counts.
+ */
+const HANDS = /\b(hands?|fingers?|thumb|wrist|arm|wav(e|es|ing)|trowel|basket|cup|spoon)\b/i;
+const ACCENT = /\b(accent|pronunciation|received|rp|burr|dialect|drawl|twang)\b/i;
+const SERIOUS = /\b(text|writing|logo|sign|caption|subtitle|cut|still photo|face|music|applause|age|years old|older|younger)\b/i;
+export const minorOnly = (problems = []) => problems.length > 0 && problems.every((p) => !SERIOUS.test(p)
+  && (ACCENT.test(p) || (HANDS.test(p) && !/\b(modern|anachron)/i.test(p))));

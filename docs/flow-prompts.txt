@@ -1,4 +1,4 @@
-GOOGLE FLOW PROMPTS: one clip per person in the family file who has died, then the living with no photo (107).
+GOOGLE FLOW PROMPTS: one clip per person in the family file who has died, then the living with no photo (106).
 Made by node scripts/video-prompts.mjs from the same facts as the site's films. At the end, imagined clips for the living people with no family photo, at the family's wish.
 
 Flow makes one clip per prompt; it cannot batch them or zip them. For each block below:
@@ -12,7 +12,7 @@ To send them back in zips of 30 MB or less (macOS or Linux), in the folder of re
 
 Each clip from Flow is about 6 MB, so each zip holds four or five.
 
-The last 28 people died within living memory: the family will have real photographs. Ask them first.
+The last 27 people died within living memory: the family will have real photographs. Ask them first.
 
 ==== 001 · I17 · Thomas Philip Harvey (1882–1925) · save as I17.mp4
 
@@ -382,7 +382,7 @@ Subject: an ordinary man, about 30 years old, in a cloth cap, a jacket, waistcoa
 
 Setting: the chalk downs of east Kent: hop gardens, cornfields and a flint farmhouse. In the background, not with him: a team of horses ploughing on the chalk downs.
 
-Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Frank Richard Harvey. Lord Kitchener himself has bought Broome Park, just over the downs." He lowers his hand and stands at ease.
+Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Frank Richard Harvey. A great field marshal has bought Broome Park, just over the downs." He lowers his hand and stands at ease.
 
 Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 
@@ -1456,25 +1456,7 @@ Audio: his voice, with a plain English accent from Kent in the south-east of Eng
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 081 · I7 · Phil Harvey (Deceased · date not recorded) · save as I7.mp4
-
-An ordinary man of the 1960s waves and introduces himself in Whitstable, in about 1965.
-
-Subject: an ordinary man, about 30 years old, in a sports jacket, a pullover, an open-necked shirt and grey trousers, his hair short. An anonymous face of the time, not a likeness of any real person.
-
-Setting: the shingle shore of Whitstable, Kent: tarred weatherboard sheds, oyster boats drawn up on the beach, a grey North Sea sky. In the background, not with him: oyster boats laid up on the shingle and a building site on the edge of town.
-
-Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a broad Kentish country accent, the plain working speech of east Kent, not a polished or RP voice, he says: "Hello. I'm Phil Harvey, Wallace's son. The big freeze of sixty-three ruined Whitstable's oyster beds." He lowers his hand and stands at ease.
-
-Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
-
-Style: the look of a 1960s or 1970s Super 8 colour home movie: warm, slightly faded colour, soft grain. Clothes, buildings and objects true to the 1960s.
-
-Audio: his voice, with a broad Kentish country accent; gulls and small waves. No music.
-
-No on-screen text, captions, subtitles or watermarks. Nothing modern.
-
-==== 082 · I14 · Wallace Harvey (1906–2000) · save as I14.mp4
+==== 081 · I14 · Wallace Harvey (1906–2000) · save as I14.mp4
 
 An ordinary man of the 1950s waves and introduces himself in Whitstable, in about 1950.
 
@@ -1492,7 +1474,7 @@ Audio: his voice, with a broad Kentish country accent; the quiet sounds of a str
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 083 · I15 · Florence Josephine Harvey (1910–1993) · save as I15.mp4
+==== 082 · I15 · Florence Josephine Harvey (1910–1993) · save as I15.mp4
 
 An ordinary woman of the 1940s waves and introduces herself in Whitstable, in about 1940.
 
@@ -1510,7 +1492,7 @@ Audio: her voice, with a plain south-east English accent of Surrey and Kent; gul
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 084 · I37 · [Unknown] Bishop (Deceased · date not recorded) · save as I37.mp4
+==== 083 · I37 · [Unknown] Bishop (Deceased · date not recorded) · save as I37.mp4
 
 An ordinary man of the 1930s waves and introduces himself in Kent, in about 1936.
 
@@ -1528,7 +1510,7 @@ Audio: his voice, with a broad Kentish country accent; footsteps and the quiet s
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 085 · I38 · [Unknown] Stevenson (Deceased · date not recorded) · save as I38.mp4
+==== 084 · I38 · [Unknown] Stevenson (Deceased · date not recorded) · save as I38.mp4
 
 An ordinary woman of the 1930s waves and introduces herself in Kent, in about 1936.
 
@@ -1546,7 +1528,7 @@ Audio: her voice, with a broad Kentish country accent; footsteps and the quiet s
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 086 · I79 · Ferne Rita Glenn (1920–2005) · save as I79.mp4
+==== 085 · I79 · Ferne Rita Glenn (1920–2005) · save as I79.mp4
 
 An ordinary woman of the 1960s waves and introduces herself in Fredericton, in about 1962.
 
@@ -1564,7 +1546,7 @@ Audio: her voice, with a Maritime Canadian accent; the quiet sounds of a street 
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 087 · I89 · Bernice Rena Glenn (1908–1995) · save as I89.mp4
+==== 086 · I89 · Bernice Rena Glenn (1908–1995) · save as I89.mp4
 
 An ordinary woman of the 1930s waves and introduces herself in Chipman, in about 1938.
 
@@ -1582,7 +1564,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 088 · I90 · Hollie Josiah Glenn (1910–1990) · save as I90.mp4
+==== 087 · I90 · Hollie Josiah Glenn (1910–1990) · save as I90.mp4
 
 An ordinary man of the 1940s waves and introduces himself in Chipman, in about 1940.
 
@@ -1600,7 +1582,7 @@ Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 089 · I91 · Matilda Jane Glenn (1911–2009) · save as I91.mp4
+==== 088 · I91 · Matilda Jane Glenn (1911–2009) · save as I91.mp4
 
 An ordinary woman of the 1940s waves and introduces herself in Chipman, in about 1941.
 
@@ -1618,7 +1600,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 090 · I92 · Muriel Annie Glenn (1913–2004) · save as I92.mp4
+==== 089 · I92 · Muriel Annie Glenn (1913–2004) · save as I92.mp4
 
 An ordinary woman of the 1940s waves and introduces herself in Chipman, in about 1943.
 
@@ -1636,7 +1618,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 091 · I94 · Otty Edwin Glenn (1923–2012) · save as I94.mp4
+==== 090 · I94 · Otty Edwin Glenn (1923–2012) · save as I94.mp4
 
 An ordinary man of the 1950s waves and introduces himself in Chipman, in about 1953.
 
@@ -1654,7 +1636,7 @@ Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 092 · I95 · Juanita Constance Glenn (1929–2020) · save as I95.mp4
+==== 091 · I95 · Juanita Constance Glenn (1929–2020) · save as I95.mp4
 
 An ordinary woman of the 1950s waves and introduces herself in Chipman, in about 1959.
 
@@ -1672,7 +1654,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 093 · I96 · Helen Glenn (Deceased · date not recorded) · save as I96.mp4
+==== 092 · I96 · Helen Glenn (Deceased · date not recorded) · save as I96.mp4
 
 An ordinary woman of the 1950s waves and introduces herself in Chipman, in about 1950.
 
@@ -1690,7 +1672,7 @@ Audio: her voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 094 · I97 · Vernon Glenn (Deceased · date not recorded) · save as I97.mp4
+==== 093 · I97 · Vernon Glenn (Deceased · date not recorded) · save as I97.mp4
 
 An ordinary man of the 1950s waves and introduces himself in Chipman, in about 1950.
 
@@ -1708,7 +1690,7 @@ Audio: his voice, with a Maritime Canadian accent; birdsong and a little wind. N
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 095 · I103 · Ernest Millington (1945–2018) · save as I103.mp4
+==== 094 · I103 · Ernest Millington (1945–2018) · save as I103.mp4
 
 An ordinary man of the 1960s waves and introduces himself in Wales, in about 1965.
 
@@ -1726,7 +1708,7 @@ Audio: his voice, with a soft Welsh border accent of the Wye valley; the quiet s
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 096 · I124 · Evaline Hodges (Deceased · date not recorded) · save as I124.mp4
+==== 095 · I124 · Evaline Hodges (Deceased · date not recorded) · save as I124.mp4
 
 An ordinary woman of the 1950s waves and introduces herself in Ontario, in about 1950.
 
@@ -1744,7 +1726,7 @@ Audio: her voice, with a Canadian accent; the quiet sounds of a street of the ti
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 097 · I133 · Daphne Jean Kingsbury (1939–2023) · save as I133.mp4
+==== 096 · I133 · Daphne Jean Kingsbury (1939–2023) · save as I133.mp4
 
 An ordinary woman of the 1960s waves and introduces herself, in about 1969.
 
@@ -1762,7 +1744,7 @@ Audio: her voice, with a Canadian accent; the quiet sounds of a street of the ti
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
 
-==== 098 · I11 · Liz (living) · save as I11.mp4
+==== 097 · I11 · Liz (living) · save as I11.mp4
 
 An ordinary woman of today waves and introduces herself, in 2026.
 
@@ -1780,7 +1762,7 @@ Audio: her voice, with an English accent; the quiet sounds of a street. No music
 
 No on-screen text, captions, subtitles or watermarks.
 
-==== 099 · I12 · Ted (living) · save as I12.mp4
+==== 098 · I12 · Ted (living) · save as I12.mp4
 
 An ordinary man of today waves and introduces himself, in 2026.
 
@@ -1798,7 +1780,7 @@ Audio: his voice, with a New Zealand accent; the quiet sounds of a street. No mu
 
 No on-screen text, captions, subtitles or watermarks.
 
-==== 100 · I23 · Richard (living) · save as I23.mp4
+==== 099 · I23 · Richard (living) · save as I23.mp4
 
 An ordinary man of today waves and introduces himself, in 2026.
 
@@ -1816,7 +1798,7 @@ Audio: his voice, with a Canadian accent; the quiet sounds of a street. No music
 
 No on-screen text, captions, subtitles or watermarks.
 
-==== 101 · I34 · Peter (living) · save as I34.mp4
+==== 100 · I34 · Peter (living) · save as I34.mp4
 
 An ordinary man of today waves and introduces himself, in 2026.
 
@@ -1834,7 +1816,7 @@ Audio: his voice, with a soft Devon accent; the quiet sounds of a street. No mus
 
 No on-screen text, captions, subtitles or watermarks.
 
-==== 102 · I35 · Jean (living) · save as I35.mp4
+==== 101 · I35 · Jean (living) · save as I35.mp4
 
 An ordinary woman of today waves and introduces herself, in 2026.
 
@@ -1852,7 +1834,7 @@ Audio: her voice, with a soft Devon accent; the quiet sounds of a street. No mus
 
 No on-screen text, captions, subtitles or watermarks.
 
-==== 103 · I36 · Anthony (living) · save as I36.mp4
+==== 102 · I36 · Anthony (living) · save as I36.mp4
 
 An ordinary man of today waves and introduces himself, in 2026.
 
@@ -1870,7 +1852,7 @@ Audio: his voice, with an English accent; the quiet sounds of a street. No music
 
 No on-screen text, captions, subtitles or watermarks.
 
-==== 104 · I87 · Cheryl (living) · save as I87.mp4
+==== 103 · I87 · Cheryl (living) · save as I87.mp4
 
 An ordinary woman of today waves and introduces herself, in 2026.
 
@@ -1888,7 +1870,7 @@ Audio: her voice, with a Canadian accent; the quiet sounds of a street. No music
 
 No on-screen text, captions, subtitles or watermarks.
 
-==== 105 · I117 · Trevor (living) · save as I117.mp4
+==== 104 · I117 · Trevor (living) · save as I117.mp4
 
 An ordinary man of today waves and introduces himself, in 2026.
 
@@ -1906,7 +1888,7 @@ Audio: his voice, with a New Zealand accent; the quiet sounds of a street. No mu
 
 No on-screen text, captions, subtitles or watermarks.
 
-==== 106 · I134 · Roy (living) · save as I134.mp4
+==== 105 · I134 · Roy (living) · save as I134.mp4
 
 An ordinary man of today waves and introduces himself, in 2026.
 
@@ -1924,7 +1906,7 @@ Audio: his voice, with a Canadian accent; the quiet sounds of a street. No music
 
 No on-screen text, captions, subtitles or watermarks.
 
-==== 107 · I135 · Julie (living) · save as I135.mp4
+==== 106 · I135 · Julie (living) · save as I135.mp4
 
 An ordinary woman of today waves and introduces herself, in 2026.
 
