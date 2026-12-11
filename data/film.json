@@ -1,6 +1,7 @@
 {
   "title": "Where you come from",
-  "lede": "Fifteen minutes, from the oldest names in a Kentish parish to Elodie in Mandurah: the oyster town, the labourers of the downs, the fishermen of Teignmouth, the Glenns of the Salmon River, the Welsh border, and the journeys that brought them together.",
+  "version": 2,
+  "lede": "19 minutes, told to Elodie: a relay across water, from a clerk's pen at Blean in 1780 to the channel at Mandurah. The oyster town, the downs, the fishermen of Teignmouth, the undertaker who became a historian, the Glenns of the Salmon River, Rhoda on the Welsh border, the voyage to New Zealand, and where the lines meet.",
   "poster": "assets/film/poster.jpg",
   "chapters": [
     {
@@ -9,91 +10,75 @@
       "place": "",
       "file": "assets/film/00-prologue.mp4",
       "subtitles": "assets/film/00-prologue.vtt",
-      "duration": 34.9
+      "duration": 57.6
     },
     {
-      "title": "The oyster town",
-      "years": "1692–1890",
-      "place": "Whitstable, Kent",
-      "file": "assets/film/01-oyster-town.mp4",
-      "subtitles": "assets/film/01-oyster-town.vtt",
-      "duration": 136.3
+      "title": "Written down",
+      "years": "1780–1882",
+      "place": "Whitstable and the downs, Kent",
+      "file": "assets/film/01-written-down.mp4",
+      "subtitles": "assets/film/01-written-down.vtt",
+      "duration": 225.5
     },
     {
-      "title": "The downs",
-      "years": "1806–1925",
-      "place": "Womenswold, Kent",
-      "file": "assets/film/02-the-downs.mp4",
-      "subtitles": "assets/film/02-the-downs.vtt",
-      "duration": 112.7
+      "title": "Holding the line",
+      "years": "1841–1937",
+      "place": "Teignmouth and Sidmouth, Devon",
+      "file": "assets/film/02-holding-the-line.mp4",
+      "subtitles": "assets/film/02-holding-the-line.vtt",
+      "duration": 158.7
     },
     {
-      "title": "The historian",
+      "title": "The undertaker's son",
       "years": "1906–2000",
       "place": "Whitstable, Kent",
-      "file": "assets/film/03-historian.mp4",
-      "subtitles": "assets/film/03-historian.vtt",
-      "duration": 98.5
+      "file": "assets/film/03-undertakers-son.mp4",
+      "subtitles": "assets/film/03-undertakers-son.vtt",
+      "duration": 158.9
     },
     {
-      "title": "Fishermen and painters",
-      "years": "1797–1937",
-      "place": "Teignmouth and Sidmouth, Devon",
-      "file": "assets/film/04-devon.mp4",
-      "subtitles": "assets/film/04-devon.vtt",
-      "duration": 117.8
-    },
-    {
-      "title": "Across the Atlantic",
-      "years": "1816–2022",
-      "place": "Chipman, New Brunswick",
-      "file": "assets/film/05-atlantic.mp4",
-      "subtitles": "assets/film/05-atlantic.vtt",
-      "duration": 106.5
-    },
-    {
-      "title": "The Welsh border",
-      "years": "1879–2018",
-      "place": "Montgomeryshire, Swindon and Hay",
-      "file": "assets/film/06-welsh-border.mp4",
-      "subtitles": "assets/film/06-welsh-border.vtt",
-      "duration": 105.8
+      "title": "The crossing",
+      "years": "1816–2018",
+      "place": "Chipman, New Brunswick · the Welsh border",
+      "file": "assets/film/04-the-crossing.mp4",
+      "subtitles": "assets/film/04-the-crossing.vtt",
+      "duration": 214.0
     },
     {
       "title": "Leaving",
-      "years": "1936–2026",
-      "place": "Devon to Christchurch",
-      "file": "assets/film/07-leaving.mp4",
-      "subtitles": "assets/film/07-leaving.vtt",
-      "duration": 90.5
+      "years": "1956–2026",
+      "place": "Totnes to Christchurch",
+      "file": "assets/film/05-leaving.mp4",
+      "subtitles": "assets/film/05-leaving.vtt",
+      "duration": 140.5
     },
     {
       "title": "Where the lines meet",
       "years": "Now",
       "place": "Perth and Mandurah",
-      "file": "assets/film/08-the-lines-meet.mp4",
-      "subtitles": "assets/film/08-the-lines-meet.vtt",
-      "duration": 107.6
+      "file": "assets/film/06-the-lines-meet.mp4",
+      "subtitles": "assets/film/06-the-lines-meet.vtt",
+      "duration": 143.9
     },
     {
       "title": "Credits",
       "years": "",
       "place": "",
-      "file": "assets/film/09-credits.mp4",
-      "subtitles": "assets/film/09-credits.vtt",
-      "duration": 36.1
+      "file": "assets/film/07-credits.mp4",
+      "subtitles": "assets/film/07-credits.vtt",
+      "duration": 40.0
     }
   ],
   "about": [
-    "Made in December 2026 from the family file kept for Elodie and the research behind it. Every line keeps the file's certainty: where the film says probably, or the family says, so does the record.",
-    "The people who speak are short clips made with an AI video model, as everywhere on this site: those from a family photo began from a photograph, with words the family gave; the rest are imagined from the record and are not likenesses. None of the voices are their own.",
-    "The pictures are archive photographs, prints and paintings of the places, not of the family; each is credited at the end of the film and under Picture credits. The maps are drawn from Natural Earth. The music is Chopin, recorded by Musopen and released into the public domain. The sea is a recording by Ganesh Mohan T (CC BY-SA 4.0).",
-    "The words are on the screen. A narrated version needs a voice: film/README.md says how to add one."
+    "Made in December 2026 from the family file kept for Elodie and the research behind it. Every line of the narration keeps the record's certainty: where the film says perhaps, probably, or the family says, so does the record. The script, with the record behind each line, is film/SCRIPT.md in the site's repository.",
+    "The narrator is a synthetic voice (Google Gemini text-to-speech). The people who speak are short clips made with an AI video model, as everywhere on this site: those from a family photo began from a photograph, with words the family gave; the rest are imagined from the record and are not likenesses. None of the voices are their own.",
+    "The moving shots, the illustrations and the music were made for the film by Google's Gemini and Lyria models, to the briefs in the script. Each moving shot and illustration is labelled on screen. The archive pictures are of the places, not the family, and are credited at the end and under Picture credits."
   ],
   "credits": [
     "Script and edit: made with Claude (Anthropic) from the family file, December 2026",
-    "Clips: Google Gemini Omni Flash, from family photos and from the record",
-    "Music: Frédéric Chopin, Nocturnes, Preludes and Mazurkas, recorded by Musopen (CC0)",
+    "Narrator: Google Gemini text-to-speech, voice Aoede",
+    "Clips, motion shots and illustrations: Google Gemini Omni Flash and Gemini image models",
+    "Music: Google Lyria, composed to brief",
     "Sea: 'Sea waves', Ganesh Mohan T, Wikimedia Commons (CC BY-SA 4.0)",
     "Maps: Natural Earth (public domain), via world-atlas; lakes © OpenStreetMap contributors (ODbL)",
     "Type: Fraunces, Source Serif 4, Libre Franklin (SIL Open Font License)",

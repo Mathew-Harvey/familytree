@@ -335,7 +335,11 @@
           "t": "still",
           "img": "rijks-teignmouth-lighthouse.jpg",
           "vo": "Her son Philip went fishing. By thirty-seven the census marks him with one word: blind. Beside him, Ellen, from Swanage in Dorset: dealer in fish. Five children, the youngest two months old. [pause] From those three words the film draws one conclusion: it was Ellen who kept the family fed.",
-          "basis": "FreeCEN 1871, Ivy Lane, East Teignmouth (probable)."
+          "basis": "FreeCEN 1871, Ivy Lane, East Teignmouth (probable).",
+          "then": {
+            "img": "swanage-beach-1890s.jpg",
+            "at": 0.365
+          }
         },
         {
           "t": "motion",
@@ -382,9 +386,13 @@
         },
         {
           "t": "still",
-          "img": "totnes-fore-street.jpg",
+          "img": "exeter-high-street-c1895.jpg",
           "vo": "Their son Ernest, born near Exeter in nineteen hundred, married Charlotte, the fisherman's daughter, in nineteen twenty-four. At the end of nineteen thirty-seven, at Totnes, Charlotte had a girl and called her Mary. [pause] Mary is your great-grandmother. Remember her.",
-          "basis": "FreeBMD/GRO 1900, 1924, 1937 (confirmed)."
+          "basis": "FreeBMD/GRO 1900, 1924, 1937 (confirmed).",
+          "then": {
+            "img": "totnes-fore-street.jpg",
+            "at": 0.467
+          }
         }
       ]
     },
@@ -811,10 +819,25 @@
           "n": 6
         },
         {
+          "t": "split",
+          "ids": [
+            "I3",
+            "I4"
+          ],
+          "silent": true,
+          "pill": "From family photos · AI",
+          "labels": [
+            "David, your grandfather",
+            "Karen, your grandmother"
+          ],
+          "vo": "How David and Karen met, no record says. Ask them: that story is theirs to tell.",
+          "basis": "Living grandparents; no record of their meeting is used on the site."
+        },
+        {
           "t": "motion",
           "shot": "M19",
           "prompt": "Cinematic, present day. Vancouver's Burrard Inlet at morning: a floatplane lifting off the water, the glass towers of Coal Harbour, the North Shore mountains with snow, a seabus crossing. No faces. Slow pan with the plane. 8 seconds.",
-          "vo": "David and Karen's son, Mathew, was born in Vancouver. Glenn and Carol's daughter, Skye, in Kitchener. A marine scientist and a museum curator. [pause] They made their home in Western Australia, and in Subiaco, Perth, you were born.",
+          "vo": "Their son, Mathew, was born in Vancouver. Glenn and Carol's daughter, Skye, in Kitchener. A marine scientist and a museum curator. [pause] They made their home in Western Australia, and in Subiaco, Perth, you were born.",
           "basis": "Shared birthplaces; jobs as Mat gave them."
         },
         {

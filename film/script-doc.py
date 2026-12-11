@@ -49,9 +49,11 @@ def visual(b):
     if t == "illustration":
         return f"**I {b['shot']}** · {b['prompt'][:140]}…"
     if t == "still":
-        return f"**S** *{b['img']}*" + (f", {b['move']}" if b.get("move") else "")
+        return f"**S** *{b['img']}*" + (f", {b['move']}" if b.get("move") else "") + (f", then *{b['then']['img']}*" if b.get("then") else "")
     if t == "clip":
         return f"**C** {b['name']}" + (" (**new line**)" if b.get("make") else " (existing)") + (f" · {b['role']}" if b.get("role") else "")
+    if t == "split" and b.get("silent"):
+        return "**C** side by side, muted: " + " · ".join(b["labels"])
     if t == "split":
         return "**C** split: " + " · ".join(f"{v['line']!r}" + (" (**new**)" if v.get("make") else "") for v in b["lines"].values())
     if t == "chorus":
@@ -81,7 +83,7 @@ def sound(b, chapter):
         parts.append("music out")
     if b.get("music") == "none":
         parts.append("no music")
-    if b["t"] in ("clip", "split", "chorus"):
+    if b["t"] in ("clip", "split", "chorus") and not b.get("silent"):
         parts.append("the clip" + ("s" if b["t"] != "clip" else ""))
     return "; ".join(parts)
 
@@ -108,7 +110,7 @@ for ci, c in enumerate(d["chapters"]):
         out.append("| " + " | ".join(row) + " |")
     if c["id"] != "credits":
         new = [(b["id"], b["line"], b.get("accent"), b.get("basis")) for b in c["beats"] if b.get("make")]
-        new += [(k, v["line"], v.get("accent"), v.get("basis")) for b in c["beats"] if b["t"] == "split" for k, v in b["lines"].items() if v.get("make")]
+        new += [(k, v["line"], v.get("accent"), v.get("basis")) for b in c["beats"] if b["t"] == "split" for k, v in b.get("lines", {}).items() if v.get("make")]
         if new:
             out.append("\nNew or remade clips in this chapter:\n")
             for id_, line, accent, basis in new:

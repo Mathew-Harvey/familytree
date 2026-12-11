@@ -109,6 +109,8 @@ def beat_duration(ci, bi, beat):
         extra = (0.3 + voice_len(after) + TAIL) if after else (read_time(beat.get("vo_after"), 4, 9) if beat.get("vo_after") else 0)
         return clip_len(beat["id"]) + extra + hold
     if t == "split":
+        if beat.get("silent"):  # two clips side by side, muted, under a line of narration
+            return max(6.0, spoken)
         return sum(clip_len(i) for i in beat["ids"]) + 0.8
     if t == "chorus":
         return len(beat["ids"]) * CHORUS_EACH + 1.4
@@ -216,11 +218,32 @@ def render_beat(ci, bi, beat, dur, last):
             canvas, full = still_canvas(path)
             move = beat.get("move") or ("in" if bi % 2 == 0 else "out")
             over = Overlay(GFX / f"{key}-recordover.png") if (GFX / f"{key}-recordover.png").exists() else None
+            # `then`: a second picture dissolves in when the narrator reaches `at` (a share of the spoken line).
+            then = beat.get("then") if t == "still" else None
+            if then:
+                canvas2, full2 = still_canvas(ROOT / "assets/images" / then["img"])
+                move2 = then.get("move") or ("out" if move == "in" else "in")
+                switch = LEAD + then["at"] * voice_len(v) if v else dur * then["at"]
+                credit2 = Overlay(GFX / f"{key}-credit2.png") if v and (GFX / f"{key}-credit2.png").exists() else None
 
             def gen():
                 for f in range(n_frames):
                     tt = f / FPS
-                    frame = with_overlays(grade(camera(canvas, tt, dur, move if full else "in", tuple(beat.get("focus", (0.5, 0.45))))), tt)
+                    if not then:
+                        frame = with_overlays(grade(camera(canvas, tt, dur, move if full else "in", tuple(beat.get("focus", (0.5, 0.45))))), tt)
+                    else:
+                        w = min(1.0, max(0.0, (tt - switch) / 1.2))
+                        a = grade(camera(canvas, min(tt, switch + 1.2), switch + 1.2, move if full else "in", tuple(beat.get("focus", (0.5, 0.45))))) if w < 1 else None
+                        b = grade(camera(canvas2, max(0.0, tt - switch), dur - switch, move2 if full2 else "in", tuple(then.get("focus", (0.5, 0.45))))) if w > 0 else None
+                        frame = a if b is None else b if a is None else cv2.addWeighted(b, ease(w), a, 1 - ease(w), 0)
+                        if caption:
+                            caption.apply(frame, fade_in_out(tt, dur, 0.7, 0.45, 0.5))
+                        if credit:
+                            credit.apply(frame, fade_in_out(tt, switch + 0.6, 0.8, 0.5, 1.0))
+                        if credit2:
+                            credit2.apply(frame, fade_in_out(tt - switch, dur - switch, 0.8, 0.5, 0.6))
+                        if pill:
+                            pill.apply(frame, fade_in_out(tt, dur, 0.6, 0.4, 0.4))
                     if over:
                         over.apply(frame, fade_in_out(tt, dur, 0.9, 0.5, dur * 0.35))
                     yield frame
@@ -356,6 +379,9 @@ def clip_beat(ci, bi, beat, key, dur, n_frames):
     return gen(), events
 
 
+SPLIT_Y = 120  # the pair sits in the middle of the frame, names under them (graphics.mjs puts them at 832)
+
+
 def split_beat(beat, key, dur, n_frames):
     a, b = beat["ids"]
     size = 700
@@ -365,6 +391,16 @@ def split_beat(beat, key, dur, n_frames):
     labels = Overlay(GFX / f"{key}-labels.png")
     mask = rounded_mask(size, 22)
     xs = (200, W - 200 - size)
+    if beat.get("silent"):
+        # Both play at once, muted, at full light, while the narrator speaks over them.
+        def quiet():
+            for f in range(n_frames):
+                frame = back.copy()
+                for clip, x in zip(clips, xs):
+                    frame = framed(frame, clip[min(f, len(clip) - 1)], mask, x, SPLIT_Y, size, 1.0)
+                labels.apply(frame, fade_in_out(f / FPS, dur, 0.6, 0.4, 0.4))
+                yield frame
+        return quiet(), []
     events = [(0.2, audio_of(ROOT / "assets/films" / f"{a}.mp4")[: int(lens[0] * SR)], "voice"),
               (0.2 + lens[0] + 0.3, audio_of(ROOT / "assets/films" / f"{b}.mp4")[: int(lens[1] * SR)], "voice")]
     switch = int((0.2 + lens[0] + 0.3) * FPS)
@@ -376,8 +412,8 @@ def split_beat(beat, key, dur, n_frames):
             # The one speaking plays at full light; the other waits, dimmed.
             fa = min(max(0, f - int(0.2 * FPS)), len(clips[0]) - 1) if f < switch else min(int(lens[0] * FPS), len(clips[0]) - 1)
             fb = 0 if f < switch else min(f - switch, len(clips[1]) - 1)
-            frame = framed(frame, clips[0][fa], mask, xs[0], 30, size, 1.0 if f < switch else 0.55)
-            frame = framed(frame, clips[1][fb], mask, xs[1], 30, size, 0.55 if f < switch else 1.0)
+            frame = framed(frame, clips[0][fa], mask, xs[0], SPLIT_Y, size, 1.0 if f < switch else 0.55)
+            frame = framed(frame, clips[1][fb], mask, xs[1], SPLIT_Y, size, 0.55 if f < switch else 1.0)
             labels.apply(frame, fade_in_out(tt, dur, 0.6, 0.4, 0.4))
             yield frame
     return gen(), events

@@ -10,6 +10,13 @@
 - The final map no longer draws Christchurch to Vancouver: the record does not say anyone made that journey.
 - Spent, by the ledger in `film/build/spend.json` (estimates from token counts): about $37 of the $90.
 
+**Polish pass, 11 December 2026.**
+- Mat: Elodie trains in the afternoon after school, not the morning. The opening line, the pool (M22) and the Mandurah channel (M1) were remade in late-afternoon light.
+- Two music cues were remade after review: `theme-full` had drums and a choir, and `leaving-strings` cut off.
+- Gemini watched the whole cut (`film/build/watch-film.mjs`). Most of its notes were wrong when checked: it heard "dead silence" where the music plays at −20 to −26 dB, said the Glenn roll-call voices all speak at once (they speak one at a time), and said the ship shot had no narration (it has). It also wanted Lyminge said "Lim-ing" and Bekesbourne "Bakes-born", against the pronunciations below; those were kept. Two notes were right and were fixed:
+  - The Singapore route was dashed while the narrator calls it a dotted line. Story routes are now drawn as dots.
+  - The film never said how David and Karen came together before "David and Karen's son". A new beat (6.2) shows their two family clips side by side, muted, while the narrator says: "How David and Karen met, no record says. Ask them: that story is theirs to tell." No record of their meeting is used, so none is invented.
+
 For the session that builds it. Written 11 December 2026 after the first (words-on-screen) version shipped. The script is `film/script-v2.json`; `film/SCRIPT.md` and `film/narration.txt` are generated from it by `python3 film/script-doc.py`. Nothing here waits on new photos or footage from the family: the film is made from the family's existing clips, the archive pictures already on the site, and what the Gemini credit generates.
 
 ## What is being made

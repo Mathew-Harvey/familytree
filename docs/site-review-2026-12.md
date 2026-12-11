@@ -31,7 +31,7 @@ Everything below was found by reading every page as a visitor would (home, Walk 
 | 3.3 | Stories were two links to two record pages, not stories. | Fixed: ten written stories, one or more for every line, each with its facts marked confirmed, probable or guess as the file has them |
 | 3.4 | Living people's pages left out the work the family gave for them (Mathew a marine scientist and software engineer, Skye a museum curator and event manager, and so on), though it is in the public notes and spoken in their clips. | Fixed: shown as "As the family tells it" |
 | 3.5 | Trades: no shoemaker (Robert Hope, John Griffiths), no gardener (Samuel Jenner at Howletts), no railway works (Swindon). | Fixed: shoemaker and gardener added from the record; the railway works stay in the Swindon chapter, since no occupation is recorded |
-| 3.6 | There was no single telling of where Elodie comes from. | Fixed: a 15-minute film, "Where you come from", on its own page and on the home page. The story is told in words on screen, with the family's clips, archive pictures, maps and Chopin; a narrator's voice can be added when there is Gemini credit (film/README.md). |
+| 3.6 | There was no single telling of where Elodie comes from. | Fixed: a 19-minute film, "Where you come from", on its own page and on the home page, narrated to Elodie, with the family's clips, AI motion shots and illustrations (labelled), archive pictures, record cards, maps and music made for it. The first, words-on-screen version was replaced on 11 December 2026; how it was made is in film/PLAN.md. |
 
 ## 4. Clips (from `docs/clip-status.md`, still open)
 

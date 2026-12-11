@@ -293,9 +293,9 @@ def draw_map(base, labels, beat, xy, t, dur):
             continue
         m = max(2, int(len(pts) * p))
         seg = (pts[:m] * k).astype(np.int32)
-        if style == "story":
-            for j in range(0, m - 1, 6):
-                cv2.polylines(frame, [seg[j:j + 4]], False, GOLD, 3, cv2.LINE_AA, shift)
+        if style == "story":  # a family story, not a record: dots
+            for j in range(0, m, 3):
+                cv2.circle(frame, (int(seg[j][0]), int(seg[j][1])), 4 * k, GOLD, -1, cv2.LINE_AA, shift)
         else:
             cv2.polylines(frame, [seg], False, (60, 120, 170), 9, cv2.LINE_AA, shift)
             cv2.polylines(frame, [seg], False, GOLD, 4, cv2.LINE_AA, shift)

@@ -198,10 +198,10 @@ function gridHtml(beat) {
 
 function splitLabelsHtml(beat) {
   return `<style>${fonts}
-    .lab { position: absolute; top: 742px; width: 860px; text-align: center; font: 400 34px/1.2 Fraunces, serif; color: #fff3e0; }
+    .lab { position: absolute; top: 832px; width: 860px; text-align: center; font: 400 34px/1.2 Fraunces, serif; color: #fff3e0; }
     .pill { position: absolute; right: 64px; top: 40px; font: 600 15px/1 Franklin, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #1a120c; background: #f0d9a8; padding: 9px 14px 8px; border-radius: 999px; }
   </style>
-  <span class="pill">Imagined · AI · not likenesses</span>
+  <span class="pill">${esc(beat.pill || "Imagined · AI · not likenesses")}</span>
   <p class="lab" style="left:120px">${esc(beat.labels[0])}</p><p class="lab" style="left:940px">${esc(beat.labels[1])}</p>`;
 }
 
@@ -275,6 +275,13 @@ function labelsHtml(beat, xy) {
       PLACES.__isles = [label];
       xy.__isles = [x - 4, y];
     }
+    // At world scale Chipman and Nova Scotia sit on top of each other: one short label, where the Glenns lived.
+    if (xy.chipman && xy["nova-scotia"]) {
+      PLACES.__maritimes = ["New Brunswick"];
+      xy.__maritimes = xy.chipman;
+      delete xy.chipman;
+      delete xy["nova-scotia"];
+    }
   }
   return `<style>${fonts}
     .lab { position: absolute; transform: translate(14px, -50%); white-space: nowrap; font: 600 21px/1 Franklin, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #fff3e0; text-shadow: 0 1px 8px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9); }
@@ -328,13 +335,13 @@ function chorusHtml(beat) {
   return `<style>${fonts}
     .lab { position: absolute; width: ${size}px; text-align: center; font: 400 34px/1.1 Fraunces, serif; color: #fff3e0; }
     .pill { position: absolute; right: 56px; top: 36px; font: 600 15px/1 Franklin, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #1a120c; background: #f0d9a8; padding: 9px 14px 8px; border-radius: 999px; }
-  </style><span class="pill">Imagined · AI · not likenesses</span>
+  </style><span class="pill">${esc(beat.pill || "Imagined · AI · not likenesses")}</span>
   ${beat.names.map((name, i) => `<p class="lab" style="left:${left + (i % cols) * (size + gapX)}px;top:${top + Math.floor(i / cols) * (size + gapY) + size + 12}px">${esc(name)}</p>`).join("")}`;
 }
 
 function creditsV2Html() {
   const used = new Set();
-  for (const chapter of script.chapters) for (const beat of chapter.beats) if (beat.img) used.add(beat.img);
+  for (const chapter of script.chapters) for (const beat of chapter.beats) for (const img of [beat.img, beat.then?.img]) if (img) used.add(img);
   const pictures = [...used].map((file) => creditOf.get(file)).filter(Boolean)
     .map((item) => `<li>${esc(item.caption)}<span>${esc([/unknown/i.test(item.creator) ? "" : item.creator, item.license, item.source].filter(Boolean).join(" · "))}</span></li>`).join("");
   const motion = script.chapters.flatMap((c) => c.beats).filter((b) => b.t === "motion" && !b.reuse).length;
@@ -419,6 +426,7 @@ for (const [ci, chapter] of script.chapters.entries()) {
     if (V2 && beat.t === "still") {
       await shot(`${key}-cap`, captionHtml(words, beat.img));
       await shot(`${key}-credit`, creditOnlyHtml(beat.img));
+      if (beat.then?.img) await shot(`${key}-credit2`, creditOnlyHtml(beat.then.img));
     } else if (V2 && beat.t === "motion") {
       await shot(`${key}-pill`, pillHtml("Motion · AI"));
       if (words) await shot(`${key}-cap`, captionHtml(words, ""));

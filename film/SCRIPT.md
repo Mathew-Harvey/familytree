@@ -22,7 +22,7 @@ A film of about fifteen minutes for Elodie, told as a letter to her that a stran
 
 ## Length
 
-Six movements and a prologue, about 15:30 before the credits. Narration 1608 words (about 10 minutes at a narrator's pace); 25 clips of the family (about 3½ minutes); the rest is record cards, maps, music and silence. The build trims each clip after its line is spoken and shortens holds to land the film at 15:30 ± 30 s.
+Six movements and a prologue, about 15:30 before the credits. Narration 1622 words (about 10 minutes at a narrator's pace); 25 clips of the family (about 3½ minutes); the rest is record cards, maps, music and silence. The build trims each clip after its line is spoken and shortens holds to land the film at 15:30 ± 30 s.
 
 Visual types: **M** motion shot (AI video, 8 s, no faces, labelled "Motion · AI"); **S** archive still (credited); **I** illustration (AI image, labelled); **C** clip (the family's existing AI clips; **new** = to be made with the line given); **R** record card; **N** a notice read verbatim; **MAP**; **T** text card; **—** silence or music only.
 
@@ -82,14 +82,14 @@ Music cue `devon-concertina`: A spare, tender underscore for a film about a Devo
 | 2.3 | **R** Census, 1841 · East Hayes, West Teignmouth · Rebecca Nathan, 35, tailoress · Samuel 12 · Philip 9 · Sarah Ann 5 · William Henry 2 · *1841 census, via FreeCEN* |  | Rebecca Nathan, thirty-five, tailoress. Samuel, twelve. Philip, nine. Sarah Ann, five. William Henry, two. [pause] No husband in the house. Ten years later the clerk calls her a hawker's wife, and still writes down no hawker. The record never says why. | FreeCEN 1841 and 1851 (probable). |
 | 2.4 | **I I4** · An oil-painting illustration, Devon, 1841: a woman seen from behind, sewing by a small window that looks over a narrow court of whitewashed … |  |  |  |
 | 2.5 | **C** Rebecca Nathan (**new line**) · your 5× great-grandmother, probably | the clip |  | 1841 census: tailoress, four children at home, no husband present |
-| 2.6 | **S** *rijks-teignmouth-lighthouse.jpg* |  | Her son Philip went fishing. By thirty-seven the census marks him with one word: blind. Beside him, Ellen, from Swanage in Dorset: dealer in fish. Five children, the youngest two months old. [pause] From those three words the film draws one conclusion: it was Ellen who kept the family fed. | FreeCEN 1871, Ivy Lane, East Teignmouth (probable). |
+| 2.6 | **S** *rijks-teignmouth-lighthouse.jpg*, then *swanage-beach-1890s.jpg* |  | Her son Philip went fishing. By thirty-seven the census marks him with one word: blind. Beside him, Ellen, from Swanage in Dorset: dealer in fish. Five children, the youngest two months old. [pause] From those three words the film draws one conclusion: it was Ellen who kept the family fed. | FreeCEN 1871, Ivy Lane, East Teignmouth (probable). |
 | 2.7 | **M M6** · Cinematic, 1870s Devon. A woman in a shawl carrying a broad basket of fish along a stone quay at dawn, seen from behind, fishing boats comin… |  |  |  |
 | 2.8 | **C** Ellen Nathan (existing) · your 4× great-grandmother | the clip |  |  |
 | 2.9 | **M M7** · Cinematic, 1860s. Beaumaris, Anglesey, from the water of the Menai Strait: the squat medieval castle, the Georgian seafront, a schooner at a… |  | Their son Charles went fishing too, and married Annie Hope, from Beaumaris on Anglesey, in north Wales, probably a shoemaker's daughter. [pause] In nineteen oh one Annie had a girl, and gave her three names: Charlotte Laura May. | FreeBMD 1886; FreeCEN 1891; GRO 1901 (confirmed); Beaumaris baptism (probable). |
 | 2.10 | **C** Annie Hope (existing) · your 3× great-grandmother | the clip |  |  |
 | 2.11 | **S** *sidmouth-from-the-cliffs-1832.jpg* |  | Along the coast at Sidmouth, the Radfords painted the gentry's villas: father and son, both William. In eighteen ninety-one a painter's daughter, Eliza Radford, married a bricklayer, William Henry Holmes. Her sister Emily signed the book. | FreeREG Sidmouth marriage 26 Jan 1891 (confirmed); FreeCEN 1881 Mill Street. |
 | 2.12 | **R** Marriage · 26 January 1891 · Sidmouth · William Henry Holmes, 24, bricklayer · Eliza Radford, 22 · Witnesses: William Denner, Emily Radford · *Sidmouth parish register, via FreeREG* |  |  |  |
-| 2.13 | **S** *totnes-fore-street.jpg* |  | Their son Ernest, born near Exeter in nineteen hundred, married Charlotte, the fisherman's daughter, in nineteen twenty-four. At the end of nineteen thirty-seven, at Totnes, Charlotte had a girl and called her Mary. [pause] Mary is your great-grandmother. Remember her. | FreeBMD/GRO 1900, 1924, 1937 (confirmed). |
+| 2.13 | **S** *exeter-high-street-c1895.jpg*, then *totnes-fore-street.jpg* |  | Their son Ernest, born near Exeter in nineteen hundred, married Charlotte, the fisherman's daughter, in nineteen twenty-four. At the end of nineteen thirty-seven, at Totnes, Charlotte had a girl and called her Mary. [pause] Mary is your great-grandmother. Remember her. | FreeBMD/GRO 1900, 1924, 1937 (confirmed). |
 
 New or remade clips in this chapter:
 
@@ -176,16 +176,17 @@ Music cue `theme-full`: Intimate chamber music for the final chapter of a family
 | # | Visual | Sound | Narration (VO) | Basis |
 | --- | --- | --- | --- | --- |
 | 6.1 | Card: chapter 6 |  |  |  |
-| 6.2 | **M M19** · Cinematic, present day. Vancouver's Burrard Inlet at morning: a floatplane lifting off the water, the glass towers of Coal Harbour, the Nort… |  | David and Karen's son, Mathew, was born in Vancouver. Glenn and Carol's daughter, Skye, in Kitchener. A marine scientist and a museum curator. [pause] They made their home in Western Australia, and in Subiaco, Perth, you were born. | Shared birthplaces; jobs as Mat gave them. |
-| 6.3 | **C** Mathew (existing) · your father | the clip |  |  |
-| 6.4 | **C** Skye (existing) · your mother | the clip |  |  |
-| 6.5 | **M M20** · Cinematic, present day. Perth, Western Australia, from Kings Park at dusk turning to night: the city towers and the wide Swan River, the Nar… |  | Here is a small thing the record did. In January two thousand and twenty-three your great-aunt Daphne, Carol's sister, died at Kingston, Ontario. Her obituary lists the people she left behind, and among them it names a great-niece. Elodie. [pause] The first public record with your name in it. The writing that began at Blean in seventeen eighty had reached you. | Tribute Archive obituary, Jan 2023 (confirmed). |
-| 6.6 | **R** Obituary, 2023 · Daphne Jean Kingsbury, 1939–2023 · Her obituary names her sister Carol, · her niece Skye, · and her great-niece, Elodie. · *Tribute Archive, January 2023 (as summarised)* |  |  |  |
-| 6.7 | **MAP** world: whitstable, womenswold, teignmouth, beaumaris, forden, ireland, nova-scotia, chipman, kitchener, vancouver, christchurch, perth · routes whitstable→christchurch (plain), ireland→chipman (plain), forden→kitchener (plain), vancouver→perth (plain), kitchener→perth (plain) |  | Kent. Devon. Anglesey. The Welsh border. Ireland. Nova Scotia. New Brunswick. Ontario. New Zealand. Every one of them crossed water to get here. [pause] A clerk's pen. A needle. A fish basket. A coffin plane. A nurse's hands. A ship. They passed it on without knowing your name. [pause] The relay is ten generations long, and the last leg is yours. |  |
-| 6.8 | **M M21** · Cinematic, present day. The tidal channel at Mandurah, Western Australia, at dusk: gold water, two bottlenose dolphin fins surfacing in the … |  |  |  |
-| 6.9 | **C** Elodie (existing) | the clip |  |  |
-| 6.10 | **M M21** again |  | They kept going, every one of them. [pause] Now it's your turn in the water. |  |
-| 6.11 | **T** *Where you come from* · For Elodie, from her family · December 2026 |  |  |  |
+| 6.2 | **C** side by side, muted: David, your grandfather · Karen, your grandmother |  | How David and Karen met, no record says. Ask them: that story is theirs to tell. | Living grandparents; no record of their meeting is used on the site. |
+| 6.3 | **M M19** · Cinematic, present day. Vancouver's Burrard Inlet at morning: a floatplane lifting off the water, the glass towers of Coal Harbour, the Nort… |  | Their son, Mathew, was born in Vancouver. Glenn and Carol's daughter, Skye, in Kitchener. A marine scientist and a museum curator. [pause] They made their home in Western Australia, and in Subiaco, Perth, you were born. | Shared birthplaces; jobs as Mat gave them. |
+| 6.4 | **C** Mathew (existing) · your father | the clip |  |  |
+| 6.5 | **C** Skye (existing) · your mother | the clip |  |  |
+| 6.6 | **M M20** · Cinematic, present day. Perth, Western Australia, from Kings Park at dusk turning to night: the city towers and the wide Swan River, the Nar… |  | Here is a small thing the record did. In January two thousand and twenty-three your great-aunt Daphne, Carol's sister, died at Kingston, Ontario. Her obituary lists the people she left behind, and among them it names a great-niece. Elodie. [pause] The first public record with your name in it. The writing that began at Blean in seventeen eighty had reached you. | Tribute Archive obituary, Jan 2023 (confirmed). |
+| 6.7 | **R** Obituary, 2023 · Daphne Jean Kingsbury, 1939–2023 · Her obituary names her sister Carol, · her niece Skye, · and her great-niece, Elodie. · *Tribute Archive, January 2023 (as summarised)* |  |  |  |
+| 6.8 | **MAP** world: whitstable, womenswold, teignmouth, beaumaris, forden, ireland, nova-scotia, chipman, kitchener, vancouver, christchurch, perth · routes whitstable→christchurch (plain), ireland→chipman (plain), forden→kitchener (plain), vancouver→perth (plain), kitchener→perth (plain) |  | Kent. Devon. Anglesey. The Welsh border. Ireland. Nova Scotia. New Brunswick. Ontario. New Zealand. Every one of them crossed water to get here. [pause] A clerk's pen. A needle. A fish basket. A coffin plane. A nurse's hands. A ship. They passed it on without knowing your name. [pause] The relay is ten generations long, and the last leg is yours. |  |
+| 6.9 | **M M21** · Cinematic, present day. The tidal channel at Mandurah, Western Australia, at dusk: gold water, two bottlenose dolphin fins surfacing in the … |  |  |  |
+| 6.10 | **C** Elodie (existing) | the clip |  |  |
+| 6.11 | **M M21** again |  | They kept going, every one of them. [pause] Now it's your turn in the water. |  |
+| 6.12 | **T** *Where you come from* · For Elodie, from her family · December 2026 |  |  |  |
 
 ## Credits
 
