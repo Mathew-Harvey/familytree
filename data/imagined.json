@@ -313,6 +313,31 @@
       "video": "assets/films/I23.mp4",
       "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
       "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
+    },
+    "I34": {
+      "video": "assets/films/I34.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
+    },
+    "I35": {
+      "video": "assets/films/I35.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary woman of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
+    },
+    "I36": {
+      "video": "assets/films/I36.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
+    },
+    "I87": {
+      "video": "assets/films/I87.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary woman of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
+    },
+    "I117": {
+      "video": "assets/films/I117.mp4",
+      "note": "Imagined with Google's Gemini Omni Flash video model from the prompt in docs/flow-prompts.txt: an ordinary man of the time and place, not a likeness.",
+      "credit": "Generated with Google Gemini Omni Flash (gemini-omni-1.2-flash) through the Gemini API, December 2026."
     }
   }
 }
