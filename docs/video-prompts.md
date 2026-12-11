@@ -3941,7 +3941,7 @@ No credited picture of this place within twenty years of the clip's year is in t
 >
 > Setting: a village in the hills of mid Wales. In the background, not with him: sheep on the hill pastures and a small stone farmhouse.
 >
-> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech, he says: "Hello. I'm John Millington. Offa's Dyke, the old border bank, runs right through our parish." He lowers his hand and stands at ease.
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Welsh border accent of Montgomeryshire, soft and close to Shropshire speech, he says: "Hello. I'm John Millington. King Offa's great border bank runs right through our parish." He lowers his hand and stands at ease.
 >
 > Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
 >
