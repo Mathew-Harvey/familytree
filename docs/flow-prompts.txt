@@ -1,5 +1,5 @@
-GOOGLE FLOW PROMPTS: one clip per person in the family file who has died (96).
-Made by node scripts/video-prompts.mjs from the same facts as the site's films. None for the living.
+GOOGLE FLOW PROMPTS: one clip per person in the family file who has died, then the living with no photo (106).
+Made by node scripts/video-prompts.mjs from the same facts as the site's films. At the end, imagined clips for the living people with no family photo, at the family's wish.
 
 Flow makes one clip per prompt; it cannot batch them or zip them. For each block below:
   1. Flow: Text to Video, Veo 3 (Quality), landscape 16:9. Paste everything under the ==== line.
@@ -12,7 +12,7 @@ To send them back in zips of 30 MB or less (macOS or Linux), in the folder of re
 
 Each clip from Flow is about 6 MB, so each zip holds four or five.
 
-The last 18 people died within living memory: the family will have real photographs. Ask them first.
+The last 28 people died within living memory: the family will have real photographs. Ask them first.
 
 ==== 001 · I17 · Thomas Philip Harvey (1882–1925) · save as I17.mp4
 
@@ -1743,3 +1743,183 @@ Style: the look of a 1960s or 1970s Super 8 colour home movie: warm, slightly fa
 Audio: her voice, with a Canadian accent; the quiet sounds of a street of the time. No music.
 
 No on-screen text, captions, subtitles or watermarks. Nothing modern.
+
+==== 097 · I11 · Liz (living) · save as I11.mp4
+
+An ordinary woman of today waves and introduces herself, in 2026.
+
+Subject: an ordinary woman, in her seventies, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet residential street in an English town today, brick houses and small front gardens.
+
+Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent, she says: "Hello. I'm Liz, David and Rosemary's sister." She lowers her hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: her voice, with an English accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.
+
+==== 098 · I12 · Ted (living) · save as I12.mp4
+
+An ordinary man of today waves and introduces himself, in 2026.
+
+Subject: an ordinary man, in his eighties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet suburban street in a New Zealand city today, low houses, gardens and hills beyond.
+
+Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a New Zealand accent, he says: "Hello. I'm Ted, Mary Regan's husband." He lowers his hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: his voice, with a New Zealand accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.
+
+==== 099 · I23 · Richard (living) · save as I23.mp4
+
+An ordinary man of today waves and introduces himself, in 2026.
+
+Subject: an ordinary man, in his sixties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet residential street in a Canadian town today, clapboard houses and maple trees.
+
+Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent: the everyday North American English of Canada, not a British accent, he says: "Hello. I'm Richard." He lowers his hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: his voice, with a Canadian accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.
+
+==== 100 · I34 · Peter (living) · save as I34.mp4
+
+An ordinary man of today waves and introduces himself, in 2026.
+
+Subject: an ordinary man, in his eighties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet residential street in an English town today, brick houses and small front gardens.
+
+Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, a gentle West Country burr, he says: "Hello. I'm Peter, Mary's brother. We grew up in Devon." He lowers his hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: his voice, with a soft Devon accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.
+
+==== 101 · I35 · Jean (living) · save as I35.mp4
+
+An ordinary woman of today waves and introduces herself, in 2026.
+
+Subject: an ordinary woman, in her eighties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet residential street in an English town today, brick houses and small front gardens.
+
+Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, a gentle West Country burr, she says: "Hello. I'm Jean, Mary's sister. We grew up in Devon." She lowers her hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: her voice, with a soft Devon accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.
+
+==== 102 · I36 · Anthony (living) · save as I36.mp4
+
+An ordinary man of today waves and introduces himself, in 2026.
+
+Subject: an ordinary man, in his eighties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet residential street in an English town today, brick houses and small front gardens.
+
+Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent, he says: "Hello. I'm Anthony, Brian Bishop's brother." He lowers his hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: his voice, with an English accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.
+
+==== 103 · I87 · Cheryl (living) · save as I87.mp4
+
+An ordinary woman of today waves and introduces herself, in 2026.
+
+Subject: an ordinary woman, in her seventies, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet residential street in a Canadian town today, clapboard houses and maple trees.
+
+Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent: the everyday North American English of Canada, not a British accent, she says: "Hello. I'm Cheryl, Glenn Stevens's sister." She lowers her hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: her voice, with a Canadian accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.
+
+==== 104 · I117 · Trevor (living) · save as I117.mp4
+
+An ordinary man of today waves and introduces himself, in 2026.
+
+Subject: an ordinary man, in his sixties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet suburban street in a New Zealand city today, low houses, gardens and hills beyond.
+
+Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a New Zealand accent, he says: "Hello. I'm Trevor, Jenny's husband." He lowers his hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: his voice, with a New Zealand accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.
+
+==== 105 · I134 · Roy (living) · save as I134.mp4
+
+An ordinary man of today waves and introduces himself, in 2026.
+
+Subject: an ordinary man, about sixty, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet residential street in a Canadian town today, clapboard houses and maple trees.
+
+Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent: the everyday North American English of Canada, not a British accent, he says: "Hello. I'm Roy, Daphne Kingsbury's son." He lowers his hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: his voice, with a Canadian accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.
+
+==== 106 · I135 · Julie (living) · save as I135.mp4
+
+An ordinary woman of today waves and introduces herself, in 2026.
+
+Subject: an ordinary woman, about sixty, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+
+Setting: a quiet residential street in a Canadian town today, clapboard houses and maple trees.
+
+Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent: the everyday North American English of Canada, not a British accent, she says: "Hello. I'm Julie, Daphne Kingsbury's daughter." She lowers her hand and stands at ease.
+
+Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+
+Style: the look of a modern colour home video: natural light, steady camera.
+
+Audio: her voice, with a Canadian accent; the quiet sounds of a street. No music.
+
+No on-screen text, captions, subtitles or watermarks.

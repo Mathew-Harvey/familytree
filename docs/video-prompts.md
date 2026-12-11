@@ -1,6 +1,6 @@
 # Ten-second video prompts
 
-One prompt for each of the 100 people in the file who have died and whom the record can date. Made by `node scripts/video-prompts.mjs` from the same facts as the site's own films; run it again after the GEDCOM changes. There are no prompts for the 33 living people. 3 more are held back and left out of the list to make, each with its reason: a clip from a family photo already exists, or the record cannot carry a clip.
+One prompt for each of the 100 people in the file who have died and whom the record can date. Made by `node scripts/video-prompts.mjs` from the same facts as the site's own films; run it again after the GEDCOM changes. Living people get a clip from a family photo (`scripts/make-photo-clips.mjs`); the 10 with no photo get an imagined one, from the `LIVING` table, at the family's wish, and the other 23 none here. 3 more are held back and left out of the list to make, each with its reason: a clip from a family photo already exists, or the record cannot carry a clip.
 
 How to use them:
 
@@ -10,7 +10,7 @@ How to use them:
 4. Compress it with the `ffmpeg` line, save it under `assets/films/`, and add the `data/imagined.json` entry. Run `node scripts/validate.mjs`. Or send the renamed clips to Claude in zips of 30 MB or less (see the top of `docs/flow-prompts.txt`).
 5. The site then plays the clip in place of the person's own film, labelled **Imagined · AI · not a likeness**, with a button back to the film. **Voice** turns its sound on.
 
-No clip is ever made for a living person. For someone within living memory, ask the family first.
+A living person's imagined clip says only their given name and what the tree shows of them. For someone within living memory, ask the family first.
 
 What each person says they did comes only from their own record (the `RECORD` table in `scripts/video-prompts.mjs`, which cites it). Where the record gives no work, they say instead what work was common in their place and time, from `data/common-work.json`, and that work is shown in the background, never on them. Run `node scripts/video-prompts.mjs --lines` to see every line with its source or basis; `docs/clip-review.md` is the review of the spoken jobs, and `docs/history-review.md` the review of dress, setting, look, sound and accent by date (December 2026).
 
@@ -4433,4 +4433,244 @@ Then add to `data/imagined.json` under `people`:
 ```json
 "I133": { "video": "assets/films/I133.mp4", "note": "Imagined with Google Flow from the prompt in docs/video-prompts.md: an ordinary woman of the time and place, not a likeness.", "credit": "Generated with Google Flow, <month year>." }
 ```
+
+---
+
+## Liz (living)
+
+Record id `@I11@`. No family photo: an imagined clip, at the family's wish. A daughter of Wallace and Florence Harvey, as are David and Rosemary (the tree).
+
+**Prompt**
+
+> An ordinary woman of today waves and introduces herself, in 2026.
+>
+> Subject: an ordinary woman, in her seventies, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet residential street in an English town today, brick houses and small front gardens.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent, she says: "Hello. I'm Liz, David and Rosemary's sister." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: her voice, with an English accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
+
+---
+
+## Ted (living)
+
+Record id `@I12@`. No family photo: an imagined clip, at the family's wish. Mary Regan's husband (the tree); she lived at Christchurch. His accent is a guess from that.
+
+**Prompt**
+
+> An ordinary man of today waves and introduces himself, in 2026.
+>
+> Subject: an ordinary man, in his eighties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet suburban street in a New Zealand city today, low houses, gardens and hills beyond.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a New Zealand accent, he says: "Hello. I'm Ted, Mary Regan's husband." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: his voice, with a New Zealand accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
+
+---
+
+## Richard (living)
+
+Record id `@I23@`. No family photo: an imagined clip, at the family's wish. Alison's husband and Skye's birth father (the tree); Canadian, as Alison is. Only his name is said.
+
+**Prompt**
+
+> An ordinary man of today waves and introduces himself, in 2026.
+>
+> Subject: an ordinary man, in his sixties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet residential street in a Canadian town today, clapboard houses and maple trees.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent: the everyday North American English of Canada, not a British accent, he says: "Hello. I'm Richard." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: his voice, with a Canadian accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
+
+---
+
+## Peter (living)
+
+Record id `@I34@`. No family photo: an imagined clip, at the family's wish. A son of Ernest Holmes and Charlotte Nathan, Mary Regan's parents, who lived in south Devon (FreeBMD; the tree).
+
+**Prompt**
+
+> An ordinary man of today waves and introduces himself, in 2026.
+>
+> Subject: an ordinary man, in his eighties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet residential street in an English town today, brick houses and small front gardens.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, a gentle West Country burr, he says: "Hello. I'm Peter, Mary's brother. We grew up in Devon." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: his voice, with a soft Devon accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
+
+---
+
+## Jean (living)
+
+Record id `@I35@`. No family photo: an imagined clip, at the family's wish. A daughter of Ernest Holmes and Charlotte Nathan, Mary Regan's parents, who lived in south Devon (FreeBMD; the tree).
+
+**Prompt**
+
+> An ordinary woman of today waves and introduces herself, in 2026.
+>
+> Subject: an ordinary woman, in her eighties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet residential street in an English town today, brick houses and small front gardens.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a soft Devon accent, a gentle West Country burr, she says: "Hello. I'm Jean, Mary's sister. We grew up in Devon." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: her voice, with a soft Devon accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
+
+---
+
+## Anthony (living)
+
+Record id `@I36@`. No family photo: an imagined clip, at the family's wish. A son of Brian Bishop's parents (the tree); Brian was born in Kent in 1936.
+
+**Prompt**
+
+> An ordinary man of today waves and introduces himself, in 2026.
+>
+> Subject: an ordinary man, in his eighties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet residential street in an English town today, brick houses and small front gardens.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In an English accent, he says: "Hello. I'm Anthony, Brian Bishop's brother." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: his voice, with an English accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
+
+---
+
+## Cheryl (living)
+
+Record id `@I87@`. No family photo: an imagined clip, at the family's wish. A daughter of George Stevens and Ferne Glenn, Glenn's parents, and Whitney's mother (the tree).
+
+**Prompt**
+
+> An ordinary woman of today waves and introduces herself, in 2026.
+>
+> Subject: an ordinary woman, in her seventies, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet residential street in a Canadian town today, clapboard houses and maple trees.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent: the everyday North American English of Canada, not a British accent, she says: "Hello. I'm Cheryl, Glenn Stevens's sister." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: her voice, with a Canadian accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
+
+---
+
+## Trevor (living)
+
+Record id `@I117@`. No family photo: an imagined clip, at the family's wish. Jenny's husband, father of Charlotte and Tori (the tree); New Zealand, as they are.
+
+**Prompt**
+
+> An ordinary man of today waves and introduces himself, in 2026.
+>
+> Subject: an ordinary man, in his sixties, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet suburban street in a New Zealand city today, low houses, gardens and hills beyond.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a New Zealand accent, he says: "Hello. I'm Trevor, Jenny's husband." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: his voice, with a New Zealand accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
+
+---
+
+## Roy (living)
+
+Record id `@I134@`. No family photo: an imagined clip, at the family's wish. Daphne Jean Kingsbury's son (the tree; her obituary); she lived and died in Ontario.
+
+**Prompt**
+
+> An ordinary man of today waves and introduces himself, in 2026.
+>
+> Subject: an ordinary man, about sixty, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet residential street in a Canadian town today, clapboard houses and maple trees.
+>
+> Action: He turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent: the everyday North American English of Canada, not a British accent, he says: "Hello. I'm Roy, Daphne Kingsbury's son." He lowers his hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with him kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: his voice, with a Canadian accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
+
+---
+
+## Julie (living)
+
+Record id `@I135@`. No family photo: an imagined clip, at the family's wish. Daphne Jean Kingsbury's daughter (the tree; her obituary); she lived and died in Ontario.
+
+**Prompt**
+
+> An ordinary woman of today waves and introduces herself, in 2026.
+>
+> Subject: an ordinary woman, about sixty, in everyday clothes of today. An anonymous face, not a likeness of any real person.
+>
+> Setting: a quiet residential street in a Canadian town today, clapboard houses and maple trees.
+>
+> Action: She turns to the camera, smiles a little and raises one hand in a friendly wave. In a Canadian accent: the everyday North American English of Canada, not a British accent, she says: "Hello. I'm Julie, Daphne Kingsbury's daughter." She lowers her hand and stands at ease.
+>
+> Camera: medium-wide shot at eye level, a slow steady push-in, with her kept in the centre of the frame.
+>
+> Style: the look of a modern colour home video: natural light, steady camera.
+>
+> Audio: her voice, with a Canadian accent; the quiet sounds of a street. No music.
+>
+> No on-screen text, captions, subtitles or watermarks.
 

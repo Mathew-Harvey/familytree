@@ -559,9 +559,76 @@ Then add to \`data/imagined.json\` under \`people\`:
 `}`);
 }
 
+// Living people with no family photo get an imagined clip too, at Mat's wish ("no photos of
+// those people, make it up", 11 Dec 2026). Given name only, an age in decades, a setting
+// no nearer than the country, and the accent of where their family is. They say only what
+// the tree shows of them: whose brother, sister, husband or child they are. A family photo
+// clip, once made, takes the place of this one.
+const LIVING_SETTINGS = {
+  england: "a quiet residential street in an English town today, brick houses and small front gardens",
+  nz: "a quiet suburban street in a New Zealand city today, low houses, gardens and hills beyond",
+  canada: "a quiet residential street in a Canadian town today, clapboard houses and maple trees",
+};
+const LIVING = {
+  "@I11@": { age: "in her seventies", in: "england", accent: "an English accent", line: "Hello. I'm Liz, David and Rosemary's sister.", basis: "A daughter of Wallace and Florence Harvey, as are David and Rosemary (the tree)." },
+  "@I12@": { age: "in his eighties", in: "nz", accent: "a New Zealand accent", line: "Hello. I'm Ted, Mary Regan's husband.", basis: "Mary Regan's husband (the tree); she lived at Christchurch. His accent is a guess from that." },
+  "@I23@": { age: "in his sixties", in: "canada", accent: "a Canadian accent: the everyday North American English of Canada, not a British accent", line: "Hello. I'm Richard.", basis: "Alison's husband and Skye's birth father (the tree); Canadian, as Alison is. Only his name is said." },
+  "@I34@": { age: "in his eighties", in: "england", accent: "a soft Devon accent, a gentle West Country burr", line: "Hello. I'm Peter, Mary's brother. We grew up in Devon.", basis: "A son of Ernest Holmes and Charlotte Nathan, Mary Regan's parents, who lived in south Devon (FreeBMD; the tree)." },
+  "@I35@": { age: "in her eighties", in: "england", accent: "a soft Devon accent, a gentle West Country burr", line: "Hello. I'm Jean, Mary's sister. We grew up in Devon.", basis: "A daughter of Ernest Holmes and Charlotte Nathan, Mary Regan's parents, who lived in south Devon (FreeBMD; the tree)." },
+  "@I36@": { age: "in his eighties", in: "england", accent: "an English accent", line: "Hello. I'm Anthony, Brian Bishop's brother.", basis: "A son of Brian Bishop's parents (the tree); Brian was born in Kent in 1936." },
+  "@I87@": { age: "in her seventies", in: "canada", accent: "a Canadian accent: the everyday North American English of Canada, not a British accent", line: "Hello. I'm Cheryl, Glenn Stevens's sister.", basis: "A daughter of George Stevens and Ferne Glenn, Glenn's parents, and Whitney's mother (the tree)." },
+  "@I117@": { age: "in his sixties", in: "nz", accent: "a New Zealand accent", line: "Hello. I'm Trevor, Jenny's husband.", basis: "Jenny's husband, father of Charlotte and Tori (the tree); New Zealand, as they are." },
+  "@I134@": { age: "about sixty", in: "canada", accent: "a Canadian accent: the everyday North American English of Canada, not a British accent", line: "Hello. I'm Roy, Daphne Kingsbury's son.", basis: "Daphne Jean Kingsbury's son (the tree; her obituary); she lived and died in Ontario." },
+  "@I135@": { age: "about sixty", in: "canada", accent: "a Canadian accent: the everyday North American English of Canada, not a British accent", line: "Hello. I'm Julie, Daphne Kingsbury's daughter.", basis: "Daphne Jean Kingsbury's daughter (the tree; her obituary); she lived and died in Ontario." },
+};
+let livingMade = 0;
+for (const [id, rec] of Object.entries(LIVING)) {
+  const person = archive.byId.get(id);
+  if (!person) { checks.push(`${id}: in LIVING but not in the GEDCOM`); continue; }
+  if (!person.living) { checks.push(`${id}: in LIVING but not living`); continue; }
+  if (photoClips.has(id)) continue;
+  const sex = person.sex === "F" ? "F" : "M";
+  const he = sex === "F" ? "she" : "he";
+  const He = he[0].toUpperCase() + he.slice(1);
+  const his = sex === "F" ? "her" : "his";
+  const him = sex === "F" ? "her" : "him";
+  const who = sex === "F" ? "woman" : "man";
+  const given = person.givn || person.displayName;
+  if (!rec.line.includes(`I'm ${given}`)) checks.push(`${id}: the line does not say the given name ${given}`);
+  if (words(rec.line) > 20) checks.push(`${id} ${given}: the line is ${words(rec.line)} words, too long to say in six seconds`);
+  const prompt = [
+    `An ordinary ${who} of today waves and introduces ${sex === "F" ? "herself" : "himself"}, in ${new Date().getFullYear()}.`,
+    "",
+    `Subject: an ordinary ${who}, ${rec.age}, in everyday clothes of today. An anonymous face, not a likeness of any real person.`,
+    "",
+    `Setting: ${LIVING_SETTINGS[rec.in]}.`,
+    "",
+    `Action: ${He} turns to the camera, smiles a little and raises one hand in a friendly wave. In ${rec.accent}, ${he} says: "${rec.line}" ${He} lowers ${his} hand and stands at ease.`,
+    "",
+    `Camera: medium-wide shot at eye level, a slow steady push-in, with ${him} kept in the centre of the frame.`,
+    "",
+    `Style: ${lookFor(9999)}.`,
+    "",
+    `Audio: ${his} voice, with ${rec.accent.split(/[:,]/)[0]}; the quiet sounds of a street. No music.`,
+    "",
+    "No on-screen text, captions, subtitles or watermarks.",
+  ].join("\n");
+  livingMade += 1;
+  lines.push({ id: id.replace(/@/g, ""), name: given, years: "living", place: "", year: new Date().getFullYear(), line: rec.line, work: null, common: null, basis: rec.basis, told: null, young: false, recent: true });
+  flow.push({ id: id.replace(/@/g, ""), title: `${given} (living)`, recent: true, prompt });
+  out.push(`## ${given} (living)
+
+Record id \`${id}\`. No family photo: an imagined clip, at the family's wish. ${rec.basis}
+
+**Prompt**
+
+${prompt.split("\n").map((row) => `> ${row}`.trimEnd()).join("\n")}
+`);
+}
+
 const head = `# Ten-second video prompts
 
-One prompt for each of the ${count} people in the file who have died and whom the record can date. Made by \`node scripts/video-prompts.mjs\` from the same facts as the site's own films; run it again after the GEDCOM changes. There are no prompts for the ${living} living people. ${held} more are held back and left out of the list to make, each with its reason: a clip from a family photo already exists, or the record cannot carry a clip.
+One prompt for each of the ${count} people in the file who have died and whom the record can date. Made by \`node scripts/video-prompts.mjs\` from the same facts as the site's own films; run it again after the GEDCOM changes. Living people get a clip from a family photo (\`scripts/make-photo-clips.mjs\`); the ${livingMade} with no photo get an imagined one, from the \`LIVING\` table, at the family's wish, and the other ${living - livingMade} none here. ${held} more are held back and left out of the list to make, each with its reason: a clip from a family photo already exists, or the record cannot carry a clip.
 
 How to use them:
 
@@ -571,7 +638,7 @@ How to use them:
 4. Compress it with the \`ffmpeg\` line, save it under \`assets/films/\`, and add the \`data/imagined.json\` entry. Run \`node scripts/validate.mjs\`. Or send the renamed clips to Claude in zips of 30 MB or less (see the top of \`docs/flow-prompts.txt\`).
 5. The site then plays the clip in place of the person's own film, labelled **Imagined · AI · not a likeness**, with a button back to the film. **Voice** turns its sound on.
 
-No clip is ever made for a living person. For someone within living memory, ask the family first.
+A living person's imagined clip says only their given name and what the tree shows of them. For someone within living memory, ask the family first.
 
 What each person says they did comes only from their own record (the \`RECORD\` table in \`scripts/video-prompts.mjs\`, which cites it). Where the record gives no work, they say instead what work was common in their place and time, from \`data/common-work.json\`, and that work is shown in the background, never on them. Run \`node scripts/video-prompts.mjs --lines\` to see every line with its source or basis; \`docs/clip-review.md\` is the review of the spoken jobs, and \`docs/history-review.md\` the review of dress, setting, look, sound and accent by date (December 2026).
 
@@ -581,8 +648,8 @@ writeFileSync(new URL("docs/video-prompts.md", root), `${head}${out.join("\n---\
 const block = (item, i) => `==== ${String(i + 1).padStart(3, "0")} · ${item.id} · ${item.title} · save as ${item.id}.mp4\n\n${item.prompt}\n`;
 const now = flow.filter((item) => !item.recent);
 const later = flow.filter((item) => item.recent);
-const flowHead = `GOOGLE FLOW PROMPTS: one clip per person in the family file who has died (${flow.length}).
-Made by node scripts/video-prompts.mjs from the same facts as the site's films. None for the living.
+const flowHead = `GOOGLE FLOW PROMPTS: one clip per person in the family file who has died, then the living with no photo (${flow.length}).
+Made by node scripts/video-prompts.mjs from the same facts as the site's films. At the end, imagined clips for the living people with no family photo, at the family's wish.
 
 Flow makes one clip per prompt; it cannot batch them or zip them. For each block below:
   1. Flow: Text to Video, Veo 3 (Quality), landscape 16:9. Paste everything under the ==== line.
@@ -599,7 +666,7 @@ The last ${later.length} people died within living memory: the family will have 
 
 `;
 writeFileSync(new URL("docs/flow-prompts.txt", root), `${flowHead}${now.map(block).join("\n")}\n==== WITHIN LIVING MEMORY: ASK THE FAMILY FIRST ====\n\n${later.map((item, i) => block(item, now.length + i)).join("\n")}`);
-console.log(`Wrote docs/video-prompts.md: ${count} prompts; ${living} living people left out.`);
+console.log(`Wrote docs/video-prompts.md: ${count} prompts for the dead; ${livingMade} of the ${living} living, those with no family photo, imagined.`);
 writeFileSync(new URL("docs/flow-prompts.json", root), `${JSON.stringify({ about: "The prompts of docs/flow-prompts.txt, for scripts/make-clips.mjs. Made by node scripts/video-prompts.mjs.", prompts: flow }, null, 2)}\n`);
 console.log(`Wrote docs/flow-prompts.txt: ${now.length} prompts, then ${later.length} within living memory.`);
 for (const check of checks) console.warn(`Check: ${check}`);
