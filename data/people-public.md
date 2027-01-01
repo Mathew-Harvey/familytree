@@ -964,3 +964,72 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 
 ## William Fitz Helte (@I223@)
 - Affinity only. Unverified pedigree, guess. Died before 1180. Connected to this tree only by two widow remarriages, not by blood (@S73@).
+
+## Round 21: Carol's Hodges ancestors (1 Jan 2027, Perth time)
+
+- **Carol's notes (@S74@)** are screenshots of an AI chat and are hearsay: **guess only**.
+- **@I224@ Edgar Bertram Hodges** and **@I225@ Selina Hodges**, of Isabella, Manitoba (@F97@): **confirmed** as parents of **@I226@ Robert Bertram Hodges** by the Canadian Virtual War Memorial (@S75@). Robert was a Warrant Officer Class I, Royal Canadian Air Force, 283 Squadron (R/79680). He died 7 Jun 1943, aged 24, and is buried at Medjez-el-Bab War Cemetery, Tunisia, grave 14. H. 9. His birth, 9 Apr 1919 at Fort Frances, is **probable** (@S77@, secondary compilation).
+- **Conflict:** the Book of Remembrance transcription (@S76@) gives Robert's death as 1 Jan 1943; the detailed memorial gives 7 Jun 1943.
+- **@I227@ Edgar**: reported in Carol's notes as a son of Edgar Bertram Foster Hodges; **guess**, and possibly the same person as Carol's father Ed Hodges (@I125@). The two are kept separate. Edward was itself only a guess for Ed's full name.
+- Manitoba Vital Statistics (https://vitalstats.gov.mb.ca/Query.php): no Edgar or Selina appears among the indexed Hodges births, marriages and deaths.
+- Unverified family lore: the story that a Hodges orphan was raised by the Duke of Buckingham at Stowe or worked in its library. The AI's claim that Edgar's mother was a Miss Foster is unsupported invention; no parents were added.
+- Family heirloom: brooch with a portrait miniature of a five-year-old girl on the front and a hair-work fleur-de-lis on the back, said to have been mailed to Canada (family account, guess).
+- **Depth:** this Manitoba family is not connected to Carol by any record, so Carol's documented Hodges line still stops at her parents (@I125@, @I124@).
+
+## Daphne Jean Kingsbury (Round 21, 1 Jan 2027)
+- Daphne Jean Kingsbury died on 11 Jan 2023 and is shown in full in the public copy, as on the main site. Her son Roy and daughter Julie are living and remain given-name only.
+
+## FT-7 research push (2 Jan 2027, Perth time)
+
+### Edgar Bertram Foster Hodges (@I224@): full WWI service file read
+- Source: Library and Archives Canada, digitized file B4407-S045 (@S79@), https://central.bac-lac.gc.ca/.item/?id=B4407-S045&app=PfFww&op=pdf (108 pages, read as images).
+- **Unit: CONFIRMED** 15th Battalion, Canadian Infantry (not the 5th Battalion named in Carol's AI chat). Signaller, then Lance Corporal from 7 Aug 1916. Sailed from Quebec on SS Megantic, 4 Oct 1914.
+- **Military Medal: CONFIRMED.** Casualty form, 22 Jul 1916, "Awarded the Military Medal". London Gazette supplement, 23 Aug 1916, issue 29719: "27018 Pte. E. B. F. Hodges, Can. Inf." (@S80@, https://www.thegazette.co.uk/London/issue/29719/data.pdf).
+- **Illness, not a wound:** hospital from 13 Sep 1916; medical report gives chronic gastritis from 26 Sep 1916 in France.
+- **Discharge: CONFIRMED** 31 Jul 1917 in Canada, medically unfit, invalided home (returned on SS Scotian, arrived 31 Mar 1917). Address on discharge: Box 1108, Orillia, Ont.
+- **Correction:** next of kin Charles Hodges's address reads **Orillia**, Ont., not "Oaklea". Relationship "not stated".
+- **Mother: CONFIRMED.** Mrs A. Hodges, widowed mother, 6 Harbledown Road, Parsons Green, Fulham, London; sole beneficiary of his soldier's will; aged 65 about 1917. Added as @I228@, family @F98@.
+- **Downgrade:** Charles Hodges of Orillia is no longer "probably his father"; his relationship is unknown.
+- **After the war:** "Operator, Pearl Station, C.P.R., near Port Arthur, Ont." (gratuity form, declared 17 Jan 1919 at Fort William). Supports the railroad claim (probable).
+- **Conflicts:** one medical report gives birthplace England, against Aberdeen, Scotland on three other forms (Scotland preferred). Enlistment 15 Aug 1914 on some forms versus attestation 18/22 Sep 1914.
+- **Marriage to Selina:** not in the file. He is single throughout, and no Manitoba address appears. Probably married after July 1917 (guess).
+- Charles Hodges of Orillia not identified in the census: the LAC census search returned a security check and Automated Genealogy returned a bot page. The free 1911 Orillia surname indexes (allcensusrecords.com) list no Charles Hodges; the only Hodges is Mary Hodges, a cousin in a Bacon household, Orillia township sub-district 15.
+- Edgar's 1891 Aberdeen birth: not found on free indexes. FreeCEN has no Scottish Edgar Hodges; FamilySearch returned 403; ScotlandsPeople is paid.
+
+### Mary Ann Carr (@I173@), wife of Stephen Kemp
+- FreeBMD candidate: Mary Ann Kemp, age 71, Jun quarter 1884, Canterbury, 2a/453 (@S83@). No 1856 Canterbury/Blean entry.
+- FreeCEN 1871, Whitstable (@S84@): Stephen Kemp 67 and wife Mary Ann 67, both born Whitstable, so she was born about 1804 and about 80 in 1884.
+- **Conflicts:** chart date 11 Sep 1884 is September quarter, index is June quarter; index age 71 versus census-implied about 80. Age at death **not settled**.
+
+### Medieval Septvans / Harfleete pedigree (affinity only)
+- Archaeologia Cantiana vol. 40 (@S81@) supports the chain from Sir William (d. 1323) through Simon, John of Cheker, Gilbert, Thomas, John Harflete, Christopher, Raymond, Thomas and Henry to Martha. Upgraded from guess to **probable**, with caveats: Gilbert may be son or grandson of John; the son married to Alice Notbeame is once called Thomas instead of Christopher.
+
+- Halsnode to Castle (Margaret, widow of John Halsnode, married Christopher Castle, 12 Jun 1681, St Dunstan): **not found** in FreeREG. Still a guess.
+
+### Kemp of Wye
+- FreeREG Wye: Madelen KEMP baptised 7 Jun 1584, father Josias KEMP (@S85@). Burial 28 Dec 1596 Oseas KEMP, probably Josias (chart 26 Dec 1596). Gregory's baptism, the 1580 marriage and the 1653 burial not found. Josias stays probable.
+
+### Not found
+- Samuel Jenner baptism about 1823, Hackington/St Stephen's: not in FreeREG.
+- Rhoda (Ward) Owen birth family: FreeBMD births 1889-1890 show only Rhoda Ward Owen, Sep quarter 1889, West Derby, 8b/505 (already known). No Rhoda Ward birth in the West Derby area. Birth parents unknown.
+- Cyril Frederick Millington's parents: FreeCEN has no Cyril Millington; FreeREG has no Gloucestershire Millington baptism 1870-1890. Parents not found.
+- Harvey before William: FreeREG Kent 1768-1780 has no Harvey baptism at Adisham or neighbouring parishes. Adisham has only burials (Sarah 1774, Willm 13 Aug 1775, Harriot 1779), with no ages or relatives.
+
+
+## @I224@ Edgar Bertram Hodges
+- Of Isabella, Manitoba. Parents of Robert Bertram Hodges, with Selina, confirmed by the Canadian Virtual War Memorial (@S75@).
+- Service file (@S79@): born 4 Apr 1891, Aberdeen, Scotland; plasterer; enlisted 1914, regimental no. 27018; 15th Battalion. Military Medal confirmed, London Gazette 29719, 23 Aug 1916 (@S80@). Discharged 31 Jul 1917.
+- Mother: Mrs A. Hodges of Fulham (@I228@), confirmed. Not linked to Carol or to Ed Hodges (@I125@).
+
+## @I225@ Selina Hodges
+- Of Isabella, Manitoba. Mother of Robert Bertram Hodges, confirmed with Edgar Bertram Hodges (@S75@). Maiden name unknown.
+
+## @I226@ Robert Bertram Hodges
+- Warrant Officer Class I, Royal Canadian Air Force, 283 Squadron, R/79680. Died 7 Jun 1943, aged 24; buried Medjez-el-Bab, Tunisia (@S75@). Birth 9 Apr 1919, Fort Frances, probable (@S77@).
+- Conflict: the Book of Remembrance (@S76@) gives the death as 1 Jan 1943.
+
+## @I227@ Edgar
+- Living (given name only; details withheld). Reported in Carol's notes as a son of Edgar Bertram Hodges; guess (@S74@). Kept separate from Ed Hodges (@I125@).
+
+## @I228@ A Hodges
+- Mrs A. Hodges, widowed mother of Edgar Bertram Foster Hodges, 6 Harbledown Road, Parsons Green, Fulham. Confirmed by his service file (@S79@). Given name known only as the initial A.

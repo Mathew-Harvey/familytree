@@ -292,6 +292,7 @@
 1 SOUR @S31@
 1 NOTE Dad's chart (@S73@) gives birth 1 May 1882 and death 3 Feb 1925 aged 42. CONFLICT with the death date already on this site, 6 Feb 1925. The existing date is kept.
 1 SOUR @S73@
+1 NOTE RESOLVED 1 Jan 2027: Mat said go with the records, so the death stays 6 Feb 1925. Dad's chart gives 3 Feb 1925.
 0 @I18@ INDI
 1 NAME Julia /Camburn/
 2 GIVN Julia
@@ -962,6 +963,7 @@
 1 SOUR @S30@
 1 NOTE CONFLICT: Dad's chart (@S73@) gives death 1926 (against 1917 already on this site) and marriage 28 Nov 1876 (against 26 Nov 1876). The existing dates are kept.
 1 SOUR @S73@
+1 NOTE RESOLVED 1 Jan 2027 (Mat: do your best): keep the records. The 26 Nov 1876 marriage is from the parish register, and the 1917 death stays a candidate. Dad's chart gives marriage 28 Nov 1876 and death 1926.
 0 @I52@ INDI
 1 NAME Fanny /Jenner/
 2 GIVN Fanny
@@ -2390,6 +2392,9 @@
 1 NOTE ROUND 19 (9 Dec 2026): published on the website at Mat's request. PRESUMED DECEASED (guess): no death record found, but he is the father of a woman born in the 1940s, so he would b
 2 CONC e about 100 or older; the death event below is a placeholder (Y, no date). Dates and places are unknown.
 1 NOTE A family photo (Mat, 10 Dec 2026) shows him as a young officer in army uniform and peaked cap, beside a remembrance poppy. Which army, and when, is not known.
+1 NOTE ROUND 21 (1 Jan 2027): possibly the same man as Edgar (@I227@), reported only in Carol's AI chat notes (@S74@). GUESS; kept as separate people because no record connects them.
+1 SOUR @S74@
+2 QUAY 0
 0 @F44@ FAM
 1 HUSB @I120@
 1 WIFE @I121@
@@ -2996,6 +3001,10 @@
 1 FAMS @F60@
 1 NOTE Earliest blood ancestor on Dad's chart (@S73@; probable): 'Josias Kemp of Wye, born 1552, bur 26 Dec 1596, married 17 Oct 1580' Ellen Norrington.
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): FreeREG Wye baptisms: Madelen KEMP, 7 Jun 1584, father Josias KEMP (@S85@), supports a Josias Kemp at Wye in the 1580s. FreeREG Wye burial 28 Dec 1596, Oseas KEMP, is probably the chart's Josias buried 26 Dec 15
+2 CONC 96 (2-day difference). Gregory's 1581 baptism, the 1580 marriage to Ellen Norrington and Gregory's 1653 burial were not found in FreeREG. Josias remains PROBABLE.
+1 SOUR @S85@
+2 QUAY 2
 0 @I158@ INDI
 1 NAME Ellen /Norrington/
 2 GIVN Ellen
@@ -3179,6 +3188,15 @@
 1 FAMS @F69@
 1 NOTE Wife of Stephen Kemp (d. 1886); died 11 Sep 1884 aged 70 or 90 (first digit slightly ambiguous on chart; @S73@; probable).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): FreeBMD death index candidate, Mary Ann Kemp, age 71, Jun quarter 1884, Canterbury, vol 2a page 453 (@S83@). Age 71 favours the chart's '70' over '90', and the year 1884 over 1856 (no Canterbury or Blean Mary An
+2 CONC n Kemp death in 1856). PROBABLE only.
+1 NOTE CONFLICTS: (1) the chart date 11 Sep 1884 falls in the September quarter, but the index entry is June quarter 1884; no east-Kent Mary Ann Kemp death is indexed in Sep quarter 1884. (2) FreeCEN 1871, Whitstable, West Cliffe (@S84@)
+2 CONC : Stephen Kemp, 67, late grocer, wife Mary Ann, 67, both born Whitstable, so she was born about 1804 and would be about 80 in 1884, not 71. Identification of the index entry therefore remains uncertain; age at death not settled (7
+2 CONC 0, about 80, or 90).
+1 SOUR @S83@
+2 QUAY 1
+1 SOUR @S84@
+2 QUAY 2
 0 @I174@ INDI
 1 NAME Leonard /Kemp/
 2 GIVN Leonard
@@ -3460,6 +3478,8 @@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR). Daughter of John Lawson of St Dunstan, Canterbury; married (1) John Halsnode (d. ~1673), (2) Christopher Castle 12 Jun 1681. First of two wido
 2 CONC w-remarriage links connecting the medieval Harflete/de Septvans pedigree by affinity only (@S73@; probable).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): the marriage of Margaret (Lawson), widow of John Halsnode, to Christopher Castle, 12 Jun 1681 at St Dunstan, Canterbury, was NOT found in FreeREG (Halsnode, Hasnode, Hasnod, Halsnod variants, and Castle, searche
+2 CONC d). This Halsnode to Castle step remains a GUESS from the chart only.
 0 @I202@ INDI
 1 NAME John /Halsnode/
 2 GIVN John
@@ -3512,6 +3532,10 @@
 1 FAMS @F80@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Daughter of Henry Harflete of Hills Court, Ash; married John Halsnode at Ash 6 Nov 1608 (@S73@).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): Planche, 'A Corner of Kent' (@S82@), citing the Ash register: Martha married John Hasnode of Canterbury, tailor, November 7th, 1608. Upgrade Harfleete to Halsnode from guess to PROBABLE. Minor conflict: chart gi
+2 CONC ves 6 Nov 1608, Planche 7 Nov 1608. Not found in FreeREG.
+1 SOUR @S82@
+2 QUAY 2
 0 @I207@ INDI
 1 NAME Henry /Harflete/
 2 GIVN Henry
@@ -3521,6 +3545,9 @@
 1 FAMS @F81@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Of Hills Court, Ash; married Mary, daughter of George Slaughter of Twitham, Wingham (@S73@).
 1 SOUR @S73@
+1 NOTE PROBABLE.
+1 SOUR @S81@
+2 QUAY 2
 0 @I208@ INDI
 1 NAME Thomas /Harflete/
 2 GIVN Thomas
@@ -3533,6 +3560,9 @@
 1 FAMS @F82@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Thomas At Cheker or Harflete, died 1557 or 1559'; married (1) Marion Brockhull, (2) Bennett Wynbourne (@S73@).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): @S81@ says the eldest son of Raymond and Beatrix was Thomas Atcheker or Harflete, married first Bennett, daughter and heir of John Winborne, and second Marian, daughter of Edward Brockhull; Henry was the son by Marian. PROBABLE.
+1 SOUR @S81@
+2 QUAY 2
 0 @I209@ INDI
 1 NAME Raymond /Harflete/
 2 GIVN Raymond
@@ -3542,6 +3572,9 @@
 1 FAMS @F83@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Raymond Harflete or At Chequer, alive in 1494';
 1 SOUR @S73@
+1 NOTE PROBABLE.
+1 SOUR @S81@
+2 QUAY 2
 0 @I210@ INDI
 1 NAME Christopher /Harflete/
 2 GIVN Christopher
@@ -3554,6 +3587,10 @@
 1 FAMS @F84@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Christopher Harflete alias At Chequer, died 1448'; married Alice Notbeam of Ash (d. 1488) (@S73@).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): @S81@ tree shows Christopher Harflete alias Atcheker, dead in 1448, married to Alice Notbeame of Ash (died 1488). But its text once calls the son of John and Florence who married Alice Notbeame 'Thomas Harflete,
+2 CONC  alias Atcheker', and notes Alice's 1488 will may read 'widow of Thomas' rather than 'Christopher'. CONFLICT on the given name; the chart's Christopher follows the printed tree. Kept as PROBABLE, flagged.
+1 SOUR @S81@
+2 QUAY 2
 0 @I211@ INDI
 1 NAME John /Harflete/
 2 GIVN John
@@ -3563,6 +3600,9 @@
 1 FAMS @F85@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Married Florence, daughter of John Clarke of Brabourne (@S73@).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): @S81@ says Thomas and Alice (Valoynes) had (1) Thomas, died without issue, and (2) John Harflete, who married Florence, daughter of John Clarke of Brabourne. PROBABLE.
+1 SOUR @S81@
+2 QUAY 2
 0 @I212@ INDI
 1 NAME Thomas /de Septvans/
 2 GIVN Thomas
@@ -3572,6 +3612,9 @@
 1 FAMS @F86@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Adopted the name of At Cheker'; married Alice, daughter of John Valoynes (@S73@).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): @S81@ says Gilbert and Constance had three sons and a daughter, the eldest Thomas de Septvans or Atcheker, who married Alice, daughter of John Valoynes; their children bore the name Harflete. PROBABLE.
+1 SOUR @S81@
+2 QUAY 2
 0 @I213@ INDI
 1 NAME Gilbert /de Septvans/
 2 GIVN Gilbert
@@ -3581,6 +3624,10 @@
 1 FAMS @F87@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Married Constance, daughter of Thomas Ellis of Sandwich (@S73@).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): @S81@ says Gilbert de Septvans of Cheker, living 1416, married Constance, daughter of (Sir) Thomas Ellis of Sandwich, but notes the authorities (Philipott, Hasted, Planche) differ on whether Gilbert was a son or
+2 CONC  grandson of John and Anne. Link to John kept as PROBABLE with that caveat.
+1 SOUR @S81@
+2 QUAY 2
 0 @I214@ INDI
 1 NAME John /de Septvans/
 2 GIVN John
@@ -3593,6 +3640,10 @@
 1 FAMS @F88@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Of Chekers in Ash; married Anne, daughter and heir of Sir Nicholas de Sandwich (@S73@).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): @S81@ confirms John de Septvans 'of Cheker in Ash', son of Simon and Maud, married Anne, daughter and heir of Nicholas de Sandwich. PROBABLE. @S81@ warns the next generation is 'most confused': three males, John
+2 CONC , Thomas and Gilbert, were sons or grandsons of this John.
+1 SOUR @S81@
+2 QUAY 2
 0 @I215@ INDI
 1 NAME Simon /de Septvans/
 2 GIVN Simon
@@ -3603,6 +3654,10 @@
 1 FAMS @F89@
 1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Simon de Septvans or Sympkin'; married Maud, daughter of Sir Theobald of Twitham, Wingham (@S73@).
 1 SOUR @S73@
+1 NOTE FT-7 (2 Jan 2027): Archaeologia Cantiana vol. 40 (@S81@) says Sir William de Septvans (d. 1323) left four sons, William, John, Simon (or Symkin) and Robert, and that Simon married Maud, daughter of Theobald de Twitham, and had a s
+2 CONC on John 'of Cheker in Ash'. Supports Simon as son of Sir William: upgrade from guess to PROBABLE.
+1 SOUR @S81@
+2 QUAY 2
 0 @I216@ INDI
 1 NAME William /de Septvans/
 2 GIVN William
@@ -3909,4 +3964,200 @@
 1 NOTE 16 photographs sent by David John Harvey on 1 Jan 2027 (archived in media/dad-chart/photo01.jpg..photo16.jpg; full transcription in family-tree-research/dad-chart/transcription.md)
 2 CONC . Chart facts are PROBABLE (family-compiled secondary source); medieval Fitz Helte / de Septvans / Harflete pedigree is GUESS / unverified and connected by affinity only (two widow
 2 CONC  remarriages), not by blood.
+0 @I224@ INDI
+1 NAME Edgar Bertram /Hodges/
+2 GIVN Edgar Bertram
+2 SURN Hodges
+1 NAME Edgar Bertram Foster /Hodges/
+2 GIVN Edgar Bertram Foster
+2 SURN Hodges
+2 NOTE GUESS: full name as given in Carol's AI chat notes (@S74@); the memorial record gives Edgar Bertram.
+1 SEX M
+1 RESI
+2 PLAC Isabella, Manitoba, Canada
+2 SOUR @S75@
+3 QUAY 2
+1 BIRT
+2 DATE 4 APR 1891
+2 PLAC Aberdeen, Scotland
+2 SOUR @S79@
+3 QUAY 3
+3 NOTE Attestation paper, CEF 27018: born Aberdeen Scotland, 4th April 1891 (catalogue gives 1891-04-04).
+1 OCCU Plasterer
+2 SOUR @S79@
+3 NOTE Reading 'Plasterer' slightly uncertain.
+1 EVEN
+2 TYPE Enlistment, Canadian Expeditionary Force, no. 27018
+2 DATE 22 SEP 1914
+2 PLAC Valcartier, Quebec, Canada
+2 SOUR @S79@
+3 NOTE Signed 18 Sep 1914; medical at Valcartier 7 Sep 1914; approved 22 Sep 1914. Unmarried. Prior service: Canadian Engineers (Permanent) 2 or 3 years. Annotated 'A Co', possibly 15th Batt / 4 Bgd / 48 Hld (uncertain).
+1 NOTE CONFIRMED (@S79@): next of kin on his 1914 attestation was Charles Hodges of Oaklea [?], Ontario, Canada (relationship not stated; probably his father, a guess). No Military Medal appears on the catalogue entry or attestation pages.
+1 NOTE CONFLICT with family lore: the attestation gives birth in Aberdeen, Scotland, not England; this weighs against the Duke of Buckingham / Stowe story applying to Edgar himself.
+1 NOTE Physical description 1914: 5 ft 5 in, dark complexion, grey eyes, black hair, Church of England; tattoos incl. 'Faith Hope & Charity' and anchors on left forearm, a man's bust on right forearm.
+1 FAMS @F97@
+1 NOTE CONFIRMED by @S75@: Edgar Bertram Hodges and Selina Hodges, of Isabella, Manitoba, were the parents of Robert Bertram Hodges (@I226@).
+1 NOTE GUESS: identifying this Edgar Bertram with the Edgar Bertram Foster Hodges of Carol's AI chat notes (@S74@) is plausible from the unusual name and shared context, service file (@S7
+2 CONC 9@) retrieved 1 Jan 2027; still only plausible that he is Selina's husband in Isabella.
+1 NOTE GUESS (@S74@): the AI chat says Edgar Bertram Foster Hodges, regimental number 27018, served with the 5th Battalion of the Canadian Expeditionary Force, enlisted in 1914, went thro
+2 CONC ugh Valcartier, and received a Military Medal; it mentions the date 22-7-16. It also says he worked on a railroad. None of these details has been verified against his service file 
+2 CONC or a gazette.
+1 NOTE CONFLICT: the AI chat alternately calls Edgar Bertram Foster Hodges Carol's grandfather and her great-grandfather, and inconsistently describes his parents (@S74@).
+1 NOTE Unverified family lore (GUESS, @S74@): a Hodges boy, orphaned when his parents died in a carriage accident, was raised under the patronage of the Duke of Buckingham at Stowe House,
+2 CONC  Buckinghamshire, or worked in the Stowe library. The AI invented specific parents (a Mr Hodges and a Miss Foster, married in mid-1800s Buckinghamshire) from the middle name Foster
+2 CONC ; no such parents are added.
+1 NOTE Family heirloom (GUESS, @S74@): a brooch with a portrait miniature of a five-year-old girl on the front and a hair-work fleur-de-lis on the back, said to have been mailed to Canada
+2 CONC . The AI's claims about who made it, whose hair it contains and its connection to Stowe are unverified.
+1 NOTE NOT LINKED to Carol or to Ed Hodges (@I125@): no record connecting this Manitoba family to Carol's parents has been found.
+1 SOUR @S74@
+2 QUAY 0
+1 SOUR @S75@
+2 QUAY 3
+1 NOTE FT-7 (2 Jan 2027), full service file B4407-S045 read (@S79@, 108 pages). CONFIRMED: unit 15th Battalion, Canadian Infantry (file cover '15TH BN'; service card '15th Bn'; rank later
+2 CONC  Signaller, then Lance Corporal). Sailed from Quebec on SS Megantic 4 Oct 1914; embarked for France 14/15 Sep 1915 with the 15th Battalion.
+1 NOTE MILITARY MEDAL CONFIRMED: casualty form, 22 Jul 1916, 'Awarded the Military Medal'; service card annotated 'Military Medal (auth) L.G. ... Aug. 1916'. London Gazette supplement 23 
+2 CONC Aug 1916, issue 29719, lists '27018 Pte. E. B. F. Hodges, Can. Inf.' (@S80@). This verifies the AI chat's Military Medal claim and its date 22-7-16 (@S74@). The AI's '5th Battalion
+2 CONC ' is wrong: the file says 15th Battalion.
+1 NOTE Promoted Lance Corporal 7 Aug 1916 (casualty form). Reported from base in hospital 13 Sep 1916; hospitals included Woodcote Park, Epsom, and Moore Barracks, Shorncliffe. Medical re
+2 CONC port: disability chronic gastritis, origin 26 Sep 1916 in France; not a wound. Struck off strength to Canada 22 Mar 1917; returned on SS Scotian, arrived 31 Mar 1917.
+1 NOTE DISCHARGE CONFIRMED: discharged in Canada 31 Jul 1917, medically unfit, invalided to Canada; rank Lance Corporal; conduct good. Address on discharge Box 1108, Orillia, Ont. Pension $96 for 6 months from 1 Aug 1917.
+1 NOTE CORRECTION: the next of kin's address reads Orillia, Ont., not 'Oaklea'. Attestation, service card (p. 11) and casualty form all give Charles Hodges, Orillia, Ontario; relationship 'not stated'.
+1 NOTE MOTHER: Mrs A. Hodges, widowed mother, 6 (or 6a) Harbledown Road, Parsons Green, Fulham, London, England. Named as next of kin / payee on the separation allowance, pay and medical 
+2 CONC forms, and as sole beneficiary in his soldier's will ('my Mother Mrs. A. Hodges'). Medical form about 1917 gives her age 65 (born about 1852) and 'delicate'. CONFIRMED that she was
+2 CONC  his mother; given name known only as initial A.
+1 NOTE CONFLICT / downgrade: because his mother was a widow living in London and is the dependant and will beneficiary, Charles Hodges of Orillia is less likely to be his father (he could
+2 CONC  be a brother, uncle or other relative). Charles's relationship remains unknown; the earlier guess 'probably his father' is downgraded to uncertain.
+1 NOTE After discharge: War Service Gratuity form gives address 'Operator, Pearl Station, C.P.R., near Port Arthur, Ont.', declared 17 Jan 1919 at Fort William; place of residence Pearl, 
+2 CONC Ont. Supports the AI chat's claim that he worked on a railroad (PROBABLE).
+1 NOTE CONFLICT: a medical report in the file gives birthplace 'England', while the attestation, service card and casualty form give Aberdeen, Scotland. Scotland is preferred (three entries, one specific town).
+1 NOTE CONFLICT (minor): enlistment date given as 15 Aug 1914 on a medical report and the gratuity form, versus attestation signed 18 Sep 1914 and approved 22 Sep 1914.
+1 NOTE Marriage to Selina: NOT in the service file. He is recorded as single/unmarried throughout (attestation 1914, service card, medical report about 1917, dependents: wife blank). No M
+2 CONC anitoba address appears in the file. The marriage therefore probably took place after July 1917 (guess).
+1 SOUR @S80@
+1 FAMC @F98@
+0 @I225@ INDI
+1 NAME Selina /Hodges/
+2 GIVN Selina
+2 SURN Hodges
+1 SEX F
+1 RESI
+2 PLAC Isabella, Manitoba, Canada
+2 SOUR @S75@
+3 QUAY 2
+1 FAMS @F97@
+1 NOTE CONFIRMED by @S75@: mother of Robert Bertram Hodges, named with Edgar Bertram Hodges of Isabella, Manitoba. Maiden name unknown.
+1 SOUR @S75@
+2 QUAY 3
+0 @I226@ INDI
+1 NAME Robert Bertram /Hodges/
+2 GIVN Robert Bertram
+2 SURN Hodges
+1 SEX M
+1 BIRT
+2 DATE 9 APR 1919
+2 PLAC Fort Frances, Ontario, Canada
+2 SOUR @S77@
+3 QUAY 1
+3 NOTE PROBABLE: secondary CASPIR compilation. The official memorial @S75@ gives only his age, 24, at death.
+1 DEAT
+2 DATE 7 JUN 1943
+2 SOUR @S75@
+3 QUAY 3
+2 NOTE CONFLICT: the Book of Remembrance transcription @S76@ lists his date of death as 1 Jan 1943. The detailed memorial entry gives 7 Jun 1943. Both remain recorded; neither is deleted.
+1 BURI
+2 PLAC Medjez-el-Bab War Cemetery, Tunisia
+2 SOUR @S75@
+3 QUAY 3
+2 NOTE Grave reference 14. H. 9.
+1 EVEN Royal Canadian Air Force
+2 TYPE Military service
+2 NOTE Warrant Officer Class I, Royal Canadian Air Force, 283 Squadron; service number R/79680. CONFIRMED (@S75@).
+2 SOUR @S75@
+3 QUAY 3
+1 FAMC @F97@
+2 PEDI birth
+1 NOTE CONFLICT with @S76@: death date 7 Jun 1943 (@S75@) versus 1 Jan 1943 (@S76@).
+1 NOTE GUESS (@S77@): CASPIR says he was killed in action by an enemy fighter, describes him as a wireless air gunner from Kamsack, Saskatchewan, and names Reginald Frederick Hodges as hi
+2 CONC s brother. Those details were not verified in an official record; the brother is not added as a person.
+1 SOUR @S75@
+2 QUAY 3
+1 SOUR @S76@
+2 QUAY 1
+1 SOUR @S77@
+2 QUAY 1
+0 @I227@ INDI
+1 NAME Edgar //
+2 GIVN Edgar
+1 SEX M
+1 FAMC @F97@
+2 PEDI birth
+1 NOTE Living
+0 @F97@ FAM
+1 HUSB @I224@
+1 WIFE @I225@
+1 CHIL @I226@
+1 CHIL @I227@
+1 NOTE Edgar Bertram Hodges and Selina Hodges of Isabella, Manitoba: parents of Robert Bertram Hodges, CONFIRMED (@S75@). Edgar (@I227@) as their son: GUESS (@S74@). Marriage date and place unknown.
+1 SOUR @S75@
+0 @I228@ INDI
+1 NAME A /Hodges/
+2 GIVN A
+2 SURN Hodges
+1 SEX F
+1 NOTE Mother of Edgar Bertram Foster Hodges (@I224@), CONFIRMED by his WWI service file (@S79@): 'widowed mother', Mrs A. Hodges, 6 Harbledown Road, Parsons Green, Fulham, London. Given 
+2 CONC name known only by the initial A. Aged 65 about 1917, so born about 1852 (estimate). Widow by 1914-1917; husband's name unknown.
+1 RESI
+2 PLAC 6 Harbledown Road, Parsons Green, Fulham, London, England
+2 SOUR @S79@
+3 QUAY 3
+1 FAMS @F98@
+1 SOUR @S79@
+2 QUAY 3
+0 @F98@ FAM
+1 WIFE @I228@
+1 CHIL @I224@
+1 NOTE Mother-son link CONFIRMED by the service file (@S79@). Father not identified; Charles Hodges of Orillia is not linked as father.
+1 SOUR @S79@
+0 @S74@ SOUR
+1 TITL Carol's notes (AI chat screenshots), 2026
+1 NOTE Confidence: GUESS. 19 screenshots of a Google AI mode conversation shared by Mat on 1 Jan 2027; archived in media/carol-hodges-chat/. Hearsay and AI-generated: do not treat any cla
+2 CONC im as probable or confirmed without an independent record.
+0 @S75@ SOUR
+1 TITL Canadian Virtual War Memorial, Veterans Affairs Canada: Robert Bertram Hodges
+1 PUBL https://www.veterans.gc.ca/en/remembrance/memorials/canadian-virtual-war-memorial/652577
+1 NOTE Confidence: CONFIRMED. Accessed 1 Jan 2027. RCAF, Warrant Officer Class I, R/79680, 283 Sqdn.; died 7 Jun 1943, aged 24; Medjez-el-Bab War Cemetery, 14. H. 9. Son of Edgar Bertram and Selina Hodges, of Isabella, Manitoba.
+0 @S76@ SOUR
+1 TITL Books of Remembrance, Veterans Affairs Canada: BOR - Hodges, Robert Bertram (Second World War, page 171)
+1 PUBL https://www.veterans.gc.ca/en/node/409335
+1 NOTE Accessed 1 Jan 2027 via search-result text. RCAF, WO1, casualty ID 2620862; lists date of death as 1 Jan 1943, conflicting with @S75@ (7 Jun 1943).
+0 @S77@ SOUR
+1 TITL CASPIR: Hodges, Robert Bertram (Warrant Officer 1st Class)
+1 PUBL https://caspir.warplane.com/personnel/unit-search/p/600009004
+1 NOTE Confidence: PROBABLE for birth; other unique details GUESS. Secondary compilation, accessed 1 Jan 2027 via search-result text. Born 9 Apr 1919, Fort Frances, Ontario; killed in action 7 Jun 1943.
+0 @S79@ SOUR
+1 TITL Library and Archives Canada, Personnel Records of the First World War: HODGES, EDGAR BERTRAM FOSTER, regimental no. 27018 (RG 150, Accession 1992-93/166, Box 4407 - 45)
+1 PUBL https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=pffww&IdNumber=467846
+1 NOTE Attestation paper viewed 1 Jan 2027; digitized file B4407-S045: https://central.bac-lac.gc.ca/.item/?id=B4407-S045&app=PfFww&op=pdf . Screenshots in media/carol-hodges-chat/page1.png, page2.png.
+0 @S80@ SOUR
+1 TITL The London Gazette, issue 29719 (supplement), 23 August 1916: Military Medal, Canadian Contingent
+1 PUBL https://www.thegazette.co.uk/London/issue/29719/data.pdf
+1 NOTE Read 2 Jan 2027. Lists '27018 Pte. E. B. F. Hodges, Can. Inf.' among Military Medal awards. CONFIRMED.
+0 @S81@ SOUR
+1 TITL Archaeologia Cantiana vol. 40, Sir Reginald Tower, 'The Family of Septvans', with the pedigree 'Tree of the Family of Septvans, 1172-1679'
+1 NOTE Published county-society pedigree, read 2 Jan 2027 (PDF text in family-tree-research/ft7/ac40.txt). Secondary but scholarly; treated as PROBABLE for the links it states.
+0 @S82@ SOUR
+1 TITL J. R. Planche, 'A Corner of Kent; or, Some Account of the Parish of Ash-next-Sandwich' (1864), citing the Ash parish register
+1 NOTE Read 2 Jan 2027 via archive.org text. Footnote: 'Martha married John Hasnode of Canterbury, tailor, November 7th, 1608.' PROBABLE.
+0 @S83@ SOUR
+1 TITL FreeBMD death index: Mary Ann Kemp, age 71, Jun quarter 1884, Canterbury, vol 2a page 453
+1 PUBL https://www.freebmd.org.uk/cgi/search.pl
+1 NOTE Searched 2 Jan 2027 (deaths, Kemp, given name Mary Ann, 1850-1890). Given name shown as a ditto; the row is returned by the Mary Ann search. PROBABLE identification only; see conflict on quarter and age.
+0 @S84@ SOUR
+1 TITL FreeCEN 1871 census, Whitstable, Kent (RG10/974, folio 23, West Cliffe): Stephen Kemp, 67, late grocer, and wife Mary Ann, 67, both born Whitstable
+1 PUBL https://www.freecen.org.uk/search_records/620785f9f493fd7746a5c0ed/stephen-kemp-1871-kent-whitstable-1804-
+1 NOTE Read 2 Jan 2027. Household also has daughter Mary Ann, 45, unmarried. Identification with Stephen Kemp (d. 1886 aged 82) is PROBABLE: same name, age fits birth about 1804, Blean district.
+0 @S85@ SOUR
+1 TITL FreeREG, Kent parish register, Wye, St Gregory and St Martin: baptism of Madelen KEMP, 7 Jun 1584, father Josias KEMP
+1 PUBL https://www.freereg.org.uk/search_records/635088bdf493fd812980debe/madelen-kemp-baptism-kent-wye-1584-06-07
+1 NOTE Read 2 Jan 2027. Also Wye burial 28 Dec 1596, Oseas KEMP: https://www.freereg.org.uk/search_records/6360452ff493fd77e4714690/oseas-kemp-burial-kent-wye-1596-12-28
 0 TRLR
