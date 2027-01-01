@@ -415,3 +415,33 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 3. **Medieval pedigree:** the Fitz Helte, de Septvans, Harflete, Halsnode and Castle chain (@I197@-@I223@) is an unverified family pedigree (guess) and joins this tree by affinity only, through two widow remarriages, not by blood.
 4. **Still open from the chart:** which of Ozias Kemp's three wives was Stephen's mother; the first names of several living relatives written only as given names; and the unreadable edges above.
 5. **Ids used:** people @I137@-@I223@, families @F53@-@F73@ and @F75@-@F96@, source @S73@. @I134@-@I136@ and @F51@-@F52@ were already on the published tree. Next free ids: I224, F97, S74.
+
+## Resolved 1 Jan 2027 (Mat)
+- Thomas Philip Harvey death: go with records, 6 Feb 1925.
+- Charles Harvey: keep records (married 26 Nov 1876 per parish register; death 1917 remains a candidate, chart says 1926).
+- Still open: Mary Ann Carr's age at death (chart reads 70 or 90). 70 fits better with son Leonard born 1831, but unconfirmed; a FreeBMD death-index check would settle it.
+
+## Round 21: Carol's Hodges line (1 Jan 2027, Perth time)
+
+1. **Connect the Manitoba family to Carol:** ask Carol (with approval) whether her father Ed (@I125@) was Edgar (@I227@), and what relation Edgar Bertram Hodges (@I224@) is to her. The AI chat calls him both her grandfather and her great-grandfather. Next free lead: the First World War personnel file at Library and Archives Canada for regimental number 27018, Hodges, Edgar Bertram Foster (https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Search?DataSource=pffww). It should give birth, next of kin, trade and enlistment. The LAC search did not return readable results during this research.
+2. **Military Medal:** no evidence found that Hodges 27018 received a Military Medal. Canada Gazette and LAC searches were not readable; a limited London Gazette search returned no relevant match. The AI's account of how and why he earned it is unsupported.
+3. **Census:** the 1921 and 1926 censuses for Edgar and Selina Hodges around Isabella, Manitoba could not be read (LAC returned only a search form; Automated Genealogy returned errors). Check these in a browser for children, including Edgar.
+4. **Conflict:** Robert Bertram Hodges (@I226@) died 7 Jun 1943 according to @S75@, but @S76@ lists 1 Jan 1943. The CWGC page could not be loaded; the Veterans Affairs memorial reproduces the burial details.
+5. **Stowe story:** remains unverified family lore (@S74@).
+6. **Files:** people @I224@-@I227@, family @F97@, sources @S74@ onward. Next free ids: I228, F98, S79.
+
+## Hodges WWI file (1 Jan 2027)
+- LAC file 27018: Edgar Bertram Foster Hodges, born 4 Apr 1891 Aberdeen, Scotland; plasterer; next of kin Charles Hodges, Oaklea [?], Ontario. Full service file (B4407-S045) not yet read: would confirm the Military Medal, unit, discharge, and marriage to Selina.
+- Is Carol's father Ed Hodges (I125) the same person as Edgar Hodges (I227)? Asked Mat 1 Jan 2027.
+- Charles Hodges of "Oaklea", Ontario: identify (Oakville? Oakley?) in the 1901/1911 Ontario census.
+
+## FT-7 research push (2 Jan 2027, Perth time)
+
+1. **Edgar's father:** his mother was Mrs A. Hodges, a widow, of 6 Harbledown Road, Parsons Green, Fulham, London (@S79@). Who was her husband, and who is Charles Hodges of Orillia? Next: London/Fulham records for Mrs A. Hodges, and the 1901/1911 Orillia census in a browser (LAC census search needs JavaScript).
+2. **Edgar's birth:** 1891 Aberdeen statutory birth (ScotlandsPeople, paid) would name both parents. One medical form says birthplace England; unresolved but Scotland preferred.
+3. **Marriage to Selina:** not in the service file; look for a marriage 1917-1919 in Ontario or Manitoba (Pearl/Port Arthur, Orillia, Fort Frances).
+4. **Mary Ann (Carr) Kemp death:** candidate FreeBMD Jun quarter 1884, Canterbury, age 71, conflicts with the chart's 11 Sep 1884 and with the 1871 census age (67, born about 1804, so about 80 in 1884). A burial register or the GRO index image would settle the quarter and age.
+5. **Halsnode to Castle:** Margaret (Lawson) Halsnode's marriage to Christopher Castle, 12 Jun 1681, St Dunstan, Canterbury, still unverified on free indexes.
+6. **Christopher vs Thomas Harflete** married to Alice Notbeame: Archaeologia Cantiana vol. 40 is inconsistent.
+7. Still not found: Samuel Jenner's baptism; Rhoda Owen's birth parents; Cyril Frederick Millington's parents; William Harvey's baptism at Adisham.
+8. New ids: person @I228@ (Mrs A. Hodges), family @F98@, sources @S80@-@S85@. Next free ids: I229, F99, S86.
