@@ -445,3 +445,13 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 6. **Christopher vs Thomas Harflete** married to Alice Notbeame: Archaeologia Cantiana vol. 40 is inconsistent.
 7. Still not found: Samuel Jenner's baptism; Rhoda Owen's birth parents; Cyril Frederick Millington's parents; William Harvey's baptism at Adisham.
 8. New ids: person @I228@ (Mrs A. Hodges), family @F98@, sources @S80@-@S85@. Next free ids: I229, F99, S86.
+- 1921 census (2 Jan 2027): Edgar B. Hodges, 29, married, CPR operator, lodger at Sprague, MB (S86). Selina and Robert not with him, and no Selina Hodges found in the 1921 index. Next: the 1926 Prairie census (Isabella, MB), and Robert's 1919 Fort Frances birth (Ontario, free on FamilySearch).
+- 1926 Prairie census (LAC, checked 2 Jan 2027): no Edgar, Selina or Robert Hodges anywhere in Manitoba or Saskatchewan. All 42 Manitoba and 68 Saskatchewan Hodges entries were reviewed. So the family was probably in Ontario in 1926, and Ontario was not included in that census.
+
+## FT-8 second research round (2 Jan 2027, Perth time)
+1. **Robert's 1919 birth registration** (Fort Frances) would name Selina's maiden name. Not free online: FamilySearch Ontario births end 1912; Ancestry is paid. Could be viewed free at an Ontario library on Ancestry Library Edition, or ordered from the Archives of Ontario (an order needs approval).
+2. **Edgar and Selina marriage, 1917-1919:** not in the Manitoba index. Try Ontario marriages 1869-1927 on FamilySearch in a browser.
+3. **Mrs A. Hodges's husband:** Fulham Hodges deaths 1890-1917 are candidates only. The 1911 census for 6 Harbledown Road, Fulham, would name her.
+4. **Rebecca Drayson birth year:** about 1813 (baptism 1814, 1871 census) versus about 1818 (chart age 62 at death in 1880).
+5. Still open: Camburn chart dates not matched in FreeREG/FreeBMD; Holmes, Nathan before Rebecca, Radford before 1797.
+6. New sources @S86@, @S87@, @S88@. Next free ids: I229, F99, S89.

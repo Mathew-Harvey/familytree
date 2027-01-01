@@ -1021,6 +1021,9 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - Of Isabella, Manitoba. Parents of Robert Bertram Hodges, with Selina, confirmed by the Canadian Virtual War Memorial (@S75@).
 - Service file (@S79@): born 4 Apr 1891, Aberdeen, Scotland; plasterer; enlisted 1914, regimental no. 27018; 15th Battalion. Military Medal confirmed, London Gazette 29719, 23 Aug 1916 (@S80@). Discharged 31 Jul 1917.
 - Mother: Mrs A. Hodges of Fulham (@I228@), confirmed. Not linked to Carol or to Ed Hodges (@I125@).
+- 1921 census (@S86@): probable match, Edgar B. Hodges, lodger, 29, married, CPR operator, Sprague, Manitoba. Wife and son not in the household. Census birthplace England conflicts with Aberdeen on the service file; Scotland stays preferred.
+- Marriage to Selina not found in the Manitoba index (@S87@). He was married by the 1921 census, so the marriage was probably 1917-1919 (guess).
+- 1926 Prairie census: no Edgar, Selina or Robert Hodges in Manitoba or Saskatchewan. Probably in Ontario in 1926 (guess).
 
 ## @I225@ Selina Hodges
 - **Presumed deceased** (born before 1900); date not recorded. Shown in full.
@@ -1029,6 +1032,7 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 ## @I226@ Robert Bertram Hodges
 - Warrant Officer Class I, Royal Canadian Air Force, 283 Squadron, R/79680. Died 7 Jun 1943, aged 24; buried Medjez-el-Bab, Tunisia (@S75@). Birth 9 Apr 1919, Fort Frances, probable (@S77@).
 - Conflict: the Book of Remembrance (@S76@) gives the death as 1 Jan 1943.
+- No free online birth registration found for 9 Apr 1919. The Manitoba birth index (@S87@) has no Robert Hodges. Selina's maiden name is still unknown.
 
 ## @I227@ Edgar
 - Living (given name only; details withheld). Reported in Carol's notes as a son of Edgar Bertram Hodges; guess (@S74@). Kept separate from Ed Hodges (@I125@).
@@ -1036,3 +1040,26 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 ## @I228@ A Hodges
 - **Presumed deceased** (born before 1900); date not recorded. Shown in full.
 - Mrs A. Hodges, widowed mother of Edgar Bertram Foster Hodges, 6 Harbledown Road, Parsons Green, Fulham. Confirmed by his service file (@S79@). Given name known only as the initial A.
+- Husband not identified. FreeBMD Fulham Hodges deaths of adult men, 1890-1917, are candidates only (@S88@).
+
+## FT-8 second research round (2 Jan 2027, Perth time)
+
+### Hodges (Manitoba / Ontario)
+- **Edgar Bertram Hodges (@I224@):** 1921 census (@S86@), probable match, Edgar B. Hodges, lodger, 29, married, born England, immigrated 1910, CPR railroad agent/operator, Sprague, Provencher district, Manitoba, in the John A. Bongfeldt household. Wife and son not in the household. Census birthplace England conflicts with Aberdeen, Scotland on the WWI attestation; Scotland stays preferred. Edgar, Selina and Mrs A. Hodges remain presumed deceased and shown in full.
+- **Robert Bertram Hodges (@I226@), born 9 Apr 1919, Fort Frances:** no free online birth registration found. FamilySearch's free Ontario births stop at 1912; 1919 registrations are on Ancestry (paid) or by order from the Archives of Ontario. The Manitoba birth index (@S87@) has no Robert Hodges. Selina's maiden name is still unknown. CASPIR repeats the memorial's parents, Edgar Bertram and Selina, and names a brother Reginald Frederick (secondary).
+- **Marriage of Edgar and Selina:** not found. Manitoba marriage index (@S87@, https://vitalstats.gov.mb.ca/Query.php): 44 Hodges marriages, none for Edgar or Selina; searches by given name Selina and Edgar 1883-1922 found no Hodges spouse. Ontario marriage search on FamilySearch needs JavaScript and could not be run. He was married by the 1921 census, so the marriage was probably 1917-1919 (guess).
+- **1926 Prairie census** (added to open questions from Mat's check): no Edgar, Selina or Robert Hodges in Manitoba or Saskatchewan; probably in Ontario in 1926.
+- **Mrs A. Hodges (@I228@):** husband not identified. FreeBMD Fulham Hodges deaths of adult men 1890-1917 are candidates only (William 48 in 1893, Edward 53 in 1897, John Robert 62 in 1903, Frank 40 in 1910, Samuel 76 in 1911, Charles 59 in 1913, William 48 in 1913, Charles M 46 in 1915). FreeCEN has no Fulham Hodges household transcribed for 1891-1911, and no Edgar Hodges born about 1891 in London or Scotland.
+
+### Chart spot-checks (@S88@)
+- **Leonard Kemp (@I174@):** death **confirmed**: FreeBMD Mar quarter 1907, Blean, age 75, 2a/732 (chart 16 Mar 1907). Marriage to Martha Ann Hollaway **confirmed**: Sep quarter 1852, Blean, 2a/811. Birth 1831 is before civil registration; no baptism in FreeREG.
+- **Martha Ann (Hollaway) Kemp (@I175@):** death **confirmed**: FreeBMD Dec quarter 1921, Blean, age 86, 2a/1158 (chart 15 Oct 1921 aged 86).
+- **Stephen Kemp (@I172@):** death **confirmed**: FreeBMD Sep quarter 1886, Blean, age 82, 2a/474 (chart 21 Aug 1886 aged 82).
+- **Ozias Kemp (@I171@):** death **confirmed**: FreeBMD Dec quarter 1853, Blean, 2a/331 (chart 29 Oct 1853).
+- **Camburn:** FreeREG has no Whitstable Camburn entries for the chart dates; FreeBMD has no James Camburn death in 1844. No change.
+- **Rebecca Drayson (@I68@):** FreeREG baptism 25 Sep 1814, Lyminge, father Daniel (labourer), mother Mercy: parents **probable**. FreeBMD death of Rebecca Harvey, Dec quarter 1880, Bridge, 2a/422, no age, consistent with the chart's 11 Dec 1880. Conflict remains: chart age 62 implies birth about 1818; baptism and 1871 census imply about 1813.
+- **Daniel Drayson and Mercy Quested marriage:** not found. A different couple, Daniel Tapsel Drayson and Mary Quested, married at Denton in 1801.
+
+### Direct-line gaps
+- Holmes (parents of William Henry Holmes), Nathan before Rebecca, Radford before 1797: no new free record. The Sidmouth Holmes households in FreeCEN 1881 are carpenters, not the bricklayer William.
+

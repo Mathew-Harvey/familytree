@@ -1397,6 +1397,9 @@
 1 FAMC @F70@
 1 NOTE Dad's chart (@S73@) gives died 11 Dec 1880 aged 62 and names her parents as Daniel Drayson and Mercy Quested (probable).
 1 SOUR @S73@
+1 NOTE FT-8 (2 Jan 2027): FreeREG baptism of Rebecca Drayson, 25 Sep 1814, Lyminge, father Daniel (labourer), mother Mercy, abode 'Ligh Court' (@S88@). Supports Daniel and Mercy as her parents (PROBABLE). FreeBMD: Rebecca Harvey, Dec quarter 1880, Bridge, 2a/422, no age indexed; consistent with the chart death 11 Dec 1880 but does not give the age. CONFLICT remains: chart age 62 implies birth about 1818, baptism 1814 and 1871 census age 58 imply about 1813.
+1 SOUR @S88@
+2 QUAY 2
 0 @I69@ INDI
 1 NAME Eliza /Harvey/
 2 GIVN Eliza
@@ -3165,6 +3168,9 @@
 1 FAMS @F68@
 1 NOTE Son of Ozias Kemp and Martha Hopper; died 29 Oct 1853 aged 76 (@S73@; probable). Chart lists three wives: Ann Perkins, Ann Barton, Mary Ann Cole (mother of Stephen not distinguished).
 1 SOUR @S73@
+1 NOTE FT-8 (2 Jan 2027): death upgraded to CONFIRMED by FreeBMD (@S88@): Ozias Kemp, Dec quarter 1853, Blean, 2a/331 (no age in index). Quarter and district fit the chart (died 29 Oct 1853 aged 76).
+1 SOUR @S88@
+2 QUAY 3
 0 @I172@ INDI
 1 NAME Stephen /Kemp/
 2 GIVN Stephen
@@ -3177,6 +3183,9 @@
 1 FAMS @F69@
 1 NOTE Son of Ozias Kemp (d. 1853); died 21 Aug 1886 aged 82 (@S73@; probable).
 1 SOUR @S73@
+1 NOTE FT-8 (2 Jan 2027): death upgraded to CONFIRMED by FreeBMD (@S88@): Stephen Kemp, Sep quarter 1886, Blean, age 82, 2a/474. Quarter and age match the chart (died 21 Aug 1886 aged 82).
+1 SOUR @S88@
+2 QUAY 3
 0 @I173@ INDI
 1 NAME Mary Ann /Carr/
 2 GIVN Mary Ann
@@ -3208,10 +3217,16 @@
 1 DEAT
 2 DATE 16 MAR 1907
 2 SOUR @S73@
+2 SOUR @S88@
+3 QUAY 2
+3 NOTE FreeBMD death index: Leonard Kemp, Mar quarter 1907, Blean, age 75, 2a/732. Age fits birth Dec 1831. CONFIRMED index match for the chart date.
 1 FAMC @F69@
 1 FAMS @F66@
 1 NOTE Son of Stephen Kemp and Mary Ann Carr; father of Fanny Kemp (@I40@) (@S73@; probable).
 1 SOUR @S73@
+1 NOTE FT-8 (2 Jan 2027): death upgraded to CONFIRMED by the FreeBMD index (@S88@): Leonard Kemp, Mar quarter 1907, Blean, age 75. Marriage: FreeBMD Sep quarter 1852, Blean, 2a/811, Leonard Kemp and Martha Ann Hollaway on the same page: CONFIRMED that Leonard married Martha Ann Hollaway (date within the quarter). Birth 5 Dec 1831 is before civil registration and no baptism was found in FreeREG.
+1 SOUR @S88@
+2 QUAY 3
 0 @I175@ INDI
 1 NAME Martha Ann /Hollaway/
 2 GIVN Martha Ann
@@ -3220,9 +3235,15 @@
 1 DEAT
 2 DATE 15 OCT 1921
 2 SOUR @S73@
+2 SOUR @S88@
+3 QUAY 2
+3 NOTE FreeBMD death index: Martha A Kemp, Dec quarter 1921, Blean, age 86, 2a/1158. Matches chart: died 15 Oct 1921 aged 86.
 1 FAMS @F66@
 1 NOTE Wife of Leonard Kemp (1831-1907); died 15 Oct 1921 aged 86 (@S73@; probable).
 1 SOUR @S73@
+1 NOTE FT-8 (2 Jan 2027): death upgraded to CONFIRMED by FreeBMD (@S88@): Martha A Kemp, Dec quarter 1921, Blean, age 86. Marriage to Leonard Kemp, Sep quarter 1852, Blean, 2a/811: CONFIRMED.
+1 SOUR @S88@
+2 QUAY 3
 0 @I176@ INDI
 1 NAME Daniel /Drayson/
 2 GIVN Daniel
@@ -3231,6 +3252,9 @@
 1 FAMS @F70@
 1 NOTE Husband of Mercy Quested; father of Rebecca Drayson (@I68@) (@S73@; probable).
 1 SOUR @S73@
+1 NOTE FT-8 (2 Jan 2027): marriage to Mercy Quested NOT found in FreeREG (Drayson and Quested marriages 1795-1820 searched) or FreeBMD. A different couple, Daniel Tapsel Drayson and Mary Quested, married at Denton 17 Jun 1801. Parent link to Rebecca rests on her 1814 Lyminge baptism naming father Daniel and mother Mercy (PROBABLE).
+1 SOUR @S88@
+2 QUAY 2
 0 @I177@ INDI
 1 NAME Mercy /Quested/
 2 GIVN Mercy
@@ -4037,6 +4061,16 @@
 1 FAMC @F98@
 1 DEAT Y
 2 NOTE Presumed deceased (born before 1900); date not recorded.
+1 RESI
+2 DATE 1921
+2 PLAC Sprague, Provencher district, Manitoba, Canada
+2 SOUR @S86@
+3 QUAY 2
+3 NOTE Probable match: Edgar B. Hodges, lodger, 29, married, born England, immigrated 1910, CPR railroad agent/operator [?], in the John A. Bongfeldt household. Wife and son not in the household. CONFLICT: birthplace England here vs Aberdeen, Scotland on the WWI attestation; census gives his parents as born England and Scotland.
+1 NOTE FT-8 (2 Jan 2027): marriage to Selina NOT found. The Manitoba marriage index (@S87@) has no Edgar Hodges groom and no Selina bride married to a Hodges, 1883-1922. Ontario marriages (FamilySearch, free) could not be searched because the search needs JavaScript. He was married by the 1921 census (@S86@), so the marriage was probably 1917-1919 (guess).
+1 SOUR @S87@
+2 QUAY 1
+1 NOTE FT-8 (2 Jan 2027): 1926 Prairie census (LAC, checked by Mat 2 Jan 2027): no Edgar, Selina or Robert Hodges in Manitoba or Saskatchewan. The family was probably in Ontario in 1926 (guess).
 0 @I225@ INDI
 1 NAME Selina /Hodges/
 2 GIVN Selina
@@ -4089,6 +4123,8 @@
 2 QUAY 1
 1 SOUR @S77@
 2 QUAY 1
+1 NOTE FT-8 (2 Jan 2027): no free online index of Ontario births for 1919 was reachable. FamilySearch Ontario births stop at 1912, and the 1919 registrations are on Ancestry (paid) or by order from the Archives of Ontario. The Manitoba birth index (@S87@) has no Robert Hodges. Selina's maiden name is still unknown.
+1 SOUR @S87@
 0 @I227@ INDI
 1 NAME Edgar //
 2 GIVN Edgar
@@ -4119,6 +4155,9 @@
 2 QUAY 3
 1 DEAT Y
 2 NOTE Presumed deceased (born before 1900); date not recorded.
+1 NOTE FT-8 (2 Jan 2027): husband not identified. FreeBMD Hodges deaths in Fulham 1890-1917 include adult men William 48 (1893), Edward 53 (1897), John Robert 62 (1903), Frank 40 (1910), Samuel 76 (1911), Charles 59 (1913), William 48 (1913) and Charles M 46 (1915). None can be tied to her. FreeCEN has no Fulham Hodges household for 1891-1911 in its transcriptions, and no Edgar Hodges born about 1891 in London or Scotland. No change.
+1 SOUR @S88@
+2 QUAY 1
 0 @F98@ FAM
 1 WIFE @I228@
 1 CHIL @I224@
@@ -4166,4 +4205,16 @@
 1 TITL FreeREG, Kent parish register, Wye, St Gregory and St Martin: baptism of Madelen KEMP, 7 Jun 1584, father Josias KEMP
 1 PUBL https://www.freereg.org.uk/search_records/635088bdf493fd812980debe/madelen-kemp-baptism-kent-wye-1584-06-07
 1 NOTE Read 2 Jan 2027. Also Wye burial 28 Dec 1596, Oseas KEMP: https://www.freereg.org.uk/search_records/6360452ff493fd77e4714690/oseas-kemp-burial-kent-wye-1596-12-28
+0 @S86@ SOUR
+1 TITL 1921 Census of Canada, Manitoba, district 34 Provencher, sub-district 1 (Sprague), page 2, family 17, line 20
+1 PUBL https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Record?app=census&IdNumber=67192924
+1 NOTE Viewed 2 Jan 2027; scan in media/carol-hodges-chat/edgar_hodges_1921_census.jpg
+0 @S87@ SOUR
+1 TITL Manitoba Vital Statistics Branch historical genealogy index: Hodges births, marriages and deaths, and marriages of brides named Selina and grooms named Edgar
+1 PUBL https://vitalstats.gov.mb.ca/Query.php
+1 NOTE Searched 2 Jan 2027. 29 Hodges births, 44 marriages, 20 deaths. No Edgar, Selina or Robert Hodges. No marriage of a groom Edgar Hodges or bride Selina to a Hodges, 1883-1922. Negative result.
+0 @S88@ SOUR
+1 TITL FreeBMD and FreeREG spot-checks of Dad's chart dates for the Kemp, Camburn and Drayson lines (2 Jan 2027)
+1 PUBL https://www.freebmd.org.uk/cgi/search.pl ; https://www.freereg.org.uk
+1 NOTE FreeBMD: Leonard Kemp death Mar quarter 1907, Blean, age 75, 2a/732; Stephen Kemp death Sep quarter 1886, Blean, age 82, 2a/474; Ozias Kemp death Dec quarter 1853, Blean, 2a/331; marriage Sep quarter 1852, Blean, 2a/811, Leonard Kemp and Martha Ann Hollaway; Martha A Kemp death Dec quarter 1921, Blean, age 86, 2a/1158; Rebecca Harvey death Dec quarter 1880, Bridge, 2a/422 (no age). FreeREG: Rebecca Drayson baptism 25 Sep 1814, Lyminge, father Daniel (labourer), mother Mercy.
 0 TRLR
