@@ -30,6 +30,7 @@
 1 FAMS @F12@
 1 FAMC @F4@
 1 NOTE Living
+1 FAMS @F53@
 0 @I4@ INDI
 1 NAME Karen //
 2 GIVN Karen
@@ -122,6 +123,7 @@
 1 FAMS @F5@
 1 FAMC @F4@
 1 NOTE Deceased (per family; date not recorded).
+1 FAMS @F54@
 0 @I8@ INDI
 1 NAME Jannet //
 2 GIVN Jannet
@@ -147,6 +149,7 @@
 1 SEX F
 1 FAMC @F4@
 1 NOTE Living
+1 FAMS @F55@
 0 @I12@ INDI
 1 NAME Ted //
 2 GIVN Ted
@@ -237,6 +240,7 @@
 1 FAMC @F4@
 1 FAMS @F52@
 1 NOTE Living
+1 FAMS @F56@
 0 @I17@ INDI
 1 NAME Thomas Philip /Harvey/
 2 GIVN Thomas Philip
@@ -286,6 +290,8 @@
 2 CONC 4) names father Charles and mother Fanny for a child Thomas Philip Harvey (no date in the export).
 1 SOUR @S28@
 1 SOUR @S31@
+1 NOTE Dad's chart (@S73@) gives birth 1 May 1882 and death 3 Feb 1925 aged 42. CONFLICT with the death date already on this site, 6 Feb 1925. The existing date is kept.
+1 SOUR @S73@
 0 @I18@ INDI
 1 NAME Julia /Camburn/
 2 GIVN Julia
@@ -302,6 +308,12 @@
 1 NOTE Mother of Wallace Harvey (b. 1906). FreeBMD Sep quarter 1905, Blean, vol 2a page 1964: Julia Camburn married Thomas Philip Harvey. The Canterbury Cathedral Archives catalogue (CCA-
 2 CONC U467) says Wallace Harvey worked for his grandfather Wallace Camburn, a builder and undertaker, and that his uncles sold him the business in 1945. Parentage (Wallace Camburn and Fa
 2 CONC nny Kemp): probable. Death unknown; she was an adult in 1905, so presumed deceased. Confidence: probable.
+1 DEAT
+2 DATE 10 DEC 1968
+2 SOUR @S73@
+2 NOTE Dad's chart: died 10 Dec 1968 aged 92. Probable.
+1 NOTE Dad's chart (@S73@) gives birth 9 Feb 1876 and death 10 Dec 1968 aged 92 (probable). The birth year already on this site is 1876; the chart's day and month are noted here and the existing birth record is kept.
+1 SOUR @S73@
 0 @F1@ FAM
 1 HUSB @I3@
 1 WIFE @I4@
@@ -326,9 +338,13 @@
 0 @F5@ FAM
 1 HUSB @I7@
 1 WIFE @I8@
+1 CHIL @I141@
+1 CHIL @I142@
 0 @F6@ FAM
 1 HUSB @I10@
 1 WIFE @I9@
+1 CHIL @I145@
+1 CHIL @I146@
 0 @F7@ FAM
 1 HUSB @I17@
 1 WIFE @I18@
@@ -338,6 +354,8 @@
 2 PLAC Blean, Kent, England
 2 SOUR @S3@
 3 NOTE FreeBMD marriage Sep quarter 1905, Blean, vol 2a page 1964: Thomas Philip Harvey and Julia Camburn. Probable.
+1 CHIL @I150@
+1 CHIL @I151@
 0 @I19@ INDI
 1 NAME Skye //
 2 GIVN Skye
@@ -619,6 +637,8 @@
 1 FAMC @F18@
 1 NOTE Maternal grandfather of Wallace Harvey (CCA-U467: 'his grandfather Wallace Camburn, a builder and undertaker'). Julia as his daughter: probable. Parents William Camburn and Elizabe
 2 CONC th (nee Carr): the 1871 census lists him as their son (confirmed), and the William there is probably William Camburn (1807-1890) of Whitstable (probable).
+1 NOTE Dad's chart (@S73@) agrees death 28 May 1943 aged 90. Wallace Camburn and Fanny Kemp were 3rd cousins, both descended from Michael Kemp (1724-1788) and Mary Chandler.
+1 SOUR @S73@
 0 @I40@ INDI
 1 NAME Fanny /Kemp/
 2 GIVN Fanny
@@ -647,6 +667,9 @@
 1 NOTE Wife of Wallace Camburn (m. 1875): Find a Grave lists her as 'Fanny Kemp Camburn', spouse Wallace Camburn, m. 1875. In FreeBMD the 1875 page lists two couples (Boughton / Kemp and 
 2 CONC Camburn / Woodland), so the index alone cannot say whether Wallace's bride was Fanny Kemp or Frances Sarah Woodland; the Find a Grave memorial settles it to Fanny Kemp (probable). 
 2 CONC Mother of Julia: probable. Her parents are not found. Kemp is an old Whitstable family name (see the Camburn line: the Kemps of Whitstable).
+1 FAMC @F66@
+1 NOTE Dad's chart (@S73@) agrees death 9 Sep 1930 aged 76 and gives her parents as Leonard Kemp (1831-1907) and Martha Ann Hollaway (d. 1921 aged 86), making her 3rd cousin to her husband Wallace Camburn.
+1 SOUR @S73@
 0 @I41@ INDI
 1 NAME William /Camburn/
 2 GIVN William
@@ -676,6 +699,8 @@
 1 NOTE CONFLICT (his parents): WikiTree Camburn-121 makes him the son of James Camburn (1778-1844) and Elizabeth Kemp (1781-1856). WikiTree Camburn-157 lists a 'William Camburn (1808- )' 
 2 CONC as a son of William Camburn (1783-1871) and Sarah Harris (married Swalecliffe 18 Dec 1806; FreeREG confirms that marriage). Both fit a birth in 1807. A Whitstable baptism entry for
 2 CONC  1807 naming the father would settle it. Parent links below are at confidence guess.
+1 NOTE Dad's chart (@S73@) gives exact death date 28 May 1890 aged 83. The death already on this site stays May 1890, with the existing note on the conflict between 28 and 31 May.
+1 SOUR @S73@
 0 @I42@ INDI
 1 NAME Elizabeth /Carr/
 2 GIVN Elizabeth
@@ -714,6 +739,8 @@
 1 FAMC @F20@
 1 NOTE WikiTree Camburn-10 (cites Kent extracted parish records and the Tyler Index to Parish Registers). Married Elizabeth Kemp in 1801 at Whitstable (WikiTree). Not seen in a primary re
 2 CONC cord. Confidence: guess. Brother William (1783-1871, WikiTree Camburn-157) and sister Mary (1776-1838) are not added.
+1 NOTE Dad's chart (@S73@) agrees death 3 Sep 1844 aged 66 (implying born about 1778, matching the existing 25 Oct 1778), though the chart also writes 'BORN/BAP 3 JUNE 1801'. The existing birth date is kept.
+1 SOUR @S73@
 0 @I44@ INDI
 1 NAME Elizabeth /Kemp/
 2 GIVN Elizabeth
@@ -746,6 +773,8 @@
 1 FAMS @F20@
 1 FAMC @F21@
 1 NOTE WikiTree Camburn-11. Married Elizabeth Kemp, 27 Apr 1775, Whitstable (WikiTree). Siblings Robert (1738-1784) and William (1741-) listed by WikiTree, not added. Confidence: guess.
+1 NOTE CONFLICT: Dad's chart (@S73@) gives born 1744, died 7 Oct 1804 aged 53 (or 63), against the WikiTree dates already on this site, 30 Jun 1745 - 5 Feb 1797. The existing dates are kept.
+1 SOUR @S73@
 0 @I46@ INDI
 1 NAME Elizabeth /Kemp/
 2 GIVN Elizabeth
@@ -761,6 +790,10 @@
 2 SOUR @S16@
 1 FAMS @F20@
 1 NOTE WikiTree Kemp-1152. Daughter of Michael Kemp (1724-1788, Whitstable) and Mary Chandler (about 1718-about 1782, Harbledown) per WikiTree (those two are not added). Confidence: guess.
+1 FAMC @F61@
+1 NOTE CONFLICT: Dad's chart (@S73@) gives born 1749, against the birth already on this site, 30 Dec 1747. The chart agrees she died 9 Nov 1816 aged 67, and names her parents as Michael Kemp (1724-1788) and Mary Chandler (d. 1782). The existing bi
+2 CONC rth date is kept.
+1 SOUR @S73@
 0 @I47@ INDI
 1 NAME Robert /Camburn/
 2 GIVN Robert
@@ -844,6 +877,14 @@
 2 CONC dex alone is ambiguous). Find a Grave: Wallace Camburn and Fanny Kemp Camburn, m. 1875. Confidence: probable. Other children of this couple are not identified: 1876-1895 Blean birt
 2 CONC hs to Camburn (e.g. Theodore 1876, John 1876, Edward James 1878, Frank 1880) cannot be assigned without a mother's maiden name (index shows it only from Sep 1911). The 1945 'uncles
 2 CONC ' in CCA-U467 are presumably Julia's brothers.
+1 CHIL @I181@
+1 CHIL @I182@
+1 CHIL @I183@
+1 CHIL @I184@
+1 CHIL @I185@
+1 CHIL @I186@
+1 CHIL @I187@
+1 CHIL @I188@
 0 @F18@ FAM
 1 HUSB @I41@
 1 WIFE @I42@
@@ -919,6 +960,8 @@
 1 NOTE Later life: head of household in Womenswold in 1881, 1891 and 1901; in 1911 head in Whitstable, with Israel, Ruth and Olive Warner (and Eva Warner), and no wife listed, which sugge
 2 CONC sts Fannyhad died by then (guess). A daughter Olive Weston (b. 1888, Bridge) is listed in 1901 as 'Olive W'.
 1 SOUR @S30@
+1 NOTE CONFLICT: Dad's chart (@S73@) gives death 1926 (against 1917 already on this site) and marriage 28 Nov 1876 (against 26 Nov 1876). The existing dates are kept.
+1 SOUR @S73@
 0 @I52@ INDI
 1 NAME Fanny /Jenner/
 2 GIVN Fanny
@@ -960,6 +1003,12 @@
 2 CONC e not been seen (FreeCEN Kent has no 1881 or 1891). So not confirmed.
 1 SOUR @S59@
 1 SOUR @S62@
+1 DEAT
+2 DATE 18 DEC 1908
+2 SOUR @S73@
+2 NOTE Dad's chart: died 18 Dec 1908 aged 62. Probable. This matches the earlier candidate, Fanny Harvey aged 62, Blean, Dec quarter 1908.
+1 NOTE Dad's chart (@S73@) gives birth 1846 and death 18 Dec 1908 aged 62 (probable).
+1 SOUR @S73@
 0 @I53@ INDI
 1 NAME Charles Albert /Harvey/
 2 GIVN Charles Albert
@@ -975,6 +1024,12 @@
 1 NOTE Probable sibling of Thomas Philip Harvey: named 'Charles A' among the children of Charles and Fanny Harvey in the 1891 census, Wymynswold (FamilySearch, as relayed by Mat), and a B
 2 CONC ridge-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
 1 SOUR @S18@
+1 DEAT
+2 DATE 10 APR 1898
+2 SOUR @S73@
+2 NOTE Dad's chart: died 10 Apr 1898, unmarried. Probable.
+1 NOTE Dad's chart (@S73@): born 28 Oct 1878, died 10 Apr 1898, unmarried. The birth year already on this site is 1878; that record is kept.
+1 SOUR @S73@
 0 @I54@ INDI
 1 NAME Grace Alice /Harvey/
 2 GIVN Grace Alice
@@ -990,6 +1045,12 @@
 1 NOTE Probable sibling of Thomas Philip Harvey: named 'Grace A' among the children of Charles and Fanny Harvey in the 1891 census, Wymynswold (FamilySearch, as relayed by Mat), and a Bri
 2 CONC dge-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
 1 SOUR @S18@
+1 DEAT
+2 DATE JUL 1953
+2 SOUR @S73@
+2 NOTE Dad's chart: died Jul 1953, married Arthur Uden. Probable.
+1 NOTE Dad's chart (@S73@): born 25 Dec 1879, died Jul 1953, married Arthur Uden. The birth year already on this site is 1880; that record is kept.
+1 SOUR @S73@
 0 @I55@ INDI
 1 NAME Frank Richard /Harvey/
 2 GIVN Frank Richard
@@ -1005,6 +1066,8 @@
 1 NOTE Probable sibling of Thomas Philip Harvey: named 'Frank' among the children of Charles and Fanny Harvey in the 1891 census, Wymynswold (FamilySearch, as relayed by Mat), and a Bridg
 2 CONC e-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
 1 SOUR @S18@
+1 NOTE Dad's chart (@S73@): Frank Harvey born 27 Jul 1884, married (1) Chrissie Brown (d. 9 Jun 1964), (2) Doris Goldberg.
+1 SOUR @S73@
 0 @I56@ INDI
 1 NAME Ruth Rebecca /Harvey/
 2 GIVN Ruth Rebecca
@@ -1020,6 +1083,12 @@
 1 NOTE Probable sibling of Thomas Philip Harvey: named 'Ruth R' among the children of Charles and Fanny Harvey in the 1891 census, Wymynswold (FamilySearch, as relayed by Mat), and a Brid
 2 CONC ge-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
 1 SOUR @S18@
+1 DEAT
+2 DATE 1925
+2 SOUR @S73@
+2 NOTE Dad's chart: died 1925, married George Johnson. Probable.
+1 NOTE Dad's chart (@S73@): born 12 May 1881, died 1925, married George Johnson. The birth year already on this site is 1881; that record is kept.
+1 SOUR @S73@
 0 @I57@ INDI
 1 NAME Israel /Harvey/
 2 GIVN Israel
@@ -1036,6 +1105,8 @@
 2 CONC ge-district birth of this name falls in the same run of entries as Thomas Philip (Jun quarter 1882, 2a/789). Probable, not confirmed.
 1 SOUR @S18@
 1 NOTE Possible death: FreeBMD death Mar quarter 1919, Israel Harvey, age 35, Bridge, vol 2a page 1643 (born about 1883-84). Candidate only.
+1 NOTE Dad's chart (@S73@): spelled Isreal Harvey, born 3 Jun 1883, died unmarried.
+1 SOUR @S73@
 0 @I58@ INDI
 1 NAME William Henry /Holmes/
 2 GIVN William Henry
@@ -1286,6 +1357,12 @@
 1 FAMC @F35@
 1 NOTE ROUND 10: parents of Isaac: William and Sarah Harvey, PROBABLE (baptism 1806, Womenswold). Candidate marriage of William and Sarah: FreeREG, Adisham, 1802, banns only, bride Sarah 
 2 CONC BEER of Womenswold (guess). Nothing earlier than William and Sarah is found.
+1 DEAT
+2 DATE 4 MAR 1869
+2 SOUR @S73@
+2 NOTE Dad's chart: died 4 Mar 1869. Probable. This fits the earlier candidate, FreeBMD death Mar quarter 1869, Isaac Harvey, age 62, Bridge.
+1 NOTE Dad's chart (@S73@) gives born 1806, died 4 Mar 1869 (probable). The birth and baptism already on this site are kept.
+1 SOUR @S73@
 0 @I68@ INDI
 1 NAME Rebecca /Drayson/
 2 GIVN Rebecca
@@ -1311,6 +1388,13 @@
 2 CONC  the 1831 Woodnesborough marriage is Isaac John Harvey and Rebecca Drayson. Her own baptism: FreeREG Lyminge, 25 Sep 1814, daughter of Daniel (labourer) and Mercy; that identificat
 2 CONC ion is still a guess (birthplace Lyminge fits the 1871 census, but nothing else links it).
 1 SOUR @S44@
+1 DEAT
+2 DATE 11 DEC 1880
+2 SOUR @S73@
+2 NOTE Dad's chart: died 11 Dec 1880 aged 62. Probable. The age implies birth about 1818; the birth already on this site, about 1813 from the 1871 census, is kept.
+1 FAMC @F70@
+1 NOTE Dad's chart (@S73@) gives died 11 Dec 1880 aged 62 and names her parents as Daniel Drayson and Mercy Quested (probable).
+1 SOUR @S73@
 0 @I69@ INDI
 1 NAME Eliza /Harvey/
 2 GIVN Eliza
@@ -1365,6 +1449,8 @@
 1 FAMC @F29@
 1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 and 1861 census (FamilySearch CSV export). Probable.
 1 SOUR @S29@
+1 NOTE Dad's chart (@S73@): 'of Birchington', married with 2 daughters.
+1 SOUR @S73@
 0 @I73@ INDI
 1 NAME James Head /Harvey/
 2 GIVN James Head
@@ -1378,6 +1464,8 @@
 1 FAMC @F29@
 1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 census (FamilySearch CSV export). Probable.
 1 SOUR @S29@
+1 NOTE Dad's chart (@S73@): born 18 Dec 1844.
+1 SOUR @S73@
 0 @I74@ INDI
 1 NAME Sarah Ann /Harvey/
 2 GIVN Sarah Ann
@@ -1404,6 +1492,12 @@
 1 FAMC @F29@
 1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851 census (FamilySearch CSV export). Probable.
 1 SOUR @S29@
+1 DEAT
+2 DATE 16 JAN 1853
+2 SOUR @S73@
+2 NOTE Dad's chart: died 16 Jan 1853. Probable.
+1 NOTE Dad's chart (@S73@): born 22 Apr 1849, died 16 Jan 1853. The birth year already on this site is 1849; that record is kept.
+1 SOUR @S73@
 0 @I76@ INDI
 1 NAME Ruth /Harvey/
 2 GIVN Ruth
@@ -1417,6 +1511,8 @@
 1 FAMC @F29@
 1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1851, 1861 and 1871 census (FamilySearch CSV export). Probable.
 1 SOUR @S29@
+1 NOTE Dad's chart (@S73@): born 26 Apr 1851, 'N Zealand', married Strand (children in S. Africa, Australia, Sydney, New Zealand).
+1 SOUR @S73@
 0 @I77@ INDI
 1 NAME Israel /Harvey/
 2 GIVN Israel
@@ -1430,6 +1526,8 @@
 1 FAMC @F29@
 1 NOTE Sibling of Charles Harvey (b. about 1843): listed in the household of Isaac and Rebecca Harvey, Womenswold, in the 1861 census (FamilySearch CSV export). Probable.
 1 SOUR @S29@
+1 NOTE Dad's chart (@S73@): spelled Isreal Harvey, born 10 Jun 1858. The birth year already on this site is 1855; that record is kept.
+1 SOUR @S73@
 0 @I78@ INDI
 1 NAME Olive Weston /Harvey/
 2 GIVN Olive Weston
@@ -1448,6 +1546,12 @@
 1 NOTE Younger daughter of Charles and Fanny: probable. 1901 census, Womenswold: child 'Olive W Harvey' of Charles and Fanny (FamilySearch ark 1:1:X9FZ-R8Z). 1911 census, Whitstable: 'Oli
 2 CONC ve Warner', child, in Charles's household, with Eva Warner (XW69-7WL).
 1 SOUR @S30@
+1 DEAT
+2 DATE 14 DEC 1939
+2 SOUR @S73@
+2 NOTE Dad's chart: died 14 Dec 1939, married Arthur Warner. Probable.
+1 NOTE Dad's chart (@S73@): born 22 Dec 1889 (against 1888 already on this site), died 14 Dec 1939, married Arthur Warner. The existing birth year is kept.
+1 SOUR @S73@
 0 @F29@ FAM
 1 HUSB @I67@
 1 WIFE @I68@
@@ -1468,6 +1572,9 @@
 2 CONC ks probable (1851/1861census household lists plus Bridge-district birth registrations). Marriage: Woodnesborough 20 Aug 1831, Isaac John Harvey and Rebecca Drayson (FreeREG; Family
 2 CONC Search Canterbury Parish Registers ark 1:1:QGN2-8LK6); PROBABLE (round 9: son William Quested baptised there Jan 1832, parents Isaac John and Rebecca).
 1 SOUR @S29@
+1 CHIL @I191@
+1 CHIL @I192@
+1 CHIL @I193@
 0 @F23@ FAM
 1 HUSB @I51@
 1 WIFE @I52@
@@ -1488,6 +1595,8 @@
 2 CONC s and daughters are listed in birt h order by registration. Sibling links are probable.
 1 NOTE ROUND 8: marriage CONFIRMED 26 Nov 1876, Womenswold (FamilySearch). The FreeBMD index reference Dec quarter 1876, Canterbury 2a/1306 is consistent (the civil registration reference
 2 CONC ). A younger daughter Olive Weston (b. 1888) is added as probable.
+1 CHIL @I189@
+1 CHIL @I190@
 0 @I79@ INDI
 1 NAME Ferne Rita /Glenn/
 2 GIVN Ferne Rita
@@ -1883,6 +1992,15 @@
 1 NOTE ROUND 11: no other children, baptism, marriage or burial of William and Sarah found in FreeREG, FreeCEN or FreeBMD. FreeREG burials of a 'Willm Harvey' at Adisham (13 Aug 1775) and
 2 CONC  Woodnesborough (28 Apr 1781) are too early to be this man if he married in 1802 and are not linked. Stuck here without FamilySearch Womenswold registers.
 1 SOUR @S58@
+1 DEAT
+2 DATE 16 MAR 1834
+2 SOUR @S73@
+2 NOTE Dad's chart: died 16 March 1834 aged 60. Probable.
+1 OCCU Shoemaker
+2 SOUR @S73@
+2 NOTE Dad's chart: a shoemaker of Womenswold. Probable.
+1 NOTE Dad's chart (@S73@): 'from Adisham, died 16 March 1834 aged 60 years, a shoemaker of Womenswold, mar 1 May 1802' to Sarah Beer. The chart raises the 1802 marriage from guess to probable. The earlier notes that called the marriage a guess are kept.
+1 SOUR @S73@
 0 @I101@ INDI
 1 NAME Sarah /Beer/
 2 GIVN Sarah
@@ -1900,6 +2018,12 @@
 1 NOTE ROUND 11 (9 Dec 2026): maiden name Beer still a guess. FreeREG shows no Sarah Beer baptism at Womenswold, Adisham or Barham. Possible Sarahs (not linked): baptised Alkham 30 May 17
 2 CONC 73, daughter of William and Ann Beer; or a daughter of Isaac Beer and Sarah Millen (married Adisham 5 Oct 1780; no baptism indexed). See source.
 1 SOUR @S58@
+1 DEAT
+2 DATE 24 JAN 1852
+2 SOUR @S73@
+2 NOTE Dad's chart: died 24 Jan 1852 aged 69. Probable.
+1 NOTE Dad's chart (@S73@): 'of Womenswold, died 24 Jan 1852 age 69 years', married William Harvey 1 May 1802 (probable).
+1 SOUR @S73@
 0 @I102@ INDI
 1 NAME Isaac /Harvey/
 2 GIVN Isaac
@@ -1913,10 +2037,21 @@
 1 FAMC @F29@
 1 NOTE Son of Isaac and Rebecca, younger brother of William Quested (baptised 1832): probable. Not listed by name in the 1841 census household list in the export, which does list William,
 2 CONC  Mary, Eliza, Mercy and Thomas; he may have died young or be recorded under another name (unknown).
+1 DEAT
+2 DATE 29 JAN 1833
+2 SOUR @S73@
+2 NOTE Dad's chart: died 29 Jan 1833, nine days after the baptism already on this site. Probable.
+1 NOTE Dad's chart (@S73@): born 20 Jan 1833, died 29 Jan 1833. The baptism on 20 Jan 1833 already on this site is kept.
+1 SOUR @S73@
 0 @F35@ FAM
 1 HUSB @I100@
 1 WIFE @I101@
 1 CHIL @I67@
+1 CHIL @I194@
+1 MARR
+2 DATE 1 MAY 1802
+2 SOUR @S73@
+2 NOTE Dad's chart: married 1 May 1802. Probable. The earlier Adisham banns were recorded as a guess; that note is kept.
 0 @I103@ INDI
 1 NAME Ernest /Millington/
 2 GIVN Ernest
@@ -2723,4 +2858,1055 @@
 1 TITL Obituary: Daphne Jean Kingsbury (5 Feb 1939 - 11 Jan 2023), Kingston, Ontario, Tribute Archive
 1 PUBL https://www.tributearchive.com/obituaries/27082055/daphne-jean-kingsbury
 1 NOTE Read through search-result extracts on 9 Dec 2026; the page refuses automated reading. Names her sister Carol, her son and daughter, a granddaughter, her niece Skye and her great-niece Elodie.
+0 @I137@ INDI
+1 NAME Lynnette //
+2 GIVN Lynnette
+1 SEX F
+1 FAMS @F53@
+1 NOTE Living
+0 @I138@ INDI
+1 NAME Living //
+2 GIVN Living
+1 SEX F
+1 FAMS @F54@
+1 NOTE Living
+0 @I139@ INDI
+1 NAME Alison //
+2 GIVN Alison
+1 SEX F
+1 FAMC @F54@
+1 NOTE Living
+0 @I140@ INDI
+1 NAME Lois //
+2 GIVN Lois
+1 SEX F
+1 FAMC @F54@
+1 NOTE Living
+0 @I141@ INDI
+1 NAME Yvette //
+2 GIVN Yvette
+1 SEX F
+1 FAMC @F5@
+1 NOTE Living
+0 @I142@ INDI
+1 NAME Cheryl //
+2 GIVN Cheryl
+1 SEX F
+1 FAMC @F5@
+1 NOTE Living
+0 @I143@ INDI
+1 NAME Stuart //
+2 GIVN Stuart
+1 SEX M
+1 FAMC @F54@
+1 NOTE Living
+0 @I144@ INDI
+1 NAME Donald //
+2 GIVN Donald
+1 SEX M
+1 FAMS @F56@
+1 NOTE Living
+0 @I145@ INDI
+1 NAME Kevin //
+2 GIVN Kevin
+1 SEX M
+1 FAMC @F6@
+1 NOTE Living
+0 @I146@ INDI
+1 NAME David //
+2 GIVN David
+1 SEX M
+1 FAMC @F6@
+1 NOTE Living
+0 @I147@ INDI
+1 NAME Michael //
+2 GIVN Michael
+1 SEX M
+1 FAMS @F55@
+1 NOTE Living
+0 @I148@ INDI
+1 NAME Deborah //
+2 GIVN Deborah
+1 SEX F
+1 FAMC @F55@
+1 NOTE Living
+0 @I149@ INDI
+1 NAME Joanne //
+2 GIVN Joanne
+1 SEX F
+1 FAMC @F55@
+1 NOTE Living
+0 @I150@ INDI
+1 NAME Fanny //
+2 GIVN Fanny
+1 SEX F
+1 FAMC @F7@
+1 FAMS @F57@
+1 FAMS @F58@
+1 NOTE Living
+0 @I151@ INDI
+1 NAME Frank //
+2 GIVN Frank
+1 SEX M
+1 FAMC @F7@
+1 FAMS @F59@
+1 NOTE Living
+0 @I152@ INDI
+1 NAME Gregory //
+2 GIVN Gregory
+1 SEX M
+1 FAMC @F56@
+1 NOTE Living
+0 @I153@ INDI
+1 NAME Graham //
+2 GIVN Graham
+1 SEX M
+1 FAMC @F56@
+1 NOTE Living
+0 @I154@ INDI
+1 NAME Leslie //
+2 GIVN Leslie
+1 SEX M
+1 FAMS @F57@
+1 NOTE Living
+0 @I155@ INDI
+1 NAME Ronald //
+2 GIVN Ronald
+1 SEX M
+1 FAMS @F58@
+1 NOTE Living
+0 @I156@ INDI
+1 NAME Kathleen //
+2 GIVN Kathleen
+1 SEX F
+1 FAMS @F59@
+1 NOTE Living
+0 @I157@ INDI
+1 NAME Josias /Kemp/
+2 GIVN Josias
+2 SURN Kemp
+1 SEX M
+1 BIRT
+2 DATE 1552
+2 PLAC Wye, Kent, England
+2 SOUR @S73@
+1 BURI
+2 DATE 26 DEC 1596
+2 SOUR @S73@
+1 FAMS @F60@
+1 NOTE Earliest blood ancestor on Dad's chart (@S73@; probable): 'Josias Kemp of Wye, born 1552, bur 26 Dec 1596, married 17 Oct 1580' Ellen Norrington.
+1 SOUR @S73@
+0 @I158@ INDI
+1 NAME Ellen /Norrington/
+2 GIVN Ellen
+2 SURN Norrington
+1 SEX F
+1 FAMS @F60@
+1 NOTE Wife of Josias Kemp of Wye, married 17 Oct 1580 (@S73@; probable).
+1 SOUR @S73@
+0 @I159@ INDI
+1 NAME Gregory /Kemp/
+2 GIVN Gregory
+2 SURN Kemp
+1 SEX M
+1 CHR
+2 DATE 1581
+2 SOUR @S73@
+1 BURI
+2 DATE 12 SEP 1653
+2 SOUR @S73@
+1 FAMC @F60@
+1 FAMS @F62@
+1 NOTE Son of Josias Kemp and Ellen Norrington (@S73@; probable). Married (1) Katherine Saint 20 Oct 1617, (2) Margaret Savydge, (3) Margaret Homes (widow of Thomas Homes) 24 Aug 1637.
+1 SOUR @S73@
+0 @I160@ INDI
+1 NAME Katherine /Saint/
+2 GIVN Katherine
+2 SURN Saint
+1 SEX F
+1 FAMS @F62@
+1 NOTE First wife of Gregory Kemp (bap. 1581), married 20 Oct 1617 (@S73@; probable mother of Gregory bap. 1621).
+1 SOUR @S73@
+0 @I161@ INDI
+1 NAME Gregory /Kemp/
+2 GIVN Gregory
+2 SURN Kemp
+1 SEX M
+1 CHR
+2 DATE 20 APR 1621
+2 SOUR @S73@
+1 FAMC @F62@
+1 FAMS @F63@
+1 NOTE Son of Gregory Kemp (1581-1653) (@S73@; probable).
+1 SOUR @S73@
+0 @I162@ INDI
+1 NAME Agnes /Homes/
+2 GIVN Agnes
+2 SURN Homes
+1 SEX F
+1 BURI
+2 DATE 27 DEC 1649
+2 SOUR @S73@
+1 FAMS @F63@
+1 NOTE Daughter of Thomas and Margaret Homes; first wife of Gregory Kemp (bap. 1621), married 17 Oct 1640 (@S73@; probable).
+1 SOUR @S73@
+0 @I163@ INDI
+1 NAME Ozias /Kemp/
+2 GIVN Ozias
+2 SURN Kemp
+1 SEX M
+1 FAMC @F63@
+1 FAMS @F64@
+1 NOTE Son of Gregory Kemp and Agnes Homes (@S73@; probable).
+1 SOUR @S73@
+0 @I164@ INDI
+1 NAME Alice //
+2 GIVN Alice
+1 SEX F
+1 FAMS @F64@
+1 NOTE Wife of Ozias Kemp (@S73@; probable).
+1 SOUR @S73@
+1 DEAT Y
+2 NOTE Presumed deceased: wife of Ozias Kemp on Dad's chart, on a line from the 1600s. No death date is written. A person this far back is not living.
+0 @I165@ INDI
+1 NAME Ozias /Kemp/
+2 GIVN Ozias
+2 SURN Kemp
+1 SEX M
+1 CHR
+2 DATE 23 AUG 1680
+2 SOUR @S73@
+1 BURI
+2 DATE 1 NOV 1726
+2 SOUR @S73@
+1 FAMC @F64@
+1 FAMS @F65@
+1 NOTE Son of Ozias Kemp and Alice (@S73@; probable). (2) Jane Humphrey 14 Oct 1726.
+1 SOUR @S73@
+0 @I166@ INDI
+1 NAME Elizabeth /Milstead/
+2 GIVN Elizabeth
+2 SURN Milstead
+1 SEX F
+1 FAMS @F65@
+1 NOTE Widow of Stephen Milstead; first wife of Ozias Kemp (1680-1726), married 15 Mar 1712 (@S73@; probable).
+1 SOUR @S73@
+0 @I167@ INDI
+1 NAME Michael /Kemp/
+2 GIVN Michael
+2 SURN Kemp
+1 SEX M
+1 CHR
+2 DATE 20 MAR 1724
+2 SOUR @S73@
+1 BURI
+2 DATE 14 JUL 1788
+2 SOUR @S73@
+1 FAMC @F65@
+1 FAMS @F61@
+1 NOTE Son of Ozias Kemp and Elizabeth Milstead (@S73@; probable). Ancestor of BOTH Wallace Camburn (via Elizabeth Kemp) and Fanny Kemp (via Ozias Kemp), making them 3rd cousins.
+1 SOUR @S73@
+0 @I168@ INDI
+1 NAME Mary /Chandler/
+2 GIVN Mary
+2 SURN Chandler
+1 SEX F
+1 DEAT
+2 DATE 14 MAY 1782
+2 SOUR @S73@
+1 FAMS @F61@
+1 FAMS @F75@
+1 NOTE Died 14 May 1782 aged 64 (@S73@; probable). Married (1) James Castle 12 Oct 1740 (NO ISSUE), (2) Michael Kemp 22 May 1744. Her first marriage is the affinity-only bridge to the Castle/Halsnode/Harflete/de Septvans pedigree.
+1 SOUR @S73@
+0 @I169@ INDI
+1 NAME Ozias /Kemp/
+2 GIVN Ozias
+2 SURN Kemp
+1 SEX M
+1 CHR
+2 DATE 3 FEB 1751
+2 SOUR @S73@
+1 DEAT
+2 DATE 2 DEC 1803
+2 SOUR @S73@
+1 FAMC @F61@
+1 FAMS @F67@
+1 NOTE Son of Michael Kemp and Mary Chandler; died 2 Dec 1803 aged 52 (@S73@; probable).
+1 SOUR @S73@
+0 @I170@ INDI
+1 NAME Martha /Hopper/
+2 GIVN Martha
+2 SURN Hopper
+1 SEX F
+1 DEAT
+2 DATE 7 OCT 1804
+2 SOUR @S73@
+1 FAMS @F67@
+1 NOTE Wife of Ozias Kemp (1751-1803), married 17 Jan 1775, died 7 Oct 1804 aged 52 (@S73@; probable).
+1 SOUR @S73@
+0 @I171@ INDI
+1 NAME Ozias /Kemp/
+2 GIVN Ozias
+2 SURN Kemp
+1 SEX M
+1 DEAT
+2 DATE 29 OCT 1853
+2 SOUR @S73@
+1 FAMC @F67@
+1 FAMS @F68@
+1 NOTE Son of Ozias Kemp and Martha Hopper; died 29 Oct 1853 aged 76 (@S73@; probable). Chart lists three wives: Ann Perkins, Ann Barton, Mary Ann Cole (mother of Stephen not distinguished).
+1 SOUR @S73@
+0 @I172@ INDI
+1 NAME Stephen /Kemp/
+2 GIVN Stephen
+2 SURN Kemp
+1 SEX M
+1 DEAT
+2 DATE 21 AUG 1886
+2 SOUR @S73@
+1 FAMC @F68@
+1 FAMS @F69@
+1 NOTE Son of Ozias Kemp (d. 1853); died 21 Aug 1886 aged 82 (@S73@; probable).
+1 SOUR @S73@
+0 @I173@ INDI
+1 NAME Mary Ann /Carr/
+2 GIVN Mary Ann
+2 SURN Carr
+1 SEX F
+1 DEAT
+2 DATE 11 SEP 1884
+2 SOUR @S73@
+1 FAMS @F69@
+1 NOTE Wife of Stephen Kemp (d. 1886); died 11 Sep 1884 aged 70 or 90 (first digit slightly ambiguous on chart; @S73@; probable).
+1 SOUR @S73@
+0 @I174@ INDI
+1 NAME Leonard /Kemp/
+2 GIVN Leonard
+2 SURN Kemp
+1 SEX M
+1 BIRT
+2 DATE 5 DEC 1831
+2 SOUR @S73@
+1 DEAT
+2 DATE 16 MAR 1907
+2 SOUR @S73@
+1 FAMC @F69@
+1 FAMS @F66@
+1 NOTE Son of Stephen Kemp and Mary Ann Carr; father of Fanny Kemp (@I40@) (@S73@; probable).
+1 SOUR @S73@
+0 @I175@ INDI
+1 NAME Martha Ann /Hollaway/
+2 GIVN Martha Ann
+2 SURN Hollaway
+1 SEX F
+1 DEAT
+2 DATE 15 OCT 1921
+2 SOUR @S73@
+1 FAMS @F66@
+1 NOTE Wife of Leonard Kemp (1831-1907); died 15 Oct 1921 aged 86 (@S73@; probable).
+1 SOUR @S73@
+0 @I176@ INDI
+1 NAME Daniel /Drayson/
+2 GIVN Daniel
+2 SURN Drayson
+1 SEX M
+1 FAMS @F70@
+1 NOTE Husband of Mercy Quested; father of Rebecca Drayson (@I68@) (@S73@; probable).
+1 SOUR @S73@
+0 @I177@ INDI
+1 NAME Mercy /Quested/
+2 GIVN Mercy
+2 SURN Quested
+1 SEX F
+1 FAMC @F71@
+1 FAMS @F70@
+1 NOTE Daughter of John Quested and Sarah Head; mother of Rebecca Drayson (@I68@) (@S73@; probable).
+1 SOUR @S73@
+0 @I178@ INDI
+1 NAME John /Quested/
+2 GIVN John
+2 SURN Quested
+1 SEX M
+1 FAMS @F71@
+1 NOTE Husband of Sarah Head; grandfather of Rebecca Drayson (@I68@) (@S73@; probable).
+1 SOUR @S73@
+0 @I179@ INDI
+1 NAME Sarah /Head/
+2 GIVN Sarah
+2 SURN Head
+1 SEX F
+1 FAMC @F72@
+1 FAMS @F71@
+1 NOTE Daughter of James Head of Sellinge and Elizabeth Webb of Brabourne (@S73@; probable).
+1 SOUR @S73@
+0 @I180@ INDI
+1 NAME James /Head/
+2 GIVN James
+2 SURN Head
+1 SEX M
+1 FAMC @F73@
+1 FAMS @F72@
+1 NOTE Of Sellinge, Kent; son of Rev. John Head, Vicar of Sellinge 1731 (@S73@; probable).
+1 SOUR @S73@
+0 @I181@ INDI
+1 NAME Mabel /Camburn/
+2 GIVN Mabel
+2 SURN Camburn
+1 SEX F
+1 DEAT Y
+1 FAMC @F17@
+1 NOTE Daughter of Wallace Camburn and Fanny Kemp; died young (@S73@; probable).
+1 SOUR @S73@
+0 @I182@ INDI
+1 NAME Jessie /Camburn/
+2 GIVN Jessie
+2 SURN Camburn
+1 SEX F
+1 DEAT Y
+1 FAMC @F17@
+1 NOTE Daughter of Wallace Camburn and Fanny Kemp; died young (@S73@; probable).
+1 SOUR @S73@
+0 @I183@ INDI
+1 NAME Frank /Camburn/
+2 GIVN Frank
+2 SURN Camburn
+1 SEX M
+1 DEAT
+2 DATE 8 JAN 1965
+2 SOUR @S73@
+1 FAMC @F17@
+1 NOTE Son of Wallace Camburn and Fanny Kemp; died 8 Jan 1965 aged 84, unmarried (@S73@; probable).
+1 SOUR @S73@
+0 @I184@ INDI
+1 NAME Leonard /Camburn/
+2 GIVN Leonard
+2 SURN Camburn
+1 SEX M
+1 DEAT
+2 DATE 19 JUL 1945
+2 SOUR @S73@
+1 FAMC @F17@
+1 NOTE Son of Wallace Camburn and Fanny Kemp; died 19 Jul 1945 aged 63; married Maud Norrington (d. 4 Dec 1965 aged 78), no issue (@S73@; probable).
+1 SOUR @S73@
+0 @I185@ INDI
+1 NAME Albert /Camburn/
+2 GIVN Albert
+2 SURN Camburn
+1 SEX M
+1 DEAT Y
+1 FAMC @F17@
+1 NOTE Son of Wallace Camburn and Fanny Kemp; died young (@S73@; probable).
+1 SOUR @S73@
+0 @I186@ INDI
+1 NAME Charles /Camburn/
+2 GIVN Charles
+2 SURN Camburn
+1 SEX M
+1 DEAT
+2 DATE 3 SEP 1957
+2 SOUR @S73@
+1 FAMC @F17@
+1 NOTE Son of Wallace Camburn and Fanny Kemp; died 3 Sep 1957 aged 71; married Hilda Mobbs, no issue (@S73@; probable).
+1 SOUR @S73@
+0 @I187@ INDI
+1 NAME Wilfred /Camburn/
+2 GIVN Wilfred
+2 SURN Camburn
+1 SEX M
+1 DEAT Y
+1 FAMC @F17@
+1 NOTE Son of Wallace Camburn and Fanny Kemp; died young (@S73@; probable).
+1 SOUR @S73@
+0 @I188@ INDI
+1 NAME Stephen /Camburn/
+2 GIVN Stephen
+2 SURN Camburn
+1 SEX M
+1 DEAT
+2 DATE 24 JUN 1965
+2 SOUR @S73@
+1 FAMC @F17@
+1 NOTE Son of Wallace Camburn and Fanny Kemp; died 24 Jun 1965 aged 77; married Annie Pout (d. 9 Feb 1965) (@S73@; probable).
+1 SOUR @S73@
+0 @I189@ INDI
+1 NAME Emily Fanny /Harvey/
+2 GIVN Emily Fanny
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE 5 OCT 1877
+2 SOUR @S73@
+1 DEAT
+2 DATE 20 OCT 1877
+2 SOUR @S73@
+1 FAMC @F23@
+1 NOTE Daughter of Charles Harvey and Fanny Jenner (@S73@; probable).
+1 SOUR @S73@
+0 @I190@ INDI
+1 NAME Leonard /Harvey/
+2 GIVN Leonard
+2 SURN Harvey
+1 SEX M
+1 FAMC @F23@
+1 NOTE Son of Charles Harvey and Fanny Jenner; married Nellie Vaughan (@S73@; probable; born ~1885-1888, presumed deceased).
+1 SOUR @S73@
+0 @I191@ INDI
+1 NAME Samuel /Harvey/
+2 GIVN Samuel
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 6 OCT 1847
+2 SOUR @S73@
+1 FAMC @F29@
+1 NOTE Son of Isaac Harvey and Rebecca Drayson (@S73@; probable).
+1 SOUR @S73@
+0 @I192@ INDI
+1 NAME Ann /Harvey/
+2 GIVN Ann
+2 SURN Harvey
+1 SEX F
+1 BIRT
+2 DATE 7 JUN 1852
+2 SOUR @S73@
+1 FAMC @F29@
+1 NOTE Daughter of Isaac Harvey and Rebecca Drayson (@S73@; probable).
+1 SOUR @S73@
+0 @I193@ INDI
+1 NAME Troward /Harvey/
+2 GIVN Troward
+2 SURN Harvey
+1 SEX M
+1 BIRT
+2 DATE 5 APR 1853
+2 SOUR @S73@
+1 FAMC @F29@
+1 NOTE Son of Isaac Harvey and Rebecca Drayson (@S73@; probable).
+1 SOUR @S73@
+0 @I194@ INDI
+1 NAME William /Harvey/
+2 GIVN William
+2 SURN Harvey
+1 SEX M
+1 FAMC @F35@
+1 NOTE Son of William Harvey and Sarah Beer; married Ann (d. 12 Jan 1881 aged 65) (@S73@; probable).
+1 SOUR @S73@
+0 @I195@ INDI
+1 NAME Elizabeth /Webb/
+2 GIVN Elizabeth
+2 SURN Webb
+1 SEX F
+1 FAMS @F72@
+1 NOTE Of Brabourne, Kent; wife of James Head of Sellinge (@S73@; probable).
+1 SOUR @S73@
+0 @I196@ INDI
+1 NAME John /Head/
+2 GIVN John
+2 SURN Head
+1 SEX M
+1 OCCU Vicar of Sellinge (1731)
+1 FAMS @F73@
+1 NOTE Earliest ancestor on the Head-Quested-Drayson line: 'John Head, Vicar of Sellinge 1731' (@S73@; probable).
+1 SOUR @S73@
+0 @I197@ INDI
+1 NAME James /Castle/
+2 GIVN James
+2 SURN Castle
+1 SEX M
+1 CHR
+2 DATE 19 JAN 1715
+2 SOUR @S73@
+1 FAMC @F76@
+1 FAMS @F75@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR). First husband of Mary Chandler (married 12 Oct 1740, NO ISSUE). Mary Chandler later married Michael Kemp (@I167@). (@S73@; probable).
+1 SOUR @S73@
+0 @I198@ INDI
+1 NAME James /Castle/
+2 GIVN James
+2 SURN Castle
+1 SEX M
+1 CHR
+2 DATE 4 OCT 1688
+2 PLAC Seasalter, Kent, England
+2 SOUR @S73@
+1 FAMC @F77@
+1 FAMS @F76@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR). Son of Christopher Castle and Margaret Lawson; married Catherine Mitchel 18 Apr 1715 at Seasalter (@S73@; probable).
+1 SOUR @S73@
+0 @I199@ INDI
+1 NAME Catherine /Mitchel/
+2 GIVN Catherine
+2 SURN Mitchel
+1 SEX F
+1 FAMS @F76@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR).
+1 SOUR @S73@
+0 @I200@ INDI
+1 NAME Christopher /Castle/
+2 GIVN Christopher
+2 SURN Castle
+1 SEX M
+1 OCCU Seaman of Whitstable; owner of 3 ships
+1 FAMS @F77@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR). Married Margaret Lawson (widow of John Halsnode) 12 Jun 1681 at St Dunstan, Canterbury (@S73@; probable).
+1 SOUR @S73@
+0 @I201@ INDI
+1 NAME Margaret /Lawson/
+2 GIVN Margaret
+2 SURN Lawson
+1 SEX F
+1 FAMS @F77@
+1 FAMS @F78@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR). Daughter of John Lawson of St Dunstan, Canterbury; married (1) John Halsnode (d. ~1673), (2) Christopher Castle 12 Jun 1681. First of two wido
+2 CONC w-remarriage links connecting the medieval Harflete/de Septvans pedigree by affinity only (@S73@; probable).
+1 SOUR @S73@
+0 @I202@ INDI
+1 NAME John /Halsnode/
+2 GIVN John
+2 SURN Halsnode
+1 SEX M
+1 FAMC @F79@
+1 FAMS @F78@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). First husband of Margaret Lawson; St Dunstan Canterbury ~1673 (left edge clipped on photo04; @S73@).
+1 SOUR @S73@
+0 @I203@ INDI
+1 NAME John /Halsnode/
+2 GIVN John
+2 SURN Halsnode
+1 SEX M
+1 BIRT
+2 DATE 1617
+2 SOUR @S73@
+1 OCCU Tailor; Freeman of Canterbury (1633)
+1 FAMC @F80@
+1 FAMS @F79@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Son of John Halsnode and Martha Harflete (@S73@).
+1 SOUR @S73@
+0 @I204@ INDI
+1 NAME Margaret /Ladd/
+2 GIVN Margaret
+2 SURN Ladd
+1 SEX F
+1 BIRT
+2 DATE 1618
+2 PLAC St Peter, Canterbury, Kent, England
+2 SOUR @S73@
+1 FAMS @F79@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Wife of John Halsnode (b. 1617) (@S73@).
+1 SOUR @S73@
+0 @I205@ INDI
+1 NAME John /Halsnode/
+2 GIVN John
+2 SURN Halsnode
+1 SEX M
+1 OCCU Tailor of the Precincts, Canterbury; Freeman of Canterbury (1609)
+1 FAMS @F80@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Married Martha Harflete at Ash 6 Nov 1608 (@S73@).
+1 SOUR @S73@
+0 @I206@ INDI
+1 NAME Martha /Harflete/
+2 GIVN Martha
+2 SURN Harflete
+1 SEX F
+1 FAMC @F81@
+1 FAMS @F80@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Daughter of Henry Harflete of Hills Court, Ash; married John Halsnode at Ash 6 Nov 1608 (@S73@).
+1 SOUR @S73@
+0 @I207@ INDI
+1 NAME Henry /Harflete/
+2 GIVN Henry
+2 SURN Harflete
+1 SEX M
+1 FAMC @F82@
+1 FAMS @F81@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Of Hills Court, Ash; married Mary, daughter of George Slaughter of Twitham, Wingham (@S73@).
+1 SOUR @S73@
+0 @I208@ INDI
+1 NAME Thomas /Harflete/
+2 GIVN Thomas
+2 SURN Harflete
+1 SEX M
+1 DEAT
+2 DATE BET 1557 AND 1559
+2 SOUR @S73@
+1 FAMC @F83@
+1 FAMS @F82@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Thomas At Cheker or Harflete, died 1557 or 1559'; married (1) Marion Brockhull, (2) Bennett Wynbourne (@S73@).
+1 SOUR @S73@
+0 @I209@ INDI
+1 NAME Raymond /Harflete/
+2 GIVN Raymond
+2 SURN Harflete
+1 SEX M
+1 FAMC @F84@
+1 FAMS @F83@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Raymond Harflete or At Chequer, alive in 1494';
+1 SOUR @S73@
+0 @I210@ INDI
+1 NAME Christopher /Harflete/
+2 GIVN Christopher
+2 SURN Harflete
+1 SEX M
+1 DEAT
+2 DATE 1448
+2 SOUR @S73@
+1 FAMC @F85@
+1 FAMS @F84@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Christopher Harflete alias At Chequer, died 1448'; married Alice Notbeam of Ash (d. 1488) (@S73@).
+1 SOUR @S73@
+0 @I211@ INDI
+1 NAME John /Harflete/
+2 GIVN John
+2 SURN Harflete
+1 SEX M
+1 FAMC @F86@
+1 FAMS @F85@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Married Florence, daughter of John Clarke of Brabourne (@S73@).
+1 SOUR @S73@
+0 @I212@ INDI
+1 NAME Thomas /de Septvans/
+2 GIVN Thomas
+2 SURN de Septvans
+1 SEX M
+1 FAMC @F87@
+1 FAMS @F86@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Adopted the name of At Cheker'; married Alice, daughter of John Valoynes (@S73@).
+1 SOUR @S73@
+0 @I213@ INDI
+1 NAME Gilbert /de Septvans/
+2 GIVN Gilbert
+2 SURN de Septvans
+1 SEX M
+1 FAMC @F88@
+1 FAMS @F87@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Married Constance, daughter of Thomas Ellis of Sandwich (@S73@).
+1 SOUR @S73@
+0 @I214@ INDI
+1 NAME John /de Septvans/
+2 GIVN John
+2 SURN de Septvans
+1 SEX M
+1 DEAT
+2 DATE 1394
+2 SOUR @S73@
+1 FAMC @F89@
+1 FAMS @F88@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Of Chekers in Ash; married Anne, daughter and heir of Sir Nicholas de Sandwich (@S73@).
+1 SOUR @S73@
+0 @I215@ INDI
+1 NAME Simon /de Septvans/
+2 GIVN Simon
+2 SURN de Septvans
+1 NICK Sympkin
+1 SEX M
+1 FAMC @F90@
+1 FAMS @F89@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). 'Simon de Septvans or Sympkin'; married Maud, daughter of Sir Theobald of Twitham, Wingham (@S73@).
+1 SOUR @S73@
+0 @I216@ INDI
+1 NAME William /de Septvans/
+2 GIVN William
+2 SURN de Septvans
+1 TITL Sir; Sheriff of Kent
+1 SEX M
+1 BIRT
+2 DATE 1281
+2 SOUR @S73@
+1 DEAT
+2 DATE 1323
+2 SOUR @S73@
+1 FAMC @F91@
+1 FAMS @F90@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Sheriff of Kent; daughter of Philip Pymp of Nettlestead (@S73@).
+1 SOUR @S73@
+0 @I217@ INDI
+1 NAME Robert /de Septvans/
+2 GIVN Robert
+2 SURN de Septvans
+1 TITL Sir
+1 SEX M
+1 BIRT
+2 DATE 1250
+2 SOUR @S73@
+1 DEAT
+2 DATE 1304
+2 SOUR @S73@
+1 BURI
+2 PLAC Chartham, Kent, England
+2 SOUR @S73@
+1 FAMC @F92@
+1 FAMS @F91@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess).
+1 SOUR @S73@
+0 @I218@ INDI
+1 NAME Robert /de Septvans/
+2 GIVN Robert
+2 SURN de Septvans
+1 SEX M
+1 BIRT
+2 DATE 1209
+2 SOUR @S73@
+1 DEAT
+2 DATE 1253
+2 SOUR @S73@
+1 FAMC @F93@
+1 FAMS @F92@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Married Isabella (@S73@).
+1 SOUR @S73@
+0 @I219@ INDI
+1 NAME Robert /de Septvans/
+2 GIVN Robert
+2 SURN de Septvans
+1 SEX M
+1 DEAT
+2 DATE 1248
+2 SOUR @S73@
+1 BURI
+2 PLAC Lydd, Kent, England
+2 SOUR @S73@
+1 FAMC @F94@
+1 FAMS @F93@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Of Aldington, Welmeston Wingham and Milton; married Matilda (@S73@).
+1 SOUR @S73@
+0 @I220@ INDI
+1 NAME Robert /de Septvans/
+2 GIVN Robert
+2 SURN de Septvans
+1 SEX M
+1 BIRT
+2 DATE 1172
+2 SOUR @S73@
+1 DEAT
+2 DATE BEF 1219
+2 SOUR @S73@
+1 FAMC @F95@
+1 FAMS @F94@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Died in or before 1218 (@S73@).
+1 SOUR @S73@
+0 @I221@ INDI
+1 NAME Robert /de Septvans/
+2 GIVN Robert
+2 SURN de Septvans
+1 SEX M
+1 DEAT
+2 DATE BEF 1180
+2 SOUR @S73@
+1 FAMS @F95@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Of Aldington, Kent; dead before 1180 (@S73@).
+1 SOUR @S73@
+0 @I222@ INDI
+1 NAME Emma /Fitz Helte/
+2 GIVN Emma
+2 SURN Fitz Helte
+1 SEX F
+1 FAMC @F96@
+1 FAMS @F95@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Daughter of William Fitz Helte (@S73@).
+1 SOUR @S73@
+0 @I223@ INDI
+1 NAME William /Fitz Helte/
+2 GIVN William
+2 SURN Fitz Helte
+1 SEX M
+1 DEAT
+2 DATE BEF 1180
+2 SOUR @S73@
+1 FAMS @F96@
+1 NOTE AFFINITY ONLY (NOT A BLOOD ANCESTOR; unverified pedigree / guess). Earliest person on Dad's chart: 'William Fitz Helte, died before 1180' (@S73@). Connected to Mat's tree only via two widow remarriages (affinity, not blood).
+1 SOUR @S73@
+0 @F53@ FAM
+1 HUSB @I3@
+1 WIFE @I137@
+0 @F54@ FAM
+1 HUSB @I7@
+1 WIFE @I138@
+1 CHIL @I139@
+1 CHIL @I140@
+1 CHIL @I143@
+0 @F55@ FAM
+1 HUSB @I147@
+1 WIFE @I11@
+1 CHIL @I148@
+1 CHIL @I149@
+0 @F56@ FAM
+1 HUSB @I144@
+1 WIFE @I16@
+1 CHIL @I152@
+1 CHIL @I153@
+0 @F57@ FAM
+1 HUSB @I154@
+1 WIFE @I150@
+0 @F58@ FAM
+1 HUSB @I155@
+1 WIFE @I150@
+0 @F59@ FAM
+1 HUSB @I151@
+1 WIFE @I156@
+0 @F60@ FAM
+1 HUSB @I157@
+1 WIFE @I158@
+1 CHIL @I159@
+1 MARR
+2 DATE 17 OCT 1580
+2 SOUR @S73@
+0 @F61@ FAM
+1 HUSB @I167@
+1 WIFE @I168@
+1 CHIL @I46@
+1 CHIL @I169@
+1 MARR
+2 DATE 22 MAY 1744
+2 SOUR @S73@
+1 NOTE Ancestors of BOTH Wallace Camburn (via @I46@ Elizabeth Kemp) and Fanny Kemp (via @I169@ Ozias Kemp).
+0 @F62@ FAM
+1 HUSB @I159@
+1 WIFE @I160@
+1 CHIL @I161@
+1 MARR
+2 DATE 20 OCT 1617
+2 SOUR @S73@
+0 @F63@ FAM
+1 HUSB @I161@
+1 WIFE @I162@
+1 CHIL @I163@
+1 MARR
+2 DATE 17 OCT 1640
+2 SOUR @S73@
+0 @F64@ FAM
+1 HUSB @I163@
+1 WIFE @I164@
+1 CHIL @I165@
+0 @F65@ FAM
+1 HUSB @I165@
+1 WIFE @I166@
+1 CHIL @I167@
+1 MARR
+2 DATE 15 MAR 1712
+2 SOUR @S73@
+0 @F66@ FAM
+1 HUSB @I174@
+1 WIFE @I175@
+1 CHIL @I40@
+0 @F67@ FAM
+1 HUSB @I169@
+1 WIFE @I170@
+1 CHIL @I171@
+1 MARR
+2 DATE 17 JAN 1775
+2 SOUR @S73@
+0 @F68@ FAM
+1 HUSB @I171@
+1 CHIL @I172@
+0 @F69@ FAM
+1 HUSB @I172@
+1 WIFE @I173@
+1 CHIL @I174@
+0 @F70@ FAM
+1 HUSB @I176@
+1 WIFE @I177@
+1 CHIL @I68@
+0 @F71@ FAM
+1 HUSB @I178@
+1 WIFE @I179@
+1 CHIL @I177@
+0 @F72@ FAM
+1 HUSB @I180@
+1 WIFE @I195@
+1 CHIL @I179@
+0 @F73@ FAM
+1 HUSB @I196@
+1 CHIL @I180@
+0 @F75@ FAM
+1 HUSB @I197@
+1 WIFE @I168@
+1 MARR
+2 DATE 12 OCT 1740
+2 SOUR @S73@
+1 NOTE AFFINITY ONLY (NO ISSUE): James Castle and Mary Chandler.
+0 @F76@ FAM
+1 HUSB @I198@
+1 WIFE @I199@
+1 CHIL @I197@
+1 MARR
+2 DATE 18 APR 1715
+2 PLAC Seasalter, Kent, England
+2 SOUR @S73@
+0 @F77@ FAM
+1 HUSB @I200@
+1 WIFE @I201@
+1 CHIL @I198@
+1 MARR
+2 DATE 12 JUN 1681
+2 PLAC St Dunstan, Canterbury, Kent, England
+2 SOUR @S73@
+0 @F78@ FAM
+1 HUSB @I202@
+1 WIFE @I201@
+1 NOTE AFFINITY ONLY: John Halsnode and Margaret Lawson (who later married Christopher Castle).
+0 @F79@ FAM
+1 HUSB @I203@
+1 WIFE @I204@
+1 CHIL @I202@
+0 @F80@ FAM
+1 HUSB @I205@
+1 WIFE @I206@
+1 CHIL @I203@
+1 MARR
+2 DATE 6 NOV 1608
+2 PLAC Ash, Kent, England
+2 SOUR @S73@
+0 @F81@ FAM
+1 HUSB @I207@
+1 CHIL @I206@
+0 @F82@ FAM
+1 HUSB @I208@
+1 CHIL @I207@
+0 @F83@ FAM
+1 HUSB @I209@
+1 CHIL @I208@
+0 @F84@ FAM
+1 HUSB @I210@
+1 CHIL @I209@
+0 @F85@ FAM
+1 HUSB @I211@
+1 CHIL @I210@
+0 @F86@ FAM
+1 HUSB @I212@
+1 CHIL @I211@
+0 @F87@ FAM
+1 HUSB @I213@
+1 CHIL @I212@
+0 @F88@ FAM
+1 HUSB @I214@
+1 CHIL @I213@
+0 @F89@ FAM
+1 HUSB @I215@
+1 CHIL @I214@
+0 @F90@ FAM
+1 HUSB @I216@
+1 CHIL @I215@
+0 @F91@ FAM
+1 HUSB @I217@
+1 CHIL @I216@
+0 @F92@ FAM
+1 HUSB @I218@
+1 CHIL @I217@
+0 @F93@ FAM
+1 HUSB @I219@
+1 CHIL @I218@
+0 @F94@ FAM
+1 HUSB @I220@
+1 CHIL @I219@
+0 @F95@ FAM
+1 HUSB @I221@
+1 WIFE @I222@
+1 CHIL @I220@
+0 @F96@ FAM
+1 HUSB @I223@
+1 CHIL @I222@
+0 @S73@ SOUR
+1 TITL David John Harvey's hand-drawn 4-sheet family chart (compiled in Wallace Charles Harvey's hand with later additions)
+1 NOTE 16 photographs sent by David John Harvey on 1 Jan 2027 (archived in media/dad-chart/photo01.jpg..photo16.jpg; full transcription in family-tree-research/dad-chart/transcription.md)
+2 CONC . Chart facts are PROBABLE (family-compiled secondary source); medieval Fitz Helte / de Septvans / Harflete pedigree is GUESS / unverified and connected by affinity only (two widow
+2 CONC  remarriages), not by blood.
 0 TRLR

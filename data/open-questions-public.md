@@ -390,3 +390,28 @@ Each clip now says something from the person's own record (data/clip-lines.json)
 5. **Frank Richard and Ruth Rebecca Harvey (I55, I56)** are both registered in the June quarter of 1881 at Bridge, pages 779 and 783: perhaps twins. Not said in any clip.
 6. **Olive Weston Harvey (I78):** her middle name matches the probable maiden name, Weston, of her grandmother Eliza Jenner, which supports that identification.
 7. **Lines that would be better with a fact from the family:** Phil's trade (I7); where Joel came from or what he did (I10); which army Ed Hodges served in (I125); Daphne's town (I133); birth years for Helen and Vernon Glenn (I96, I97); the first names of Brian's parents (I37, I38); Evaline's town and maiden name (I124).
+
+## Round 20: Dad's chart (1 Jan 2027, Perth time; @S73@)
+
+The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays shown in full, and @S72@ stays her obituary. Dad's chart is @S73@.
+
+1. **Date conflicts. The published date is kept; the chart's reading is a note.**
+   - **Thomas Philip Harvey (@I17@):** chart died 3 Feb 1925; published death 6 Feb 1925.
+   - **Charles Harvey (@I51@):** chart died 1926 and married 28 Nov 1876; published death 1917 and marriage 26 Nov 1876.
+   - **James Camburn (@I45@):** chart 1744-7 Oct 1804; published WikiTree dates 30 Jun 1745-5 Feb 1797.
+   - **Elizabeth Kemp (@I46@):** chart born 1749; published birth 30 Dec 1747. Both give death 9 Nov 1816.
+   - **James Camburn (@I43@):** chart writes born/baptised 3 June 1801 beside died 3 Sep 1844 aged 66. The published birth 25 Oct 1778 is kept.
+   - **Olive Weston Harvey (@I78@):** chart born 22 Dec 1889; published birth year 1888.
+   - **Israel Harvey (@I77@):** chart born 10 Jun 1858; published birth year 1855.
+   - **Grace Alice Harvey (@I54@):** chart born 25 Dec 1879; published birth year 1880.
+   - **Rebecca Drayson (@I68@):** chart died 11 Dec 1880 aged 62, which implies birth about 1818; published birth about 1813 from the 1871 census is kept.
+2. **Clipped or unreadable spots on the chart photos, for David John Harvey to check:**
+   - photo04, far left edge: John Halsnode's occupation and burial, and Elizabeth Castle's dates.
+   - photo06, far right edge: wife of Raymond John Camburn, and the parent line above Joan Camburn and Nancy Mary Camburn.
+   - photo06 / photo07, far left edge: parent connection above Ernest Warner and Leslie Warner.
+   - photo14: husband of Ena Warner.
+   - photo09, far right edge: wife of Robert Campbell.
+   - photo08: age at death of Mary Ann Carr, 70 or 90.
+3. **Medieval pedigree:** the Fitz Helte, de Septvans, Harflete, Halsnode and Castle chain (@I197@-@I223@) is an unverified family pedigree (guess) and joins this tree by affinity only, through two widow remarriages, not by blood.
+4. **Still open from the chart:** which of Ozias Kemp's three wives was Stephen's mother; the first names of several living relatives written only as given names; and the unreadable edges above.
+5. **Ids used:** people @I137@-@I223@, families @F53@-@F73@ and @F75@-@F96@, source @S73@. @I134@-@I136@ and @F51@-@F52@ were already on the published tree. Next free ids: I224, F97, S74.
