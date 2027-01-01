@@ -4035,6 +4035,8 @@
 2 CONC anitoba address appears in the file. The marriage therefore probably took place after July 1917 (guess).
 1 SOUR @S80@
 1 FAMC @F98@
+1 DEAT Y
+2 NOTE Presumed deceased (born before 1900); date not recorded.
 0 @I225@ INDI
 1 NAME Selina /Hodges/
 2 GIVN Selina
@@ -4048,6 +4050,8 @@
 1 NOTE CONFIRMED by @S75@: mother of Robert Bertram Hodges, named with Edgar Bertram Hodges of Isabella, Manitoba. Maiden name unknown.
 1 SOUR @S75@
 2 QUAY 3
+1 DEAT Y
+2 NOTE Presumed deceased (born before 1900); date not recorded.
 0 @I226@ INDI
 1 NAME Robert Bertram /Hodges/
 2 GIVN Robert Bertram
@@ -4113,6 +4117,8 @@
 1 FAMS @F98@
 1 SOUR @S79@
 2 QUAY 3
+1 DEAT Y
+2 NOTE Presumed deceased (born before 1900); date not recorded.
 0 @F98@ FAM
 1 WIFE @I228@
 1 CHIL @I224@

@@ -1017,11 +1017,13 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 
 
 ## @I224@ Edgar Bertram Hodges
+- **Presumed deceased** (born before 1900); date not recorded. Shown in full.
 - Of Isabella, Manitoba. Parents of Robert Bertram Hodges, with Selina, confirmed by the Canadian Virtual War Memorial (@S75@).
 - Service file (@S79@): born 4 Apr 1891, Aberdeen, Scotland; plasterer; enlisted 1914, regimental no. 27018; 15th Battalion. Military Medal confirmed, London Gazette 29719, 23 Aug 1916 (@S80@). Discharged 31 Jul 1917.
 - Mother: Mrs A. Hodges of Fulham (@I228@), confirmed. Not linked to Carol or to Ed Hodges (@I125@).
 
 ## @I225@ Selina Hodges
+- **Presumed deceased** (born before 1900); date not recorded. Shown in full.
 - Of Isabella, Manitoba. Mother of Robert Bertram Hodges, confirmed with Edgar Bertram Hodges (@S75@). Maiden name unknown.
 
 ## @I226@ Robert Bertram Hodges
@@ -1032,4 +1034,5 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - Living (given name only; details withheld). Reported in Carol's notes as a son of Edgar Bertram Hodges; guess (@S74@). Kept separate from Ed Hodges (@I125@).
 
 ## @I228@ A Hodges
+- **Presumed deceased** (born before 1900); date not recorded. Shown in full.
 - Mrs A. Hodges, widowed mother of Edgar Bertram Foster Hodges, 6 Harbledown Road, Parsons Green, Fulham. Confirmed by his service file (@S79@). Given name known only as the initial A.

@@ -428,7 +428,7 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 3. **Census:** the 1921 and 1926 censuses for Edgar and Selina Hodges around Isabella, Manitoba could not be read (LAC returned only a search form; Automated Genealogy returned errors). Check these in a browser for children, including Edgar.
 4. **Conflict:** Robert Bertram Hodges (@I226@) died 7 Jun 1943 according to @S75@, but @S76@ lists 1 Jan 1943. The CWGC page could not be loaded; the Veterans Affairs memorial reproduces the burial details.
 5. **Stowe story:** remains unverified family lore (@S74@).
-6. **Files:** people @I224@-@I227@, family @F97@, sources @S74@-@S78@. Next free ids: I228, F98, S79.
+6. **Files:** people @I224@-@I227@, family @F97@, sources @S74@ onward. Next free ids: I228, F98, S79.
 
 ## Hodges WWI file (1 Jan 2027)
 - LAC file 27018: Edgar Bertram Foster Hodges, born 4 Apr 1891 Aberdeen, Scotland; plasterer; next of kin Charles Hodges, Oaklea [?], Ontario. Full service file (B4407-S045) not yet read: would confirm the Military Medal, unit, discharge, and marriage to Selina.
