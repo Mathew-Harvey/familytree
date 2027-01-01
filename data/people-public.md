@@ -697,3 +697,270 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - Mary Matilda Owen (@I131@, "Mary M" in 1891) and her husband Maurice Owen (@I132@, dead before 1891): probable, from the 1901 index only. Family @F50@.
 - Samuel Jenner (@I107@): exact-name christening search, Canterbury 1821-1825: 24 rows, all fathers, no baptism of Samuel. Parents still unknown.
 - Carol's lineage (Mat's request, 9 Dec 2026): Evaline (@I124@) and Edward "Ed" (@I125@) Hodges, family @F46@, are now public as presumed deceased (guess; no records found). Carol (@I20@) is their child and Glenn Stevens's wife. Daphne (@I133@), Carol's sister, confirmed by Mat, is a second child of @F46@; she died in 2023 and is shown in full as Daphne Jean Kingsbury (obituary, Tribute Archive).
+
+## Round 20: Dad's chart merged with the published tree (1 Jan 2027)
+- Main's published records are kept: Daphne Jean Kingsbury (@I133@) stays deceased and shown in full, with her obituary @S72@; Glenn Robert Stevens keeps the occupation data centre security; the shared birthplaces stay; existing dates stay where the chart disagrees.
+- Dad's chart is source @S73@. @S72@ remains Daphne's obituary.
+- New people from the chart are @I137@-@I223@. Living people among them are given name only, with no dates.
+- Where the chart and the published tree disagree, the published date is kept and the chart's reading is a note.
+
+## @I137@ Lynnette
+- Living (given name only; details withheld). Wife of David (@I3@). Family @F53@. Living, given name only.
+
+## @I138@ Living
+- Living (given name only; details withheld). Wife of Phil Harvey (@I7@). The chart's given name is written only as Living. Family @F54@. Living, given name only.
+
+## @I139@ Alison
+- Living (given name only; details withheld). Child of Phil Harvey (@I7@). Family @F54@. Living, given name only. Not the same person as Skye's birth mother Alison.
+
+## @I140@ Lois
+- Living (given name only; details withheld). Child of Phil Harvey (@I7@). Family @F54@. Living, given name only.
+
+## @I141@ Yvette
+- Living (given name only; details withheld). Child of Phil Harvey (@I7@) and Jannet. Family @F5@. Living, given name only.
+
+## @I142@ Cheryl
+- Living (given name only; details withheld). Child of Phil Harvey (@I7@) and Jannet. Family @F5@. Living, given name only. Not the same person as Glenn Stevens's sister Cheryl.
+
+## @I143@ Stuart
+- Living (given name only; details withheld). Child of Phil Harvey (@I7@). Family @F54@. Living, given name only.
+
+## @I144@ Donald
+- Living (given name only; details withheld). Husband of Rosemary (@I16@). Family @F56@. Living, given name only. Not the same person as the Donald already on Skye's birth side.
+
+## @I145@ Kevin
+- Living (given name only; details withheld). Child of Joel (@I10@) and Dot. Family @F6@. Living, given name only.
+
+## @I146@ David
+- Living (given name only; details withheld). Child of Joel (@I10@) and Dot. Family @F6@. Living, given name only. Not the same person as Mathew's father David.
+
+## @I147@ Michael
+- Living (given name only; details withheld). Husband of Liz (@I11@). Family @F55@. Living, given name only.
+
+## @I148@ Deborah
+- Living (given name only; details withheld). Child of Liz (@I11@). Family @F55@. Living, given name only.
+
+## @I149@ Joanne
+- Living (given name only; details withheld). Child of Liz (@I11@). Family @F55@. Living, given name only.
+
+## @I150@ Fanny
+- Living (given name only; details withheld). Child of Thomas Philip Harvey and Julia Camburn. Family @F7@. Living, given name only.
+
+## @I151@ Frank
+- Living (given name only; details withheld). Child of Thomas Philip Harvey and Julia Camburn. Family @F7@. Living, given name only.
+
+## @I152@ Gregory
+- Living (given name only; details withheld). Child of Rosemary (@I16@). Family @F56@. Living, given name only.
+
+## @I153@ Graham
+- Living (given name only; details withheld). Child of Rosemary (@I16@). Family @F56@. Living, given name only.
+
+## @I154@ Leslie
+- Living (given name only; details withheld). Spouse of Fanny (@I150@). Family @F57@. Living, given name only.
+
+## @I155@ Ronald
+- Living (given name only; details withheld). Spouse of Fanny (@I150@). Family @F58@. Living, given name only.
+
+## @I156@ Kathleen
+- Living (given name only; details withheld). Spouse of Frank (@I151@). Family @F59@. Living, given name only.
+
+## Josias Kemp (@I157@)
+- Earliest blood ancestor on Dad's chart (@S73@; probable): of Wye, born 1552, buried 26 Dec 1596, married 17 Oct 1580 Ellen Norrington (@I158@).
+
+## Ellen Norrington (@I158@)
+- Wife of Josias Kemp of Wye, married 17 Oct 1580 (@S73@; probable).
+
+## Gregory Kemp, baptised 1581 (@I159@)
+- Son of Josias Kemp and Ellen Norrington; baptised 1581, buried 12 Sep 1653. Married Katherine Saint 20 Oct 1617 (@S73@; probable). The chart also names later wives Margaret Savydge and Margaret Homes.
+
+## Katherine Saint (@I160@)
+- First wife of Gregory Kemp (baptised 1581), married 20 Oct 1617 (@S73@; probable).
+
+## Gregory Kemp, baptised 1621 (@I161@)
+- Son of Gregory Kemp (1581-1653); baptised 20 Apr 1621. Married Agnes Homes 17 Oct 1640 (@S73@; probable).
+
+## Agnes Homes (@I162@)
+- Daughter of Thomas and Margaret Homes; wife of Gregory Kemp (baptised 1621), married 17 Oct 1640; buried 27 Dec 1649 (@S73@; probable).
+
+## Ozias Kemp, son of Gregory and Agnes (@I163@)
+- Son of Gregory Kemp and Agnes Homes (@S73@; probable). No dates on the chart.
+
+## Alice, wife of Ozias Kemp (@I164@)
+- Wife of Ozias Kemp (@S73@; probable). No surname and no dates on the chart. Shown as deceased because a person on this line cannot be living.
+
+## Ozias Kemp, baptised 1680 (@I165@)
+- Son of Ozias Kemp and Alice; baptised 23 Aug 1680, buried 1 Nov 1726. Married Elizabeth Milstead 15 Mar 1712 (@S73@; probable).
+
+## Elizabeth Milstead (@I166@)
+- Widow of Stephen Milstead; wife of Ozias Kemp (1680-1726), married 15 Mar 1712 (@S73@; probable).
+
+## Michael Kemp (@I167@)
+- Son of Ozias Kemp and Elizabeth Milstead; baptised 20 Mar 1724, buried 14 Jul 1788. Married Mary Chandler 22 May 1744. Ancestor of both Wallace Camburn and Fanny Kemp (@S73@; probable).
+
+## Mary Chandler (@I168@)
+- Died 14 May 1782 aged 64. Married James Castle 12 Oct 1740 (no issue), then Michael Kemp 22 May 1744 (@S73@; probable). The first marriage is the affinity-only link to the Castle pedigree.
+
+## Ozias Kemp, 1751-1803 (@I169@)
+- Son of Michael Kemp and Mary Chandler; baptised 3 Feb 1751, died 2 Dec 1803 aged 52. Married Martha Hopper 17 Jan 1775 (@S73@; probable).
+
+## Martha Hopper (@I170@)
+- Wife of Ozias Kemp (1751-1803), married 17 Jan 1775; died 7 Oct 1804 aged 52 (@S73@; probable).
+
+## Ozias Kemp, died 1853 (@I171@)
+- Son of Ozias Kemp and Martha Hopper; died 29 Oct 1853 aged 76 (@S73@; probable). The chart lists three wives and does not say which was Stephen's mother.
+
+## Stephen Kemp (@I172@)
+- Son of Ozias Kemp (died 1853); died 21 Aug 1886 aged 82. Wife Mary Ann Carr (@S73@; probable).
+
+## Mary Ann Carr (@I173@)
+- Wife of Stephen Kemp; died 11 Sep 1884. The chart's age reads 70 or 90 (@S73@; probable).
+
+## Leonard Kemp (@I174@)
+- Son of Stephen Kemp and Mary Ann Carr; born 5 Dec 1831, died 16 Mar 1907. Father of Fanny Kemp (@I40@) (@S73@; probable).
+
+## Martha Ann Hollaway (@I175@)
+- Wife of Leonard Kemp; died 15 Oct 1921 aged 86. Mother of Fanny Kemp (@I40@) (@S73@; probable).
+
+## Daniel Drayson (@I176@)
+- Husband of Mercy Quested; father of Rebecca Drayson (@I68@) (@S73@; probable).
+
+## Mercy Quested (@I177@)
+- Daughter of John Quested and Sarah Head; mother of Rebecca Drayson (@I68@) (@S73@; probable).
+
+## John Quested (@I178@)
+- Husband of Sarah Head; grandfather of Rebecca Drayson (@S73@; probable).
+
+## Sarah Head (@I179@)
+- Daughter of James Head of Sellinge and Elizabeth Webb of Brabourne (@S73@; probable).
+
+## James Head (@I180@)
+- Of Sellinge; son of John Head, Vicar of Sellinge in 1731 (@S73@; probable).
+
+## Elizabeth Webb (@I195@)
+- Of Brabourne; wife of James Head of Sellinge (@S73@; probable).
+
+## John Head, Vicar of Sellinge (@I196@)
+- Vicar of Sellinge, 1731. Earliest person on the Head, Quested and Drayson line (@S73@; probable).
+
+## Mabel Camburn (@I181@)
+- Daughter of Wallace Camburn and Fanny Kemp; died young (@S73@; probable).
+
+## Jessie Camburn (@I182@)
+- Daughter of Wallace Camburn and Fanny Kemp; died young (@S73@; probable).
+
+## Frank Camburn (@I183@)
+- Son of Wallace Camburn and Fanny Kemp; died 8 Jan 1965 aged 84, unmarried (@S73@; probable).
+
+## Leonard Camburn (@I184@)
+- Son of Wallace Camburn and Fanny Kemp; died 19 Jul 1945 aged 63 (@S73@; probable).
+
+## Albert Camburn (@I185@)
+- Son of Wallace Camburn and Fanny Kemp; died young (@S73@; probable).
+
+## Charles Camburn (@I186@)
+- Son of Wallace Camburn and Fanny Kemp; died 3 Sep 1957 aged 71 (@S73@; probable).
+
+## Wilfred Camburn (@I187@)
+- Son of Wallace Camburn and Fanny Kemp; died young (@S73@; probable).
+
+## Stephen Camburn (@I188@)
+- Son of Wallace Camburn and Fanny Kemp; died 24 Jun 1965 aged 77 (@S73@; probable).
+
+## Emily Fanny Harvey (@I189@)
+- Daughter of Charles Harvey and Fanny Jenner; born 5 Oct 1877, died 20 Oct 1877 (@S73@; probable).
+
+## Leonard Harvey (@I190@)
+- Son of Charles Harvey and Fanny Jenner; born about 1885-1888, presumed deceased (@S73@; probable).
+
+## Samuel Harvey (@I191@)
+- Son of Isaac Harvey and Rebecca Drayson; born 6 Oct 1847 (@S73@; probable).
+
+## Ann Harvey (@I192@)
+- Daughter of Isaac Harvey and Rebecca Drayson; born 7 Jun 1852 (@S73@; probable).
+
+## Troward Harvey (@I193@)
+- Son of Isaac Harvey and Rebecca Drayson; born 5 Apr 1853 (@S73@; probable).
+
+## William Harvey, son of William and Sarah (@I194@)
+- Son of William Harvey and Sarah Beer (@S73@; probable). Not the same person as William Harvey (@I100@) or William Camburn.
+
+## James Castle, baptised 1715 (@I197@)
+- Affinity only, not a blood ancestor. Baptised 19 Jan 1715. Married Mary Chandler 12 Oct 1740; no issue (@S73@).
+
+## James Castle, baptised 1688 (@I198@)
+- Affinity only, not a blood ancestor. Baptised 4 Oct 1688, Seasalter. Son of Christopher Castle and Margaret Lawson (@S73@).
+
+## Catherine Mitchel (@I199@)
+- Affinity only, not a blood ancestor. Wife of James Castle (baptised 1688) (@S73@).
+
+## Christopher Castle (@I200@)
+- Affinity only, not a blood ancestor. Seaman of Whitstable; married Margaret Lawson 12 Jun 1681 (@S73@).
+
+## Margaret Lawson (@I201@)
+- Affinity only, not a blood ancestor. Married John Halsnode, then Christopher Castle on 12 Jun 1681 (@S73@).
+
+## John Halsnode, husband of Margaret Lawson (@I202@)
+- Affinity only. Unverified pedigree, guess. First husband of Margaret Lawson (@S73@).
+
+## John Halsnode, born 1617 (@I203@)
+- Affinity only. Unverified pedigree, guess. Born 1617; tailor and Freeman of Canterbury (@S73@).
+
+## Margaret Ladd (@I204@)
+- Affinity only. Unverified pedigree, guess. Born 1618, St Peter, Canterbury (@S73@).
+
+## John Halsnode, married 1608 (@I205@)
+- Affinity only. Unverified pedigree, guess. Married Martha Harflete at Ash, 6 Nov 1608 (@S73@).
+
+## Martha Harflete (@I206@)
+- Affinity only. Unverified pedigree, guess. Daughter of Henry Harflete of Hills Court, Ash (@S73@).
+
+## Henry Harflete (@I207@)
+- Affinity only. Unverified pedigree, guess. Of Hills Court, Ash (@S73@).
+
+## Thomas Harflete (@I208@)
+- Affinity only. Unverified pedigree, guess. Died 1557 or 1559 (@S73@).
+
+## Raymond Harflete (@I209@)
+- Affinity only. Unverified pedigree, guess. Alive in 1494 (@S73@).
+
+## Christopher Harflete (@I210@)
+- Affinity only. Unverified pedigree, guess. Died 1448 (@S73@).
+
+## John Harflete (@I211@)
+- Affinity only. Unverified pedigree, guess (@S73@).
+
+## Thomas de Septvans (@I212@)
+- Affinity only. Unverified pedigree, guess (@S73@).
+
+## Gilbert de Septvans (@I213@)
+- Affinity only. Unverified pedigree, guess (@S73@).
+
+## John de Septvans (@I214@)
+- Affinity only. Unverified pedigree, guess. Died 1394 (@S73@).
+
+## Simon de Septvans (@I215@)
+- Affinity only. Unverified pedigree, guess (@S73@).
+
+## William de Septvans (@I216@)
+- Affinity only. Unverified pedigree, guess. Born 1281, died 1323; Sheriff of Kent (@S73@).
+
+## Robert de Septvans, 1250-1304 (@I217@)
+- Affinity only. Unverified pedigree, guess. Buried at Chartham (@S73@).
+
+## Robert de Septvans, 1209-1253 (@I218@)
+- Affinity only. Unverified pedigree, guess (@S73@).
+
+## Robert de Septvans, died 1248 (@I219@)
+- Affinity only. Unverified pedigree, guess. Buried at Lydd (@S73@).
+
+## Robert de Septvans, born 1172 (@I220@)
+- Affinity only. Unverified pedigree, guess. Died in or before 1218 (@S73@).
+
+## Robert de Septvans, died before 1180 (@I221@)
+- Affinity only. Unverified pedigree, guess. Of Aldington (@S73@).
+
+## Emma Fitz Helte (@I222@)
+- Affinity only. Unverified pedigree, guess. Daughter of William Fitz Helte (@S73@).
+
+## William Fitz Helte (@I223@)
+- Affinity only. Unverified pedigree, guess. Died before 1180. Connected to this tree only by two widow remarriages, not by blood (@S73@).
