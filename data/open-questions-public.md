@@ -423,16 +423,16 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 
 ## Round 21: Carol's Hodges line (1 Jan 2027, Perth time)
 
-1. **Connect the Manitoba family to Carol:** ask Carol (with approval) whether her father Ed (@I125@) was Edgar (@I227@), and what relation Edgar Bertram Hodges (@I224@) is to her. The AI chat calls him both her grandfather and her great-grandfather. Next free lead: the First World War personnel file at Library and Archives Canada for regimental number 27018, Hodges, Edgar Bertram Foster (https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Search?DataSource=pffww). It should give birth, next of kin, trade and enlistment. The LAC search did not return readable results during this research.
+1. **Connect the Manitoba family to Carol:** ask Carol (with approval) whether her father Ed (@I125@) was the son named Edgar in her notes, and what relation Edgar Bertram Hodges (@I224@) is to her. The AI chat calls him both her grandfather and her great-grandfather. Next free lead: the First World War personnel file at Library and Archives Canada for regimental number 27018, Hodges, Edgar Bertram Foster (https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Search?DataSource=pffww). It should give birth, next of kin, trade and enlistment. The LAC search did not return readable results during this research.
 2. **Military Medal:** no evidence found that Hodges 27018 received a Military Medal. Canada Gazette and LAC searches were not readable; a limited London Gazette search returned no relevant match. The AI's account of how and why he earned it is unsupported.
 3. **Census:** the 1921 and 1926 censuses for Edgar and Selina Hodges around Isabella, Manitoba could not be read (LAC returned only a search form; Automated Genealogy returned errors). Check these in a browser for children, including Edgar.
 4. **Conflict:** Robert Bertram Hodges (@I226@) died 7 Jun 1943 according to @S75@, but @S76@ lists 1 Jan 1943. The CWGC page could not be loaded; the Veterans Affairs memorial reproduces the burial details.
 5. **Stowe story:** remains unverified family lore (@S74@).
-6. **Files:** people @I224@-@I227@, family @F97@, sources @S74@ onward. Next free ids: I228, F98, S79.
+6. **Files:** people @I224@-@I226@ and the son later merged into @I125@, family @F97@, sources @S74@ onward. Next free ids: I228, F98, S79.
 
 ## Hodges WWI file (1 Jan 2027)
 - LAC file 27018: Edgar Bertram Foster Hodges, born 4 Apr 1891 Aberdeen, Scotland; plasterer; next of kin Charles Hodges, Oaklea [?], Ontario. Full service file (B4407-S045) not yet read: would confirm the Military Medal, unit, discharge, and marriage to Selina.
-- Is Carol's father Ed Hodges (I125) the same person as Edgar Hodges (I227)? Asked Mat 1 Jan 2027.
+- Is Carol's father Ed Hodges (I125) the same person as the son named Edgar in Carol's notes? Asked Mat 1 Jan 2027. RESOLVED 2 Jan 2027: Mat confirmed yes. Ed is Edgar Roland Hodges, and the separate record was merged into I125.
 - Charles Hodges of "Oaklea", Ontario: identify (Oakville? Oakley?) in the 1901/1911 Ontario census.
 
 ## FT-7 research push (2 Jan 2027, Perth time)
@@ -455,3 +455,7 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 4. **Rebecca Drayson birth year:** about 1813 (baptism 1814, 1871 census) versus about 1818 (chart age 62 at death in 1880).
 5. Still open: Camburn chart dates not matched in FreeREG/FreeBMD; Holmes, Nathan before Rebecca, Radford before 1797.
 6. New sources @S86@, @S87@, @S88@. Next free ids: I229, F99, S89.
+
+## Hodges link confirmed (2 Jan 2027)
+- Mat confirmed that Carol's father Ed (@I125@) was Edgar Roland Hodges, son of Edgar Bertram Foster Hodges (@I224@) and Selina (@I225@): probable. The earlier question is resolved.
+- Still open: a record that names Edgar Roland as their son; his birth, death, and marriage dates; which army he served in, and when.

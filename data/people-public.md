@@ -291,11 +291,12 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 - **Presumed deceased (guess):** no death record found, but she is the mother of a woman born in the 1940s. Married Ed Hodges (@F46@); children Carol (living, given name only) and Daphne Jean Kingsbury (@I133@, 1939–2023).
 - Searches 9 Dec 2026 found no obituary: Find a Grave (Evaline, Eveline, Evalyn Hodges: no Ontario match; no Hodges in Stayner Union or Red Bank cemeteries), Echovita, web search. Source: Mat, told 9 Dec 2026.
 
-## Edward "Ed" Hodges (presumed deceased)
+## Edgar Roland "Ed" Hodges (presumed deceased)
 - A family photo (Mat, 10 Dec 2026) shows him as a young officer in army uniform and peaked cap, beside a remembrance poppy; which army, and when, is not known. His clip on the site is made from it.
-- Carol's father. Known as Ed (Edward is a guess). Mat once wrote the surname as Hodgers, probably a typo; both spellings were searched. Dates and places unknown.
+- Carol's father. Known as Ed. Edward was a guess for Ed; Mat confirmed on 2 Jan 2027 that he was Edgar Roland Hodges, and the guess is withdrawn. Mat once wrote the surname as Hodgers, probably a typo; both spellings were searched. Dates and places unknown.
 - **Presumed deceased (guess):** no death record found, but he is the father of a woman born in the 1940s. Married Evaline (@F46@).
 - No obituary found in free sources (9 Dec 2026). Source: Mat, told 9 Dec 2026.
+- Parents: Edgar Bertram Foster Hodges (@I224@) and Selina (@I225@), probable. Mat confirmed the name on 2 Jan 2027; the parent link comes from Carol's notes (@S74@).
 
 ## Teena Millington (1972-1987)
 - **Deceased**, aged 15. Buried in Stayner Union Cemetery, Stayner, Simcoe County, Ontario.
@@ -970,11 +971,12 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - **Carol's notes (@S74@)** are screenshots of an AI chat and are hearsay: **guess only**.
 - **@I224@ Edgar Bertram Hodges** and **@I225@ Selina Hodges**, of Isabella, Manitoba (@F97@): **confirmed** as parents of **@I226@ Robert Bertram Hodges** by the Canadian Virtual War Memorial (@S75@). Robert was a Warrant Officer Class I, Royal Canadian Air Force, 283 Squadron (R/79680). He died 7 Jun 1943, aged 24, and is buried at Medjez-el-Bab War Cemetery, Tunisia, grave 14. H. 9. His birth, 9 Apr 1919 at Fort Frances, is **probable** (@S77@, secondary compilation).
 - **Conflict:** the Book of Remembrance transcription (@S76@) gives Robert's death as 1 Jan 1943; the detailed memorial gives 7 Jun 1943.
-- **@I227@ Edgar**: reported in Carol's notes as a son of Edgar Bertram Foster Hodges; **guess**, and possibly the same person as Carol's father Ed Hodges (@I125@). The two are kept separate. Edward was itself only a guess for Ed's full name.
+- Carol's notes reported a son named Edgar of Edgar Bertram Foster Hodges; **guess** at the time, and possibly the same person as Carol's father Ed Hodges (@I125@). The two records were kept separate. Edward was itself only a guess for Ed's full name.
 - Manitoba Vital Statistics (https://vitalstats.gov.mb.ca/Query.php): no Edgar or Selina appears among the indexed Hodges births, marriages and deaths.
 - Unverified family lore: the story that a Hodges orphan was raised by the Duke of Buckingham at Stowe or worked in its library. The AI's claim that Edgar's mother was a Miss Foster is unsupported invention; no parents were added.
 - Family heirloom: brooch with a portrait miniature of a five-year-old girl on the front and a hair-work fleur-de-lis on the back, said to have been mailed to Canada (family account, guess).
 - **Depth:** this Manitoba family is not connected to Carol by any record, so Carol's documented Hodges line still stops at her parents (@I125@, @I124@).
+- **2 Jan 2027:** Mat confirmed that Carol's father is Edgar Roland Hodges (@I125@), son of Edgar Bertram Foster Hodges and Selina (probable).
 
 ## Daphne Jean Kingsbury (Round 21, 1 Jan 2027)
 - Daphne Jean Kingsbury died on 11 Jan 2023 and is shown in full in the public copy, as on the main site. Her son Roy and daughter Julie are living and remain given-name only.
@@ -1021,6 +1023,7 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - Of Isabella, Manitoba. Parents of Robert Bertram Hodges, with Selina, confirmed by the Canadian Virtual War Memorial (@S75@).
 - Service file (@S79@): born 4 Apr 1891, Aberdeen, Scotland; plasterer; enlisted 1914, regimental no. 27018; 15th Battalion. Military Medal confirmed, London Gazette 29719, 23 Aug 1916 (@S80@). Discharged 31 Jul 1917.
 - Mother: Mrs A. Hodges of Fulham (@I228@), confirmed. Not linked to Carol or to Ed Hodges (@I125@).
+- Linked 2 Jan 2027: Mat confirmed Carol's father was Edgar Roland Hodges (@I125@), son of this Edgar (probable). Edgar Bertram Foster Hodges is Carol's grandfather.
 - 1921 census (@S86@): probable match, Edgar B. Hodges, lodger, 29, married, CPR operator, Sprague, Manitoba. Wife and son not in the household. Census birthplace England conflicts with Aberdeen on the service file; Scotland stays preferred.
 - Marriage to Selina not found in the Manitoba index (@S87@). He was married by the 1921 census, so the marriage was probably 1917-1919 (guess).
 - 1926 Prairie census: no Edgar, Selina or Robert Hodges in Manitoba or Saskatchewan. Probably in Ontario in 1926 (guess).
@@ -1033,9 +1036,6 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - Warrant Officer Class I, Royal Canadian Air Force, 283 Squadron, R/79680. Died 7 Jun 1943, aged 24; buried Medjez-el-Bab, Tunisia (@S75@). Birth 9 Apr 1919, Fort Frances, probable (@S77@).
 - Conflict: the Book of Remembrance (@S76@) gives the death as 1 Jan 1943.
 - No free online birth registration found for 9 Apr 1919. The Manitoba birth index (@S87@) has no Robert Hodges. Selina's maiden name is still unknown.
-
-## @I227@ Edgar
-- Living (given name only; details withheld). Reported in Carol's notes as a son of Edgar Bertram Hodges; guess (@S74@). Kept separate from Ed Hodges (@I125@).
 
 ## @I228@ A Hodges
 - **Presumed deceased** (born before 1900); date not recorded. Shown in full.
@@ -1062,4 +1062,8 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 
 ### Direct-line gaps
 - Holmes (parents of William Henry Holmes), Nathan before Rebecca, Radford before 1797: no new free record. The Sidmouth Holmes households in FreeCEN 1881 are carpenters, not the bricklayer William.
+
+## Hodges link confirmed (2 Jan 2027)
+- Mat confirmed Carol's father Ed was **Edgar Roland Hodges** (@I125@). The earlier separate living record for the son named in Carol's notes was merged into @I125@. His parents are Edgar Bertram Foster Hodges (@I224@; born 4 Apr 1891, Aberdeen; CEF 27018; Military Medal 1916) and Selina (@I225@): probable. Edgar Bertram is Carol's grandfather and Skye's great-grandfather on the adoptive line.
+- Ed's family photo and the note that he appears as a young army officer remain on his record. Which army, and when, is still not known.
 
