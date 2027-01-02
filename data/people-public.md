@@ -290,6 +290,7 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 - Carol's mother (Carol is Skye's adoptive mother, living, given name only). Name as given by Mat (told 9 Dec 2026), spelling not checked against any record. CONFIRMED only as named by Mat; dates and places unknown.
 - **Presumed deceased (guess):** no death record found, but she is the mother of a woman born in the 1940s. Married Ed Hodges (@F46@); children Carol (living, given name only) and Daphne Jean Kingsbury (@I133@, 1939–2023).
 - Searches 9 Dec 2026 found no obituary: Find a Grave (Evaline, Eveline, Evalyn Hodges: no Ontario match; no Hodges in Stayner Union or Red Bank cemeteries), Echovita, web search. Source: Mat, told 9 Dec 2026.
+- Parents: George Hamblin (@I229@) and Elizabeth Hamblin (@I230@), family @F99@. Probable (family knowledge, Mat, 2 Jan 2027). Maiden name Hamblin; Mat confirmed the spelling.
 
 ## Edgar Roland "Ed" Hodges (presumed deceased)
 - A family photo (Mat, 10 Dec 2026) shows him as a young officer in army uniform and peaked cap, beside a remembrance poppy; which army, and when, is not known. His clip on the site is made from it.
@@ -1066,4 +1067,13 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 ## Hodges link confirmed (2 Jan 2027)
 - Mat confirmed Carol's father Ed was **Edgar Roland Hodges** (@I125@). The earlier separate living record for the son named in Carol's notes was merged into @I125@. His parents are Edgar Bertram Foster Hodges (@I224@; born 4 Apr 1891, Aberdeen; CEF 27018; Military Medal 1916) and Selina (@I225@): probable. Edgar Bertram is Carol's grandfather and Skye's great-grandfather on the adoptive line.
 - Ed's family photo and the note that he appears as a young army officer remain on his record. Which army, and when, is still not known.
+
+## Evaline's parents (2 Jan 2027)
+- Mat: Carol's mum Evaline's parents were **George and Elizabeth Hamblin** (@I229@, @I230@, family @F99@). Probable (family knowledge); spelling Hamblin confirmed by Mat. Evaline's maiden name therefore Hamblin. Presumed deceased.
+
+## @I229@ George Hamblin
+- **Presumed deceased.** Father of Evaline Hodges (@I124@), Carol's mother. Probable (family knowledge, Mat, 2 Jan 2027). No dates or places known yet.
+
+## @I230@ Elizabeth Hamblin
+- **Presumed deceased.** Mother of Evaline Hodges (@I124@). Hamblin is her married name. Probable (family knowledge, Mat, 2 Jan 2027). No dates or places known yet.
 
