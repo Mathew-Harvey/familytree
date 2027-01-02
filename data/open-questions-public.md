@@ -473,3 +473,17 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 3. **Emigration to Canada:** Evelyn was married in Surrey in 1938 and 1945, and Daphne was registered there in 1939, so Evelyn most likely went to Canada after the June quarter of 1945, as Evelyn B Hodges, possibly with Daphne. No passenger record identified. LAC immigration index ends in 1935 and its search returned a security check; FamilySearch required JavaScript. Ancestry's public preview shows an outward passenger entry for an Evelyn B Hodges leaving England, with details hidden (paid); it has not been identified as her.
 4. **Parents:** Did George and Elizabeth remain in England or also go to Canada? Unknown.
 5. New sources @S89@-@S91@. Next free ids: I232, F101, S92.
+
+## FT-9 (2 Jan 2027)
+1. **George Edward Hamblin (@I229@) parents:** birth probably March quarter 1877, Farnham. The 1881 census image would name his parents. FreeREG Surrey baptisms did not turn up a Hamblin baptism. The December quarter 1960 death of George E Hamblin, aged 83, is a candidate only.
+2. **Wild line:** parents of John Wild (@I232@) and of Elizabeth Mepham (@I233@) not searched yet.
+3. **Hodges birth conflict:** Edgar Bertram Hodges registered June quarter 1892, Brentford, and baptised 1894 at Mountnessing as son of Arthur William and Amelia, versus attestation 4 Apr 1891 Aberdeen. The published birth stays the attestation. The Brentford birth certificate (3a/119) would give the birth date and parents. Mrs A. Hodges (@I228@) age 65 about 1917 conflicts with Amelia born about 1861-1862.
+4. **Boalch parents:** Raymond's birth certificate, Paddington 1a/72a (December quarter 1907), would name them. 1911 census image would show the household.
+5. **Sir Peter Hall cousin story:** lore only. No record link found to Hamblin, Wild or Boalch.
+6. **Older lines** (Harvey before 1774, Samuel Jenner, Rhoda, Millington): not reached this round.
+7. **Files:** people @I232@-@I235@, families @F101@-@F102@, sources @S92@-@S95@.
+
+## FT-9 continued (2 Jan 2027, after 6pm Perth)
+1. **Selina's marriage:** December quarter 1916, Fulham, Edgar B F Hodges and Selina E Benifer, conflicts with the service file saying Edgar was unmarried about 1917. The marriage certificate (Fulham 1a/875) would give the date, ages and fathers' names. Selina's birth certificate (Freebridge Lynn 4b/295) would name her parents.
+2. **George Colman Stevens's parents:** test the guess that they were Bruce and Ada Stevens of Chipman. The 1931 census image for Chipman parish would show the household relationships and birthplaces. George Colman's 1984 obituary may name siblings or parents. The New Brunswick marriage record of George and Ferne, about 1940-1945, would name his parents and birthplace.
+3. **Next free ids:** I236, F103, S99.
