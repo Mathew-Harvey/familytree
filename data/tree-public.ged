@@ -1642,6 +1642,17 @@
 1 NOTE Husband of Ferne Rita Glenn; father of Glenn Stevens. Confidence: that George Stevens (named as 'the late George Stevens' in Ferne's 2005 obituary and as father in Glenn's 2022 obi
 2 CONC tuary) is this Find a Grave 'George Colman Stevens, 1920-1984' is PROBABLE: the Find a Grave memorial is linked to Ferne's as spouse, with the same cemetery, but gives no sources. 
 2 CONC Parents, birth place and marriage not found.
+1 OCCU Construction worker, driving a digger or crane
+2 SOUR @S97@
+3 NOTE Family knowledge.
+1 NOTE Family knowledge (Carol via Mat, 2 Jan 2027, @S97@): George's parents were born in Chipman, New Brunswick; their names are not known. George did not serve in the Second World War. He worked in construction, driving a digger or a
+2 CONC crane. The family were Baptists.
+1 NOTE FT-9 lead (2 Jan 2027), GUESS, not added as parents: the 1931 census index shows a Stevens household in Chipman parish, New Brunswick: Bruce Stevens (born about 1894) and Ada Stevens (born about 1902), with Ronald (about 1920),
+2 CONC George (about 1921), Mary (about 1922) and Robert B (about 1925) (@S98@). Find a Grave: Ronald Wiley Stevens, born 2 Sep 1919 Salmon Creek, died 28 Mar 1974 Chipman; Robert Bruce Stevens, born 12 Nov 1924 Chipman, died 26 Sep 2003,
+2 CONC whose obituary says he was predeceased by brothers Ronald and George and a sister Mary. No record yet names this George as George Colman or ties him to Ferne. Parents Bruce and Ada are a guess only.
+1 SOUR @S97@
+1 SOUR @S98@
+2 NOTE Lead only: Chipman Stevens household in the 1931 census index, and the Find a Grave memorials of Ronald and Robert Bruce Stevens.
 0 @I81@ INDI
 1 NAME Leslie David /Glenn/
 2 GIVN Leslie David
@@ -1927,6 +1938,7 @@
 1 CHIL @I21@
 1 CHIL @I87@
 1 NOTE George and Ferne Stevens, parents of Glenn and Cheryl (obituaries of Ferne 2005 and Glenn 2022; CONFIRMED). Marriage date and place not found; Ferne nursed in Windsor, Ontario, and Glenn was born there in 1945.
+1 NOTE Family knowledge (Carol via Mat, 2 Jan 2027, @S97@): the family were Baptists. Marriage of George and Ferne, about 1940-1945, not found in free indexes searched.
 0 @F31@ FAM
 1 HUSB @I81@
 1 WIFE @I82@
@@ -4155,6 +4167,18 @@
 1 SOUR @S87@
 2 QUAY 1
 1 NOTE FT-8 (2 Jan 2027): 1926 Prairie census (LAC, checked by Mat 2 Jan 2027): no Edgar, Selina or Robert Hodges in Manitoba or Saskatchewan. The family was probably in Ontario in 1926 (guess).
+1 BAPM
+2 DATE 6 MAY 1894
+2 PLAC St Giles, Mountnessing, Essex, England
+2 SOUR @S94@
+3 NOTE PROBABLE: Edgar Bertram Foster HODGES, father Arthur William Hodges (mortgage and insurance broker), mother Amelia, abode Mountnessing. The published birth stays the attestation: 4 Apr 1891, Aberdeen.
+1 NOTE FT-9 (2 Jan 2027): PROBABLE baptism: Edgar Bertram Foster HODGES, baptised 6 May 1894, St Giles, Mountnessing, Essex, father Arthur William Hodges (mortgage and insurance broker), mother Amelia, abode Mountnessing (@S94@). The full
+2 CONC name matches the London Gazette form 'E. B. F. Hodges' (@S80@). Brother baptised the same day: Cecil Lander Hodges (register reads 'Havingal'; born 17 Jan 1891, privately baptised 22 Feb 1891 at St Mary's Chiswick), same parents
+2 CONC (@S94@). Cecil Lander Hodges birth registered Mar quarter 1891, Brentford, 3a/115; Edgar Bertram Hodges birth registered Jun quarter 1892, Brentford, 3a/119 (@S93@).
+1 NOTE FT-9 CONFLICT: the Brentford registration (Jun quarter 1892) and the brother's birth in Jan 1891 do not fit the attestation birth date 4 Apr 1891 at Aberdeen. Either the attestation date and place are wrong, or this baptism belongs
+2 CONC to a different Edgar Bertram Foster Hodges. The 1921 census and one medical report give his birthplace as England, which favours the English registration, but the identification stays PROBABLE, not confirmed. Birth date and place on
+2 CONC this record are left as the attestation gives them.
+1 SOUR @S94@
 0 @I225@ INDI
 1 NAME Selina /Hodges/
 2 GIVN Selina
@@ -4170,6 +4194,22 @@
 2 QUAY 3
 1 DEAT Y
 2 NOTE Presumed deceased (born before 1900); date not recorded.
+1 NAME Selina Eliza /Benifer/
+2 GIVN Selina Eliza
+2 SURN Benifer
+2 TYPE birth
+2 SOUR @S96@
+3 NOTE Probable: the bride of Edgar B F Hodges is indexed as Selina E Benifer, and the only Selina Benifer birth indexed 1888-1892 is Selina Eliza Benifer.
+1 BIRT
+2 DATE BET JUL 1890 AND SEP 1890
+2 PLAC Freebridge Lynn registration district, Norfolk, England
+2 SOUR @S96@
+3 NOTE Probable. FreeBMD birth: Selina Eliza BENIFER, Sep quarter 1890, Freebridge Lynn, 4b/295. An Ancestry index preview gives her baptism as Norfolk.
+1 NOTE FT-9 (2 Jan 2027): maiden name PROBABLE Selina E Benifer. FreeBMD marriage index, Dec quarter 1916, Fulham, 1a/875: Edgar B F Hodges, spouse Benifer; and Selina E Benifer, spouse Hodges (@S96@). Fulham is the district where his
+2 CONC mother, Mrs A. Hodges of 6 Harbledown Road, lived. The earlier note that her maiden name was unknown is kept.
+1 NOTE CONFLICT: the service file records Edgar as single/unmarried throughout, including a medical report about 1917, and the marriage was previously placed after July 1917. A Dec quarter 1916 marriage conflicts with that. He was in
+2 CONC England, in hospital, around 1916-1917, so a marriage then is possible. Not resolved.
+1 SOUR @S96@
 0 @I226@ INDI
 1 NAME Robert Bertram /Hodges/
 2 GIVN Robert Bertram
@@ -4209,6 +4249,7 @@
 2 QUAY 1
 1 NOTE FT-8 (2 Jan 2027): no free online index of Ontario births for 1919 was reachable. FamilySearch Ontario births stop at 1912, and the 1919 registrations are on Ancestry (paid) or by order from the Archives of Ontario. The Manitoba birth index (@S87@) has no Robert Hodges. Selina's maiden name is still unknown.
 1 SOUR @S87@
+1 NOTE FT-9 (2 Jan 2027): Selina's maiden name is now PROBABLE Selina E Benifer, from the Dec quarter 1916 Fulham marriage index (@S96@). The earlier note that it was unknown is kept.
 0 @F97@ FAM
 1 HUSB @I224@
 1 WIFE @I225@
@@ -4217,6 +4258,12 @@
 1 NOTE Edgar Bertram Hodges and Selina Hodges of Isabella, Manitoba: parents of Robert Bertram Hodges, CONFIRMED (@S75@). A son named Edgar was earlier recorded as a guess (@S74@).
 1 NOTE Edgar Roland Hodges (@I125@, Carol's father) as their son: PROBABLE (Mat confirmed the name 2 Jan 2027; parentage from Carol's notes @S74@). Marriage date and place unknown.
 1 SOUR @S75@
+1 MARR
+2 DATE BET OCT 1916 AND DEC 1916
+2 PLAC Fulham registration district, London, England
+2 SOUR @S96@
+3 NOTE Probable. FreeBMD Dec quarter 1916, Fulham, 1a/875: Hodges, Edgar B F, spouse Benifer; Benifer, Selina E, spouse Hodges.
+3 NOTE CONFLICT with the service file, which records him as unmarried about 1917. The earlier note that the marriage date and place were unknown is kept.
 0 @I228@ INDI
 1 NAME A /Hodges/
 2 GIVN A
@@ -4236,6 +4283,14 @@
 1 NOTE FT-8 (2 Jan 2027): husband not identified. FreeBMD Hodges deaths in Fulham 1890-1917 include adult men William 48 (1893), Edward 53 (1897), John Robert 62 (1903), Frank 40 (1910), Samuel 76 (1911), Charles 59 (1913), William 48 (1913) and Charles M 46 (1915). None can be tied to her. FreeCEN has no Fulham Hodges household for 1891-1911 in its transcriptions, and no Edgar Hodges born about 1891 in London or Scotland. No change.
 1 SOUR @S88@
 2 QUAY 1
+1 NOTE FT-9 (2 Jan 2027): CANDIDATE identity, not merged: Amelia Hodges, wife of Arthur William Hodges. She is the mother named on the 1894 Mountnessing baptism of Edgar Bertram Foster Hodges (@S94@), and her initial A matches 'Mrs A.
+2 CONC Hodges'. Census index previews (@S95@): 1891 Amelia Hodges, born 1862 Surrey, Middlesex, with Arthur W and Frederick A R; 1901 Amelia Hodges, spouse Arthur W, born about 1862, London; 1911 Amelia Hodges, born about 1862, London, no
+2 CONC spouse shown (possibly widowed); 1921 Amelia Hodges, born 1861, London, head of household. Probable marriage: Arthur William Hodges and Amelia Hill, Dec quarter 1886, Watford, 3a/761 (both indexed on the same page, @S93@).
+1 NOTE FT-9 CONFLICT: the service file gives Mrs A. Hodges's age as 65 about 1917, born about 1852, but the census Amelia was born about 1861-1862, so about 55 in 1917. Also, if the middle name Foster came from the mother's family, the
+2 CONC maiden name Hill does not explain it. Candidate death of the husband: Arthur William Hodges, age 44, Sep quarter 1906, Kingston, 2a/249 (@S93@), which would leave a widow before 1914; not tied to this family. Not linked as the same
+2 CONC person until the age conflict is resolved.
+1 SOUR @S94@
+1 SOUR @S95@
 0 @F98@ FAM
 1 WIFE @I228@
 1 CHIL @I224@
@@ -4313,6 +4368,17 @@
 2 SOUR @S89@
 1 NOTE RECORDS (2 Jan 2027): Evelyn B Hamblin's 1920 Chertsey birth gives mother's maiden name Wild. Probable marriage of George Edward Hamblin and Elizabeth Mary Wild, Jun quarter 1903, Wandsworth, 1d/1320 (@S89@). Other Hamblin births with mother Wild, probable siblings, not added: Maud A I 1912 Wandsworth, Frances G 1916 Wandsworth, Alfred V 1918 Chertsey.
 1 SOUR @S89@
+1 BIRT
+2 DATE BET JAN 1877 AND MAR 1877
+2 PLAC Farnham registration district, Surrey, England
+2 SOUR @S93@
+3 NOTE PROBABLE: George Edward Hamblin, Mar quarter 1877, Farnham, 2a/108. The only George Edward Hamblin birth indexed 1870-1885. Emily Hamblin was registered in the same district and quarter (2a/97); possibly a twin or relative, not established.
+1 NOTE FT-9 (2 Jan 2027): death CANDIDATE only, not published as his death: George E Hamblin, age 83, Dec quarter 1960, Surrey North Western, 5g/670 (@S93@). Age fits a birth in 1877 and the district fits the family, but no other detail
+2 CONC links him. The presumed-deceased marker is kept.
+1 NOTE 1881 census preview: George Edward Hamblin, born Surrey, living in Surrey, with a father, a mother and a sibling; names masked. 1939 Register preview: George E Hamblin, born 1877, Surrey. Parents not identified. FreeREG has no
+2 CONC Hamblin baptism transcribed for Surrey, Hampshire or Berkshire 1870-1882 in the searches tried (@S95@).
+1 SOUR @S93@
+1 SOUR @S95@
 0 @I230@ INDI
 1 NAME Elizabeth /Hamblin/
 2 GIVN Elizabeth
@@ -4336,6 +4402,21 @@
 2 SOUR @S89@
 1 NOTE RECORDS (2 Jan 2027): mother's maiden name Wild on Evelyn B Hamblin's 1920 birth. Probable marriage to George Edward Hamblin, Jun quarter 1903, Wandsworth (@S89@).
 1 SOUR @S89@
+1 BIRT
+2 DATE BET JUL 1879 AND SEP 1879
+2 PLAC Chertsey registration district, Surrey, England
+2 SOUR @S93@
+3 NOTE PROBABLE: Sep quarter 1879, Chertsey, 2a/54.
+1 BAPM
+2 DATE 3 AUG 1879
+2 PLAC St John the Baptist, Windlesham, Surrey, England
+2 SOUR @S92@
+3 NOTE PROBABLE: Elizabeth Mary WILD, father John (labourer), mother Elizabeth, abode Windlesham.
+1 FAMC @F101@
+1 NOTE FT-9 (2 Jan 2027): parents John Wild (@I232@) and Elizabeth Mepham (@I233@), probable, from her Windlesham baptism (@S92@). No death date is published; the presumed-deceased marker is kept.
+1 SOUR @S92@
+1 SOUR @S93@
+1 SOUR @S95@
 0 @F99@ FAM
 1 HUSB @I229@
 1 WIFE @I230@
@@ -4376,6 +4457,9 @@
 2 NOTE Mat, told 2 Jan 2027.
 1 SOUR @S89@
 1 SOUR @S90@
+1 NOTE FT-9 (2 Jan 2027): 1911 census index (public Ancestry preview, @S95@): Raymond Boalch, born about 1908, birthplace Paddington, London, residence Surrey. Supports the Paddington birth registration already on this record. Parents not
+2 CONC found: no other Boalch birth in Paddington 1903-1911, and no Boalch marriage in Paddington or the Surrey districts 1898-1907 in FreeBMD.
+1 SOUR @S95@
 0 @F100@ FAM
 1 HUSB @I231@
 1 WIFE @I124@
@@ -4399,4 +4483,122 @@
 1 TITL 1921 England Census index: Evelyn Hamblin, born 1920, Windlesham, Surrey (public Ancestry search preview)
 1 PUBL https://www.ancestry.co.uk/search/?name=Evelyn_Hamblin&birth=1920_england&birth_x=1-0-0
 1 NOTE Public search preview viewed without signing in, 2 Jan 2027. Only the indexed summary was visible: Evelyn Hamblin, birth 1920 Windlesham, Surrey, England; residence 1921 Surrey, England. Full household record not viewed.
+0 @I232@ INDI
+1 NAME John /Wild/
+2 GIVN John
+2 SURN Wild
+1 SEX M
+1 DEAT Y
+2 NOTE Presumed deceased (adult in 1873).
+1 OCCU Labourer
+2 DATE 1879
+2 SOUR @S92@
+1 OCCU Publican
+2 DATE 1881
+2 SOUR @S92@
+3 NOTE Occupation on the baptism of Thomas Wild, 22 Feb 1881, Windlesham; PROBABLE same John Wild.
+1 FAMS @F101@
+1 FAMS @F102@
+1 NOTE FT-9 (2 Jan 2027): father of Elizabeth Mary Wild (@I230@), PROBABLE, named on her baptism 3 Aug 1879, Windlesham (@S92@). Married Elizabeth Mepham, 21 Jun 1873, Windlesham (@S92@); FreeBMD marriage John Wild, Jun quarter 1873,
+2 CONC Chertsey, 2a/76. Married as a widower, Hannah Gosden, 22 Apr 1880, Windlesham, by licence (@S92@); FreeBMD Jun quarter 1880, Chertsey, 2a/67.
+1 SOUR @S92@
+1 SOUR @S93@
+0 @I233@ INDI
+1 NAME Elizabeth /Mepham/
+2 GIVN Elizabeth
+2 SURN Mepham
+1 NAME Elizabeth /Wild/
+2 GIVN Elizabeth
+2 SURN Wild
+2 TYPE married
+1 SEX F
+1 DEAT Y
+2 NOTE Presumed deceased. Probably died between Aug 1879 and Apr 1880, because John Wild remarried as a widower on 22 Apr 1880 (guess from the remarriage).
+1 FAMS @F101@
+1 NOTE FT-9 (2 Jan 2027): mother of Elizabeth Mary Wild (@I230@), PROBABLE. Named as Elizabeth, wife of John, on the baptism 3 Aug 1879 (@S92@).
+1 SOUR @S92@
+0 @I234@ INDI
+1 NAME Edward James /Wild/
+2 GIVN Edward James
+2 SURN Wild
+1 SEX M
+1 DEAT Y
+2 NOTE Presumed deceased (born 1877).
+1 BAPM
+2 DATE 5 AUG 1877
+2 PLAC St John the Baptist, Windlesham, Surrey, England
+2 SOUR @S92@
+3 NOTE Father John (labourer), mother Elizabeth.
+1 FAMC @F101@
+1 NOTE FT-9 (2 Jan 2027): probable brother of Elizabeth Mary Wild (@I230@), same parents and parish.
+1 SOUR @S92@
+0 @I235@ INDI
+1 NAME Hannah /Gosden/
+2 GIVN Hannah
+2 SURN Gosden
+1 SEX F
+1 DEAT Y
+2 NOTE Presumed deceased (adult in 1880).
+1 FAMS @F102@
+1 NOTE FT-9 (2 Jan 2027): second wife of John Wild (@I232@), married 22 Apr 1880, Windlesham (@S92@). Mother of Thomas Wild, baptised 22 Feb 1881, Windlesham, father John (publican) (@S92@). Stepmother of Elizabeth Mary Wild, probable.
+2 CONC Thomas is not added as a person.
+1 SOUR @S92@
+0 @F101@ FAM
+1 HUSB @I232@
+1 WIFE @I233@
+1 CHIL @I234@
+1 CHIL @I230@
+1 MARR
+2 DATE 21 JUN 1873
+2 PLAC Windlesham, Surrey, England
+2 SOUR @S92@
+3 NOTE PROBABLE: John Wild and Elizabeth Mepham, 21 Jun 1873, Windlesham. FreeBMD Jun quarter 1873, Chertsey, 2a/76.
+0 @F102@ FAM
+1 HUSB @I232@
+1 WIFE @I235@
+1 MARR
+2 DATE 22 APR 1880
+2 PLAC Windlesham, Surrey, England
+2 SOUR @S92@
+3 NOTE PROBABLE: John Wild, widower, and Hannah Gosden, 22 Apr 1880, Windlesham, by licence. FreeBMD Jun quarter 1880, Chertsey, 2a/67.
+0 @S92@ SOUR
+1 TITL FreeREG parish register transcripts: Windlesham, Surrey, Wild baptisms and marriages, 1873-1881
+1 PUBL https://www.freereg.org.uk/search_records/685833df865574d28303e326/elizabeth-mary-wild-baptism-surrey-windlesham-1879-08-03
+1 NOTE Accessed 2 Jan 2027. Baptism Elizabeth Mary WILD, 3 Aug 1879, father John (labourer), mother Elizabeth. Marriage 21 Jun 1873, John Wild and Elizabeth Mepham:
+2 CONC https://www.freereg.org.uk/search_records/68583500865574d283043027/john-wild-elizabeth-mepham-marriage-surrey-windlesham-1873-06-21 . Baptism Edward James WILD, 5 Aug 1877, father John, mother Elizabeth. Marriage John WILD, widower,
+2 CONC and Hannah GOSDEN, 22 Apr 1880. Baptism Thomas WILD, 22 Feb 1881, father John (publican), mother Hannah.
+0 @S93@ SOUR
+1 TITL FreeBMD index: Hamblin, Wild, Boalch, Hodges, Hall and Pamment entries, searched 2 Jan 2027 (FT-9)
+1 PUBL https://www.freebmd.org.uk/cgi/search.pl
+1 NOTE Births: George Edward Hamblin, Mar quarter 1877, Farnham, 2a/108; Elizabeth Mary Wild, Sep quarter 1879, Chertsey, 2a/54; Edgar Bertram Hodges, Jun quarter 1892, Brentford, 3a/119; Cecil Lander Hodges, Mar quarter 1891, Brentford,
+2 CONC 3a/115; Reginald Edward A Hall, Dec quarter 1901, Bury St Edmunds, 4a/944; Grace Florence Pamment, Dec quarter 1902, Bury St Edmunds, 4a/930. Deaths: George E Hamblin, 83, Dec quarter 1960, Surrey N.W., 5g/670, candidate only;
+2 CONC Arthur William Hodges, 44, Sep quarter 1906, Kingston, 2a/249. Marriages: John Wild, Jun quarter 1873, Chertsey, 2a/76; John Wild, Jun quarter 1880, Chertsey, 2a/67; Arthur William Hodges and Amelia Hill, Dec quarter 1886, Watford,
+2 CONC 3a/761; Reginald E A Hall and Grace F Pamment, Sep quarter 1929, Bury St Edmunds, 4a/2715; Frederick William Pamment and Phillis Louisa Wilson, Dec quarter 1899, Bury St Edmunds, 4a/1665; Elsie M Boalch and Arthur R Hall, Jun
+2 CONC quarter 1927, Chertsey, 2a/134.
+0 @S94@ SOUR
+1 TITL FreeREG parish register transcript: baptisms of Edgar Bertram Foster Hodges and Cecil Lander Hodges, 6 May 1894, St Giles, Mountnessing, Essex
+1 PUBL https://www.freereg.org.uk/search_records/628f9dfcf493fdc4f7a45d0d/edgar-bertram-foster-hodges-baptism-essex-mountnessing-1894-05-06
+1 NOTE Accessed 2 Jan 2027. Edgar: entry 4, father Arthur William Hodges, mortgage and insurance broker, mother Amelia, abode Mountnessing. Cecil: entry 3, birth date 17 Jan 1891, privately baptised 22 Feb 1891 at St Mary's Chiswick, same
+2 CONC parents: https://www.freereg.org.uk/search_records/628f9dfcf493fdc4f7a45d03/cecil-lander-havingal-hodges-baptism-essex-mountnessing-1894-05-06
+0 @S95@ SOUR
+1 TITL Census index previews, 1891-1939, public Ancestry search results viewed without signing in (FT-9, 2 Jan 2027)
+1 PUBL https://www.ancestry.co.uk/search/
+1 NOTE Only index columns were visible; household members' names are masked and record images were not viewed. Includes: 1911 George Edward Hamblin with spouse Elizabeth Mary, and Elizabeth Mary Hamblin with spouse George Edward; 1881
+2 CONC George Edward Hamblin, born Surrey; 1911 Raymond Boalch, born about 1908 Paddington, residence Surrey; 1891, 1901, 1911 and 1921 Amelia Hodges, born about 1861-1862; 1901 and 1911 Edith Kate Hall, spouse George, born about
+2 CONC 1864-1865, Suffolk; 1911 Frederick Pamment, spouse Phillis, born about 1878 Bury St Edmunds; 1921 Reginald E A Hall, born 1901 Bury St Edmunds.
+0 @S96@ SOUR
+1 TITL FreeBMD index: marriage of Edgar B F Hodges and Selina E Benifer, Dec quarter 1916, Fulham; birth of Selina Eliza Benifer, Sep quarter 1890, Freebridge Lynn
+1 PUBL https://www.freebmd.org.uk/cgi/search.pl
+1 NOTE Searched 2 Jan 2027. Marriage: Dec quarter 1916, Fulham, 1a/875, both parties. Birth: Sep quarter 1890, Freebridge Lynn, 4b/295. Ancestry preview, England and Wales Civil Registration Marriage Index 1916-2005: Edgar B F Hodges,
+2 CONC spouse Selina E Benifer, London.
+0 @S97@ SOUR
+1 TITL Family knowledge: Carol via Mat, 2 Jan 2027, about George Colman Stevens and his family
+1 NOTE Relayed 2 Jan 2027, about 6pm Perth time. George's parents were born in Chipman, New Brunswick (names not known). George did not serve in WWII; he worked in construction, driving a digger or a crane. Glenn was born in 1945 in
+2 CONC Windsor, Ontario. The family were Baptists.
+0 @S98@ SOUR
+1 TITL 1931 Census of Canada index, Stevens household, Chipman parish, New Brunswick (Ancestry preview and mesaieux index); Find a Grave memorials of Ronald Wiley Stevens (289004271) and Robert Bruce Stevens (296712066)
+1 PUBL https://www.findagrave.com/memorial/296712066/robert-bruce-stevens
+1 NOTE Viewed 2 Jan 2027. 1931 index: Bruce Stevens born about 1894, Ada Stevens about 1902, Ronald about 1920, George about 1921, Mary about 1922, Robert B about 1925, Chipman, New Brunswick; mesaieux lists Bruce Stevens and Ada Stevens,
+2 CONC Chipman (Paroisse), NB. Ronald Wiley Stevens memorial: https://www.findagrave.com/memorial/289004271/ronald-wiley-stevens . Robert Bruce Stevens obituary on his memorial names brothers Ronald and George and sister Mary. Census
+2 CONC images not viewed; relationships within the household masked.
 0 TRLR
