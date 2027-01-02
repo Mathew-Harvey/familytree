@@ -2381,11 +2381,13 @@
 1 NOTE ROUND 19 (9 Dec 2026): published on the website at Mat's request (he wants Carol's lineage on the site). PRESUMED DECEASED (guess): no death record found, but she is the mother of 
 2 CONC a woman born in the 1940s, so she would be about 100 or older; the death event below is a placeholder (Y, no date). Dates, places and her maiden name are unknown.
 0 @I125@ INDI
-1 NAME Edward /Hodges/
-2 GIVN Edward
+1 NAME Edgar Roland /Hodges/
+2 GIVN Edgar Roland
 2 SURN Hodges
 1 NICK Ed
 1 SEX M
+1 FAMC @F97@
+2 PEDI birth
 1 FAMS @F46@
 1 NOTE Carol's father, 'Ed' Hodges (Mat, told 9 Dec 2026; Edward is a guess for Ed). Dates and place not known. No obituary found in free sources (9 Dec 2026). The alternate spelling Hodg
 2 CONC ers was also tried. Living status was unknown when written; superseded by Round 19 (presumed deceased, public at Mat request).
@@ -2395,7 +2397,9 @@
 1 NOTE ROUND 19 (9 Dec 2026): published on the website at Mat's request. PRESUMED DECEASED (guess): no death record found, but he is the father of a woman born in the 1940s, so he would b
 2 CONC e about 100 or older; the death event below is a placeholder (Y, no date). Dates and places are unknown.
 1 NOTE A family photo (Mat, 10 Dec 2026) shows him as a young officer in army uniform and peaked cap, beside a remembrance poppy. Which army, and when, is not known.
-1 NOTE ROUND 21 (1 Jan 2027): possibly the same man as Edgar (@I227@), reported only in Carol's AI chat notes (@S74@). GUESS; kept as separate people because no record connects them.
+1 NOTE ROUND 21 (1 Jan 2027): possibly the same man as the son named Edgar in Carol's AI chat notes (@S74@). GUESS at that time; the two records were kept separate because no record connected them.
+1 NOTE CONFIRMED (Mat, told 2 Jan 2027): Carol's father Ed was Edgar Roland Hodges. The earlier 'Edward' was a guess and is withdrawn. The separate living record for that son was merged into this person.
+1 NOTE Parents Edgar Bertram Foster Hodges (@I224@) and Selina (@I225@): PROBABLE. Mat confirmed the name; the parent link comes from Carol's notes (@S74@).
 1 SOUR @S74@
 2 QUAY 0
 0 @F44@ FAM
@@ -4033,6 +4037,7 @@
 1 NOTE Family heirloom (GUESS, @S74@): a brooch with a portrait miniature of a five-year-old girl on the front and a hair-work fleur-de-lis on the back, said to have been mailed to Canada
 2 CONC . The AI's claims about who made it, whose hair it contains and its connection to Stowe are unverified.
 1 NOTE NOT LINKED to Carol or to Ed Hodges (@I125@): no record connecting this Manitoba family to Carol's parents has been found.
+1 NOTE LINKED 2 Jan 2027: Mat confirmed Carol's father was Edgar Roland Hodges (@I125@), son of this Edgar (probable). Edgar Bertram Foster Hodges is Carol's grandfather.
 1 SOUR @S74@
 2 QUAY 0
 1 SOUR @S75@
@@ -4125,19 +4130,13 @@
 2 QUAY 1
 1 NOTE FT-8 (2 Jan 2027): no free online index of Ontario births for 1919 was reachable. FamilySearch Ontario births stop at 1912, and the 1919 registrations are on Ancestry (paid) or by order from the Archives of Ontario. The Manitoba birth index (@S87@) has no Robert Hodges. Selina's maiden name is still unknown.
 1 SOUR @S87@
-0 @I227@ INDI
-1 NAME Edgar //
-2 GIVN Edgar
-1 SEX M
-1 FAMC @F97@
-2 PEDI birth
-1 NOTE Living
 0 @F97@ FAM
 1 HUSB @I224@
 1 WIFE @I225@
 1 CHIL @I226@
-1 CHIL @I227@
-1 NOTE Edgar Bertram Hodges and Selina Hodges of Isabella, Manitoba: parents of Robert Bertram Hodges, CONFIRMED (@S75@). Edgar (@I227@) as their son: GUESS (@S74@). Marriage date and place unknown.
+1 CHIL @I125@
+1 NOTE Edgar Bertram Hodges and Selina Hodges of Isabella, Manitoba: parents of Robert Bertram Hodges, CONFIRMED (@S75@). A son named Edgar was earlier recorded as a guess (@S74@).
+1 NOTE Edgar Roland Hodges (@I125@, Carol's father) as their son: PROBABLE (Mat confirmed the name 2 Jan 2027; parentage from Carol's notes @S74@). Marriage date and place unknown.
 1 SOUR @S75@
 0 @I228@ INDI
 1 NAME A /Hodges/
