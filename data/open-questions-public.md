@@ -494,3 +494,21 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 3. **Mary (@I239@):** living; details withheld.
 4. **Bert Hodges at sea:** family lore only; no crew list entry found.
 5. **Next free ids:** I241, F104, S103.
+
+## FT-9 round 2 (2 Jan 2027, from 6:44pm Perth time)
+- Bruce Stevens's parents are now linked as probable: William Benjamin Stephens and Rebecca McRae. A birth registration naming the parents would confirm it. Bruce's death and burial are still not found.
+- George Bishop's parents: candidate Burbage and Amelia Bishop, guess, not linked. Conflict: a compiled name George Everett Bishop probably belongs to a different man.
+- George Stevens and Ferne Glenn marriage: not found.
+- Bella Carlin's parents: candidate Patrick and Matilda Carlin of Saint John, guess, not linked.
+- Glenn line: Matthew and Isabella as parents of Joseph upgraded to probable. Isabella's birth year conflicts: 1816 on the memorial versus 1822-1823 in the census. Jennie Fulton's death year conflict, 1922 versus 1946, is unresolved.
+- Edgar Hodges: the 1901 census favours the English birth. The Aberdeen 1891 attestation entry is still a conflict, and the published birth stays the attestation. Amelia (@I257@) versus Mrs A. Hodges (@I228@): age conflict unresolved.
+- Paid records that would settle questions: Bruce's birth and death registrations; the George Stevens and Ferne Glenn marriage; the birth certificates of George Edward Hamblin, Raymond John Boalch and Edgar Hodges.
+
+## FT-9 round 2, later checks (2 Jan 2027, after 7pm Perth time)
+- **Wild line:** parents of John Wild (@I232@) now linked as probable: John and Mary (@I261@, @I262@). Conflict: the 1871 index gives the son John a birth year of 1845, against 1850-1851 in 1851 and 1861.
+- **Mepham line:** James and Jemima Mepham's own parents not found.
+- **Harveys before William (@I100@):** no baptism found. An earlier Adisham Harvey family is noted and not linked.
+- **Samuel Jenner (@I107@):** baptism still not found.
+- **Rhoda (@I121@):** birth parents still unknown.
+- **Millington (@I120@):** parents still unknown.
+- **Next free ids:** I263, F113, S109.

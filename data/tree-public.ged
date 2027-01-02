@@ -1709,6 +1709,9 @@
 1 FAMS @F31@
 1 NOTE Called Bella; also written Isabel, Isabelle, Isabell and 'Bella Isabel Carlen' in the Find a Grave notes. 'Bella (Carlin) Glenn' is named as Ferne's mother in the obituaries (CONFI
 2 CONC RMED). Her birth and death dates are probable (Find a Grave only). Her parents are not known (not found in free sources).
+1 NOTE FT-9 round 2 (2 Jan 2027): CANDIDATE parents, not linked (GUESS, leaning probable): Patrick Carlin, born about 1836-1841, and Matilda, born about 1853-1855, Saint John. 1891 Saint John: their household includes a Carlin born about
+2 CONC 1888; 1901: Patrick and Matilda with Dora and Isabell Carlin born 1887; 1911: Matilda Carlin born 1856 is listed directly after the household of Leslie and Bella Glenn in Sunbury and Queens (@S103@). Birth years 1887-1888 differ
+2 CONC from her memorial birth 13 Sep 1889. No birth record naming her parents was seen.
 0 @I83@ INDI
 1 NAME Joseph John Josiah /Glenn/
 2 GIVN Joseph John Josiah
@@ -1745,6 +1748,8 @@
 1 FAMS @F32@
 1 NOTE Mother of Leslie David Glenn: PROBABLE (Find a Grave family links only). Maiden name Fulton is from Find a Grave. Conflict: a separate Find a Grave memorial 'Janie Fulton Glenn' (1
 2 CONC 35936334), born 1849 and said to have died in the 1940s, may be the same woman or a duplicate; the death year differs (1922 vs the 1940s). Not resolved.
+1 NOTE FT-9 round 2 (2 Jan 2027): Find a Grave 135936334, Janie Fulton Glenn, 1849-1946, Red Bank Cemetery, wife of Josiah; Joseph's memorial reads husband of Janie / Jennie Fulton (@S105@). The conflict with the 1922 death date already on
+2 CONC this record is still not settled.
 0 @I85@ INDI
 1 NAME Matthew /Glenn/
 2 GIVN Matthew
@@ -1759,6 +1764,8 @@
 2 SOUR @S40@
 1 FAMS @F33@
 1 NOTE Father of Joseph John Josiah Glenn: GUESS-to-probable (single Find a Grave family link, no record seen). Verify in the 1851-1901 Chipman censuses (Library and Archives Canada; not reachable from this box).
+1 NOTE FT-9 round 2 (2 Jan 2027): 1871 and 1881 census indexes, and the 1911 Queens County index, support Matthew and Isabella as parents of Joseph (Josiah) and upgrade that link to PROBABLE (@S103@). Isabella's memorial says she was
+2 CONC daughter of John Whitney and Margaret, maiden name unconfirmed (@S105@); those parents are not added. Matthew's own parents not found. CONFLICT: Isabella's birth year is 1816 on the memorial and 1822-1823 in the census indexes.
 0 @I86@ INDI
 1 NAME Isabella /Whitney/
 2 GIVN Isabella
@@ -1778,6 +1785,8 @@
 2 SOUR @S40@
 1 FAMS @F33@
 1 NOTE Wife of Matthew Glenn; mother of Joseph John Josiah Glenn: GUESS-to-probable (Find a Grave family links only). Maiden name Whitney from Find a Grave.
+1 NOTE FT-9 round 2 (2 Jan 2027): census households of 1871, 1881 and 1911 support the family (@S103@). Find a Grave inscription gives her as wife of Matthew, aged 87; the note names her parents as John Whitney and Margaret, maiden name
+2 CONC unconfirmed (@S105@). Birth year conflict: 1816 on the memorial versus 1822-1823 in the census indexes. The birth already on this record is kept.
 0 @I87@ INDI
 1 NAME Cheryl //
 2 GIVN Cheryl
@@ -1982,6 +1991,9 @@
 1 WIFE @I86@
 1 CHIL @I83@
 1 NOTE Guess-to-probable (Find a Grave family links only). Joseph's sister per Find a Grave: Mary Jane Glenn Paschal (1846-1931); not added.
+1 CHIL @I259@
+1 CHIL @I260@
+1 NOTE FT-9 round 2 (2 Jan 2027): Mary Jane Glenn Paschal (@I259@) and Matthew David Glenn (@I260@) are now added as probable children. The earlier note that Mary Jane was not added is kept.
 0 @F34@ FAM
 1 WIFE @I87@
 1 CHIL @I88@
@@ -2032,6 +2044,8 @@
 2 NOTE Dad's chart: a shoemaker of Womenswold. Probable.
 1 NOTE Dad's chart (@S73@): 'from Adisham, died 16 March 1834 aged 60 years, a shoemaker of Womenswold, mar 1 May 1802' to Sarah Beer. The chart raises the 1802 marriage from guess to probable. The earlier notes that called the marriage a guess are kept.
 1 SOUR @S73@
+1 NOTE FT-9 round 2 (2 Jan 2027): FreeREG Kent, Harvey entries 1700-1839: no baptism of a William Harvey at Adisham or the neighbouring parishes in 1768-1782. Adisham has an earlier Harvey family: William baptised 8 Feb 1712/13, son of
+2 CONC John and Elizabeth. Those people are not linked. The Adisham baptisms of 1830 and 1832 belong to Henry Wise Harvey of Woodlands, a different family.
 0 @I101@ INDI
 1 NAME Sarah /Beer/
 2 GIVN Sarah
@@ -2143,6 +2157,8 @@
 2 CONC ish or nonconformist register outside the collection, or the 1871 census birthplace "St Stephens, Canterbury" is loose. His parents remain unknown. The Fanny Jenner family row CNMF
 2 CONC -TWN2 (father Samuel, mother Eliza Jenner) is in this set. Dead end on free sources; a Kent parish transcript for St Stephen (Hackington) and St Mildred, Canterbury would be the ne
 2 CONC xt place.
+1 NOTE FT-9 round 2 (2 Jan 2027): FreeREG Kent baptisms 1818-1828: no baptism of a Samuel Jenner. Census index previews: 1861 Kent, Samuel Jenner born 1822 Kent, spouse Alice; 1871 Kent, Samuel Jenner born 1823, spouse Grace E. Neither
+2 CONC preview shows his parents or birthplace. Parents still unknown.
 0 @I108@ INDI
 1 NAME Eliza /Jenner/
 2 GIVN Eliza
@@ -4200,6 +4216,13 @@
 2 CONC or 3 years (@S79@), which limits the time available for seafaring but does not rule out earlier voyages.
 1 SOUR @S102@
 2 NOTE Family lore only.
+1 FAMC @F111@
+2 PEDI birth
+2 NOTE PROBABLE parents: Arthur William Hodges and Amelia, named on the 1894 Mountnessing baptism; the 1901 census index lists Edgar B F Hodges, born about 1893, London, with Amelia, Arthur W and Cecil L H Hodges (@S106@).
+2 SOUR @S106@
+1 NOTE FT-9 round 2 (2 Jan 2027): the 1901 census index entry for Edgar B F Hodges, born about 1893, London, in the household of Arthur W and Amelia with brother Cecil L H, supports the English birth and the Mountnessing baptism. No Edgar
+2 CONC Hodges was found in the 1891 or 1901 Scottish census indexes. The Aberdeen 1891 birth on the attestation remains a CONFLICT. The published birth stays the attestation.
+1 SOUR @S106@
 0 @I225@ INDI
 1 NAME Selina /Hodges/
 2 GIVN Selina
@@ -4231,6 +4254,10 @@
 1 NOTE CONFLICT: the service file records Edgar as single/unmarried throughout, including a medical report about 1917, and the marriage was previously placed after July 1917. A Dec quarter 1916 marriage conflicts with that. He was in
 2 CONC England, in hospital, around 1916-1917, so a marriage then is possible. Not resolved.
 1 SOUR @S96@
+1 FAMC @F108@
+2 PEDI birth
+2 NOTE PROBABLE parents: Robert Benifer, born about 1868 Norfolk, and Jane, born about 1868 Norfolk, from the 1891 Norfolk and 1901 London census indexes (@S106@).
+2 SOUR @S106@
 0 @I226@ INDI
 1 NAME Robert Bertram /Hodges/
 2 GIVN Robert Bertram
@@ -4400,6 +4427,11 @@
 2 CONC Hamblin baptism transcribed for Surrey, Hampshire or Berkshire 1870-1882 in the searches tried (@S95@).
 1 SOUR @S93@
 1 SOUR @S95@
+1 FAMC @F110@
+2 PEDI birth
+2 NOTE PROBABLE parents: William Hamblin (indexed Hambling), born about 1848 Berkshire, and Mary, born about 1848 Berkshire, from the 1891 Surrey household (@S106@).
+2 SOUR @S106@
+2 SOUR @S107@
 0 @I230@ INDI
 1 NAME Elizabeth /Hamblin/
 2 GIVN Elizabeth
@@ -4481,6 +4513,11 @@
 1 NOTE FT-9 (2 Jan 2027): 1911 census index (public Ancestry preview, @S95@): Raymond Boalch, born about 1908, birthplace Paddington, London, residence Surrey. Supports the Paddington birth registration already on this record. Parents not
 2 CONC found: no other Boalch birth in Paddington 1903-1911, and no Boalch marriage in Paddington or the Surrey districts 1898-1907 in FreeBMD.
 1 SOUR @S95@
+1 FAMC @F107@
+2 PEDI birth
+2 NOTE PROBABLE parents: John George Boalch and Evelyn Alice Denyer, in whose Surrey household Raymond appears in 1911 and 1921 (@S106@). The earlier note that his parents were not found is kept.
+2 SOUR @S106@
+2 SOUR @S107@
 0 @F100@ FAM
 1 HUSB @I231@
 1 WIFE @I124@
@@ -4524,6 +4561,11 @@
 2 CONC Chertsey, 2a/76. Married as a widower, Hannah Gosden, 22 Apr 1880, Windlesham, by licence (@S92@); FreeBMD Jun quarter 1880, Chertsey, 2a/67.
 1 SOUR @S92@
 1 SOUR @S93@
+1 FAMC @F112@
+2 PEDI birth
+2 NOTE PROBABLE parents: John Wild (born about 1820, Windlesham) and Mary, from the 1851 and 1861 Windlesham census households with a son John born about 1850-1851 (@S108@). Candidate birth registration: John Wild, Sep quarter 1850,
+3 CONC Chertsey, 4/100. CONFLICT: the 1871 index gives a John Wild of Windlesham, son, born 1845.
+2 SOUR @S108@
 0 @I233@ INDI
 1 NAME Elizabeth /Mepham/
 2 GIVN Elizabeth
@@ -4538,6 +4580,10 @@
 1 FAMS @F101@
 1 NOTE FT-9 (2 Jan 2027): mother of Elizabeth Mary Wild (@I230@), PROBABLE. Named as Elizabeth, wife of John, on the baptism 3 Aug 1879 (@S92@).
 1 SOUR @S92@
+1 FAMC @F109@
+2 PEDI birth
+2 NOTE PROBABLE parents: James Mepham and Jemima, named on the baptism of Elizabeth Mepham, 30 Dec 1855, Windlesham (@S107@).
+2 SOUR @S107@
 0 @I234@ INDI
 1 NAME Edward James /Wild/
 2 GIVN Edward James
@@ -4654,6 +4700,12 @@
 2 CONC husband Bruce.
 1 SOUR @S98@
 1 SOUR @S99@
+1 FAMC @F104@
+2 PEDI birth
+2 NOTE PROBABLE son of William Benjamin Stephens and Rebecca McRae: he is in their 1901 and 1911 census households, and Find a Grave lists Robert Bruce Stephens as their last child. Relationship column masked; no birth record seen.
+2 SOUR @S103@
+2 SOUR @S105@
+1 NOTE FT-9 round 2 (2 Jan 2027): the earlier candidate parents, recorded above as a guess, are now linked as PROBABLE (@F104@). Death and burial of Bruce still not found.
 0 @I237@ INDI
 1 NAME Ada Pearl /Bishop/
 2 GIVN Ada Pearl
@@ -4688,6 +4740,11 @@
 1 SOUR @S99@
 1 SOUR @S100@
 1 SOUR @S101@
+1 FAMC @F105@
+2 PEDI birth
+2 NOTE Parents George Bishop and Martha Ann Drost, named on her birth registration (@S101@). PROBABLE. The earlier note that her parents were not added as people is kept; they are now @I243@ and @I244@.
+2 SOUR @S101@
+2 SOUR @S103@
 0 @I238@ INDI
 1 NAME Ronald Wiley /Stevens/
 2 GIVN Ronald Wiley
@@ -4789,4 +4846,540 @@
 0 @S102@ SOUR
 1 TITL Family lore: Carol via Mat, 2 Jan 2027, about Bert travelling to Egypt on clipper ships
 1 NOTE Carol via Mat, 2 Jan 2027: "Carol's grandfather Bert used to go to Egypt on clipper ships when he was a teenager."
+0 @I241@ INDI
+1 NAME William Benjamin /Stephens/
+2 GIVN William Benjamin
+2 SURN Stephens
+1 NAME William Benjamin /Stevens/
+2 GIVN William Benjamin
+2 SURN Stevens
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE 7 JUN 1847
+2 PLAC Salmon Creek, Chipman Parish, Queens County, New Brunswick, Canada
+2 SOUR @S105@
+1 DEAT
+2 DATE 31 AUG 1935
+2 SOUR @S105@
+1 BURI
+2 PLAC Red Bank Cemetery, Redbank, Queens County, New Brunswick, Canada
+2 SOUR @S105@
+1 FAMS @F104@
+1 NOTE Father of Bruce Stevens (@I236@): PROBABLE. Find a Grave lists his last child as Robert Bruce Stephens (@S100@, @S105@). The 1901 census index for Chipman lists Bruce Stephens, bor
+2 CONC n 1894, in the run of William and RebeccaStephens and their children, and the 1911 index lists Bruice Stephens, born 1895, directly after William and Rebecca (@S103@). The relation
+2 CONC ship column is masked and no birth record naming the parents has been seen, so this isnot confirmed. Parents of William, per Find a Grave: George T. Stephens and Margaret Porter (n
+2 CONC ot added).
+1 SOUR @S103@
+1 SOUR @S105@
+0 @I242@ INDI
+1 NAME Rebecca Susan /McRae/
+2 GIVN Rebecca Susan
+2 SURN McRae
+1 NAME Susan Rebecca /McRae/
+2 GIVN Susan Rebecca
+2 SURN McRae
+2 TYPE aka
+1 NAME Rebecca /Stephens/
+2 GIVN Rebecca
+2 SURN Stephens
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1852
+2 SOUR @S105@
+1 DEAT
+2 DATE 1938
+2 SOUR @S100@
+1 BURI
+2 PLAC Red Bank Cemetery, Redbank, Queens County, New Brunswick, Canada
+2 SOUR @S100@
+1 FAMS @F104@
+1 NOTE Mother of Bruce Stevens (@I236@): PROBABLE, same evidence as her husband (@S103@). Find a Grave gives her name as Susan Rebecca McRae; the earlier note used Rebecca Susan McRae. Ma
+2 CONC rried William Benjamin Stephens 24 Dec 1874, Salmon Creek (@S105@).
+1 SOUR @S103@
+0 @I243@ INDI
+1 NAME George /Bishop/
+2 GIVN George
+2 SURN Bishop
+1 SEX M
+1 BIRT
+2 DATE ABT 1864
+2 PLAC New Brunswick, Canada
+2 SOUR @S103@
+3 NOTE 1901 census index: George Bishop, born 1864; 1911: born 1865.
+1 DEAT Y
+2 NOTE Death not found. A compiled Ancestry profile gives George Everett Bishop 1865-1942 (low weight, @S105@).
+1 FAMS @F105@
+1 NOTE Father of Ada Pearl Bishop (@I237@): PROBABLE, named as George Bishop on her birth registration (@S101@), and Ada is in his household in 1911 (@S103@). Candidate parents (GUESS, no
+2 CONC t linked): Burbage (indexed Bentage) Bishop,born about 1835, and Amelia (Emelia M), born about 1838, whose 1881 household in Queens County includes George Bishop born 1865 (@S103@)
+2 CONC . CONFLICT: a compiled profile calls Ada's father George Everett Bishop, but Everett(Everitt) Bishop, born 1865, appears as a son of George and Bulah Bishop and was married to Lili
+2 CONC an May in 1891, before George married Martha Drost in 1893, so Everett is probably a different man (@S103@, @S105@).
+1 SOUR @S101@
+1 SOUR @S103@
+1 SOUR @S104@
+0 @I244@ INDI
+1 NAME Martha Ann /Drost/
+2 GIVN Martha Ann
+2 SURN Drost
+1 NAME Martha /Bishop/
+2 GIVN Martha
+2 SURN Bishop
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE ABT 1868
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S103@
+3 NOTE 1901 census index born 1868; 1911 born 1869. Compiled profile: 29 Feb 1869, Chipman (@S105@).
+1 DEAT Y
+2 NOTE Compiled profile only: died 27 Aug 1949, Ripples, Sunbury County (@S105@). Not verified.
+1 FAMS @F105@
+1 FAMC @F106@
+2 PEDI birth
+2 NOTE Parents PROBABLE: Martha A Drost, born about 1869, in the household of Edward J and Martha Drost, Queens County, 1881 and 1891 (@S103@).
+1 NOTE Mother of Ada Pearl Bishop (@I237@): PROBABLE, named as Martha Ann Drost on Ada's birth registration (@S101@) and on the birth of Wesley Earl Bishop, 18 Jan 1899, Chipman (@S104@).
+1 SOUR @S101@
+1 SOUR @S103@
+0 @I245@ INDI
+1 NAME Edward J /Drost/
+2 GIVN Edward J
+2 SURN Drost
+1 SEX M
+1 BIRT
+2 DATE ABT 1845
+2 SOUR @S103@
+1 DEAT Y
+1 FAMS @F106@
+1 NOTE Father of Martha Ann Drost (@I244@): PROBABLE, from the 1881 and 1891 census households in Queens County, where Martha (A) Drost born 1869 is listed with Edward and Martha Drost (@
+2 CONC S103@). In 1901 Edward and Martha Drost livednext to George and Martha Bishop (@S103@).
+1 SOUR @S103@
+0 @I246@ INDI
+1 NAME Martha /Drost/
+2 GIVN Martha
+2 SURN Drost
+1 SEX F
+1 BIRT
+2 DATE ABT 1844
+2 SOUR @S103@
+1 DEAT Y
+1 FAMS @F106@
+1 NOTE Mother of Martha Ann Drost (@I244@): PROBABLE, same census households (@S103@). Maiden name not found.
+1 SOUR @S103@
+0 @I247@ INDI
+1 NAME John George /Boalch/
+2 GIVN John George
+2 SURN Boalch
+1 SEX M
+1 BIRT
+2 DATE ABT 1876
+2 SOUR @S106@
+1 DEAT Y
+1 FAMS @F107@
+1 NOTE Father of Raymond John Boalch (@I231@): PROBABLE. In 1911 John Boalch (spouse Evelyn) and in 1921 John George Boalch (spouse Evelyn) head the Surrey household that includes Raymond
+2 CONC  (@S106@). Married Evelyn Alice Denyer, Marquarter 1902, Guildford, 2a/141: PROBABLE (@S107@).
+1 SOUR @S106@
+1 SOUR @S107@
+0 @I248@ INDI
+1 NAME Evelyn Alice /Denyer/
+2 GIVN Evelyn Alice
+2 SURN Denyer
+1 NAME Evelyn /Boalch/
+2 GIVN Evelyn
+2 SURN Boalch
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE ABT 1880
+2 SOUR @S106@
+1 DEAT Y
+1 FAMS @F107@
+1 NOTE Mother of Raymond John Boalch (@I231@): PROBABLE, same households (@S106@). Maiden name Denyer PROBABLE from the 1902 Guildford marriage index page shared with John George Boalch (
+2 CONC @S107@). Not the same person as Raymond's wifeEvelyn B (Hamblin) Boalch.
+1 SOUR @S106@
+1 SOUR @S107@
+0 @I249@ INDI
+1 NAME Elsie /Boalch/
+2 GIVN Elsie
+2 SURN Boalch
+1 SEX F
+1 BIRT
+2 DATE ABT 1903
+2 SOUR @S106@
+1 DEAT Y
+1 FAMC @F107@
+2 PEDI birth
+2 NOTE Probable daughter of John and Evelyn, listed in their 1911 household.
+1 NOTE Probable sister of Raymond John Boalch. Candidate birth: Elsie May Boalch, Dec quarter 1902, Horsham, 2b/307 (@S107@).
+0 @I250@ INDI
+1 NAME Robert /Benifer/
+2 GIVN Robert
+2 SURN Benifer
+1 SEX M
+1 BIRT
+2 DATE ABT 1868
+2 PLAC Norfolk, England
+2 SOUR @S106@
+1 DEAT Y
+1 FAMS @F108@
+1 NOTE Father of Selina Eliza Benifer (@I225@): PROBABLE. 1891 Norfolk: Robert and Jane Benefer with Seleana born 1890; 1901 London: Robert Benifer spouse Jane, with Selina E Benifer born
+2 CONC  about 1891 (@S106@). Candidate marriage: RobertBenifer, Mar quarter 1890, Freebridge Lynn, 4b/459 (@S107@).
+1 SOUR @S106@
+0 @I251@ INDI
+1 NAME Jane /Benifer/
+2 GIVN Jane
+2 SURN Benifer
+1 SEX F
+1 BIRT
+2 DATE ABT 1868
+2 PLAC Norfolk, England
+2 SOUR @S106@
+1 DEAT Y
+1 FAMS @F108@
+1 NOTE Mother of Selina Eliza Benifer (@I225@): PROBABLE, same households (@S106@). Maiden name not found.
+1 SOUR @S106@
+0 @I252@ INDI
+1 NAME James /Mepham/
+2 GIVN James
+2 SURN Mepham
+1 SEX M
+1 DEAT Y
+1 FAMS @F109@
+1 BIRT
+2 DATE ABT 1827
+2 PLAC Windlesham, Surrey, England
+2 SOUR @S108@
+1 NOTE Father of Elizabeth Mepham (@I233@): PROBABLE. Named, labourer (brickmaker in 1852), on the baptism of Elizabeth Mepham, 30 Dec 1855, Windlesham (@S107@).
+1 NOTE Candidate marriages: James Mepham, Chertsey district, Jun quarter 1848 (4/61) or Jun quarter 1850 (4/71); spouses not shown (@S108@). His own parents not found.
+1 SOUR @S108@
+1 SOUR @S107@
+0 @I253@ INDI
+1 NAME Jemima /Mepham/
+2 GIVN Jemima
+2 SURN Mepham
+1 SEX F
+1 DEAT Y
+1 FAMS @F109@
+1 BIRT
+2 DATE ABT 1829
+2 PLAC Surrey, England
+2 SOUR @S108@
+3 NOTE 1851 index about 1829, 1861 index 1830 Surrey, 1871 index 1828.
+1 NOTE Mother of Elizabeth Mepham (@I233@): PROBABLE, named on the 1855 Windlesham baptism (@S107@). Maiden name not found.
+1 NOTE FT-9 round 2 (2 Jan 2027); Jun quarter 1848, Chertsey, 4/61, the same page as James Mepham's marriage that quarter, is indexed under the surname STEVENS (@S108@). Maiden name Stevens: guess only.
+1 SOUR @S108@
+1 SOUR @S107@
+0 @I254@ INDI
+1 NAME William /Hamblin/
+2 GIVN William
+2 SURN Hamblin
+1 NAME William /Hambling/
+2 GIVN William
+2 SURN Hambling
+2 TYPE aka
+1 SEX M
+1 BIRT
+2 DATE ABT 1848
+2 PLAC Berkshire, England
+2 SOUR @S106@
+1 DEAT Y
+1 FAMS @F110@
+1 NOTE Father of George Edward Hamblin (@I229@): PROBABLE. 1891 census index, Surrey: William and Mary Hambling with George born 1877 Surrey and siblings whose births match Farnham distri
+2 CONC ct registrations, including George EdwardHamblin, Mar quarter 1877, Farnham (@S106@, @S107@). Parents' names are masked in the 1881 preview noted earlier, which gave a 7-letter fat
+2 CONC her's name, consistent with William.
+1 SOUR @S106@
+0 @I255@ INDI
+1 NAME Mary /Hamblin/
+2 GIVN Mary
+2 SURN Hamblin
+1 SEX F
+1 BIRT
+2 DATE ABT 1848
+2 PLAC Berkshire, England
+2 SOUR @S106@
+3 NOTE 1891 index born 1849; 1901 index born about 1847.
+1 DEAT Y
+1 FAMS @F110@
+1 NOTE Mother of George Edward Hamblin (@I229@): PROBABLE, same household (@S106@). Maiden name not found.
+1 SOUR @S106@
+0 @I256@ INDI
+1 NAME Arthur William /Hodges/
+2 GIVN Arthur William
+2 SURN Hodges
+1 SEX M
+1 BIRT
+2 DATE ABT 1863
+2 PLAC London, England
+2 SOUR @S106@
+1 DEAT Y
+2 NOTE Candidate death: Arthur William Hodges, age 44, Sep quarter 1906, Kingston, 2a/249 (@S93@); not confirmed.
+1 OCCU Mortgage and insurance broker
+2 SOUR @S94@
+1 FAMS @F111@
+1 NOTE Father of Edgar Bertram Foster Hodges (@I224@): PROBABLE, named on the 1894 Mountnessing baptism (@S94@). 1891 census index: Arthur W Hodges with Amelia and Frederick A R; 1901: Ar
+2 CONC thur W Hodges spouse Amelia, with Cecil L H andEdgar B F Hodges (@S106@). Probable marriage: Arthur William Hodges and Amelia Hill, Dec quarter 1886, Watford, 3a/761 (@S93@). CONFL
+2 CONC ICT: Edgar's 1914 attestation names Charles Hodges of Ontario as next of kin, not Arthur.
+1 SOUR @S94@
+1 SOUR @S106@
+0 @I257@ INDI
+1 NAME Amelia /Hodges/
+2 GIVN Amelia
+2 SURN Hodges
+1 SEX F
+1 BIRT
+2 DATE ABT 1862
+2 PLAC Surrey, England
+2 SOUR @S106@
+1 DEAT Y
+1 FAMS @F111@
+1 NOTE Mother of Edgar Bertram Foster Hodges (@I224@): PROBABLE, named Amelia on the 1894 Mountnessing baptism (@S94@), and in 1901 with Cecil L H and Edgar B F Hodges (@S106@). Maiden na
+2 CONC me probably Hill (@S93@). Probably the 'Mrs A.Hodges' (@I228@) named in Edgar's service file, but NOT merged: the service file gives her age as 65 about 1917 (born about 1852), aga
+2 CONC inst about 1861-1862 in the census. That conflict is unresolved.
+1 SOUR @S94@
+1 SOUR @S106@
+0 @I258@ INDI
+1 NAME Cecil Lander /Hodges/
+2 GIVN Cecil Lander
+2 SURN Hodges
+1 SEX M
+1 BIRT
+2 DATE 17 JAN 1891
+2 SOUR @S94@
+1 DEAT Y
+1 FAMC @F111@
+2 PEDI birth
+1 NOTE Brother of Edgar, baptised with him 6 May 1894, Mountnessing (@S94@). 1901 census index: Cecil L H Hodges, born about 1891, with Edgar B F Hodges (@S106@).
+0 @I259@ INDI
+1 NAME Mary Jane /Glenn/
+2 GIVN Mary Jane
+2 SURN Glenn
+1 NAME Mary Jane /Paschal/
+2 GIVN Mary Jane
+2 SURN Paschal
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 1846
+2 SOUR @S105@
+1 DEAT
+2 DATE 1931
+2 SOUR @S105@
+1 FAMC @F33@
+2 PEDI birth
+2 NOTE Probable daughter of Matthew and Isabella Glenn (Find a Grave family links).
+1 NOTE Sister of Joseph John Josiah Glenn (@I83@), probable (@S105@).
+0 @I260@ INDI
+1 NAME Matthew David /Glenn/
+2 GIVN Matthew David
+2 SURN Glenn
+1 SEX M
+1 BIRT
+2 DATE 1852
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S105@
+1 DEAT
+2 DATE JUN 1935
+2 PLAC Salmon Creek, Queens County, New Brunswick, Canada
+2 SOUR @S105@
+3 NOTE Day conflict: 19 Jun 1935 (Find a Grave) vs 15 Jun 1935 (WikiTree).
+1 BURI
+2 PLAC First Chipman United Baptist Cemetery, Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S105@
+1 FAMC @F33@
+2 PEDI birth
+2 NOTE Probable son of Matthew and Isabella: Find a Grave links, and a younger Mathew in their 1871 and 1881 households (@S103@).
+1 NOTE Brother of Joseph John Josiah Glenn (@I83@), probable. Married 14 Sep 1892 Phoebe Ann Brown (@S105@).
+0 @I261@ INDI
+1 NAME John /Wild/
+2 GIVN John
+2 SURN Wild
+1 SEX M
+1 BIRT
+2 DATE ABT 1820
+2 PLAC Windlesham, Surrey, England
+2 SOUR @S108@
+3 NOTE 1851 index about 1821, 1861 index 1820, 1871 index 1817.
+1 DEAT Y
+1 OCCU Labourer
+2 SOUR @S108@
+1 FAMS @F112@
+1 NOTE Father of John Wild (@I232@): PROBABLE. 1851 and 1861 Windlesham census index: John Wild (born Windlesham) and wife Mary with a son John born about 1850-1851, Windlesham, whose age
+2 CONC  fits John Wild aged 23 at his 1873 marriage (@S108@). Married Mary Godfrey, 24 Dec 1846, Windlesham: probable, same couple (guess on the identification of the bride with the Mary 
+2 CONC of the census). CONFLICT: the 1871 index gives the son John a birth year of 1845.
+1 SOUR @S108@
+0 @I262@ INDI
+1 NAME Mary /Wild/
+2 GIVN Mary
+2 SURN Wild
+1 NAME Mary /Godfrey/
+2 GIVN Mary
+2 SURN Godfrey
+2 TYPE aka
+1 SEX F
+1 BIRT
+2 DATE ABT 1827
+2 PLAC Middlesex, England
+2 SOUR @S108@
+3 NOTE Birthplace Middlesex in the 1861 index.
+1 DEAT Y
+1 FAMS @F112@
+1 NOTE Mother of John Wild (@I232@): PROBABLE, wife Mary in the 1851 and 1861 Windlesham households (@S108@). Maiden name Godfrey: guess, from the 1846 Windlesham marriage of John Wild and Mary Godfrey.
+1 SOUR @S108@
+0 @F104@ FAM
+1 HUSB @I241@
+1 WIFE @I242@
+1 CHIL @I236@
+1 MARR
+2 DATE 24 DEC 1874
+2 PLAC Salmon Creek, Queens County, New Brunswick, Canada
+2 SOUR @S105@
+1 NOTE Bruce as their son: PROBABLE (1901 and 1911 census households, Find a Grave list of children). Not confirmed by a birth record.
+1 SOUR @S103@
+1 SOUR @S105@
+0 @F105@ FAM
+1 HUSB @I243@
+1 WIFE @I244@
+1 CHIL @I237@
+1 MARR
+2 DATE 2 NOV 1893
+2 PLAC Queens County, New Brunswick, Canada
+2 SOUR @S104@
+1 NOTE Children in the census households: Henry (1893), Mabel (1895), Wesley (1899), Ada (1901), Alberta (1905) (@S103@).
+1 SOUR @S101@
+1 SOUR @S103@
+0 @F106@ FAM
+1 HUSB @I245@
+1 WIFE @I246@
+1 CHIL @I244@
+1 SOUR @S103@
+0 @F107@ FAM
+1 HUSB @I247@
+1 WIFE @I248@
+1 CHIL @I249@
+1 CHIL @I231@
+1 MARR
+2 DATE 1902
+2 PLAC Guildford registration district, Surrey, England
+2 SOUR @S107@
+3 NOTE Mar quarter 1902, Guildford, 2a/141.
+1 SOUR @S106@
+0 @F108@ FAM
+1 HUSB @I250@
+1 WIFE @I251@
+1 CHIL @I225@
+1 MARR
+2 DATE 1890
+2 PLAC Freebridge Lynn registration district, Norfolk, England
+2 SOUR @S107@
+3 NOTE Candidate: Robert Benifer, Mar quarter 1890, 4b/459; spouse not seen.
+1 SOUR @S106@
+0 @F109@ FAM
+1 HUSB @I252@
+1 WIFE @I253@
+1 CHIL @I233@
+1 SOUR @S107@
+0 @F110@ FAM
+1 HUSB @I254@
+1 WIFE @I255@
+1 CHIL @I229@
+1 SOUR @S106@
+0 @F111@ FAM
+1 HUSB @I256@
+1 WIFE @I257@
+1 CHIL @I258@
+1 CHIL @I224@
+1 MARR
+2 DATE 1886
+2 PLAC Watford registration district, Hertfordshire, England
+2 SOUR @S93@
+3 NOTE Probable: Dec quarter 1886, Watford, 3a/761.
+1 SOUR @S94@
+1 SOUR @S106@
+0 @F112@ FAM
+1 HUSB @I261@
+1 WIFE @I262@
+1 CHIL @I232@
+1 MARR
+2 DATE 24 DEC 1846
+2 PLAC St John the Baptist, Windlesham, Surrey, England
+2 SOUR @S108@
+3 NOTE Probable marriage of this couple.
+1 NOTE Children in the census households: Mary (about 1846), Ann (about 1847), Eliza (1849, baptised with Mary and Ann 27 May 1849), John (about 1850) (@S108@).
+1 SOUR @S108@
+0 @S103@ SOUR
+1 TITL Canadian census index previews, 1871-1911: Stephens, Bishop, Drost, Glenn and Carlin households in New Brunswick (public Ancestry search results, viewed without signing in)
+1 PUBL https://www.ancestry.ca/search/collections/8826/?name=_Bishop&count=50&keyword=Chipman
+1 NOTE Viewed 2 Jan 2027. Relationship columns and some birthplaces are masked in the free previews; household membership is inferred from consecutive record numbers and the spouse/relative fields.
+1 NOTE 1901 Chipman: William Stephens 1847 and Rebecca 1852 with Maggie 1880, George 1876, Hellen 1884, Barak 1885, Annie 1891, Nellie 1892 and Bruce Stephens 1894 (records 10661183-10661
+2 CONC 191). 1911 Sunbury and Queens: William Stephens1847 (3448119), Rebecca 1852 spouse William (3448120), Bruice Stephens 1895 (3448121).
+1 NOTE 1901 Chipman: George Bishop 1864 spouse Martha (10661515), Martha Bishop 1868 spouse George (10661516), Heney 1893, Mable 1895, Wesley 1899; next door Edward Drost 1845 spouse Mart
+2 CONC ha, Martha Drost 1844, Robert Drost 1880(10661512-10661514). 1911: George Bishop 1865 spouse Martha, Martha 1869, Henry 1893, Mabel 1895, Wesley 1899, Ada 1901, Alberta 1905 (34483
+2 CONC 74-3448380).
+1 NOTE 1881 Queens County: Bentage (Burbage) Bishop 1835, Amelia 1838, Samuel 1859, Esther 1861, Henry L. 1863, George 1865, Asoh 1867, Robert 1869, Victoria 1871, Rebecca 1873, Mary F. 1
+2 CONC 877, Matilda 1880 (2260475-2260486). 1891Queens: Burbage Bishop spouse Emelia M, George about 1866, Archibald about 1868 (1153869-1153872). 1881 Queens: George Bishop 1830 and Bula
+2 CONC h 1832 with Ernst 1865 (2260430-2260439); 1871 Queens: Buler Bishop, Everitt 1865(1019386-1019391); 1891 Queens: Everitt Bishop about 1864 spouse Lilian May (1139174-1139175).
+1 NOTE 1881 Queens: Edward Drost 1845, Martha 1846, Martha 1869, James H. 1871, Delila F. 1873, William 1875, John W. 1879, Robert 1880 (2261100-2261107). 1891 Queens: Edward J Drost spou
+2 CONC se Martha, Martha A Drost about 1869 andsiblings (1155882-1155888).
+1 NOTE Glenn: 1871 Queens Mathew Glenn 1817, Isabella 1822, Josiah 1850, Mathew 1853 (3104899-3104902); 1881 Queens Mathew Glen 1815, Isabella 1823, Josiah 1851, Mathew 1855 (2262058-2262
+2 CONC 061); 1911 Sunbury and Queens Marthan Glann 1852spouse Gerbe (Phoebe), Marthan Glann 1816, and children (3447773-3447784).
+1 NOTE Carlin: 1891 Saint John Patrick Carlin about 1841 spouse Matilda, Matilda about 1855, John H., Marie M, Edmund, Maud, Dora, "Be?la" Carlin about 1888, Daisy about 1889 (1228921-122
+2 CONC 8931); 1901 Patrick Carlin 1836 spouse Matilda,Matilda 1853, Dora 1880, Isabell Carlin 1887 (10922418-10922421); 1911 Sunbury and Queens Loulie Glean 1883 spouse Bella, Bella Glean
+2 CONC  1888, Bernie 1908, Holly 1910 (3448847-3448850), followed by Matilan Carline 1856 (3448851).
+0 @S104@ SOUR
+1 TITL Provincial Archives of New Brunswick vital statistics indexes: marriage of George Bishop and Martha A. Drost, 2 Nov 1893, Queens County (RS141B7-14261); birth of Wesley Earl Bishop, 18 Jan 1899, Chipman (RS141A1b-3205)
+1 PUBL https://archives.gnb.ca/en-ca/vital-statistics/marriage/141b7/e8faf452-e5bc-4890-ba72-01d2e4855edb
+1 NOTE Viewed 2 Jan 2027. Marriage index: BISHOP, GEORGE, spouse DROST, MARTHA A., 1893-11-02, county QUEENS, microfilm F14887. Birth index:https://archives.gnb.ca/en-ca/vital-statistics/
+2 CONC birth/141a1b/b2d9336a-35bc-4262-9417-8632c2b08538 : BISHOP, WESLEY EARL, 1899-01-18, CHIPMAN, QUEENS, father BISHOP, GEORGE, mother DROST, MARTHA ANN.
+0 @S105@ SOUR
+1 TITL Find a Grave memorials: William Benjamin Stephens (136304717), Isabella Whitney Glenn (209334976), Matthew David Glenn (209334890), Joseph John Josiah Glenn (136453572), Janie Fult
+2 CONC on Glenn (135936334), Isobel "Bella" CarlinGlenn (136453153); WikiTree Glenn-5392; Ancestry compiled profile of Martha Ann Drost
+1 PUBL https://www.findagrave.com/memorial/209334976/isabella-whitney-glenn
+1 NOTE Viewed 2 Jan 2027. William Benjamin Stephens: born 7 Jun 1847 Salmon Creek, died 31 Aug 1935, Red Bank Cemetery, son of George T. Stephens and Margaret Porter childreninclude Rober
+2 CONC t Bruce Stephens. https://www.findagrave.com/memorial/136304717/william-benjamin-stephens
+1 NOTE Isabella Whitney Glenn: 1816 Nova Scotia - 22 Jan 1903 Chipman, First Chipman United Baptist Cemetery, inscription "W/o Matthew 87 Years"; note "D/O John Whitney - mother Margaret.
+2 CONC  Maiden name unknown/unconfirmed"; children MaryJane Glenn Paschal 1846-1931, Joseph John Josiah Glenn 1849-1929
+1 NOTE parents linked Matthew and Isabella.
+1 NOTE Joseph John Josiah Glenn memorial note: "H/O Janie / Jennie Fulton", "S/O Matthew Glenn Isabella Whitney". Janie Fulton Glenn 135936334: 1849-1946, "w/o Josiah".
+1 NOTE Ancestry compiled profile (user trees, low weight): https://www.ancestry.co.uk/genealogy/records/martha-ann-drost-24-6181mk : Martha Ann Drost born 29 Feb 1869 Chipman, died 27 Aug
+2 CONC  1949 Ripples, Sunbury County, married GeorgeEverett Bishop 1865-1942
+0 @S106@ SOUR
+1 TITL England census index previews 1891-1939 and FreeBMD index: Hamblin, Boalch, Benifer and Hodges households (public Ancestry search results, viewed without signing in)
+1 PUBL https://www.ancestry.co.uk/search/collections/6598/?name=_Hambling&count=50&residence=_surrey-england
+1 NOTE Viewed 2 Jan 2027. 1891 Surrey: William Hambling 1848 Berkshire spouse Mary, Mary 1849 Berkshire, Annie 1872, Bertie 1875, George Hambling 1877 Surrey, Fred 1879, Kate 1880, Alice 
+2 CONC 1883, Agness 1885 (records 18077410-18077418),Flo 1887 (18077503). 1901 Surrey: William Hamblin about 1848 spouse Mary, Mary about 1847, Alice, Agnes, Florence (4607876-4607880).
+1 NOTE Boalch: 1911 Surrey John Boalch about 1876 spouse Evelyn (41699619), Evelyn about 1880 spouse John (41699620), Elsie about 1903 (41699621), Raymond about 1908 (41699622). 1921 Surr
+2 CONC ey: John George Boalch about 1876 relativesEvelyn (6179902), Evelyn about 1881 (6179903), Raymond about 1907 (6179904). 1939 Surrey: Raymond J Boalch born 1908, inferred relative E
+2 CONC velyn B. (244358), with Evelyn B. Boalch born 1919 (244359), probably his wife Evelyn BHamblin.
+1 NOTE Benifer: 1891 Norfolk Jane Benefer 1868 relatives Robert, Seleana Benefer 1890, Robert Benefer 1868 relatives Jane (23161516-23161620). 1901 London: Robert Benifer about 1868 spous
+2 CONC e Jane (4368143), Jane about 1868 spouse Robert(4368144), Selina E Benifer about 1891 (4368145), James R about 1895 (4368147).
+1 NOTE Hodges: 1891 Middlesex Arthur W Hodges 1863 London, relatives Amelia, Frederick A R (24581389); Amelia Hodges 1862 Surrey, relatives Arthur W, Frederick A R (24582158); Cecil L Hod
+2 CONC ges 1891 Middlesex (24582091). 1901 London:Arthur W Hodges spouse Amelia (371906), Amelia spouse Arthur W about 1862 (371907), Cecil L H Hodges about 1891 (371909), Edgar B F Hodge
+2 CONC s about 1893 (371910). 1911 London Amelia Hodges about 1862 (3845665); 1921 London AmeliaHodges about 1861, head (551632). Scottish census indexes 1891 and 1901: no Edgar Hodges fo
+2 CONC und.
+0 @S107@ SOUR
+1 TITL FreeBMD index: Boalch marriage 1902 and births; Benifer marriage 1890 and birth 1890; Hamblin births, Farnham district; FreeREG Windlesham baptisms of Elizabeth Mepham (1855) and Eliza Jane Mepham (1852)
+1 PUBL https://www.freebmd.org.uk/cgi/search.pl
+1 NOTE Searched 2 Jan 2027. Marriages Mar quarter 1902, Guildford, 2a/141: Boalch, John George and Denyer, Evelyn Alice (same page). Births: Elsie May Boalch, Dec quarter 1902, Horsham, 2
+2 CONC b/307; Raymond John Boalch, Dec quarter 1907,Paddington, 1a/72a.
+1 NOTE Marriages Mar quarter 1890, Freebridge Lynn, 4b/459: Benifer, Robert (spouse not shown in this search). Births Sep quarter 1890, Freebridge Lynn, 4b/295: Selina Eliza Benifer.
+1 NOTE Births, Farnham district: Emily Hamblin Mar quarter 1877 2a/97; George Edward Hamblin Mar quarter 1877 2a/108; Frederick John Hamblin Mar quarter 1879 2a/104; Beatrice Kate Hamblin
+2 CONC  Mar quarter 1881; Alice Louisa Hamblin Decquarter 1882 2a/100; Agnes Ellen Hamblin Jun quarter 1885 2a/96; Eliza Florence Hamblin Jun quarter 1887 2a/109.
+1 NOTE FreeREG: Elizabeth MEPHAM, baptism 30 Dec 1855, St John the Baptist, Windlesham, father James (labourer), mother Jemima, abode Windlesham:https://www.freereg.org.uk/search_records/
+2 CONC 685833ab865574d28303ce32/elizabeth-mepham-baptism-surrey-windlesham-1855-12-30 . Eliza Jane MEPHAM, baptism 29 Aug 1852, same church, father James (brickmaker), mother Jemima:https
+2 CONC ://www.freereg.org.uk/search_records/685833a4865574d28303cb9c/eliza-jane-mepham-baptism-surrey-windlesham-1852-08-29 .
+0 @S108@ SOUR
+1 TITL FreeREG Windlesham parish transcripts and England census index previews 1851-1871: Wild and Mepham households; FreeBMD births and marriages, Chertsey district
+1 PUBL https://www.freereg.org.uk/ ; https://www.ancestry.co.uk/search/collections/8860/ ; https://www.freebmd.org.uk/cgi/search.pl
+1 NOTE Viewed 2 Jan 2027. FreeREG Windlesham, St John the Baptist: marriage 24 Dec 1846, John WILD (labourer, Bagshot) and Mary GODFREY (servant, Bagshot), by banns: https://www.freereg.o
+2 CONC rg.uk/search_records/685834eb865574d2830429cd/john-wild-mary-godfrey-marriage-surrey-windlesham-1846-12-24 . Baptisms 27 May 1849 of Eliza, Mary and Ann WILD, father John (labourer
+2 CONC ), mother Mary: https://www.freereg.org.uk/search_records/685833a0865574d28303c92f/eliza-wild-baptism-surrey-windlesham-1849-05-27 .
+1 NOTE Census index previews (public Ancestry search results, viewed without signing in). 1851 Windlesham: John Wild about 1821 Windlesham spouse Mary (1175424), Mary about 1827 spouse Jo
+2 CONC hn (1175425), Mary about 1846 (1175426), Ann about 1847 (1175427), Eliza about 1849 (1175428), John about 1850 Windlesham (1175429). 1861 Windlesham: John Wild 1820 spouse Mary (67
+2 CONC 43100), Mary 1827 Middlesex spouse John (6743101), Mary 1845 (6743102), Eliza 1849 (6743103), John 1851 Windlesham (6743104).
+1 NOTE 1871 Windlesham: John Wild 1817 Windlesham (6016081), John Wild 1845 Windlesham, relative given name (6016082). The 1845 birth year conflicts with 1850-1851 in 1851 and 1861 and with age 23 at the 1873 marriage.
+1 NOTE Mepham census index previews: 1851 Surrey James Mepham about 1827 Windlesham spouse Jemima (1172638), Jemima about 1829 spouse James (1172639), Emma about 1851 (1172640). 1861 Wind
+2 CONC lesham: James Mepham 1828 spouse Jemima (6743177), Jemima 1830 Surrey (6743178), Emma 1851, Eliza 1853, Elizebeth 1856 Windlesham (6743177-6743181). 1871 Windlesham: James Mepham 1
+2 CONC 827 spouse Jemina (13338714), Jemina 1828 (13338715), Elizabeth Mepham 1855 Windlesham (13338716).
+1 NOTE FreeBMD: births Sep quarter 1850, Chertsey, 4/100, Wild, John; Dec quarter 1855, Chertsey, 2a/28, Mepham (given name not shown). Marriages, Chertsey district: James Mepham, Jun qua
+2 CONC rter 1848, 4/61, and Jun quarter 1850, 4/71 (spouses not shown). Jun quarter 1848, Chertsey, 4/61, is indexed under the surname STEVENS.
 0 TRLR

@@ -1180,3 +1180,23 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 ## Family lore: Bert Hodges and clipper ships to Egypt (2 Jan 2027)
 - Carol via Mat, 2 Jan 2027 (@S102@): "Carol's grandfather Bert used to go to Egypt on clipper ships when he was a teenager." Recorded as family lore on @I224@. No confirming record found. The Crew List Index Project had no Edgar Hodges; its only E Hodges results were a 41-year-old cook in 1907 and Edwin Hodges in 1877.
 
+## FT-9 round 2 (2 Jan 2027, from 6:44pm Perth time): new people
+- **@I241@ William Benjamin Stephens (Stevens)**, born 7 Jun 1847 Salmon Creek, died 31 Aug 1935, Red Bank Cemetery, and **@I242@ Rebecca McRae**, born 1852, died 1938: parents of Bruce (@I236@), probable, from the 1901 and 1911 Chipman census households (@S103@) and Find a Grave (@S105@). Married 24 Dec 1874, Salmon Creek.
+- **@I243@ George Bishop**, born about 1864-1865, and **@I244@ Martha Ann Drost**, born about 1868-1869, Chipman: parents of Ada Pearl Bishop (@I237@), probable (@S101@, @S103@). Married 2 Nov 1893, Queens County (@S104@). Candidate parents of George, guess and not linked: Burbage and Amelia Bishop.
+- **@I245@ Edward J Drost** (about 1845) and **@I246@ Martha Drost** (about 1844): parents of Martha Ann, probable, from the 1881 and 1891 Queens County census households (@S103@).
+- **@I247@ John George Boalch**, born about 1876, and **@I248@ Evelyn Alice Denyer**, born about 1880: parents of Raymond John Boalch (@I231@), probable, from the 1911 and 1921 Surrey households (@S106@). Marriage March quarter 1902, Guildford, probable (@S107@).
+- **@I249@ Elsie Boalch**, born about 1903: probable sister of Raymond (@S106@).
+- **@I250@ Robert Benifer** and **@I251@ Jane**, both born about 1868, Norfolk: parents of Selina Eliza Benifer (@I225@), probable (@S106@).
+- **@I252@ James Mepham** and **@I253@ Jemima**: parents of Elizabeth Mepham (@I233@), probable, from her baptism 30 Dec 1855, Windlesham (@S107@).
+- **@I254@ William Hamblin (Hambling)** and **@I255@ Mary**, both born about 1848, Berkshire: parents of George Edward Hamblin (@I229@), probable, from the 1891 Surrey household (@S106@).
+- **@I256@ Arthur William Hodges**, born about 1863 London, and **@I257@ Amelia (probably Hill)**, born about 1862 Surrey: parents of Edgar Bertram Foster Hodges (@I224@), probable (@S94@, @S106@). Amelia is not merged with Mrs A. Hodges (@I228@) because of the age conflict. The published birth of Edgar stays the attestation.
+- **@I258@ Cecil Lander Hodges**, born 17 Jan 1891: brother of Edgar (@S94@, @S106@).
+- **@I259@ Mary Jane Glenn**, 1846-1931, and **@I260@ Matthew David Glenn**, born 1852, Chipman: probable siblings of Joseph John Josiah Glenn (@S105@).
+- Families @F104@-@F111@; sources @S103@-@S107@.
+
+## FT-9 round 2, later checks (2 Jan 2027, after 7pm Perth time)
+- **@I261@ John Wild**, born about 1817-1821, Windlesham, labourer, and **@I262@ Mary**, born about 1827, Middlesex: parents of John Wild (@I232@), probable, from the 1851 and 1861 Windlesham census households (@S108@). Probably the couple married 24 Dec 1846, Windlesham. Mary's maiden name Godfrey is a guess.
+- Family @F112@; source @S108@.
+- James Mepham (@I252@) born about 1827, Windlesham, from the census indexes (@S108@).
+- Negative results: no baptism found for William Harvey before 1782 or for Samuel Jenner. Rhoda's birth parents and Cyril Millington's parents remain unknown.
+
