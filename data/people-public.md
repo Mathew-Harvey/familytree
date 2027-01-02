@@ -528,6 +528,7 @@ Research on Glenn Stevens's parents and grandparents, from two obituaries and Fi
 ## @I80@ George Colman Stevens (husband of Ferne; father of Glenn)
 - **Deceased.** Born about 1920 and died 1984 per Find a Grave (memorial 190543640, Red Bank Cemetery, linked to Ferne as spouse). **Probable**: that this memorial is the "George Stevens" named in the two obituaries is likely but not proved. His birth place, parents and the marriage were not found. https://www.findagrave.com/memorial/190543640/george-colman-stevens
 - Family knowledge (Carol via Mat, 2 Jan 2027, @S97@): his parents were born in Chipman, New Brunswick; their names are not known. He did not serve in the Second World War. He worked in construction, driving a digger or a crane. The family were Baptists.
+- Later the same day, Carol confirmed Bruce and Ada as Glenn's paternal grandparents (@S99@). George as their son is probable. The earlier note that the names were not known is kept.
 
 ## @I81@ Leslie David Glenn (father of Ferne)
 - **Deceased.** Born 25 February 1883, Chipman, Queens County, New Brunswick; died 22 January 1952, Chipman (Find a Grave 136453170, **probable**). Buried Red Bank Cemetery. https://www.findagrave.com/memorial/136453170/leslie-david-glenn
@@ -1037,6 +1038,7 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - Marriage to Selina not found in the Manitoba index (@S87@). He was married by the 1921 census, so the marriage was probably 1917-1919 (guess).
 - FT-9 (2 Jan 2027): probable baptism, Edgar Bertram Foster Hodges, 6 May 1894, St Giles, Mountnessing, Essex, father Arthur William Hodges, mother Amelia (@S94@). Birth registered June quarter 1892, Brentford (@S93@). **Conflict:** that registration does not fit the attestation birth, 4 Apr 1891, Aberdeen. The published birth stays the attestation.
 - 1926 Prairie census: no Edgar, Selina or Robert Hodges in Manitoba or Saskatchewan. Probably in Ontario in 1926 (guess).
+- Family lore (Carol via Mat, 2 Jan 2027, @S102@): Carol's grandfather Bert used to go to Egypt on clipper ships when he was a teenager. Bert is taken to be this Edgar. No confirming crew-list record was found.
 
 ## @I225@ Selina Hodges
 - **Presumed deceased** (born before 1900); date not recorded. Shown in full.
@@ -1163,4 +1165,18 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - 1931 Census of Canada index, Chipman, New Brunswick: Bruce Stevens (born about 1894), Ada Stevens (about 1902), Ronald (about 1920), George (about 1921), Mary (about 1922), Robert B (about 1925) (@S98@).
 - Find a Grave: Ronald Wiley Stevens, born 2 Sep 1919, died 28 Mar 1974, Chipman. Robert Bruce Stevens, born 12 Nov 1924, died 26 Sep 2003; his obituary names brothers Ronald and George and sister Mary.
 - **Guess only:** no record yet shows that this George is George Colman Stevens, or names his parents. Bruce and Ada were not added as people.
+
+## FT-9: Bruce and Ada Stevens family confirmed by Carol (2 Jan 2027, 6:11pm Perth)
+- Carol via Mat (@S99@): "Yes to Bob", so Glenn's paternal grandparents were Bruce and Ada. Added as family @F103@.
+- **@I236@ Bruce Stevens** (Bruce R Stevens in an obituary index, probable), born about 1894 (@S98@), in Chipman according to family knowledge. Death and burial not found.
+- **@I237@ Ada Pearl (née Bishop) Stevens**. Maiden name Bishop: New Brunswick marriage index of Bruce Stevens and Ada Bishop (@S100@). Probable birth 20 Jun 1901, Salmon Creek, Chipman parish, Queens County, daughter of George Bishop and Martha Ann Drost (@S101@). Those parents are recorded in notes and not added as people. The 1931 census estimates her birth about 1902. Candidate death only: Ada Pearl Stevens, 1971, Canadian obituary index (@S100@).
+- Bruce and Ada married in New Brunswick; date not visible in the free index preview (@S100@).
+- **@I238@ Ronald Wiley Stevens**, born 2 Sep 1919, Salmon Creek; died 28 Mar 1974, Chipman; buried Second Chipman United Baptist Church Cemetery (@S98@). Probable son; his obituary index names Bruce R Stevens and Ada (Bishop) Stevens as parents (@S100@).
+- **@I80@ George Colman Stevens**: probable son of Bruce and Ada. The George Stevens, born about 1921, in the 1931 household is identified with him. His recorded birth year stays 1920.
+- **@I239@ Mary**: living, given name only. Details withheld.
+- **@I240@ Robert Bruce "Bob" Stevens**, born 12 Nov 1924, Chipman; died 26 Sep 2003, Saint John; buried Coles Island United Baptist Church Cemetery (@S98@). Probable son; his New Brunswick marriage index lists Bruce and Ada as relatives (@S100@).
+- Candidate parents for Bruce, guess only and not linked: William Benjamin Stephens and Rebecca. No record seen names them as Bruce's parents (@S100@).
+
+## Family lore: Bert Hodges and clipper ships to Egypt (2 Jan 2027)
+- Carol via Mat, 2 Jan 2027 (@S102@): "Carol's grandfather Bert used to go to Egypt on clipper ships when he was a teenager." Recorded as family lore on @I224@. No confirming record found. The Crew List Index Project had no Edgar Hodges; its only E Hodges results were a 41-year-old cook in 1907 and Edwin Hodges in 1877.
 

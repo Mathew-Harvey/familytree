@@ -1653,6 +1653,20 @@
 1 SOUR @S97@
 1 SOUR @S98@
 2 NOTE Lead only: Chipman Stevens household in the 1931 census index, and the Find a Grave memorials of Ronald and Robert Bruce Stevens.
+1 FAMC @F103@
+2 PEDI birth
+2 NOTE PROBABLE son of Bruce and Ada Stevens: family confirmation, consistent with the 1931 census and his brother Robert's obituary. No primary record seen.
+2 SOUR @S98@
+2 SOUR @S99@
+1 RESI
+2 DATE 1931
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+3 NOTE Probable: George Stevens, estimated birth about 1921, in the Stevens household, 1931 census index.
+1 NOTE The 1931 census entry for George Stevens, born about 1921, Chipman, New Brunswick, in the household of Bruce and Ada, is identified with George Colman Stevens (PROBABLE). Carol confirmed through Mat, 2 Jan 2027, 6:11pm Perth time:
+2 CONC "Yes to Bob", so Glenn's grandparents were Bruce and Ada (@S99@). His recorded birth year remains 1920 (@S38@); the census estimate differs by about a year. The earlier notes that his parents were not found, and that Bruce and Ada
+2 CONC were a guess only, are kept.
+1 SOUR @S99@
 0 @I81@ INDI
 1 NAME Leslie David /Glenn/
 2 GIVN Leslie David
@@ -4179,6 +4193,13 @@
 2 CONC to a different Edgar Bertram Foster Hodges. The 1921 census and one medical report give his birthplace as England, which favours the English registration, but the identification stays PROBABLE, not confirmed. Birth date and place on
 2 CONC this record are left as the attestation gives them.
 1 SOUR @S94@
+1 NOTE FAMILY LORE (Carol via Mat, 2 Jan 2027, @S102@): "Carol's grandfather Bert used to go to Egypt on clipper ships when he was a teenager." Bert is taken to be Edgar Bertram Foster Hodges. If so, the voyages would probably have been
+2 CONC about 1905-1912 (guess).
+1 NOTE Check of the Egypt lore (2 Jan 2027): no confirming record found. Crew List Index Project, a partial sample covering 1861-1913, returned only E C Hodges, cook, 41, born St John, New Brunswick, 1907, and Edwin Hodges, 1877; neither
+2 CONC is Edgar. The 1911 England census index preview shows no clearly identified Edgar Bertram Hodges aboard a vessel. His 1914 attestation gives his occupation as plasterer and prior service with the Canadian Engineers (Permanent) for 2
+2 CONC or 3 years (@S79@), which limits the time available for seafaring but does not rule out earlier voyages.
+1 SOUR @S102@
+2 NOTE Family lore only.
 0 @I225@ INDI
 1 NAME Selina /Hodges/
 2 GIVN Selina
@@ -4601,4 +4622,171 @@
 1 NOTE Viewed 2 Jan 2027. 1931 index: Bruce Stevens born about 1894, Ada Stevens about 1902, Ronald about 1920, George about 1921, Mary about 1922, Robert B about 1925, Chipman, New Brunswick; mesaieux lists Bruce Stevens and Ada Stevens,
 2 CONC Chipman (Paroisse), NB. Ronald Wiley Stevens memorial: https://www.findagrave.com/memorial/289004271/ronald-wiley-stevens . Robert Bruce Stevens obituary on his memorial names brothers Ronald and George and sister Mary. Census
 2 CONC images not viewed; relationships within the household masked.
+0 @I236@ INDI
+1 NAME Bruce /Stevens/
+2 GIVN Bruce
+2 SURN Stevens
+1 SEX M
+1 NAME Bruce R /Stevens/
+2 GIVN Bruce R
+2 SURN Stevens
+2 TYPE aka
+2 SOUR @S100@
+3 NOTE Probable form: the obituary index for Ronald Stevens (died about 1974) names his father Bruce R Stevens.
+1 BIRT
+2 DATE ABT 1894
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+3 NOTE Estimated birth year from the 1931 census index.
+2 SOUR @S99@
+3 NOTE No record naming Bruce's birthplace was seen. Chipman is the family account.
+1 DEAT Y
+2 NOTE Death date and burial not found. Born about 1894, so deceased.
+1 RESI
+2 DATE 1931
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+3 NOTE Bruce Stevens in the Stevens household, 1931 census index.
+1 FAMS @F103@
+1 NOTE Candidate for Bruce's parents (GUESS, not linked): William Benjamin Stephens, born 7 Jun 1847 Salmon Creek, died 31 Aug 1935; buried at Red Bank Cemetery. Find a Grave lists their last child as Robert Bruce Stephens (@S100@). The
+2 CONC New Brunswick births index has a Robert Bruce Stephens born in Queens County (birth date masked), and census indexes have Bruce Stephens, born 1894, New Brunswick, in 1901; Bruice Stephens, born about 1895, Sunbury and Queens, in
+2 CONC 1911; and Robert Bruce Stephens in Royal (Kings and Queens) in 1921. William B Stevens (about 1847) and Rebecca Stevens (about 1853) were also in Chipman in 1931. No record seen names William and Rebecca as the parents of Ada's
+2 CONC husband Bruce.
+1 SOUR @S98@
+1 SOUR @S99@
+0 @I237@ INDI
+1 NAME Ada Pearl /Bishop/
+2 GIVN Ada Pearl
+2 SURN Bishop
+2 TYPE birth
+2 SOUR @S100@
+2 SOUR @S101@
+1 NAME Ada /Stevens/
+2 GIVN Ada
+2 SURN Stevens
+2 TYPE married
+1 SEX F
+1 BIRT
+2 DATE 20 JUN 1901
+2 PLAC Salmon Creek, Chipman Parish, Queens County, New Brunswick, Canada
+2 SOUR @S101@
+3 NOTE Probable. Ada Pearl Bishop, 20 Jun 1901, Salmon Creek, Queens County; father George Bishop, mother Martha Ann Drost. Her parents are not added as people. Salmon Creek is in Chipman parish, consistent with the family account that
+4 CONC George's parents were born in Chipman.
+2 SOUR @S98@
+3 NOTE 1931 census index: Ada Stevens, estimated birth about 1902, birth place New Brunswick. Consistent with 1901.
+1 DEAT Y
+2 NOTE Death date and burial not confirmed. Born about 1901-1902, so deceased. Candidate only: Canadian obituary index entries for Ada Pearl Stevens, died 1971 (@S100@).
+1 RESI
+2 DATE 1931
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+3 NOTE Ada Stevens in the Stevens household, 1931 census index.
+1 FAMS @F103@
+1 NOTE Maiden name Bishop: the New Brunswick marriage index pairs Ada Bishop with Bruce Stevens, and Ronald Stevens's obituary index names Ada (Bishop) Stevens (@S100@). Probable parents, recorded here and not added as people: George
+2 CONC Bishop and Martha Ann Drost (@S101@).
+1 SOUR @S98@
+1 SOUR @S99@
+1 SOUR @S100@
+1 SOUR @S101@
+0 @I238@ INDI
+1 NAME Ronald Wiley /Stevens/
+2 GIVN Ronald Wiley
+2 SURN Stevens
+1 SEX M
+1 BIRT
+2 DATE 2 SEP 1919
+2 PLAC Salmon Creek, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+1 DEAT
+2 DATE 28 MAR 1974
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+1 BURI
+2 PLAC Second Chipman United Baptist Church Cemetery, Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+1 RESI
+2 DATE 1931
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+3 NOTE Ronald Stevens in the Stevens household, 1931 census index.
+1 FAMC @F103@
+2 PEDI birth
+2 NOTE Probable son of Bruce and Ada.
+2 SOUR @S100@
+2 SOUR @S98@
+2 SOUR @S99@
+1 NOTE Married Isabell Ronella McLellan in 1941 (Find a Grave, @S98@). The obituary index for Ronald Stevens, died about 1974, gives his parents as Bruce R Stevens and Ada P (Bishop) Stevens (@S100@).
+1 SOUR @S98@
+1 SOUR @S99@
+0 @I239@ INDI
+1 NAME Mary //
+2 GIVN Mary
+1 SEX F
+1 FAMC @F103@
+2 PEDI birth
+1 NOTE Living
+0 @I240@ INDI
+1 NAME Robert Bruce /Stevens/
+2 GIVN Robert Bruce
+2 SURN Stevens
+1 NICK Bob
+1 SEX M
+1 BIRT
+2 DATE 12 NOV 1924
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+1 DEAT
+2 DATE 26 SEP 2003
+2 PLAC Saint John, Saint John County, New Brunswick, Canada
+2 SOUR @S98@
+1 BURI
+2 PLAC Coles Island United Baptist Church Cemetery, Coles Island, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+1 RESI
+2 DATE 1931
+2 PLAC Chipman, Queens County, New Brunswick, Canada
+2 SOUR @S98@
+3 NOTE Robert B Stevens in the Stevens household, 1931 census index.
+1 FAMC @F103@
+2 PEDI birth
+2 NOTE Probable son of Bruce and Ada; the New Brunswick marriage index for Robert Bruce Stevens, Queens County, lists Betty Doreen, Bruce and Ada as relatives.
+2 SOUR @S100@
+2 SOUR @S98@
+2 SOUR @S99@
+1 NOTE Married Betty Doreen Silk in 1948 (Find a Grave, @S98@). His 2003 obituary says he was predeceased by brothers Ronald, George and a sister Mary, and that he was a deacon at Faith Bible Baptist Fellowship of Sussex, NB.
+1 SOUR @S98@
+1 SOUR @S99@
+0 @F103@ FAM
+1 HUSB @I236@
+1 WIFE @I237@
+1 CHIL @I238@
+1 CHIL @I80@
+1 CHIL @I239@
+1 CHIL @I240@
+1 MARR
+2 PLAC New Brunswick, Canada
+2 SOUR @S100@
+3 NOTE Date not visible in the free preview. New Brunswick, Canada, Marriages, 1789-1950: Bruce Stevens, relatives Ada; Ada Bishop, relatives Bruce.
+1 NOTE Carol confirmed through Mat, 2 Jan 2027, 6:11pm Perth time, that Glenn's paternal grandparents were Bruce and Ada (@S99@). George Colman Stevens (@I80@) as their son: PROBABLE; the family confirms it and the census and Robert's
+2 CONC obituary are consistent, but no primary record has been seen. Ronald, Mary and Robert: PROBABLE, from the 1931 household, Robert's obituary and the marriage and obituary indexes (@S98@, @S100@).
+1 SOUR @S98@
+1 SOUR @S99@
+1 SOUR @S100@
+0 @S99@ SOUR
+1 TITL Carol via Mat, 2 Jan 2027
+1 NOTE Carol via Mat, 2 Jan 2027, 6:11pm Perth time: "Yes to Bob", confirming that George Colman Stevens's brother was Robert Bruce (Bob) Stevens and that Glenn Stevens's paternal grandparents were Bruce and Ada Stevens.
+0 @S100@ SOUR
+1 TITL New Brunswick marriage, birth and census indexes and Canadian obituary index for Bruce and Ada Stevens, viewed as public Ancestry search previews; Find a Grave memorial of William Benjamin Stephens (136304717)
+1 PUBL https://www.ancestry.ca/search/collections/61511/?name=Bruce_Stevens&spouse=Ada_&count=50
+1 NOTE Viewed 2 Jan 2027. New Brunswick, Canada, Marriages, 1789-1950: Bruce Stevens marriage, relatives Ada; Ada Bishop marriage, relatives Bruce; Robert Bruce Stevens marriage, Queens County, relatives Betty Doreen, Bruce, Ada. Canada
+2 CONC Newspapers.com Obituary Index: Ronald Stevens, died about 1974, parents Bruce R Stevens and Ada (Bishop) Stevens.
+1 NOTE Further index previews: Ada Pearl Stevens, Canadian obituary index, died 1971; New Brunswick births index, Robert Bruce Stephens, Queens County; 1901, 1911 and 1921 census indexes, Bruce or Robert Bruce Stephens, New Brunswick. Find
+2 CONC a Grave: https://www.findagrave.com/memorial/136304717/william-benjamin-stephens
+0 @S101@ SOUR
+1 TITL Provincial Archives of New Brunswick, Index to Late Registration of Births, RS141A1b-47500: Ada Pearl Bishop, born 20 Jun 1901, Salmon Creek, Queens County
+1 PUBL https://archives.gnb.ca/en-ca/vital-statistics/birth/141a1b/568ecc6e-d237-416c-9b29-94ef39ddd524
+1 NOTE Father George Bishop; mother Martha Ann Drost. Viewed 2 Jan 2027.
+0 @S102@ SOUR
+1 TITL Family lore: Carol via Mat, 2 Jan 2027, about Bert travelling to Egypt on clipper ships
+1 NOTE Carol via Mat, 2 Jan 2027: "Carol's grandfather Bert used to go to Egypt on clipper ships when he was a teenager."
 0 TRLR
