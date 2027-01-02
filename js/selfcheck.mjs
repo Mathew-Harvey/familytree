@@ -19,7 +19,7 @@ function assert(condition, message) {
 
 assert(archive.people.length === 228, `people ${archive.people.length}`);
 assert(archive.families.length === 97, `families ${archive.families.length}`);
-assert(archive.sources.length === 78, `sources ${archive.sources.length}`);
+assert(archive.sources.length === 81, `sources ${archive.sources.length}`);
 assert(!archive.warnings.length, archive.warnings.join("; "));
 
 const elodie = archive.byId.get(archive.rootId);
