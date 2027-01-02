@@ -466,3 +466,10 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 - New people @I229@ and @I230@, family @F99@. Next free ids: I231, F100, S89.
 - Evaline born 9 Mar 1920 (Mat, 2 Jan 2027). RESOLVED: Evaline Bertha born England; Ed born Orillia, Ontario (Mat, 2 Jan 2027). Next: Tim Bolch's death (in his 30s, about 1939-1945?) and his marriage to Evaline Hamblin before 1939, in Ontario or England (FreeBMD if England).
 - Daphne (@I133@) is Carol's half-sister: her father was Tim Bolch (@I231@, family @F100@), not Edgar Roland Hodges. New person @I231@, family @F100@. Next free ids: I232, F101, S89.
+
+## English records for Evaline's Hamblin family (2 Jan 2027)
+1. **First husband's name:** family recollection says **Tim Bolch**; English registers show **Raymond J Boalch** (married Evelyn B Hamblin 1938; daughter Daphne J Boalch 1939; died aged 36 in 1944). Ask Mat whether the family remembers Tim as a nickname or whether there was another person. No Timothy or Tim Bolch found in the FreeBMD searches. Canadian Virtual War Memorial: no Bolch casualties; the two Boalch casualties were both named Frederick. CWGC could not be searched directly (403).
+2. **Edgar Hodges's birth year:** gravestone 1917 versus family recollection about 1925. The published year follows the stone; the family year is kept as a note.
+3. **Emigration to Canada:** Evelyn was married in Surrey in 1938 and 1945, and Daphne was registered there in 1939, so Evelyn most likely went to Canada after the June quarter of 1945, as Evelyn B Hodges, possibly with Daphne. No passenger record identified. LAC immigration index ends in 1935 and its search returned a security check; FamilySearch required JavaScript. Ancestry's public preview shows an outward passenger entry for an Evelyn B Hodges leaving England, with details hidden (paid); it has not been identified as her.
+4. **Parents:** Did George and Elizabeth remain in England or also go to Canada? Unknown.
+5. New sources @S89@-@S91@. Next free ids: I232, F101, S92.

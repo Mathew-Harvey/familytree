@@ -244,6 +244,7 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 - **Deceased.** Born 5 February 1939; died 11 January 2023, Kingston, Ontario, Canada. **Confirmed** by her obituary on Tribute Archive (https://www.tributearchive.com/obituaries/27082055/daphne-jean-kingsbury), which names her sister Carol Stevens, her niece Skye and her great-niece Elodie, and by Glenn Stevens's obituary (2022), which names his sister-in-law Daphne Kingsbury.
 - Daughter of Evaline and Ed Hodges (@F46@), as Carol is (Mat, 9 Dec 2026). She moved to Kingston at 82 to be near her son and daughter, who are living and shown by given name only.
 - Corrected 2 Jan 2027 (Mat): Daphne's father was Tim Bolch (@I231@), so she is Carol's half-sister. Birth name Daphne Jean Bolch. Kingsbury remains her married name. The obituary still calls Carol her sister.
+- Probable birth registration Daphne J Boalch, March quarter 1939, Surrey North Western, mother's maiden name Hamblin (@S89@). The obituary date 5 Feb 1939 falls in that quarter.
 - Kingsbury is her married name. Her husband is not named in the text found.
 - Sources: @S72@ (her obituary, 2023) and @S36@ (Glenn Stevens's obituary, 2022).
 
@@ -294,6 +295,7 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 - Parents: George Hamblin (@I229@) and Elizabeth Hamblin (@I230@), family @F99@. Probable (family knowledge, Mat, 2 Jan 2027). Maiden name Hamblin; Mat confirmed the spelling.
 - Born Evaline Bertha, 9 Mar 1920, England (Mat, 2 Jan 2027; dates plus or minus a few years). Mat also wrote the surname as Hamlin.
 - First husband Tim Bolch (@I231@, family @F100@); their daughter is Daphne. Married Edgar Roland Hodges about 1945 (@F46@).
+- Records (2 Jan 2027): registers spell her Evelyn. Probable birth registration Evelyn B Hamblin, June quarter 1920, Chertsey, mother's maiden name Wild (@S89@). The 1921 census index gives Windlesham, Surrey (@S91@). Gravestone: Evelyn B. Hamblin, 1920-2000, Barrie Union Cemetery (@S90@). The family date 9 Mar 1920 is kept as a note. Married Edgar R Hodges, June quarter 1945, Surrey North Western (@S89@).
 
 ## Edgar Roland "Ed" Hodges (presumed deceased)
 - A family photo (Mat, 10 Dec 2026) shows him as a young officer in army uniform and peaked cap, beside a remembrance poppy; which army, and when, is not known. His clip on the site is made from it.
@@ -302,6 +304,7 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 - No obituary found in free sources (9 Dec 2026). Source: Mat, told 9 Dec 2026.
 - Parents: Edgar Bertram Foster Hodges (@I224@) and Selina (@I225@), probable. Mat confirmed the name on 2 Jan 2027; the parent link comes from Carol's notes (@S74@).
 - Born about 1925, Orillia, Ontario (Mat, 2 Jan 2027; dates plus or minus a few years). Married Evaline about 1945.
+- Gravestone (@S90@): Capt. Edgar Roland Hodges, 1917-1995, Barrie Union Cemetery, with Evelyn B. Hamblin. The published birth year follows the stone; the family year about 1925 is kept as a note. Died 1995.
 
 ## Teena Millington (1972-1987)
 - **Deceased**, aged 15. Buried in Stayner Union Cemetery, Stayner, Simcoe County, Ontario.
@@ -1086,7 +1089,15 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 - First husband **Tim Bolch** (@I231@), Daphne's father, died in his 30s (family @F100@). Daphne (@I133@) is Carol's half-sister; her birth surname is Bolch.
 - Evaline then married Edgar Roland Hodges about 1945 (@F46@). Carol is their child.
 
-## @I231@ Tim Bolch
+## @I231@ Raymond John Boalch (Tim Bolch)
 - **Presumed deceased.** Died in his 30s (Mat, 2 Jan 2027). Date and place unknown.
 - Evaline's first husband and Daphne's father. Probable (family knowledge). Tim may be a short form.
+- Records (2 Jan 2027): probable identification as Raymond John Boalch. Born December quarter 1907, Paddington (@S89@). Married Evelyn B Hamblin, September quarter 1938, Surrey North Western. Died March quarter 1944, aged 36, same district. Buried Windlesham Cemetery (@S90@). The family name Tim Bolch is kept as an alternative.
+
+## English records for Evaline's Hamblin family (2 Jan 2027)
+- **Evaline Bertha Hamblin (@I124@):** records spell her name **Evelyn**. Probable birth: Evelyn B Hamblin, June quarter 1920, Chertsey, Surrey, 2a/153, mother's maiden name Wild (@S89@). The 1921 England census index gives birthplace Windlesham, Surrey (@S91@). Gravestone: Evelyn B. Hamblin, 1920-2000, buried with Edgar Hodges at Barrie Union Cemetery (@S90@).
+- **George Edward Hamblin (@I229@) and Elizabeth Mary Wild (@I230@):** probable parents. Married June quarter 1903, Wandsworth, 1d/1320 (@S89@). Other Hamblin births to a mother Wild, probable siblings of Evelyn, not added as people: Maud A I (1912, Wandsworth), Frances G (1916, Wandsworth) and Alfred V (1918, Chertsey).
+- **First husband (@I231@):** probable Raymond J Boalch, married Evelyn B Hamblin, September quarter 1938. The family remembered him as Tim Bolch; that name is kept as an alternative. Died March quarter 1944, aged 36.
+- **Daphne (@I133@):** probable birth registration Daphne J Boalch, March quarter 1939, Surrey North Western, mother's maiden name Hamblin.
+- **Edgar Hodges (@I125@):** marriage to Evelyn B Boalch, June quarter 1945, Surrey North Western, confirmed (@S89@). Gravestone: Capt. Edgar Roland, 1917-1995. The family recollection of about 1925 is kept as a note.
 
