@@ -243,6 +243,7 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 ## @I133@ Daphne Jean Kingsbury (Carol's sister)
 - **Deceased.** Born 5 February 1939; died 11 January 2023, Kingston, Ontario, Canada. **Confirmed** by her obituary on Tribute Archive (https://www.tributearchive.com/obituaries/27082055/daphne-jean-kingsbury), which names her sister Carol Stevens, her niece Skye and her great-niece Elodie, and by Glenn Stevens's obituary (2022), which names his sister-in-law Daphne Kingsbury.
 - Daughter of Evaline and Ed Hodges (@F46@), as Carol is (Mat, 9 Dec 2026). She moved to Kingston at 82 to be near her son and daughter, who are living and shown by given name only.
+- Corrected 2 Jan 2027 (Mat): Daphne's father was Tim Bolch (@I231@), so she is Carol's half-sister. Birth name Daphne Jean Bolch. Kingsbury remains her married name. The obituary still calls Carol her sister.
 - Kingsbury is her married name. Her husband is not named in the text found.
 - Sources: @S72@ (her obituary, 2023) and @S36@ (Glenn Stevens's obituary, 2022).
 
@@ -286,11 +287,13 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 - Born about 1915 (probably Swindon); died 1964, Hay (age 49). PROBABLE (FreeBMD index entries only).
 - Source: FreeBMD, https://www.freebmd.org.uk/ (searched 9 Dec 2026).
 
-## Evaline Hodges (presumed deceased)
+## Evaline Bertha Hodges (presumed deceased)
 - Carol's mother (Carol is Skye's adoptive mother, living, given name only). Name as given by Mat (told 9 Dec 2026), spelling not checked against any record. CONFIRMED only as named by Mat; dates and places unknown.
 - **Presumed deceased (guess):** no death record found, but she is the mother of a woman born in the 1940s. Married Ed Hodges (@F46@); children Carol (living, given name only) and Daphne Jean Kingsbury (@I133@, 1939–2023).
 - Searches 9 Dec 2026 found no obituary: Find a Grave (Evaline, Eveline, Evalyn Hodges: no Ontario match; no Hodges in Stayner Union or Red Bank cemeteries), Echovita, web search. Source: Mat, told 9 Dec 2026.
 - Parents: George Hamblin (@I229@) and Elizabeth Hamblin (@I230@), family @F99@. Probable (family knowledge, Mat, 2 Jan 2027). Maiden name Hamblin; Mat confirmed the spelling.
+- Born Evaline Bertha, 9 Mar 1920, England (Mat, 2 Jan 2027; dates plus or minus a few years). Mat also wrote the surname as Hamlin.
+- First husband Tim Bolch (@I231@, family @F100@); their daughter is Daphne. Married Edgar Roland Hodges about 1945 (@F46@).
 
 ## Edgar Roland "Ed" Hodges (presumed deceased)
 - A family photo (Mat, 10 Dec 2026) shows him as a young officer in army uniform and peaked cap, beside a remembrance poppy; which army, and when, is not known. His clip on the site is made from it.
@@ -298,6 +301,7 @@ All facts below: **Mat, told 9 Dec 2026** (probable unless stated). Nearly every
 - **Presumed deceased (guess):** no death record found, but he is the father of a woman born in the 1940s. Married Evaline (@F46@).
 - No obituary found in free sources (9 Dec 2026). Source: Mat, told 9 Dec 2026.
 - Parents: Edgar Bertram Foster Hodges (@I224@) and Selina (@I225@), probable. Mat confirmed the name on 2 Jan 2027; the parent link comes from Carol's notes (@S74@).
+- Born about 1925, Orillia, Ontario (Mat, 2 Jan 2027; dates plus or minus a few years). Married Evaline about 1945.
 
 ## Teena Millington (1972-1987)
 - **Deceased**, aged 15. Buried in Stayner Union Cemetery, Stayner, Simcoe County, Ontario.
@@ -1076,4 +1080,13 @@ who has two daughters, **Charlotte** (@I118@) and **Tori** (@I119@). They are li
 
 ## @I230@ Elizabeth Hamblin
 - **Presumed deceased.** Mother of Evaline Hodges (@I124@). Hamblin is her married name. Probable (family knowledge, Mat, 2 Jan 2027). No dates or places known yet.
+
+## Evaline's marriages (Mat, 2 Jan 2027; dates plus or minus a few years)
+- Evaline Bertha (née Hamblin, or Hamlin, @I124@): born 9 Mar 1920 in England. About 5 years older than Edgar Roland Hodges (@I125@, born about 1925 in Orillia, Ontario).
+- First husband **Tim Bolch** (@I231@), Daphne's father, died in his 30s (family @F100@). Daphne (@I133@) is Carol's half-sister; her birth surname is Bolch.
+- Evaline then married Edgar Roland Hodges about 1945 (@F46@). Carol is their child.
+
+## @I231@ Tim Bolch
+- **Presumed deceased.** Died in his 30s (Mat, 2 Jan 2027). Date and place unknown.
+- Evaline's first husband and Daphne's father. Probable (family knowledge). Tim may be a short form.
 
