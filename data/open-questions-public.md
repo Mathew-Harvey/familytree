@@ -459,3 +459,8 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 ## Hodges link confirmed (2 Jan 2027)
 - Mat confirmed that Carol's father Ed (@I125@) was Edgar Roland Hodges, son of Edgar Bertram Foster Hodges (@I224@) and Selina (@I225@): probable. The earlier question is resolved.
 - Still open: a record that names Edgar Roland as their son; his birth, death, and marriage dates; which army he served in, and when.
+
+## Hamblin (2 Jan 2027)
+- George and Elizabeth Hamblin, parents of Evaline (born about the 1910s-1920s?), probably Ontario. Next: the Ontario marriage of Edgar Hodges and Evaline Hamblin.
+- Closest George Hamblins (Mimico, Ontario, wife Edith Mary; Lakefield, Ontario, wife Margarete) do not fit. The family may have been in England or the US, or Evaline was born after 1931. Need from the family: roughly where and when Evaline was born.
+- New people @I229@ and @I230@, family @F99@. Next free ids: I231, F100, S89.

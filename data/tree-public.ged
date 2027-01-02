@@ -2370,7 +2370,14 @@
 1 NAME Evaline /Hodges/
 2 GIVN Evaline
 2 SURN Hodges
+1 NAME Evaline /Hamblin/
+2 GIVN Evaline
+2 SURN Hamblin
+2 TYPE birth
+2 NOTE Maiden name inferred from her parents' surname as given by Mat, 2 Jan 2027 (Mat confirmed spelling Hamblin, 2 Jan 2027).
 1 SEX F
+1 FAMC @F99@
+2 PEDI birth
 1 FAMS @F46@
 1 NOTE Carol's mother, 'Evaline' (spelling as given by Mat, told 9 Dec 2026). Maiden name, dates and place not known. Free-source searches (9 Dec 2026) found no obituary: Find a Grave (Ev
 2 CONC aline/Eveline/Evalyn Hodges: no Ontario match; no Hodges in Stayner Union Cemetery or Red Bank Cemetery), Echovita name search, web search. Living status was unknown when written; 
@@ -2380,6 +2387,7 @@
 2 NOTE Presumed deceased (guess): no record found; mother of a woman born in the 1940s.
 1 NOTE ROUND 19 (9 Dec 2026): published on the website at Mat's request (he wants Carol's lineage on the site). PRESUMED DECEASED (guess): no death record found, but she is the mother of 
 2 CONC a woman born in the 1940s, so she would be about 100 or older; the death event below is a placeholder (Y, no date). Dates, places and her maiden name are unknown.
+1 NOTE PARENTS (Mat, told 2 Jan 2027): George and Elizabeth Hamblin. Confidence: probable (family knowledge).
 0 @I125@ INDI
 1 NAME Edgar Roland /Hodges/
 2 GIVN Edgar Roland
@@ -4216,4 +4224,30 @@
 1 TITL FreeBMD and FreeREG spot-checks of Dad's chart dates for the Kemp, Camburn and Drayson lines (2 Jan 2027)
 1 PUBL https://www.freebmd.org.uk/cgi/search.pl ; https://www.freereg.org.uk
 1 NOTE FreeBMD: Leonard Kemp death Mar quarter 1907, Blean, age 75, 2a/732; Stephen Kemp death Sep quarter 1886, Blean, age 82, 2a/474; Ozias Kemp death Dec quarter 1853, Blean, 2a/331; marriage Sep quarter 1852, Blean, 2a/811, Leonard Kemp and Martha Ann Hollaway; Martha A Kemp death Dec quarter 1921, Blean, age 86, 2a/1158; Rebecca Harvey death Dec quarter 1880, Bridge, 2a/422 (no age). FreeREG: Rebecca Drayson baptism 25 Sep 1814, Lyminge, father Daniel (labourer), mother Mercy.
+0 @I229@ INDI
+1 NAME George /Hamblin/
+2 GIVN George
+2 SURN Hamblin
+1 SEX M
+1 DEAT Y
+2 NOTE Presumed deceased: grandfather of a woman born in the 1940s.
+1 FAMS @F99@
+1 NOTE Father of Evaline (Carol's mother), per Mat, told 2 Jan 2027. Probable (family knowledge). No dates or places known yet.
+1 SOUR @S1@
+2 NOTE Mat, told 2 Jan 2027.
+0 @I230@ INDI
+1 NAME Elizabeth /Hamblin/
+2 GIVN Elizabeth
+2 SURN Hamblin
+1 SEX F
+1 DEAT Y
+2 NOTE Presumed deceased: grandmother of a woman born in the 1940s.
+1 FAMS @F99@
+1 NOTE Hamblin is her married name. Probable (family knowledge).
+1 SOUR @S1@
+2 NOTE Mat, told 2 Jan 2027.
+0 @F99@ FAM
+1 HUSB @I229@
+1 WIFE @I230@
+1 CHIL @I124@
 0 TRLR
