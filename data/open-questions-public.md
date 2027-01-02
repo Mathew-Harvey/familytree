@@ -487,3 +487,10 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 1. **Selina's marriage:** December quarter 1916, Fulham, Edgar B F Hodges and Selina E Benifer, conflicts with the service file saying Edgar was unmarried about 1917. The marriage certificate (Fulham 1a/875) would give the date, ages and fathers' names. Selina's birth certificate (Freebridge Lynn 4b/295) would name her parents.
 2. **George Colman Stevens's parents:** test the guess that they were Bruce and Ada Stevens of Chipman. The 1931 census image for Chipman parish would show the household relationships and birthplaces. George Colman's 1984 obituary may name siblings or parents. The New Brunswick marriage record of George and Ferne, about 1940-1945, would name his parents and birthplace.
 3. **Next free ids:** I236, F103, S99.
+
+## FT-9: Stevens family and Hodges lore (2 Jan 2027, after 6:11pm Perth)
+1. **George Colman Stevens's parents:** Carol confirmed Bruce and Ada. No primary record naming them as George Colman's parents has been seen. His marriage registration or the 1931 census image would settle it.
+2. **Bruce and Ada Stevens (@I236@, @I237@):** deaths and burials not found on Find a Grave. Check their New Brunswick death registrations. Check whether Bruce was Robert Bruce Stephens, son of William Benjamin Stephens and Rebecca McRae.
+3. **Mary (@I239@):** living; details withheld.
+4. **Bert Hodges at sea:** family lore only; no crew list entry found.
+5. **Next free ids:** I241, F104, S103.
