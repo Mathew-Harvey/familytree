@@ -464,3 +464,5 @@ The published tree on main is the base. Daphne Jean Kingsbury (@I133@) stays sho
 - George and Elizabeth Hamblin, parents of Evaline (born about the 1910s-1920s?), probably Ontario. Next: the Ontario marriage of Edgar Hodges and Evaline Hamblin.
 - Closest George Hamblins (Mimico, Ontario, wife Edith Mary; Lakefield, Ontario, wife Margarete) do not fit. The family may have been in England or the US, or Evaline was born after 1931. Need from the family: roughly where and when Evaline was born.
 - New people @I229@ and @I230@, family @F99@. Next free ids: I231, F100, S89.
+- Evaline born 9 Mar 1920 (Mat, 2 Jan 2027). RESOLVED: Evaline Bertha born England; Ed born Orillia, Ontario (Mat, 2 Jan 2027). Next: Tim Bolch's death (in his 30s, about 1939-1945?) and his marriage to Evaline Hamblin before 1939, in Ontario or England (FreeBMD if England).
+- Daphne (@I133@) is Carol's half-sister: her father was Tim Bolch (@I231@, family @F100@), not Edgar Roland Hodges. New person @I231@, family @F100@. Next free ids: I232, F101, S89.

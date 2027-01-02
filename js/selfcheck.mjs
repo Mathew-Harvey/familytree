@@ -17,8 +17,8 @@ function assert(condition, message) {
   }
 }
 
-assert(archive.people.length === 227, `people ${archive.people.length}`);
-assert(archive.families.length === 96, `families ${archive.families.length}`);
+assert(archive.people.length === 228, `people ${archive.people.length}`);
+assert(archive.families.length === 97, `families ${archive.families.length}`);
 assert(archive.sources.length === 78, `sources ${archive.sources.length}`);
 assert(!archive.warnings.length, archive.warnings.join("; "));
 
@@ -57,7 +57,7 @@ for (const name of ["Mathew", "Skye", "Elodie", "Henry", "Charlie", "Jemima"]) {
 }
 const carolSister = archive.people.find((person) => person.givn === "Daphne Jean");
 assert(carolSister && !carolSister.living && carolSister.displayName === "Daphne Jean Kingsbury", "daphne");
-assert(carolSister.parents.some((link) => archive.byId.get(link.id).children.some((child) => archive.byId.get(child.id).givn === "Carol")), "carol and daphne share a family");
+assert(carolSister.parents.some((link) => archive.byId.get(link.id).children.some((child) => archive.byId.get(child.id).givn === "Carol")), "carol and daphne share a parent");
 
 const presumedDead = archive.people.filter((person) => person.facts.some((fact) => fact.tag === "DEAT" && /^Y$/i.test(fact.value || "") && !fact.date));
 assert(presumedDead.length > 0, "no DEAT Y");
@@ -111,7 +111,7 @@ const matthew = archive.people.find((person) => person.givn === "Matthew");
 assert(mathew.displayName === "Mathew" && matthew.displayName === "Matthew", "spelling");
 
 const full = layoutTree(archive, "full");
-assert(full.nodes.length === 227, `nodes ${full.nodes.length}`);
+assert(full.nodes.length === 228, `nodes ${full.nodes.length}`);
 const elodieNode = full.nodes.find((node) => node.id === elodie.id);
 const mathewNode = full.nodes.find((node) => node.id === mathew.id);
 assert(elodieNode.y > mathewNode.y, "Elodie is below her father");
